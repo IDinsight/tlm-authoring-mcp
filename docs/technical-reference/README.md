@@ -26,6 +26,8 @@ current architecture summary; [DEPLOY.md](../../DEPLOY.md) is the production run
   reading a corrected one back: the model/formatter split, the formatter stack merge,
   per-language files, measured page counts, `propose_from_document`, `check_stale`,
   and the golden corpus that verifies it.
+- [`wolof-test.md`](wolof-test.md) — the Wolof test: expert sentence pairs from the
+  finished lessons, how to extract them, and how to score the translator against them.
 - [`deployment.md`](deployment.md) — production deployment, remote (HTTP) mode +
   per-request actor identity, what a client needs from the server to sign in (Claude,
   Codex, ChatGPT, Gemini) and which have been through it, wiring into a host.

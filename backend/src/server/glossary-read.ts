@@ -16,7 +16,7 @@
  */
 import { activeWorkspace, getActiveContext } from "../context/index.js";
 import { noAccents } from "../utils/index.js";
-import { readGlossaryEntries, entryApplies, glossaryNamespace, type LexiconEntry, type Renderings } from "../glossary/index.js";
+import { readGlossaryEntries, entryApplies, glossaryNamespace, mentionsTerm, type LexiconEntry, type Renderings } from "../glossary/index.js";
 
 // Legacy-compatible term shape plus the general renderings map.
 export type TermResult = {
@@ -78,11 +78,8 @@ export function lookupTerms(terms: TermResult[], queries: string[], limit: numbe
   return { results, missing };
 }
 
-// Build a term bank for a passage: keep entries whose any rendering APPEARS in
-// the passage — the direction the translate grounding needs.
+// Build a term bank for a passage: keep entries whose any rendering is USED in
+// it, as a word (glossary/match.ts says why not as a run of letters).
 export function filterByText(terms: TermResult[], text: string, limit: number): TermResult[] {
-  const haystack = noAccents(text);
-  return terms
-    .filter((term) => renderingValues(term).some((v) => { const n = noAccents(v); return n.length > 0 && haystack.includes(n); }))
-    .slice(0, limit);
+  return terms.filter((term) => renderingValues(term).some((value) => mentionsTerm(text, value))).slice(0, limit);
 }
