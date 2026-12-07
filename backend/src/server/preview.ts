@@ -49,6 +49,12 @@ import type { CurriculumModel } from "../types.js";
 // never be mistaken for a published deliverable.
 export const PREVIEW_LABEL = "PREVIEW — generated from an unpublished draft, not a published deliverable";
 
+// render_document also writes to previews/, but it lays out from the PUBLISHED
+// graph whenever no draft is open. It needs its own label: telling an expert a
+// published render came "from an unpublished draft" sent them looking for a
+// draft that did not exist (Codex test report, 2026-12-06).
+export const PUBLISHED_PREVIEW_LABEL = "PREVIEW — laid out from the published graph; not yet recorded as a deliverable";
+
 // Resolve the curriculum from the DRAFT slot — the same slot diff_draft reads —
 // or null when there is no draft to preview (→ the caller surfaces the clear "no
 // draft" notice). The deserialize step is the same store-bridge path activate.ts

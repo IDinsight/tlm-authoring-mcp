@@ -14,7 +14,7 @@
  */
 import { describe, it, expect } from "vitest";
 import { execFileSync } from "node:child_process";
-import { parsePdfInfo, parseBBox, parseWords, parseImages, measurePages, measureDocx, parsePdfFonts, fontAsDeclared } from "../measure.js";
+import { parsePdfInfo, parseBBox, parseWords, parseImages, measurePages, measureDocx, measureSideBySide, parsePdfFonts, fontAsDeclared, type Measurement } from "../measure.js";
 import { renderDocx } from "../docx.js";
 import { resolveRenderSpec } from "../resolve-spec.js";
 import { rasterizeSvg } from "../raster.js";
@@ -347,5 +347,75 @@ describe("when the environment cannot lay a document out", () => {
     if (result.available) return;
     expect(result.reason).toBeTruthy();
     expect(JSON.stringify(result)).not.toContain("pages");
+  });
+});
+
+describe("measureSideBySide — one retry for a crashed layout", () => {
+  /*
+   * A Codex test (2026-12-06) rendered FR and WO side by side: the FR layout
+   * aborted with signal 6 while the WO one measured fine. These run on a fake
+   * measurer, so they need no LibreOffice.
+   */
+  const FR = Buffer.from("fr");
+  const WO = Buffer.from("wo");
+  const MEASURED: Measurement = { available: true, pages: 2 } as unknown as Measurement;
+  const CRASHED: Measurement = { available: false, reason: "Laying the document out failed: Signal 6", retryable: true };
+  const TIMED_OUT: Measurement = { available: false, reason: "took longer than 100 s" };
+
+  // A measurer that answers from a script, per file, in call order, and records each call.
+  function scripted(script: Map<Buffer, Measurement[]>) {
+    const calls: Array<{ file: string; timeoutMs: number }> = [];
+    const measureOne = async (bytes: Buffer, timeoutMs: number) => {
+      calls.push({ file: bytes.toString(), timeoutMs });
+      return script.get(bytes)!.shift()!;
+    };
+    return { calls, measureOne };
+  }
+
+  it("measures a crashed file again on its own, and keeps the second result", async () => {
+    const { calls, measureOne } = scripted(new Map([[FR, [CRASHED, MEASURED]], [WO, [MEASURED]]]));
+    const results = await measureSideBySide([FR, WO], measureOne, 100_000);
+    expect(results.map((r) => r.available)).toEqual([true, true]);
+    expect(calls.map((c) => c.file)).toEqual(["fr", "wo", "fr"]);
+  });
+
+  it("does not retry a timeout: running again would only repeat it", async () => {
+    const { calls, measureOne } = scripted(new Map([[FR, [TIMED_OUT]], [WO, [MEASURED]]]));
+    const results = await measureSideBySide([FR, WO], measureOne, 100_000);
+    expect(results[0].available).toBe(false);
+    expect(calls).toHaveLength(2);
+  });
+
+  it("gives the retry only what is left of the budget, and skips it when too little is", async () => {
+    // The side-by-side pass takes 70 s of a 100 s budget: 30 s remain.
+    let clock = 0;
+    const { calls, measureOne } = scripted(new Map([[FR, [CRASHED, MEASURED]], [WO, [MEASURED]]]));
+    const slowFirstPass = async (bytes: Buffer, timeoutMs: number) => {
+      const result = await measureOne(bytes, timeoutMs);
+      if (calls.length <= 2) clock = 70_000;
+      return result;
+    };
+    await measureSideBySide([FR, WO], slowFirstPass, 100_000, () => clock);
+    expect(calls[2]).toEqual({ file: "fr", timeoutMs: 30_000 });
+
+    // With 90 s gone, 10 s is too little to lay a document out: no retry, and the reason says why.
+    clock = 0;
+    const second = scripted(new Map([[FR, [CRASHED]], [WO, [MEASURED]]]));
+    const lateFirstPass = async (bytes: Buffer, timeoutMs: number) => {
+      const result = await second.measureOne(bytes, timeoutMs);
+      clock = 90_000;
+      return result;
+    };
+    const results = await measureSideBySide([FR, WO], lateFirstPass, 100_000, () => clock);
+    expect(second.calls).toHaveLength(2);
+    expect(results[0].available).toBe(false);
+    expect((results[0] as { reason: string }).reason).toContain("Not retried");
+  });
+
+  it("says so when the file fails a second time", async () => {
+    const { measureOne } = scripted(new Map([[FR, [CRASHED, CRASHED]], [WO, [MEASURED]]]));
+    const [fr] = await measureSideBySide([FR, WO], measureOne, 100_000);
+    expect(fr.available).toBe(false);
+    expect((fr as { reason: string }).reason).toContain("Failed twice");
   });
 });

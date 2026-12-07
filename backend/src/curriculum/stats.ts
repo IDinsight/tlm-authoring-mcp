@@ -76,16 +76,22 @@ const rootRank = (root: StatsRoot): number => {
 // each of its several labels.
 const primaryLabel = (node: RawNode): string => node.labels?.[0] ?? "(unlabeled)";
 
-// Best-effort human title for a root, trying the normalized fields first, then
-// the raw LC description. Empty string when the node carries no text at all.
+// Best-effort human title for a root: the first non-empty of its title fields,
+// cut to the first line (a document's description holds its title, then its
+// body). The raw envelope keeps LC props directly on `properties` — this used to
+// look under `properties.raw`, the STORED node's shape, so every root read blank.
+// Empty string when the node carries no text at all.
+const TITLE_FIELDS = ["title", "text", "description", "name"] as const;
+
 function displayText(node: RawNode): string {
   const properties = (node.properties ?? {}) as Record<string, unknown>;
-  const normalizedTitle = properties.title ?? properties.text;
-  if (typeof normalizedTitle === "string" && normalizedTitle.length > 0) {
-    return normalizedTitle;
+  for (const field of TITLE_FIELDS) {
+    const value = properties[field];
+    if (typeof value === "string" && value.trim().length > 0) {
+      return value.trim().split("\n")[0];
+    }
   }
-  const raw = (properties.raw ?? {}) as Record<string, unknown>;
-  return typeof raw.description === "string" ? raw.description : "";
+  return "";
 }
 
 function countBy<T>(items: T[], keyOf: (item: T) => string): Record<string, number> {

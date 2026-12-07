@@ -37,13 +37,13 @@ import { formatterStackFor, type RenderFormat } from "../curriculum/index.js";
 import { readIdmlTemplate, renderIdml, packageIdml, IdmlRefusal, type IdmlTemplate } from "../render/index.js";
 import type { RenderSpec } from "../kg-recipes/index.js";
 import type { CurriculumModel } from "../types.js";
-import { documentSchema, renderDocx, resolveRenderSpec, missingMediaNames, splitByVariant, deriveVariant, hasVariant, measureDocx, fontAsDeclared, readDocx, proposeEdits, editItems, documentText, normalise, rasterizeSvgMedia, markAnswerCells, type AnswerMark, usableWidthCm, imageSizeCm, floatGutterCm, PAGE_CM, type DocumentTree, type TextSlot, type TranslateLines } from "../render/index.js";
+import { documentSchema, renderDocx, resolveRenderSpec, missingMediaNames, splitByVariant, deriveVariant, hasVariant, measureDocx, measureSideBySide, fontAsDeclared, readDocx, proposeEdits, editItems, documentText, normalise, rasterizeSvgMedia, markAnswerCells, type AnswerMark, usableWidthCm, imageSizeCm, floatGutterCm, PAGE_CM, type DocumentTree, type TextSlot, type TranslateLines } from "../render/index.js";
 import { displayName, descriptionBody, imageMimeFor } from "../utils/index.js";
 import { translateBatch } from "../translation/index.js";
 import { effectiveTerms, filterByText } from "./glossary-read.js";
 import { denyUnlessMember } from "./membership.js";
 import { CONFIG } from "../config.js";
-import { resolveDraftModel, denyIfNotDraftReader, PREVIEW_LABEL } from "./preview.js";
+import { resolveDraftModel, denyIfNotDraftReader, PREVIEW_LABEL, PUBLISHED_PREVIEW_LABEL } from "./preview.js";
 import { resolveTreeInput, parkTree, TREE_PATCH_SCHEMA, type TreePatchOp } from "./tree-park.js";
 
 type RenderArgs = {
@@ -714,7 +714,11 @@ export async function renderDocument(a: RenderArgs): Promise<Record<string, unkn
    */
   const rendered = format === "idml" ? [] : variants.map((variant) => ({ variant, bytes: renderDocx(variant.tree, spec.spec) }));
   const measurements = a.measure
-    ? await Promise.all(rendered.map(({ bytes }) => measureDocx(bytes, { timeoutMs: MEASURE_BUDGET_MS, pagePictures: a.pagePictures })))
+    ? await measureSideBySide(
+        rendered.map(({ bytes }) => bytes),
+        (bytes, timeoutMs) => measureDocx(bytes, { timeoutMs, pagePictures: a.pagePictures }),
+        MEASURE_BUDGET_MS,
+      )
     : rendered.map(() => null);
 
   for (const [index, { variant, bytes }] of rendered.entries()) {
@@ -810,7 +814,7 @@ export async function renderDocument(a: RenderArgs): Promise<Record<string, unkn
 
   return {
     preview: true,
-    label: PREVIEW_LABEL,
+    label: renderedFrom === "draft" ? PREVIEW_LABEL : PUBLISHED_PREVIEW_LABEL,
     ...(parked ?? { treeRef: null, treeRefNote: `The tree was not kept: over ${Math.round(900_000 / 1000)} KB serialized. Name pictures by nodeId or relPath instead of inline data and it will fit.` }),
     files,
     // The single-file shape stays on the response for a monolingual document,

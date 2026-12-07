@@ -128,4 +128,28 @@ describe("computeGraphStats roots cap", () => {
     expect(stats.roots.length).toBe(1);
     expect(stats.roots[0].labels).toContain("Course");
   });
+
+  it("names each root from the field the raw graph keeps it in", () => {
+    // The raw envelope carries LC props directly on `properties`. Reading them
+    // under `properties.raw` left every root's description blank on the live
+    // graph (Codex test report, 2026-12-06).
+    const raw: RawGraphSnapshot = {
+      nodes: [
+        { id: "course", labels: ["Course"], properties: { description: "Planification V2" } },
+        { id: "doc", labels: ["TeachingLearningMaterial"], properties: { description: "Outil de l'élève\nLe livre de l'élève, une page par leçon." } },
+        { id: "fw", labels: ["StandardsFramework"], properties: { name: "Mathématiques CI" } },
+        { id: "bare", labels: ["LessonGrouping"], properties: {} },
+      ],
+      relationships: [],
+    } as unknown as RawGraphSnapshot;
+
+    const nameOf = Object.fromEntries(computeGraphStats(modelOf(raw)).roots.map((root) => [root.id, root.description]));
+
+    expect(nameOf).toEqual({
+      course: "Planification V2",
+      doc: "Outil de l'élève",          // the title line, not the body under it
+      fw: "Mathématiques CI",
+      bare: "",
+    });
+  });
 });

@@ -374,6 +374,38 @@ describe("editable and rules come from the real sources (no hand-copied literals
     expect(caps.verbs).toContain("create_media_upload_url");
   });
 
+  it("`verbs` names every registered tool for a super admin, and only gated ones are withheld from a curator", async () => {
+    /*
+     * `verbs` says it is every tool the caller may call. A Codex test run (2026-12-06)
+     * found it was not: 21 tools a super admin could call were absent, among them
+     * ping, set_context, lint_content and get_standards — a client that trusted the
+     * list would never offer them. The list is built per section, so a tool no
+     * section owns silently fell out. Pin it against the registration itself.
+     */
+    const client = new Client({ name: "test-client", version: "0.0.0" });
+    const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
+    await Promise.all([client.connect(clientTransport), buildServer().connect(serverTransport)]);
+    let registered: string[];
+    try {
+      registered = (await client.listTools()).tools.map((tool) => tool.name).sort();
+    } finally {
+      await client.close();
+    }
+
+    const SUPER_ADMIN: Actor = { id: "super-uid", email: "super@test", unknown: false, superAdmin: true };
+    const asSuperAdmin = await withActiveContext(SUPER_ADMIN, callGetCapabilities);
+    expect(asSuperAdmin.verbs).toEqual(registered);
+
+    // What a curator may not call is exactly the publish, audit and admin tier.
+    const asCurator = await withActiveContext(CURATOR, callGetCapabilities);
+    const withheld = registered.filter((tool) => !asCurator.verbs.includes(tool));
+    expect(withheld).toEqual([
+      "add_member", "add_terms", "add_to_catalog", "create_workspace", "duplicate_entry", "edit_term",
+      "invite_member", "list_members", "list_unaffiliated_users", "publish_draft", "read_audit",
+      "remove_domain_rule", "remove_member", "remove_terms", "revoke_invite", "set_domain_rule",
+    ]);
+  });
+
   it("every discovery `params` array IS the tool's real argument list", async () => {
     /*
      * These arrays are what a caller reads to know what a tool accepts, and they
