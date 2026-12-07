@@ -20,7 +20,8 @@
     "import:glossary": "npm run build && node scripts/import-glossary.mjs",
     "refresh:fixtures": "npm run build && node scripts/refresh-fixtures.mjs",
     "check:fixtures": "npm run build && node scripts/refresh-fixtures.mjs --check",
-    "extract:render-spec": "npm run build && node scripts/extract-render-spec.mjs"
+    "extract:render-spec": "npm run build && node scripts/extract-render-spec.mjs",
+    "eval:wolof": "npm run build && node scripts/eval-wolof.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",

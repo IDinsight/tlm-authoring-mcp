@@ -13,3 +13,4 @@ export {
 } from "./model.js";
 export { addTerms, editTerm, removeTerms, type AddTermsArgs, type EditTermArgs, type RemoveTermsArgs } from "./mutations.js";
 export { readGlossaryEntries, entryApplies } from "./read.js";
+export { mentionsTerm, lexiconSpellings } from "./match.js";
