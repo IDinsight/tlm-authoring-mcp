@@ -72,13 +72,11 @@ The same applies to the `_glossary` partition, for the same reason — the works
 FR/Wolof lexicon is authored live too (`add_terms`), so `imports/senegal/_glossary/terms/`
 holds its snapshot, refreshed and restored the same way (`senegal _glossary terms`).
 
-Snapshots last refreshed from live on 2026-09-15.
-
-**The lexicon snapshot committed in #299 is EMPTY.** It was exported before `toBackupEnvelope`
-existed, so its 1,468 entries all read `properties: {}` — no French, no Wolof. Never restore
-it; refresh it first (needs store credentials), then check that the entries carry renderings:
+Catalog snapshots last refreshed from live on 2026-09-15. The lexicon snapshot was
+refreshed on 2026-12-07: the one committed in #299 was exported before `toBackupEnvelope`
+existed and held 1,468 entries with `properties: {}` — no French, no Wolof. After a refresh,
+check that the entries carry renderings (expect every entry):
 
 ```bash
-npm run build && npm run export:kg-store -- senegal _glossary terms imports/senegal/_glossary/terms/knowledge_graph.json
 node -e 'const g=require("./imports/senegal/_glossary/terms/knowledge_graph.json"); const n=g.nodes.filter(x=>Object.keys(x.stored?.properties?.metadata?.renderings??{}).length>0).length; console.log(n+" of "+g.nodes.length+" entries have renderings")'
 ```
