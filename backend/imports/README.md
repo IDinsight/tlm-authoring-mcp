@@ -60,7 +60,9 @@ npm run export:kg-store -- senegal _catalog routines imports/senegal/_catalog/ro
 Restore one with **`--raw`**. A catalog is not a curriculum: it has no subject adapter
 to parse it and no profile cell, so a normal import cannot read it. `--raw` writes the
 envelope's nodes and edges verbatim (`fromRawEnvelope`, the exact inverse of the
-`toRawEnvelope` that produced the file).
+`toBackupEnvelope` that export-kg uses for these namespaces). A node whose store record
+holds more than its LC fields carries it in a `stored` block — a lexicon entry's French,
+Wolof and example live there (`stored.properties.metadata`).
 
 ```bash
 npm run import:kg-store -- senegal _catalog routines imports/senegal/_catalog/routines/knowledge_graph.json --raw --replace-published
@@ -70,4 +72,11 @@ The same applies to the `_glossary` partition, for the same reason — the works
 FR/Wolof lexicon is authored live too (`add_terms`), so `imports/senegal/_glossary/terms/`
 holds its snapshot, refreshed and restored the same way (`senegal _glossary terms`).
 
-Snapshots last refreshed from live on 2026-09-15.
+Catalog snapshots last refreshed from live on 2026-09-15. The lexicon snapshot was
+refreshed on 2026-12-07: the one committed in #299 was exported before `toBackupEnvelope`
+existed and held 1,468 entries with `properties: {}` — no French, no Wolof. After a refresh,
+check that the entries carry renderings (expect every entry):
+
+```bash
+node -e 'const g=require("./imports/senegal/_glossary/terms/knowledge_graph.json"); const n=g.nodes.filter(x=>Object.keys(x.stored?.properties?.metadata?.renderings??{}).length>0).length; console.log(n+" of "+g.nodes.length+" entries have renderings")'
+```

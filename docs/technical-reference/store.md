@@ -384,3 +384,10 @@ The store is the only source of truth, so there is no bundle-vs-store parity che
 The one round-trip that matters is **export → import**: `export-kg` reproduces the raw LC envelope
 (`toRawEnvelope` is exact, since the store holds the full raw graph), and feeding that JSON to
 `import-kg` reconstructs an equivalent namespace. That is the backup/restore and clone-a-graph path.
+
+A namespace with no subject adapter (`_catalog`, `_glossary`) cannot be re-parsed on restore, so
+`export-kg` writes it with `toBackupEnvelope`: each node also carries a `stored` block (its kind,
+spine flag and every property outside `raw`) wherever a plain LC node would restore wrong, and
+`import-kg --raw` (`fromRawEnvelope`) puts it back. A lexicon entry needs this most: its whole
+content is `properties.metadata`, with no `raw` at all, so the plain export wrote it as
+`properties: {}`.
