@@ -7,7 +7,7 @@
  */
 export { buildModel, unit } from "./model.js";
 export { parseGraph, type GraphParseDescriptor } from "./parse-graph.js";
-export { serializeModel, deserializeToModel, toRawEnvelope, fromRawEnvelope, edgeId, PRELOADED_MODEL_KEY, PRELOADED_SLOT_KEY } from "./store-bridge.js";
+export { serializeModel, deserializeToModel, toRawEnvelope, toBackupEnvelope, fromRawEnvelope, edgeId, PRELOADED_MODEL_KEY, PRELOADED_SLOT_KEY } from "./store-bridge.js";
 export { resolvePrune, type PruneStrategySpec } from "./prunes.js";
 export { coursesOf, courseSubgraph, standardsFor } from "./courses.js";
 export { documentSubgraph, documentSectionSubgraph, formatterStackFor, RENDER_FORMATS, type RenderFormat, picturesFor, coveredActivitiesFor, SECTION_PARTS, type DocumentScope, type DocumentSectionOut, type DocumentSectionScope, type SectionRoutine, type SectionPart, type SectionPicture } from "./documents.js";
