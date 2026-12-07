@@ -177,7 +177,10 @@ export type PageMeasurement = {
 };
 
 export type Measurement =
-  | { available: false; reason: string }
+  // `retryable`: the layout engine crashed or wrote nothing, which is not the
+  // document's fault — a second run on its own usually succeeds. A timeout or a
+  // missing tool is not retryable: running again would only repeat it.
+  | { available: false; reason: string; retryable?: true }
   | {
       available: true;
       pages: number;
@@ -492,7 +495,7 @@ export async function measureDocx(bytes: Buffer, options: MeasureOptions = {}): 
 
     const pdf = (await readdir(dir)).find((name) => name.endsWith(".pdf"));
     if (!pdf) {
-      return { available: false, reason: "LibreOffice produced no PDF from the document." };
+      return { available: false, reason: "LibreOffice produced no PDF from the document.", retryable: true };
     }
     const pdfPath = join(dir, pdf);
 
@@ -549,13 +552,53 @@ export async function measureDocx(bytes: Buffer, options: MeasureOptions = {}): 
     };
   } catch (error) {
     const timedOut = /ETIMEDOUT|timed out|SIGTERM/i.test((error as Error).message);
-    return {
-      available: false,
-      reason: timedOut
-        ? `Laying the document out took longer than ${Math.round((options.timeoutMs ?? 120_000) / 1000)} s and was stopped, so there is no page count — the file itself is unaffected. A cold layout engine on a small instance is the usual cause; try once more.`
-        : `Laying the document out failed: ${(error as Error).message}`,
-    };
+    if (timedOut) {
+      return {
+        available: false,
+        reason: `Laying the document out took longer than ${Math.round((options.timeoutMs ?? 120_000) / 1000)} s and was stopped, so there is no page count — the file itself is unaffected. A cold layout engine on a small instance is the usual cause; try once more.`,
+      };
+    }
+    return { available: false, reason: `Laying the document out failed: ${(error as Error).message}`, retryable: true };
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
 }
+
+/*
+ * Measure several files side by side, then give each one that CRASHED a second
+ * run on its own.
+ *
+ * Side by side because two files in sequence overran the client's three-minute
+ * limit. But two office suites at once on one small instance is also what
+ * crashed one of them (a Codex test, 2026-12-06: the FR file aborted with
+ * signal 6, the WO file beside it measured fine). The retry runs alone and only
+ * inside what is left of the same budget, so the response never takes longer
+ * than the budget allows; with too little left it is skipped and the reason says so.
+ */
+export async function measureSideBySide(
+  files: Buffer[],
+  measureOne: (bytes: Buffer, timeoutMs: number) => Promise<Measurement>,
+  budgetMs: number,
+  now: () => number = Date.now,
+): Promise<Measurement[]> {
+  const started = now();
+  const results = await Promise.all(files.map((bytes) => measureOne(bytes, budgetMs)));
+
+  for (const [index, result] of results.entries()) {
+    if (result.available || !result.retryable) continue;
+    const remainingMs = budgetMs - (now() - started);
+    if (remainingMs < MIN_RETRY_MS) {
+      results[index] = { ...result, reason: `${result.reason} (Not retried: under ${MIN_RETRY_MS / 1000} s of the measuring budget was left. Render again to measure it.)` };
+      continue;
+    }
+    const second = await measureOne(files[index], remainingMs);
+    results[index] = second.available
+      ? second
+      : { ...second, reason: `${second.reason} (Failed twice: once beside the other files, once on its own.)` };
+  }
+  return results;
+}
+
+// A warm layout of a two-page sheet takes seconds; under this, a retry would
+// most likely be cut off by its own timeout and only add waiting.
+const MIN_RETRY_MS = 20_000;

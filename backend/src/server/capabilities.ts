@@ -52,6 +52,8 @@ const CAPABILITY_ACTIONS = [
   "canWriteDocuments",// create_upload_url / log_generation / record_document_content — live, no undo
   "canApproveDocuments", // record_file_verdict 'approved' — the sign-off on a produced file, same tier as publish
   "canTranslate",     // the Gemini-backed translator — members only (it is metered)
+  "canManageMembers", // add_member / invite_member / list_members … — admin in this workspace
+  "canManageWorkspaces", // create_workspace / domain rules / unaffiliated users — super admin only
 ] as const;
 
 // Map each capability action to the underlying authz action name, when
@@ -68,7 +70,18 @@ const CAPABILITY_TO_AUTHZ: Record<Exclude<typeof CAPABILITY_ACTIONS[number], "ca
   canWriteDocuments: "writeDocuments",
   canApproveDocuments: "approveDocuments",
   canTranslate: "translate",
+  canManageMembers: "manageMembers",
+  canManageWorkspaces: "manageWorkspace",
 };
+
+// Tools anyone may call: orientation, the open curriculum reads, and the two
+// checkers that read the published graph (they ask for the draft-read role only
+// when a draft is open, the same way check_draft does). Listed here because no
+// section below owns them — which is how they went missing from `verbs`.
+const ALWAYS_CALLABLE = [
+  "ping", "get_capabilities", "get_context", "set_context", "list_workspaces",
+  "get_standards", "get_terminology", "lint_content", "evaluate_document",
+] as const;
 
 // Flatten the per-block {allowed, tools} groups into the sorted, de-duplicated
 // list of tools the caller may call. A tool named in two groups (a read that is
@@ -145,6 +158,7 @@ export async function buildCapabilitiesReport(): Promise<Record<string, unknown>
   // reports, so a tool added to a block is picked up here without a second list
   // to keep in sync. It is a projection of `actions`, never a new judgement.
   const permittedVerbs = collectPermittedVerbs([
+    { allowed: true, tools: ALWAYS_CALLABLE },
     { allowed: true, tools: discovery.tools },
     { allowed: true, tools: guidance.tools },
     { allowed: true, tools: [checks.tool, editable.coverage.tool, ...profile.tools] },
@@ -162,6 +176,10 @@ export async function buildCapabilitiesReport(): Promise<Record<string, unknown>
     { allowed: actions.canReadDocuments, tools: documents.readTools },
     { allowed: actions.canWriteDocuments, tools: documents.writeTools },
     { allowed: actions.canTranslate, tools: ["translate"] },
+    // The lexicon writes publish as they apply (glossary.ts), so they sit at the publish tier.
+    { allowed: actions.canPublish, tools: ["add_terms", "edit_term", "remove_terms"] },
+    { allowed: actions.canManageMembers, tools: ["add_member", "invite_member", "revoke_invite", "remove_member", "list_members"] },
+    { allowed: actions.canManageWorkspaces, tools: ["create_workspace", "set_domain_rule", "remove_domain_rule", "list_unaffiliated_users"] },
   ]);
 
   return {

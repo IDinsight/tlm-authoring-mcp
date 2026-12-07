@@ -27,6 +27,7 @@ import { __setActorForTest, type Actor } from "../../actor.js";
 import { activateContext } from "../../activate.js";
 import { runEditNodes } from "../recipes.js";
 import { renderDocument, proposeFromDocument, pageGeometry } from "../render.js";
+import { PREVIEW_LABEL, PUBLISHED_PREVIEW_LABEL } from "../preview.js";
 import { checkStale } from "../documents.js";
 import { unzip, documentSchema } from "../../render/index.js";
 import { inventedTemplate } from "../../__tests__/index.js";
@@ -946,6 +947,8 @@ describe("render_document refuses rather than guesses", () => {
     );
     expect(out.error).toBeUndefined();
     expect(out.renderedFrom).toBe("published");
+    // The label agrees with renderedFrom — it used to say "unpublished draft" here too.
+    expect(out.label).toBe(PUBLISHED_PREVIEW_LABEL);
     expect(out.blocks).toBe(3);
     expect(uploaded!.length).toBeGreaterThan(500);
     // The bag really arrived this time — an empty spec cannot produce these.
@@ -958,6 +961,7 @@ describe("render_document refuses rather than guesses", () => {
       return renderDocument({ nodeId: sectionId, document: TREE });
     });
     expect(out.renderedFrom).toBe("draft");
+    expect(out.label).toBe(PREVIEW_LABEL);
   });
 
   it("blocks a signed-in caller with no role, like every other draft read", async () => {
