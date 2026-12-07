@@ -173,26 +173,80 @@ export function toRawEnvelope(input: { nodes: LogicalNode[]; edges: LogicalEdge[
   return { nodes, relationships };
 }
 
-// Rebuild stored nodes + edges straight from a raw Learning-Commons envelope —
-// the inverse of toRawEnvelope, and the ONE restore path for a namespace that has
-// no subject adapter to parse it: the reserved `_catalog` / `_glossary` partitions
-// (import-kg --raw). Those hold real graphs we can export but not re-derive, so
-// without this an export is a diagnostic rather than a backup.
+// What the store keeps on a node beyond its LC fields: its kind, its spine flag,
+// and every property that is not under `raw`. A lexicon entry keeps ALL its
+// content there (`metadata.renderings`, no `raw` at all), and a catalog entry
+// copied from a subject graph keeps its title/text mirrors there.
+export type StoreOnlyFields = { type: string; spine?: boolean; properties: Record<string, unknown> };
+
+// A backup node is an LC envelope node that may also carry its `stored` fields.
+// `properties` (the LC part) is absent when the stored node had no `raw`.
+export type BackupNode = RawGraphSnapshot["nodes"][number] & { stored?: StoreOnlyFields };
+export type BackupEnvelope = { nodes: BackupNode[]; relationships: RawGraphSnapshot["relationships"] };
+
+// The backup export of a namespace that has no subject adapter (`_catalog`,
+// `_glossary`), restored by `import-kg --raw` through fromRawEnvelope.
 //
-// Every node lands non-spine: there is no parse to say what the spine is, and
-// `spine` only ever gates the curriculum read path, which these partitions are not
-// on. Nodes and edges otherwise match serializeFullGraph's non-spine branch, so a
-// restored namespace is byte-identical to the one that was exported.
-export function fromRawEnvelope(raw: RawGraphSnapshot, namespace: string): SerializedGraph {
-  const nodes: LogicalNode[] = raw.nodes.map((n) => ({
-    id: n.id,
-    type: n.labels?.[0] ?? "lc-node",
-    namespace,
-    labels: n.labels ?? [],
-    spine: false,
-    properties: { raw: n.properties ?? {} },
-  }));
-  return { nodes: nodes.sort(byId), edges: toStoredEdges(raw, namespace) };
+// toRawEnvelope keeps only `raw`, which is right for hydration (the parser reads
+// LC fields only) and for a curriculum backup (a restore re-parses, so the store
+// fields come back). An adapterless namespace has no parse to rebuild them, so
+// this export writes them out beside the LC fields. Without it the 2026-12 lexicon
+// backup held 1,468 entries with `properties: {}` — not one rendering.
+export function toBackupEnvelope(input: { nodes: LogicalNode[]; edges: LogicalEdge[] }): BackupEnvelope {
+  const { relationships } = toRawEnvelope({ nodes: [], edges: input.edges });
+  return { nodes: input.nodes.map(toBackupNode), relationships };
+}
+
+function toBackupNode(node: LogicalNode): BackupNode {
+  const { raw, ...storeOnlyProperties } = node.properties;
+  const labels = node.labels ?? [];
+  const backup: BackupNode = { id: node.id, labels };
+  if (raw !== undefined) backup.properties = raw as Record<string, unknown>;
+
+  // Write `stored` only when a plain restore would get the node wrong, so an
+  // ordinary catalog node (raw only, non-spine, typed by its label) stays plain LC.
+  const plainRestoreIsExact =
+    raw !== undefined &&
+    Object.keys(storeOnlyProperties).length === 0 &&
+    node.type === defaultNodeType(labels) &&
+    !node.spine;
+  if (!plainRestoreIsExact) {
+    backup.stored = { type: node.type, properties: storeOnlyProperties };
+    if (node.spine !== undefined) backup.stored.spine = node.spine;
+  }
+  return backup;
+}
+
+// A node restored with no stored kind is typed by its first LC label, as the
+// explorer categorises it.
+const defaultNodeType = (labels: string[] | undefined): string => labels?.[0] ?? "lc-node";
+
+// Rebuild stored nodes + edges straight from an envelope — the inverse of
+// toBackupEnvelope (and of toRawEnvelope for a plain LC graph), and the ONE
+// restore path for a namespace that has no subject adapter to parse it: the
+// reserved `_catalog` / `_glossary` partitions (import-kg --raw). Those hold real
+// graphs we can export but not re-derive, so without this an export is a
+// diagnostic rather than a backup.
+//
+// A plain LC node lands non-spine: there is no parse to say what the spine is,
+// and `spine` only ever gates the curriculum read path, which these partitions are
+// not on. A node carrying `stored` gets its kind, spine flag and store-only
+// properties back, so a restored namespace is byte-identical to the exported one.
+export function fromRawEnvelope(envelope: BackupEnvelope, namespace: string): SerializedGraph {
+  const nodes = envelope.nodes.map((n) => fromBackupNode(n, namespace));
+  return { nodes: nodes.sort(byId), edges: toStoredEdges(envelope, namespace) };
+}
+
+function fromBackupNode(n: BackupNode, namespace: string): LogicalNode {
+  const labels = n.labels ?? [];
+  if (!n.stored) {
+    return { id: n.id, type: defaultNodeType(labels), namespace, labels, spine: false, properties: { raw: n.properties ?? {} } };
+  }
+  // A stored node with no LC part (a lexicon entry) had no `raw`; do not invent one.
+  const properties = n.properties === undefined
+    ? { ...n.stored.properties }
+    : { ...n.stored.properties, raw: n.properties };
+  return { id: n.id, type: n.stored.type, namespace, labels, spine: n.stored.spine ?? false, properties };
 }
 
 // Rebuild a CurriculumModel from stored nodes + edges. Fields in

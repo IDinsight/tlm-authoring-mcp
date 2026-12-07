@@ -8,6 +8,11 @@
  * envelope faithfully. This is the "we can always export the firestore KG" path
  * (docs/design-notes/firestore-only-store.md).
  *
+ * A namespace with no subject adapter (`_catalog`, `_glossary`) is exported with
+ * `toBackupEnvelope` instead: nothing can re-parse it on restore, so each node
+ * also carries the fields the store keeps outside `raw` (a lexicon entry's whole
+ * content lives there). Restore it with `import-kg --raw`.
+ *
  * Usage (after `npm run build`):
  *   node scripts/export-kg.mjs <workspace> <grade> <subject> [out.json]
  *   # omit out.json to write to stdout
@@ -25,8 +30,8 @@ if (!existsSync(resolve(REPO, "dist"))) {
   process.exit(1);
 }
 
-const { toRawEnvelope } = await import(new URL("../dist/curriculum/index.js", import.meta.url));
-const { kgNamespace, createFirestoreKgStore } = await import(new URL("../dist/kg-store/index.js", import.meta.url));
+const { toRawEnvelope, toBackupEnvelope } = await import(new URL("../dist/curriculum/index.js", import.meta.url));
+const { kgNamespace, parseNamespace, createFirestoreKgStore } = await import(new URL("../dist/kg-store/index.js", import.meta.url));
 
 const [workspace, grade, subject, outPath] = process.argv.slice(2);
 if (!workspace || !grade || !subject) {
@@ -45,7 +50,10 @@ const [nodes, edges] = await Promise.all([
   store.listNodes(namespace, pointer.publishedSlot),
   store.listEdges(namespace, pointer.publishedSlot),
 ]);
-const envelope = toRawEnvelope({ nodes, edges });
+// parseNamespace refuses exactly the reserved partitions — the ones no adapter
+// can re-parse, which import-kg restores with --raw.
+const restoredWithoutParse = parseNamespace(namespace) === null;
+const envelope = restoredWithoutParse ? toBackupEnvelope({ nodes, edges }) : toRawEnvelope({ nodes, edges });
 const json = JSON.stringify(envelope, null, 2);
 
 if (outPath) {
