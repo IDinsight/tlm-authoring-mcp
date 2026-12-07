@@ -26,12 +26,18 @@
  * Usage (after `npm run build`):
  *   node scripts/eval-wolof.mjs [workspace grade subject] [--pairs file.jsonl]
  *        [--split test|bank|all] [--limit N] [--no-glossary] [--lexicon terms.json]
- *        [--out report.json]
+ *        [--lexicon-patch changes.json] [--out report.json]
  * Defaults: senegal ci maths, test/fixtures/wolof/ci-maths-pilote.jsonl, test split.
  *
  * --lexicon reads the terms from a file ([{ "fr": "ensemble", "wo": "mboole" }, …])
  * instead of the live store: the way to score a proposed lexicon change before
  * anyone publishes it, and to run without store credentials.
+ *
+ * --lexicon-patch applies a short list of proposed changes ON TOP of the lexicon
+ * read (live or --lexicon): fix a spelling everywhere, edit one entry, add one.
+ * Run once without it and once with it, and the two reports differ by exactly the
+ * proposal. The changes are the ones a curator would then make with edit_term /
+ * add_terms, so a proposal that wins is applied as written.
  *
  * Env: GEMINI_API_KEY (GEMINI_MODEL to try another model), plus the store's
  * SERVICE_ACCOUNT_KEY_PATH (or _JSON) and TLM_BUCKET_PREFIX, as import-kg.
@@ -56,7 +62,7 @@ const TERMS_PER_PASSAGE = 40;
 const WORST_SHOWN = 15;
 
 function parseArgs(argv) {
-  const flags = { pairs: resolve(REPO, "test/fixtures/wolof/ci-maths-pilote.jsonl"), split: "test", limit: Infinity, glossary: true, lexicon: null, out: "wolof-eval.json" };
+  const flags = { pairs: resolve(REPO, "test/fixtures/wolof/ci-maths-pilote.jsonl"), split: "test", limit: Infinity, glossary: true, lexicon: null, patch: null, out: "wolof-eval.json" };
   const positional = [];
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
@@ -66,6 +72,7 @@ function parseArgs(argv) {
     else if (arg === "--out") flags.out = argv[++i];
     else if (arg === "--no-glossary") flags.glossary = false;
     else if (arg === "--lexicon") flags.lexicon = resolve(argv[++i]);
+    else if (arg === "--lexicon-patch") flags.patch = resolve(argv[++i]);
     else positional.push(arg);
   }
   const [workspace = "senegal", grade = "ci", subject = "maths"] = positional;
@@ -80,6 +87,52 @@ function readPairs(path, split, limit) {
 // Terms from a file, in the same shape the store yields.
 function readLexiconFile(path) {
   return JSON.parse(readFileSync(path, "utf8")).map(({ fr, wo }) => ({ francais: fr, wolof: wo, renderings: { fr, wo } }));
+}
+
+const sameEntry = (entry, { fr, wo }) => entry.francais === fr && entry.wolof === wo;
+
+function withText(entry, from, to) {
+  const swap = (text) => (typeof text === "string" ? text.split(from).join(to) : text);
+  const renderings = Object.fromEntries(Object.entries(entry.renderings).map(([language, text]) => [language, swap(text)]));
+  return { francais: swap(entry.francais), wolof: swap(entry.wolof), renderings };
+}
+
+/*
+ * Apply a proposal's changes, in order, to the lexicon. Each change is one of:
+ *   { action: "replaceText", from, to }       — in every entry (a misspelt letter)
+ *   { action: "edit", match: { fr, wo }, set: { fr?, wo? } }
+ *   { action: "add", fr, wo }
+ * An edit whose entry is not in the lexicon is an error, not a silent no-op: the
+ * proposal was written against a lexicon that has since changed.
+ */
+function applyLexiconPatch(lexicon, changes) {
+  let entries = lexicon;
+  const summary = { rewritten: 0, edited: 0, added: 0 };
+  for (const change of changes) {
+    if (change.action === "replaceText") {
+      entries = entries.map((entry) => {
+        const changed = withText(entry, change.from, change.to);
+        if (JSON.stringify(changed) !== JSON.stringify(entry)) summary.rewritten++;
+        return changed;
+      });
+    } else if (change.action === "edit") {
+      const matches = entries.filter((entry) => sameEntry(entry, change.match));
+      if (!matches.length) throw new Error(`lexicon patch: no entry « ${change.match.fr} → ${change.match.wo} »`);
+      entries = entries.map((entry) => {
+        if (!sameEntry(entry, change.match)) return entry;
+        const fr = change.set.fr ?? entry.francais;
+        const wo = change.set.wo ?? entry.wolof;
+        return { francais: fr, wolof: wo, renderings: { ...entry.renderings, fr, wo } };
+      });
+      summary.edited += matches.length;
+    } else if (change.action === "add") {
+      entries = [...entries, { francais: change.fr, wolof: change.wo, renderings: { fr: change.fr, wo: change.wo } }];
+      summary.added++;
+    } else {
+      throw new Error(`lexicon patch: unknown action « ${change.action} »`);
+    }
+  }
+  return { entries, summary };
 }
 
 // The workspace's published lexicon, narrowed to the subject — what `translate` reads.
@@ -148,7 +201,13 @@ async function main() {
   }
 
   const pairs = readPairs(args.pairs, args.split, args.limit);
-  const lexicon = !args.glossary ? [] : args.lexicon ? readLexiconFile(args.lexicon) : await readLexicon(args);
+  const baseLexicon = !args.glossary ? [] : args.lexicon ? readLexiconFile(args.lexicon) : await readLexicon(args);
+  let lexicon = baseLexicon;
+  if (args.patch) {
+    const { entries, summary } = applyLexiconPatch(baseLexicon, JSON.parse(readFileSync(args.patch, "utf8")).changes);
+    lexicon = entries;
+    console.error(`eval-wolof: lexicon patch — ${summary.rewritten} entries respelt, ${summary.edited} edited, ${summary.added} added`);
+  }
   const termsFor = (text) => filterByText(lexicon, text, TERMS_PER_PASSAGE).filter((term) => term.wolof).map(({ francais, wolof }) => ({ francais, wolof }));
   console.error(`eval-wolof: ${pairs.length} pairs (${args.split}), ${lexicon.length} lexicon terms, model ${CONFIG.gemini.model}`);
 
@@ -168,6 +227,7 @@ async function main() {
     pairsFile: args.pairs,
     split: args.split,
     glossary: args.glossary ? (args.lexicon ?? "live store") : false,
+    lexiconPatch: args.patch,
     lexiconTerms: lexicon.length,
     scored: items.length,
     failed: failed.map((result) => ({ id: pairs[result.index].id, error: result.error })),

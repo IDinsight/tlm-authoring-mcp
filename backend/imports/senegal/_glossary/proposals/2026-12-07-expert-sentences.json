@@ -1,0 +1,168 @@
+{
+  "about": "Proposed changes to the senegal lexicon (ci/maths view), drawn from how the experts write in the finished CI maths guide and pupil tool. Evidence ids are sentence pairs from lessons 1-30 only (test/fixtures/wolof/*.jsonl, split 'bank'), so the Wolof test on lessons 31-46 stays a fair check. Score with: npm run eval:wolof -- --lexicon-patch imports/senegal/_glossary/proposals/2026-12-07-expert-sentences.json. Nothing here is published; a winning proposal is applied as written with edit_term / add_terms.",
+  "changes": [
+    {
+      "action": "replaceText",
+      "from": "ё",
+      "to": "ë",
+      "why": "14 entries are spelt with the Cyrillic letter « ё » instead of « ë » (Gёn a, Kёrale, Jёm kaw, Wёrale koñ…). They look right but match nothing: the experts write « gën a » in 63 sentences of lessons 1-30 and « kërale » in 14, and the check never finds them.",
+      "evidence": [
+        "L21-03",
+        "L21-04",
+        "L21-09"
+      ]
+    },
+    {
+      "action": "edit",
+      "match": {
+        "fr": "Sur",
+        "wo": "Ci kaw / kow"
+      },
+      "set": {
+        "fr": "Au-dessus de / sur le dessus de"
+      },
+      "why": "« Ci kaw » means on top of. The experts use it for 13 of 83 « sur » in lessons 1-30; « sur ton ardoise », « sur le cadre » are « ci sa arduwaas », « ci kërale gi ». A first try only added a gloss, « Sur (au-dessus de) »: the translator still wrote « ci kaw » 33 times in 37 (test run, 2026-12-07). So the entry now answers to « au-dessus de » and no longer to every « sur ».",
+      "evidence": [
+        "L01-08",
+        "L01-12",
+        "L01-13"
+      ]
+    },
+    {
+      "action": "edit",
+      "match": {
+        "fr": "Après",
+        "wo": "Ci ginnaaw / gannaaw"
+      },
+      "set": {
+        "fr": "Après (derrière)"
+      },
+      "why": "« Ci ginnaaw » means behind. The experts use it for 1 of 18 « après » in lessons 1-30.",
+      "evidence": [
+        "L08-09"
+      ]
+    },
+    {
+      "action": "add",
+      "fr": "Vient après / vient juste après",
+      "wo": "Topp ci",
+      "why": "In a sequence (« le nombre qui vient juste après 8 ») the experts write « topp ci » in 15 of 15 sentences of lessons 1-30.",
+      "evidence": [
+        "L20-03",
+        "L20-04",
+        "L20-09"
+      ]
+    },
+    {
+      "action": "add",
+      "fr": "Vient avant / vient juste avant",
+      "wo": "Jiitu",
+      "why": "« Le nombre qui vient juste avant 3 » is « lim bi jiitu 3 » in 4 of 4 sentences of lessons 1-30.",
+      "evidence": [
+        "L22-01",
+        "L22-10",
+        "L22-15"
+      ]
+    },
+    {
+      "action": "edit",
+      "match": {
+        "fr": "Juste",
+        "wo": "Jub"
+      },
+      "set": {
+        "fr": "Juste (correct)"
+      },
+      "why": "« Jub » means correct, straight. The experts never use it for « juste » in lessons 1-30 (0 of 15): every one is « juste après / avant », which they leave untranslated.",
+      "evidence": [
+        "L20-03",
+        "L21-16",
+        "L22-01"
+      ]
+    },
+    {
+      "action": "add",
+      "fr": "Aujourd'hui / Aujourd’hui",
+      "wo": "Tey",
+      "why": "No entry today. The experts write « Tey » in 33 of 33 sentences of lessons 1-30. Both apostrophes, because the documents use the curly one.",
+      "evidence": [
+        "L01-05",
+        "L03-10",
+        "L03-15"
+      ]
+    },
+    {
+      "action": "add",
+      "fr": "Réponse",
+      "wo": "Tontu l-",
+      "why": "No entry today. The experts write « Tontu li » in 222 of 225 sentences of lessons 1-30 that give an answer.",
+      "evidence": [
+        "L01-09",
+        "L01-14",
+        "L02-12"
+      ]
+    },
+    {
+      "action": "edit",
+      "match": {
+        "fr": "Autant",
+        "wo": "(limu)…tollu ni (limu)…"
+      },
+      "set": {
+        "wo": "Toll ni / tolloo"
+      },
+      "why": "The experts write « toll ni » (5) or « tolloo » (7) in the 12 « autant » sentences of lessons 1-30, never « tollu ni ». The « … » in the old wording also stops any check from finding it. Worth confirming with the experts.",
+      "evidence": [
+        "L12-08",
+        "L12-10",
+        "L12-13"
+      ]
+    },
+    {
+      "action": "edit",
+      "match": {
+        "fr": "Autant que",
+        "wo": "(limu)…tollu ni (limu)…"
+      },
+      "set": {
+        "wo": "Toll ni / tolloo"
+      },
+      "why": "Same as « Autant ».",
+      "evidence": [
+        "L12-08"
+      ]
+    },
+    {
+      "action": "edit",
+      "match": {
+        "fr": "En tout",
+        "wo": "Ci mboole-seen"
+      },
+      "set": {
+        "wo": "Lépp"
+      },
+      "why": "« Combien en tout ? » is « Lépp di ñaata ? »: the experts write « lépp » in 7 of 7 « en tout » sentences of lessons 1-30, « ci mboole-seen » in 1.",
+      "evidence": [
+        "L26-20",
+        "L27-07",
+        "L27-09"
+      ]
+    },
+    {
+      "action": "edit",
+      "match": {
+        "fr": "Groupe (d'objets)",
+        "wo": "Mbooloo"
+      },
+      "set": {
+        "wo": "Mboole"
+      },
+      "why": "For a group of objects the experts write « mboole » in 20 of 21 « groupe » sentences of lessons 1-30 and « mbooloo » in none. « En groupe → Mbooloo / kurel » (working in groups) is a different entry and stays.",
+      "evidence": [
+        "L01-11",
+        "L02-18",
+        "L07-03"
+      ]
+    }
+  ]
+}
