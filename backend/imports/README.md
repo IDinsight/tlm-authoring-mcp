@@ -24,7 +24,9 @@ is a pre-existing test context whose data was replaced.
 
 ## CI reading, built from the teacher's guide (`senegal/ci/reading/`)
 
-Not yet imported. There is no curriculum file for CI reading, so this graph is built from
+Imported 2026-12-08 as the namespace's first published graph. From then on the live graph is
+edited through the curator loop, so this file is what it started from, not a mirror of it.
+There is no curriculum file for CI reading, so this graph is built from
 the Ministry's teacher's guide (two PDFs, not in the repo) by `scripts/convert-ci-guide.mjs`,
 with the reading standards the guide never quotes reconstructed from
 `seeds/senegal/ci/reading/inferred-standards.mjs` (1,043 nodes / 2,280 edges). Every
