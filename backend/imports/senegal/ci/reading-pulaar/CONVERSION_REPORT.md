@@ -7,7 +7,7 @@
 | Activity | 646 |
 | Assessment | 5 |
 | Course | 1 |
-| InstructionalRoutine | 170 |
+| InstructionalRoutine | 172 |
 | Lesson | 100 |
 | LessonGrouping (Leçon) | 60 |
 | LessonGrouping (Semaine) | 25 |
@@ -21,14 +21,14 @@
 |---|---|
 | hasChild | 77 |
 | hasEducationalAlignment | 820 |
-| hasPart | 971 |
-| usesRoutine | 683 |
+| hasPart | 972 |
+| usesRoutine | 676 |
 
 ## Routines
 
 The guide tells an activity in full once, then refers back to it ("E suit la démarche pour…"). Each full telling is kept once, as a routine split into its steps. 352 of the 353 sessions that refer back reach a full telling.
 
-Some sessions write a routine's activity out again instead of referring back: at the start of each period (weeks 9, 15 and 20, with that period's letters), and every week for the comptines, whose content is the week's own text. They are linked by their activity title. On every link the session's own words win and the routine fills in what they leave out; *written in full* marks a session at least half as long as the first telling, *content only* a shorter one.
+Some sessions write a routine's activity out again instead of referring back: at the start of each period (weeks 9, 15 and 20, with that period's letters), and lists the comptine steps every week of weeks 2–7. They are linked by their activity title. On every link the session's own words win and the routine fills in what they leave out; *written in full* marks a session at least half as long as the first telling, *content only* a shorter one.
 
 | Routine | Steps | First told in full | Written in full again | Content only |
 |---|---|---|---|---|
@@ -40,12 +40,12 @@ Some sessions write a routine's activity out again instead of referring back: at
 | Langage L2 – Exploitation | 3 | Semaine 1, Tome 1 p.16 | 3 |  |
 | Langage L1 – Consolidation | 4 | Semaine 1, Tome 1 p.15 (told for Langage L2) | 2 |  |
 | Compréhension à l'audition (L1) | 4 | Semaine 1, Tome 1 p.22, 23 | 8 |  |
-| Compréhension à l'audition (L2) | 4 | Semaine 1, Tome 1 p.24 | 3 | 1 |
+| Compréhension à l'audition (L2) | 4 | Semaine 1, Tome 1 p.24 | 3 |  |
 | Récitation L2 | 5 | Semaine 9, Tome 1 p.134, 135 |  |  |
 | Dictée à l'adulte | 5 | Semaine 1, Tome 1 p.30, 31 | 5 |  |
-| Repérer des syllabes identiques et différentes | 3 | Semaine 2, Tome 1 p.42, 43 | 2 |  |
-| Manipuler des syllabes | 3 | Semaine 2, Tome 1 p.43, 44 | 1 |  |
-| Récitation L1 | 4 | Semaine 1, Tome 1 p.28, 29 | 3 |  |
+| Repérer des syllabes identiques et différentes | 3 | Semaine 2, Tome 1 p.42, 43 | 2 | 2 |
+| Manipuler des syllabes | 3 | Semaine 2, Tome 1 p.43, 44 | 1 | 3 |
+| Récitation L1 | 4 | Semaine 1, Tome 1 p.28, 29 | 2 |  |
 | Écriture | 6 | Semaine 9, Tome 1 p.132, 133 | 2 | 2 |
 | Apprentissage de lettres | 5 | Semaine 9, Tome 1 p.121, 122 | 8 |  |
 | Construction et lecture de mots | 5 | Semaine 9, Tome 1 p.124 | 4 | 1 |
@@ -55,21 +55,22 @@ Some sessions write a routine's activity out again instead of referring back: at
 | Langage L2 – Révision | 5 | Semaine 9, Tome 1 p.146 | 2 |  |
 | Remédiation ciblée | 5 | Semaine 9, Tome 1 p.144 | 2 | 4 |
 | Écriture interactive | 6 | Semaine 15, Tome 2 p.14, 15 | 1 |  |
-| Chanson de l'alphabet | 5 | Semaine 1, Tome 1 p.8, 9 | 1 | 24 |
+| Chanson de l'alphabet | 5 | Semaine 1, Tome 1 p.8, 9 | 1 | 10 |
+| Chanson de l'alphabet (remédiation) | 1 | Semaine 1, Tome 1 p.17 | 2 | 11 |
 | Révision des lettres | 2 | Semaine 1, Tome 1 p.20 |  | 11 |
 | Identification de lettres dans son prénom | 2 | Semaine 1, Tome 1 p.9 | 1 | 11 |
 | Présentation des nouvelles lettres | 5 | Semaine 1, Tome 1 p.10, 11 | 1 | 11 |
-| Identification de lettres avec des étiquettes | 1 | Semaine 1, Tome 1 p.18 | 1 | 11 |
-| Identification des composantes sonores | 1 | Semaine 1, Tome 1 p.18 | 1 | 11 |
-| L'outil de classe | 3 | Semaine 1, Tome 1 p.26, 27 | 1 | 6 |
+| Identification de lettres avec des étiquettes | 1 | Semaine 1, Tome 1 p.18 | 1 | 12 |
+| Identification des composantes sonores | 1 | Semaine 1, Tome 1 p.18 | 1 | 2 |
+| L'outil de classe | 3 | Semaine 1, Tome 1 p.26, 27 |  | 5 |
 | Révision avec évaluation formative | 4 | Semaine 9, Tome 1 p.145 | 2 | 10 |
 | Dictée avec évaluation formative | 1 | Semaine 9, Tome 1 p.145 | 2 | 1 |
 | Développement de la fluidité | 2 | Semaine 15, Tome 2 p.34, 35 | 2 | 10 |
 | Graphisme : tracer des formes | 3 | Semaine 2, Tome 1 p.35 |  | 16 |
 
-Routines: 35.
+Routines: 36.
 
-### Sessions no routine covers (14, homework left aside)
+### Sessions no routine covers (17, homework left aside)
 
 A long one is its own full script. A short one has no full script anywhere in the guide; an untitled one is usually a piece the conversion split off the session before it.
 
@@ -79,7 +80,10 @@ A long one is its own full script. A short one has no full script anywhere in th
 - Semaine 1, Graphisme: 1576 characters
 - Semaine 1, Lecture L1 : Révision: 2420 characters
 - Semaine 3, Lecture L1 : Familiarisation avec le monde de l'écrit: 81 characters
+- Semaine 3, Lecture L2 : Compréhension à l'audition (L2): 436 characters
+- Semaine 5, Lecture L1 : Familiarisation avec le monde de l'écrit: 3497 characters
 - Semaine 5, Lecture L1 : Familiarisation avec le monde de l'écrit: 180 characters
+- Semaine 6, Lecture L1 : Familiarisation avec le monde de l'écrit: 1014 characters
 - Semaine 6, Lecture L1 : Identification des composantes sonores du langage: 3575 characters
 - Semaine 6, Lecture L1 : Familiarisation avec le monde de l'écrit: 92 characters
 - Semaine 7, Lecture L1 : Familiarisation avec le monde de l'écrit: 138 characters
@@ -90,7 +94,10 @@ A long one is its own full script. A short one has no full script anywhere in th
 
 ### Notes on the routines
 
-- **L'outil de classe.** Told in week 1 as "L'organisation d'un livre" (the cover, the back); weeks 2–4 take the class book further page by page and list only their step titles. They are linked for the method, not the pages.
+- **L'outil de classe.** Told in week 1 as "L'organisation d'un livre" (the cover, the back); weeks 2–4 take the class book further page by page and list only their step titles. They are linked for the method, not the pages. Weeks 5 and 6 sessions under the same heading teach something else and are not linked.
+- **Chanson de l'alphabet.** Told twice in week 1: learning the song (Jour 1, used for Jours 1, 3 and 5) and reworking it (Jour 2, "Chanson de l'alphabet (remédiation)", used for Jours 2 and 4 and for step 1 of every alphabet remediation in weeks 2–7). Both descriptions open on week 1's letters and page, which a generator should replace with the session's own.
+- **Identification des composantes sonores.** Step 3 of an alphabet remediation keeps this title every week but teaches that week's skill. It is linked here only when it counts syllables; to "Repérer…" or "Manipuler des syllabes" when it says so; and to nothing when it segments onset and rhyme, blends or locates phonemes (weeks 5–7), which no routine tells.
+- **Chanter des comptines.** Not linked: week 6 Jour 4 prints "[Comptine du jour …]" under a misprinted heading ("Tracer des combinaisons lignes fermées/ouvertes"). Weeks 5 and 7 Jour 3 hold alphabet activities inside the Langage L1 session (their "Lecture L1" heading has no Séance number), so they are not linked either.
 - **Graphisme : tracer des formes.** The name is ours. The guide tells the method once, as "Tracer des ronds" (week 2); every later "Tracer des …" session is a title only.
 - **Développement de la fluidité.** Week 9 tells it too, but under no title; the week 15 telling is used.
 - **Langage L1 – Acquisition.** On p.7 the guide prints each step name one row above the text it names (the first row is headed "Daawe/ Étapes" and holds the phonétique préventive; "Explication des structures" holds the conjugation that the next row repeats). Quoted as printed, for the experts to realign.

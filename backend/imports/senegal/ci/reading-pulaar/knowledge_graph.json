@@ -34356,6 +34356,55 @@
       }
     },
     {
+      "id": "d17b3201-2b89-5ff9-aa84-d5bf71354c5a",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "d17b3201-2b89-5ff9-aa84-d5bf71354c5a",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Chanson de l'alphabet (remédiation)",
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            17
+          ],
+          "week": 1,
+          "steps": 1
+        }
+      }
+    },
+    {
+      "id": "b5ce264a-a2c5-5d41-bb9e-5eb4df4f6e3a",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "b5ce264a-a2c5-5d41-bb9e-5eb4df4f6e3a",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Chanson de l'alphabet (remédiation)\n\na         b              ɓ             c             d                ɗ\n                                                                                                   p. 10\n              A          B              Ɓ             C             D                Ɗ\n\n                Nous faisons                                            Tu fais\nNous allons retravailler les lettres que Allez à la page 10. [Nom de l'LV], chante la\nnous avons déjà vues. Tous ensemble, rangée en pointant les lettres dans ton\nchantons la rangée pendant que je manuel. [RX5-15 LVs] E corrige au besoin.\npointe au tableau. [RX3]",
+        "position": 1,
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            17
+          ]
+        }
+      }
+    },
+    {
       "id": "9f55f5fb-29b6-5b48-9fd2-ad3f0c3da5ad",
       "labels": [
         "InstructionalRoutine"
@@ -60446,6 +60495,26 @@
       }
     },
     {
+      "id": "781e2ba6-0c99-5077-aafd-6a9c2acc97c4",
+      "type": "hasPart",
+      "start": "d17b3201-2b89-5ff9-aa84-d5bf71354c5a",
+      "end": "b5ce264a-a2c5-5d41-bb9e-5eb4df4f6e3a",
+      "properties": {
+        "identifier": "781e2ba6-0c99-5077-aafd-6a9c2acc97c4",
+        "relationshipType": "hasPart"
+      }
+    },
+    {
+      "id": "eca56f61-a46f-5dcf-8293-1a4c0eedfacb",
+      "type": "usesRoutine",
+      "start": "2421bbe6-94b5-586b-8fda-bca2b62a1d6f",
+      "end": "d17b3201-2b89-5ff9-aa84-d5bf71354c5a",
+      "properties": {
+        "identifier": "eca56f61-a46f-5dcf-8293-1a4c0eedfacb",
+        "relationshipType": "usesRoutine"
+      }
+    },
+    {
       "id": "32d26c20-fd73-524e-b685-89f0317f1b40",
       "type": "hasPart",
       "start": "9f55f5fb-29b6-5b48-9fd2-ad3f0c3da5ad",
@@ -61304,20 +61373,6 @@
       }
     },
     {
-      "id": "03e87a20-b87b-57af-84ca-bc951a5ff970",
-      "type": "usesRoutine",
-      "start": "2dedb0f3-e21b-59f2-a6b4-8ca3dfc279ac",
-      "end": "021d8c93-9173-56a8-81e2-9c78eb2f25c7",
-      "properties": {
-        "identifier": "03e87a20-b87b-57af-84ca-bc951a5ff970",
-        "relationshipType": "usesRoutine",
-        "metadata": {
-          "matchedBy": "activity title",
-          "writtenInFull": false
-        }
-      }
-    },
-    {
       "id": "628d55f6-93c0-530d-8116-634517a83100",
       "type": "usesRoutine",
       "start": "0a958d2a-4085-529c-b3eb-eb62e3b49872",
@@ -61430,6 +61485,20 @@
       }
     },
     {
+      "id": "08daa789-ae5e-5584-8cb7-791290929216",
+      "type": "usesRoutine",
+      "start": "44ea2a1a-3631-5a97-a2cd-6d68916b12ab",
+      "end": "056fe0a0-425c-591d-a871-f00660b27f59",
+      "properties": {
+        "identifier": "08daa789-ae5e-5584-8cb7-791290929216",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
       "id": "0d0dbe1d-1153-5e99-9200-c9dc807d5acc",
       "type": "usesRoutine",
       "start": "859cea8a-cbe2-5529-9f5f-16f13b2e16aa",
@@ -61458,6 +61527,20 @@
       }
     },
     {
+      "id": "c50e1bc1-21a3-52a0-9665-8bc8343e07d1",
+      "type": "usesRoutine",
+      "start": "82680ded-1e01-53ce-ae5c-f294a3cc3b3b",
+      "end": "056fe0a0-425c-591d-a871-f00660b27f59",
+      "properties": {
+        "identifier": "c50e1bc1-21a3-52a0-9665-8bc8343e07d1",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
       "id": "b8b6beb9-1f5e-5533-85db-dcac2784c1a3",
       "type": "usesRoutine",
       "start": "859cea8a-cbe2-5529-9f5f-16f13b2e16aa",
@@ -61472,16 +61555,44 @@
       }
     },
     {
-      "id": "35a16b3d-ebf9-54c1-ab72-67161a71a44e",
+      "id": "aa9e8032-38cd-5a2d-bbf4-c67b35e704e5",
       "type": "usesRoutine",
-      "start": "2e11af88-0527-5993-a980-10fe77b63cd1",
-      "end": "11d867ed-4c15-519d-8ee4-bc3aa0300275",
+      "start": "dec9dcbe-6c30-5a88-95c8-b82958d89a35",
+      "end": "9c040fcd-79d2-528b-bbf5-409adbf3dbbe",
       "properties": {
-        "identifier": "35a16b3d-ebf9-54c1-ab72-67161a71a44e",
+        "identifier": "aa9e8032-38cd-5a2d-bbf4-c67b35e704e5",
         "relationshipType": "usesRoutine",
         "metadata": {
-          "matchedBy": "activity title",
-          "writtenInFull": true
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "f265cad2-8056-56e7-a280-73ec95f10f1c",
+      "type": "usesRoutine",
+      "start": "466e3f5d-30a8-543c-925b-a21855a92147",
+      "end": "9c040fcd-79d2-528b-bbf5-409adbf3dbbe",
+      "properties": {
+        "identifier": "f265cad2-8056-56e7-a280-73ec95f10f1c",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "270accae-e09c-56f3-a4d5-9c8605a42cb4",
+      "type": "usesRoutine",
+      "start": "307a3791-e39d-57cd-83c7-a558b0c9c626",
+      "end": "9c040fcd-79d2-528b-bbf5-409adbf3dbbe",
+      "properties": {
+        "identifier": "270accae-e09c-56f3-a4d5-9c8605a42cb4",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
         }
       }
     },
@@ -62116,20 +62227,6 @@
       }
     },
     {
-      "id": "0113e148-535f-5724-ab05-6d44a17d5424",
-      "type": "usesRoutine",
-      "start": "2421bbe6-94b5-586b-8fda-bca2b62a1d6f",
-      "end": "e2a40e49-8446-5ed5-b565-048b48864297",
-      "properties": {
-        "identifier": "0113e148-535f-5724-ab05-6d44a17d5424",
-        "relationshipType": "usesRoutine",
-        "metadata": {
-          "matchedBy": "activity title",
-          "writtenInFull": false
-        }
-      }
-    },
-    {
       "id": "741e3e18-7350-5d16-a75e-09997a707dea",
       "type": "usesRoutine",
       "start": "68e6724a-e38e-5226-a2cc-82f27cc6ef25",
@@ -62144,20 +62241,6 @@
       }
     },
     {
-      "id": "a70e9715-f66e-5220-83a6-8c68e403b83e",
-      "type": "usesRoutine",
-      "start": "0782c300-23f4-5cc4-a117-b3ab4bce8073",
-      "end": "e2a40e49-8446-5ed5-b565-048b48864297",
-      "properties": {
-        "identifier": "a70e9715-f66e-5220-83a6-8c68e403b83e",
-        "relationshipType": "usesRoutine",
-        "metadata": {
-          "matchedBy": "activity title",
-          "writtenInFull": false
-        }
-      }
-    },
-    {
       "id": "832fedf8-90d3-535b-9b28-f3a643697e52",
       "type": "usesRoutine",
       "start": "4d4e2356-ddf1-576f-a296-3142c474d976",
@@ -62167,20 +62250,6 @@
         "relationshipType": "usesRoutine",
         "metadata": {
           "matchedBy": "activity title",
-          "writtenInFull": false
-        }
-      }
-    },
-    {
-      "id": "17fab956-831a-5279-b8b0-1d1116a7b1fc",
-      "type": "usesRoutine",
-      "start": "aca748f2-5e6a-5d96-a13b-2360695ad734",
-      "end": "e2a40e49-8446-5ed5-b565-048b48864297",
-      "properties": {
-        "identifier": "17fab956-831a-5279-b8b0-1d1116a7b1fc",
-        "relationshipType": "usesRoutine",
-        "metadata": {
-          "matchedBy": "step title",
           "writtenInFull": false
         }
       }
@@ -62200,40 +62269,12 @@
       }
     },
     {
-      "id": "6f1b8a8e-29e5-5609-ba6f-5e4f114cba79",
-      "type": "usesRoutine",
-      "start": "44ea2a1a-3631-5a97-a2cd-6d68916b12ab",
-      "end": "e2a40e49-8446-5ed5-b565-048b48864297",
-      "properties": {
-        "identifier": "6f1b8a8e-29e5-5609-ba6f-5e4f114cba79",
-        "relationshipType": "usesRoutine",
-        "metadata": {
-          "matchedBy": "step title",
-          "writtenInFull": false
-        }
-      }
-    },
-    {
       "id": "0047cd42-8b3a-5c52-bf52-6cb292831fc0",
       "type": "usesRoutine",
       "start": "414fdd2f-3e4e-5628-8c2f-650bf322e105",
       "end": "e2a40e49-8446-5ed5-b565-048b48864297",
       "properties": {
         "identifier": "0047cd42-8b3a-5c52-bf52-6cb292831fc0",
-        "relationshipType": "usesRoutine",
-        "metadata": {
-          "matchedBy": "activity title",
-          "writtenInFull": false
-        }
-      }
-    },
-    {
-      "id": "55e2742e-3d2c-5b96-8e4b-121d193ffd70",
-      "type": "usesRoutine",
-      "start": "dec9dcbe-6c30-5a88-95c8-b82958d89a35",
-      "end": "e2a40e49-8446-5ed5-b565-048b48864297",
-      "properties": {
-        "identifier": "55e2742e-3d2c-5b96-8e4b-121d193ffd70",
         "relationshipType": "usesRoutine",
         "metadata": {
           "matchedBy": "activity title",
@@ -62256,20 +62297,6 @@
       }
     },
     {
-      "id": "a405844c-a521-5136-b927-d22a19ac8148",
-      "type": "usesRoutine",
-      "start": "466e3f5d-30a8-543c-925b-a21855a92147",
-      "end": "e2a40e49-8446-5ed5-b565-048b48864297",
-      "properties": {
-        "identifier": "a405844c-a521-5136-b927-d22a19ac8148",
-        "relationshipType": "usesRoutine",
-        "metadata": {
-          "matchedBy": "step title",
-          "writtenInFull": false
-        }
-      }
-    },
-    {
       "id": "e19bd365-1d19-5068-ab1c-a1d5b22ad299",
       "type": "usesRoutine",
       "start": "f04a0d07-a88e-543f-8673-adb2b6a5b09c",
@@ -62279,20 +62306,6 @@
         "relationshipType": "usesRoutine",
         "metadata": {
           "matchedBy": "activity title",
-          "writtenInFull": false
-        }
-      }
-    },
-    {
-      "id": "9153b038-7eba-5bd6-85c4-cb94559f5b20",
-      "type": "usesRoutine",
-      "start": "a6bcc664-5c9f-52ba-95b4-404b9c9e56e3",
-      "end": "e2a40e49-8446-5ed5-b565-048b48864297",
-      "properties": {
-        "identifier": "9153b038-7eba-5bd6-85c4-cb94559f5b20",
-        "relationshipType": "usesRoutine",
-        "metadata": {
-          "matchedBy": "step title",
           "writtenInFull": false
         }
       }
@@ -62312,20 +62325,6 @@
       }
     },
     {
-      "id": "f0791e77-697d-56a1-a31f-af35e4a47c1b",
-      "type": "usesRoutine",
-      "start": "82680ded-1e01-53ce-ae5c-f294a3cc3b3b",
-      "end": "e2a40e49-8446-5ed5-b565-048b48864297",
-      "properties": {
-        "identifier": "f0791e77-697d-56a1-a31f-af35e4a47c1b",
-        "relationshipType": "usesRoutine",
-        "metadata": {
-          "matchedBy": "step title",
-          "writtenInFull": false
-        }
-      }
-    },
-    {
       "id": "fba622f9-ffa9-58a4-95fb-f50ca228b910",
       "type": "usesRoutine",
       "start": "755b8c4d-39a2-565e-95c6-869beba54254",
@@ -62335,34 +62334,6 @@
         "relationshipType": "usesRoutine",
         "metadata": {
           "matchedBy": "activity title",
-          "writtenInFull": false
-        }
-      }
-    },
-    {
-      "id": "81538670-2fd6-56fd-8bc2-4fbac9e6ba9e",
-      "type": "usesRoutine",
-      "start": "6a163f0e-86e8-5349-808f-a59d4d8d56e1",
-      "end": "e2a40e49-8446-5ed5-b565-048b48864297",
-      "properties": {
-        "identifier": "81538670-2fd6-56fd-8bc2-4fbac9e6ba9e",
-        "relationshipType": "usesRoutine",
-        "metadata": {
-          "matchedBy": "step title",
-          "writtenInFull": false
-        }
-      }
-    },
-    {
-      "id": "c5c2c32f-b0ae-506e-8f6b-d1fae1306e5d",
-      "type": "usesRoutine",
-      "start": "c30f4981-18cc-5b85-afb0-94f118f311e9",
-      "end": "e2a40e49-8446-5ed5-b565-048b48864297",
-      "properties": {
-        "identifier": "c5c2c32f-b0ae-506e-8f6b-d1fae1306e5d",
-        "relationshipType": "usesRoutine",
-        "metadata": {
-          "matchedBy": "step title",
           "writtenInFull": false
         }
       }
@@ -62382,34 +62353,6 @@
       }
     },
     {
-      "id": "72f6568e-80ee-59d8-afbd-fafec7928164",
-      "type": "usesRoutine",
-      "start": "c811cdd7-b53d-5fa3-a844-7e4da1396c4c",
-      "end": "e2a40e49-8446-5ed5-b565-048b48864297",
-      "properties": {
-        "identifier": "72f6568e-80ee-59d8-afbd-fafec7928164",
-        "relationshipType": "usesRoutine",
-        "metadata": {
-          "matchedBy": "step title",
-          "writtenInFull": false
-        }
-      }
-    },
-    {
-      "id": "3186731d-27cc-5658-b612-ea326a256494",
-      "type": "usesRoutine",
-      "start": "33e33785-becd-5266-a326-184282c2f924",
-      "end": "e2a40e49-8446-5ed5-b565-048b48864297",
-      "properties": {
-        "identifier": "3186731d-27cc-5658-b612-ea326a256494",
-        "relationshipType": "usesRoutine",
-        "metadata": {
-          "matchedBy": "step title",
-          "writtenInFull": false
-        }
-      }
-    },
-    {
       "id": "0565c64a-8c7a-5233-be74-82ac4e2ed08c",
       "type": "usesRoutine",
       "start": "ffd12a60-1e27-5ec8-b356-77eaaff9f694",
@@ -62419,20 +62362,6 @@
         "relationshipType": "usesRoutine",
         "metadata": {
           "matchedBy": "activity title",
-          "writtenInFull": false
-        }
-      }
-    },
-    {
-      "id": "ccb0916c-15bd-5fab-93d0-a80ce1f470ab",
-      "type": "usesRoutine",
-      "start": "307a3791-e39d-57cd-83c7-a558b0c9c626",
-      "end": "e2a40e49-8446-5ed5-b565-048b48864297",
-      "properties": {
-        "identifier": "ccb0916c-15bd-5fab-93d0-a80ce1f470ab",
-        "relationshipType": "usesRoutine",
-        "metadata": {
-          "matchedBy": "step title",
           "writtenInFull": false
         }
       }
@@ -62452,12 +62381,180 @@
       }
     },
     {
-      "id": "204b64a6-6dd4-5b74-a6ed-cbc62623ee81",
+      "id": "07b2d40a-a403-583d-a489-6a4d12d35b2b",
+      "type": "usesRoutine",
+      "start": "0782c300-23f4-5cc4-a117-b3ab4bce8073",
+      "end": "d17b3201-2b89-5ff9-aa84-d5bf71354c5a",
+      "properties": {
+        "identifier": "07b2d40a-a403-583d-a489-6a4d12d35b2b",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "dc7fb8d8-e18a-5307-bedf-e8ce4a958f83",
+      "type": "usesRoutine",
+      "start": "aca748f2-5e6a-5d96-a13b-2360695ad734",
+      "end": "d17b3201-2b89-5ff9-aa84-d5bf71354c5a",
+      "properties": {
+        "identifier": "dc7fb8d8-e18a-5307-bedf-e8ce4a958f83",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "6c7794d2-b5a7-5447-9bcb-dd15697ebee8",
+      "type": "usesRoutine",
+      "start": "44ea2a1a-3631-5a97-a2cd-6d68916b12ab",
+      "end": "d17b3201-2b89-5ff9-aa84-d5bf71354c5a",
+      "properties": {
+        "identifier": "6c7794d2-b5a7-5447-9bcb-dd15697ebee8",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "c2ba75cc-38a0-5f4c-8bdf-308c15753a56",
+      "type": "usesRoutine",
+      "start": "dec9dcbe-6c30-5a88-95c8-b82958d89a35",
+      "end": "d17b3201-2b89-5ff9-aa84-d5bf71354c5a",
+      "properties": {
+        "identifier": "c2ba75cc-38a0-5f4c-8bdf-308c15753a56",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "6c81e059-51cd-52ab-a0e6-cdfc6118d445",
+      "type": "usesRoutine",
+      "start": "466e3f5d-30a8-543c-925b-a21855a92147",
+      "end": "d17b3201-2b89-5ff9-aa84-d5bf71354c5a",
+      "properties": {
+        "identifier": "6c81e059-51cd-52ab-a0e6-cdfc6118d445",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "6b2a2da2-1c3d-55ad-9215-a16e64458747",
+      "type": "usesRoutine",
+      "start": "a6bcc664-5c9f-52ba-95b4-404b9c9e56e3",
+      "end": "d17b3201-2b89-5ff9-aa84-d5bf71354c5a",
+      "properties": {
+        "identifier": "6b2a2da2-1c3d-55ad-9215-a16e64458747",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "5edc21e4-1a86-5643-9835-365885379d9b",
+      "type": "usesRoutine",
+      "start": "82680ded-1e01-53ce-ae5c-f294a3cc3b3b",
+      "end": "d17b3201-2b89-5ff9-aa84-d5bf71354c5a",
+      "properties": {
+        "identifier": "5edc21e4-1a86-5643-9835-365885379d9b",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "9f8b274a-2496-5322-82e7-0928c351f37f",
+      "type": "usesRoutine",
+      "start": "6a163f0e-86e8-5349-808f-a59d4d8d56e1",
+      "end": "d17b3201-2b89-5ff9-aa84-d5bf71354c5a",
+      "properties": {
+        "identifier": "9f8b274a-2496-5322-82e7-0928c351f37f",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "669994b0-d84f-55c4-bd2f-927f6cfb010d",
+      "type": "usesRoutine",
+      "start": "c30f4981-18cc-5b85-afb0-94f118f311e9",
+      "end": "d17b3201-2b89-5ff9-aa84-d5bf71354c5a",
+      "properties": {
+        "identifier": "669994b0-d84f-55c4-bd2f-927f6cfb010d",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "11f54910-0567-567a-baa1-ea2583aa04a9",
+      "type": "usesRoutine",
+      "start": "c811cdd7-b53d-5fa3-a844-7e4da1396c4c",
+      "end": "d17b3201-2b89-5ff9-aa84-d5bf71354c5a",
+      "properties": {
+        "identifier": "11f54910-0567-567a-baa1-ea2583aa04a9",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "e12aafbd-095c-590c-bd20-0c5bc10faa14",
+      "type": "usesRoutine",
+      "start": "33e33785-becd-5266-a326-184282c2f924",
+      "end": "d17b3201-2b89-5ff9-aa84-d5bf71354c5a",
+      "properties": {
+        "identifier": "e12aafbd-095c-590c-bd20-0c5bc10faa14",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "63d9f134-beb1-5477-88e4-0c4e26cfeea8",
+      "type": "usesRoutine",
+      "start": "307a3791-e39d-57cd-83c7-a558b0c9c626",
+      "end": "d17b3201-2b89-5ff9-aa84-d5bf71354c5a",
+      "properties": {
+        "identifier": "63d9f134-beb1-5477-88e4-0c4e26cfeea8",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "56f81417-7e93-5a1c-a7f1-7f5de3a8f5a6",
       "type": "usesRoutine",
       "start": "58bf4901-88b5-5c9a-b38a-c3040e6ccfef",
-      "end": "e2a40e49-8446-5ed5-b565-048b48864297",
+      "end": "d17b3201-2b89-5ff9-aa84-d5bf71354c5a",
       "properties": {
-        "identifier": "204b64a6-6dd4-5b74-a6ed-cbc62623ee81",
+        "identifier": "56f81417-7e93-5a1c-a7f1-7f5de3a8f5a6",
         "relationshipType": "usesRoutine",
         "metadata": {
           "matchedBy": "step title",
@@ -62998,6 +63095,20 @@
       }
     },
     {
+      "id": "4da757ac-1354-59b6-9f99-5733506e9f32",
+      "type": "usesRoutine",
+      "start": "dec9dcbe-6c30-5a88-95c8-b82958d89a35",
+      "end": "cbcfff8c-cb09-5442-9f18-10acb7b4dd2b",
+      "properties": {
+        "identifier": "4da757ac-1354-59b6-9f99-5733506e9f32",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
       "id": "6f827216-a998-5993-9422-1f018f4230ac",
       "type": "usesRoutine",
       "start": "466e3f5d-30a8-543c-925b-a21855a92147",
@@ -63152,138 +63263,12 @@
       }
     },
     {
-      "id": "4f36f307-3c23-5641-af6a-239c50d3426c",
-      "type": "usesRoutine",
-      "start": "44ea2a1a-3631-5a97-a2cd-6d68916b12ab",
-      "end": "352e1b33-a7b4-5c18-b038-1b4e3f334e3b",
-      "properties": {
-        "identifier": "4f36f307-3c23-5641-af6a-239c50d3426c",
-        "relationshipType": "usesRoutine",
-        "metadata": {
-          "matchedBy": "step title",
-          "writtenInFull": false
-        }
-      }
-    },
-    {
-      "id": "f956569a-71dc-5f8a-99c8-bc884af2925a",
-      "type": "usesRoutine",
-      "start": "466e3f5d-30a8-543c-925b-a21855a92147",
-      "end": "352e1b33-a7b4-5c18-b038-1b4e3f334e3b",
-      "properties": {
-        "identifier": "f956569a-71dc-5f8a-99c8-bc884af2925a",
-        "relationshipType": "usesRoutine",
-        "metadata": {
-          "matchedBy": "step title",
-          "writtenInFull": false
-        }
-      }
-    },
-    {
       "id": "61cbb84f-6795-5763-8489-849e315230c3",
       "type": "usesRoutine",
       "start": "a6bcc664-5c9f-52ba-95b4-404b9c9e56e3",
       "end": "352e1b33-a7b4-5c18-b038-1b4e3f334e3b",
       "properties": {
         "identifier": "61cbb84f-6795-5763-8489-849e315230c3",
-        "relationshipType": "usesRoutine",
-        "metadata": {
-          "matchedBy": "step title",
-          "writtenInFull": false
-        }
-      }
-    },
-    {
-      "id": "9e7b9c08-b1d4-52ce-b0c9-006dc14dd5c7",
-      "type": "usesRoutine",
-      "start": "82680ded-1e01-53ce-ae5c-f294a3cc3b3b",
-      "end": "352e1b33-a7b4-5c18-b038-1b4e3f334e3b",
-      "properties": {
-        "identifier": "9e7b9c08-b1d4-52ce-b0c9-006dc14dd5c7",
-        "relationshipType": "usesRoutine",
-        "metadata": {
-          "matchedBy": "step title",
-          "writtenInFull": false
-        }
-      }
-    },
-    {
-      "id": "af2de642-fdc4-54df-957d-12092eefd6ea",
-      "type": "usesRoutine",
-      "start": "6a163f0e-86e8-5349-808f-a59d4d8d56e1",
-      "end": "352e1b33-a7b4-5c18-b038-1b4e3f334e3b",
-      "properties": {
-        "identifier": "af2de642-fdc4-54df-957d-12092eefd6ea",
-        "relationshipType": "usesRoutine",
-        "metadata": {
-          "matchedBy": "step title",
-          "writtenInFull": false
-        }
-      }
-    },
-    {
-      "id": "5c754017-cbfc-5735-a5e7-34c0880f256c",
-      "type": "usesRoutine",
-      "start": "c30f4981-18cc-5b85-afb0-94f118f311e9",
-      "end": "352e1b33-a7b4-5c18-b038-1b4e3f334e3b",
-      "properties": {
-        "identifier": "5c754017-cbfc-5735-a5e7-34c0880f256c",
-        "relationshipType": "usesRoutine",
-        "metadata": {
-          "matchedBy": "step title",
-          "writtenInFull": false
-        }
-      }
-    },
-    {
-      "id": "9d26647d-85b8-52e1-bf4c-2f045adcfb64",
-      "type": "usesRoutine",
-      "start": "c811cdd7-b53d-5fa3-a844-7e4da1396c4c",
-      "end": "352e1b33-a7b4-5c18-b038-1b4e3f334e3b",
-      "properties": {
-        "identifier": "9d26647d-85b8-52e1-bf4c-2f045adcfb64",
-        "relationshipType": "usesRoutine",
-        "metadata": {
-          "matchedBy": "step title",
-          "writtenInFull": false
-        }
-      }
-    },
-    {
-      "id": "539d8c05-9026-51d0-86e1-69cb10582039",
-      "type": "usesRoutine",
-      "start": "33e33785-becd-5266-a326-184282c2f924",
-      "end": "352e1b33-a7b4-5c18-b038-1b4e3f334e3b",
-      "properties": {
-        "identifier": "539d8c05-9026-51d0-86e1-69cb10582039",
-        "relationshipType": "usesRoutine",
-        "metadata": {
-          "matchedBy": "step title",
-          "writtenInFull": false
-        }
-      }
-    },
-    {
-      "id": "de8e3a7c-1413-5c24-9027-e026a7f330e9",
-      "type": "usesRoutine",
-      "start": "307a3791-e39d-57cd-83c7-a558b0c9c626",
-      "end": "352e1b33-a7b4-5c18-b038-1b4e3f334e3b",
-      "properties": {
-        "identifier": "de8e3a7c-1413-5c24-9027-e026a7f330e9",
-        "relationshipType": "usesRoutine",
-        "metadata": {
-          "matchedBy": "step title",
-          "writtenInFull": false
-        }
-      }
-    },
-    {
-      "id": "53b3f479-fad5-5215-9b4e-ad8dfb71fbd8",
-      "type": "usesRoutine",
-      "start": "58bf4901-88b5-5c9a-b38a-c3040e6ccfef",
-      "end": "352e1b33-a7b4-5c18-b038-1b4e3f334e3b",
-      "properties": {
-        "identifier": "53b3f479-fad5-5215-9b4e-ad8dfb71fbd8",
         "relationshipType": "usesRoutine",
         "metadata": {
           "matchedBy": "step title",
@@ -63358,34 +63343,6 @@
         "metadata": {
           "matchedBy": "activity title",
           "writtenInFull": false
-        }
-      }
-    },
-    {
-      "id": "4ea20e28-05f7-5888-8523-88a696ac6d90",
-      "type": "usesRoutine",
-      "start": "1970aca7-1c60-549b-87f2-e75ac492f5ed",
-      "end": "d717db4f-3485-5002-83b0-3aadb56f49f1",
-      "properties": {
-        "identifier": "4ea20e28-05f7-5888-8523-88a696ac6d90",
-        "relationshipType": "usesRoutine",
-        "metadata": {
-          "matchedBy": "activity title",
-          "writtenInFull": false
-        }
-      }
-    },
-    {
-      "id": "751e90d4-611e-512e-ac56-194a07905715",
-      "type": "usesRoutine",
-      "start": "484ae7ed-84fb-597f-8b05-3c7cfcda6de0",
-      "end": "d717db4f-3485-5002-83b0-3aadb56f49f1",
-      "properties": {
-        "identifier": "751e90d4-611e-512e-ac56-194a07905715",
-        "relationshipType": "usesRoutine",
-        "metadata": {
-          "matchedBy": "activity title",
-          "writtenInFull": true
         }
       }
     },

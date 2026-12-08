@@ -425,11 +425,11 @@ const ROUTINE_TABLE = [
   { refers: /^pour la remédiation ciblée/i, name: "Remédiation ciblée", toldIn: { discipline: "^Lecture L1", activity: "remédiation ciblée", fromWeek: 9 } },
   { refers: /^pour la compréhension à l'audition \(L1\)/i, name: "Compréhension à l'audition (L1)", toldIn: { discipline: "", activity: "compréhension à l'audition \\(?L1" } },
   { refers: /^pour la compréhension à l'audition \(L2\)/i, name: "Compréhension à l'audition (L2)", toldIn: { discipline: "", activity: "compréhension à l'audition \\(?L2" } },
-  { refers: /^pour (?:la leçon de |la )?récitation L1/i, name: "Récitation L1", toldIn: { discipline: "^Poésie – Récitation", activity: "" } },
+  { refers: /^pour (?:la leçon de |la )?récitation L1/i, name: "Récitation L1", toldIn: { discipline: "^Poésie – Récitation(?! L2)", activity: "" } },
   { refers: /^pour (?:la leçon de |la )?récitation L2/i, name: "Récitation L2", toldIn: { discipline: "^Poésie – Récitation L2", activity: "" } },
   { refers: /^pour l'Activité de chanter des comptines/i, name: "Chanter des comptines", toldIn: { discipline: "^Lecture L1", activity: "comptines" } },
-  { refers: /^Je fais – Nous faisons – Tu fais, E fait repérer/i, name: "Repérer des syllabes identiques et différentes", toldIn: { discipline: "^Lecture L1", activity: "repérer des syllabes" } },
-  { refers: /^Je fais – Nous faisons – Tu fais, E fait manipuler/i, name: "Manipuler des syllabes", toldIn: { discipline: "^Lecture L1", activity: "^manipuler des syllabes" } },
+  { refers: /^Je fais – Nous faisons – Tu fais, E fait repérer/i, name: "Repérer des syllabes identiques et différentes", toldIn: { discipline: "^Lecture L1", activity: "repérer des syllabes" }, stepOf: SOUND_STEP("E fait repérer") },
+  { refers: /^Je fais – Nous faisons – Tu fais, E fait manipuler/i, name: "Manipuler des syllabes", toldIn: { discipline: "^Lecture L1", activity: "^manipuler des syllabes" }, stepOf: SOUND_STEP("E fait manipuler") },
   { refers: /écriture interactive/i, name: "Écriture interactive", toldIn: { discipline: "^Production", activity: "écriture interactive" } },
   { refers: /production individuelle/i, name: "Production individuelle", toldIn: { discipline: "^Production", activity: "production individuelle" } },
 
@@ -438,24 +438,48 @@ const ROUTINE_TABLE = [
   // pins the telling. `stepOf` also links a session that lists the routine as one
   // of its steps: weeks 2–7 remediate the alphabet as "Étape 1 : Chanson de
   // l'alphabet, Étape 2 : Identification de lettres avec des étiquettes, …".
-  { refers: null, name: "Chanson de l'alphabet", toldIn: { discipline: "^Lecture L1", activity: "^chanson de l'alphabet", week: 1 }, stepOf: { activity: "^remédiation", toWeek: 8 } },
+  { refers: null, name: "Chanson de l'alphabet", toldIn: { discipline: "^Lecture L1", activity: "^chanson de l'alphabet", week: 1, days: [1, 3, 5] } },
+  { refers: null, name: "Chanson de l'alphabet (remédiation)", toldIn: { discipline: "^Lecture L1", activity: "^chanson de l'alphabet", week: 1, days: [2, 4] }, stepOf: { activity: "^remédiation", toWeek: 8, step: "Chanson de l'alphabet" } },
   { refers: null, name: "Révision des lettres", toldIn: { discipline: "^Lecture L1", activity: "^révision des lettres", week: 1 } },
   { refers: null, name: "Identification de lettres dans son prénom", toldIn: { discipline: "^Lecture L1", activity: "^identification de lettres dans son prénom", week: 1 } },
   { refers: null, name: "Présentation des nouvelles lettres", toldIn: { discipline: "^Lecture L1", activity: "^présentation des nouvelles lettres", week: 1 } },
-  { refers: null, name: "Identification de lettres avec des étiquettes", toldIn: { discipline: "^Lecture L1", activity: "^identification de lettres avec des étiquettes", week: 1 }, stepOf: { activity: "^remédiation", toWeek: 8 } },
-  { refers: null, name: "Identification des composantes sonores", toldIn: { discipline: "^Lecture L1", activity: "^identification des composantes sonores", week: 1 }, stepOf: { activity: "^remédiation", toWeek: 8 } },
-  { refers: null, name: "L'outil de classe", toldIn: { discipline: "^Lecture L1", activity: "^l'organisation d'un livre$|^l'outil de classe", week: 1 } },
+  { refers: null, name: "Identification de lettres avec des étiquettes", toldIn: { discipline: "^Lecture L1", activity: "^identification de lettres avec des étiquettes", week: 1 }, stepOf: { activity: "^remédiation", toWeek: 8, step: "Identification de lettres avec des étiquettes" } },
+  { refers: null, name: "Identification des composantes sonores", toldIn: { discipline: "^Lecture L1", activity: "^identification des composantes sonores", week: 1 }, stepOf: SOUND_STEP(/compter (?:les|des) syllabes/) },
+  { refers: null, name: "L'outil de classe", toldIn: { discipline: "^Lecture L1", activity: "^l'organisation d'un livre$|^l'outil de classe", week: 1, toWeek: 4 } },
   { refers: null, name: "Révision avec évaluation formative", toldIn: { discipline: "^Lecture L1", activity: "^révision avec évaluation formative", week: 9 } },
   { refers: null, name: "Dictée avec évaluation formative", toldIn: { discipline: "^Lecture L1", activity: "^dictée avec évaluation formative", week: 9 } },
   { refers: null, name: "Développement de la fluidité", toldIn: { discipline: "^Lecture L1", activity: "^développement de la fluidité", week: 15 } },
   { refers: null, name: "Graphisme : tracer des formes", toldIn: { discipline: "^Graphisme", activity: "^tracer des ", week: 2 }, linkBy: { discipline: "^Graphisme", activity: "tracer" } },
 ];
 
+// Step 3 of an alphabet remediation is always titled "Identification des composantes
+// sonores" but teaches that week's skill, named in its first line: "E fait repérer…",
+// "E fait manipuler…", "E fait (identifier et) compter des syllabes…". Each is linked to
+// the routine for that skill; the skills no routine tells (attaque/rime, phonemes) are not.
+function SOUND_STEP(says) {
+  return { activity: "^remédiation", toWeek: 8, step: "Identification des composantes sonores", says };
+}
+
 // What the experts should know about a routine's telling, printed in the report.
 const ROUTINE_NOTES = {
   "L'outil de classe":
     "Told in week 1 as \"L'organisation d'un livre\" (the cover, the back); weeks 2–4 take the class " +
-    "book further page by page and list only their step titles. They are linked for the method, not the pages.",
+    "book further page by page and list only their step titles. They are linked for the method, not the pages. " +
+    "Weeks 5 and 6 sessions under the same heading teach something else and are not linked.",
+  "Chanson de l'alphabet":
+    "Told twice in week 1: learning the song (Jour 1, used for Jours 1, 3 and 5) and reworking it " +
+    "(Jour 2, \"Chanson de l'alphabet (remédiation)\", used for Jours 2 and 4 and for step 1 of every " +
+    "alphabet remediation in weeks 2–7). Both descriptions open on week 1's letters and page, which a " +
+    "generator should replace with the session's own.",
+  "Identification des composantes sonores":
+    "Step 3 of an alphabet remediation keeps this title every week but teaches that week's skill. It is " +
+    "linked here only when it counts syllables; to \"Repérer…\" or \"Manipuler des syllabes\" when it says " +
+    "so; and to nothing when it segments onset and rhyme, blends or locates phonemes (weeks 5–7), " +
+    "which no routine tells.",
+  "Chanter des comptines":
+    "Not linked: week 6 Jour 4 prints \"[Comptine du jour …]\" under a misprinted heading (\"Tracer des " +
+    "combinaisons lignes fermées/ouvertes\"). Weeks 5 and 7 Jour 3 hold alphabet activities inside the " +
+    "Langage L1 session (their \"Lecture L1\" heading has no Séance number), so they are not linked either.",
   "Graphisme : tracer des formes":
     "The name is ours. The guide tells the method once, as \"Tracer des ronds\" (week 2); every later " +
     "\"Tracer des …\" session is a title only.",
@@ -485,7 +509,7 @@ function routineReferencesIn(sessionText) {
         name: `${discipline} – ${activity}`,
         toldIn: { discipline: `^${discipline}`, activity: `^${activity}$`, sibling: `^${sibling}` },
         // A period re-telling names several parts at once: "Acquisition et Consolidation".
-        linkBy: { discipline: `^${discipline}`, activity: `\\b${activity}\\b` },
+        linkBy: { discipline: `^${discipline}`, activity: `\\b${escapeRegExp(activity)}\\b` },
       });
     }
   }
@@ -639,12 +663,19 @@ function splitIntoSteps(lines, pdfPath) {
 // (its title is its content) but can never be a telling.
 function writtenOutBlocks(session, toldIn, discipline = toldIn.discipline, { allowEmpty = false } = {}) {
   if (toldIn.fromWeek && session.week < toldIn.fromWeek) return [];
+  if (toldIn.toWeek && session.week > toldIn.toWeek) return [];
+  if (toldIn.days && !toldIn.days.includes(session.day)) return [];
   if (discipline && !new RegExp(discipline, "i").test(session.title)) return [];
   const activity = new RegExp(toldIn.activity, "i");
-  // A session with no activity headings is one activity, named by its own title.
-  // ("Lecture L1 : Développement de la fluidité" is named by what follows the colon).
+  // A session with no activity headings is one activity, named by its own title
+  // ("Lecture L1 : Développement de la fluidité" is named by what follows the colon) —
+  // unless it opens on a later step ("Étape 4 :"), the rest of an activity begun before
+  // a misprinted heading.
   const sessionName = session.title.replace(/^[^:]*:\s*/, "");
-  const wholeSession = !toldIn.activity || (!session.activities.length && activity.test(sessionName));
+  const openingStep = (session.lines.find((line) => line.text.trim())?.text ?? "").match(/^\s*(?:Étape|Etape)\s*(\d+)\s*:/i);
+  const isContinuation = openingStep !== null && Number(openingStep[1]) > 1;
+  const wholeSession =
+    !toldIn.activity || (!session.activities.length && !isContinuation && activity.test(sessionName));
   const blocks = wholeSession
     ? [session.lines]
     : session.activities.filter((block) => activity.test(block.title)).map((block) => block.lines);
@@ -658,6 +689,7 @@ function writtenOutBlocks(session, toldIn, discipline = toldIn.discipline, { all
 function findTelling(sessions, toldIn, discipline = toldIn.discipline) {
   for (const session of sessions) {
     if (toldIn.week && session.week !== toldIn.week) continue;
+    if (toldIn.days && !toldIn.days.includes(session.day)) continue;
     const [block] = writtenOutBlocks(session, toldIn, discipline);
     if (block) return { session, lines: block.lines, length: block.text.length };
   }
@@ -736,13 +768,25 @@ function linkWrittenOutSessions(graph, sessions, routines, report) {
 
 // Does the session run this routine as one of its steps ("Étape 1 : Chanson de
 // l'alphabet" inside an alphabet remediation)?
+// Does the session run this routine as one of its steps ("Étape 1 : Chanson de
+// l'alphabet" inside an alphabet remediation)? With `says`, the step must also say it
+// in its own lines. A remediation is found by its session title or by any of its
+// activity headings (week 3 Jour 2 opens on "Activité 1 : Chanson de l'alphabet").
 function listsAsStep(session, reference) {
   const { stepOf } = reference;
   if (!stepOf || session.week > stepOf.toWeek) return false;
-  const stepLine = new RegExp(`^\\s*(?:Étape|Etape|Phase)\\s*\\d+\\s*:\\s*${escapeRegExp(reference.name)}`, "i");
-  return session.activities
-    .filter((block) => new RegExp(stepOf.activity, "i").test(block.title))
-    .some((block) => block.lines.some((line) => stepLine.test(normalizeText(line.text))));
+  const remediation = new RegExp(stepOf.activity, "i");
+  const isRemediation =
+    remediation.test(session.title.replace(/^[^:]*:\s*/, "")) || session.activities.some((block) => remediation.test(block.title));
+  if (!isRemediation) return false;
+  const stepLine = new RegExp(`^\\s*(?:Étape|Etape|Phase)\\s*\\d+\\s*:\\s*${escapeRegExp(stepOf.step)}`, "i");
+  const lines = session.lines.map((line) => normalizeText(line.text));
+  const at = lines.findIndex((line) => stepLine.test(line));
+  if (at === -1) return false;
+  if (!stepOf.says) return true;
+  const nextStep = lines.findIndex((line, index) => index > at && NUMBERED_STEP.test(line));
+  const says = new RegExp(stepOf.says, "i");
+  return lines.slice(at + 1, nextStep === -1 ? undefined : nextStep).some((line) => says.test(line));
 }
 
 function escapeRegExp(text) {
@@ -1245,8 +1289,8 @@ function writeReport(envelope, tomes, report, routineCount, sessions, inferred) 
       `${report.sessionsReachingFullTelling} of the ${report.sessionsReferringBack} sessions that refer back reach a full telling.`,
     "",
     "Some sessions write a routine's activity out again instead of referring back: at the start of " +
-      "each period (weeks 9, 15 and 20, with that period's letters), and every week for the comptines, " +
-      "whose content is the week's own text. They are linked by their activity title. On every link " +
+      "each period (weeks 9, 15 and 20, with that period's letters), and lists the comptine steps every " +
+      "week of weeks 2–7. They are linked by their activity title. On every link " +
       "the session's own words win and the routine fills in what they leave out; *written in full* " +
       "marks a session at least half as long as the first telling, *content only* a shorter one.",
     "",

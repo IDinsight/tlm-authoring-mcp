@@ -172,16 +172,27 @@ des nouvelles lettres: j – J, k – K; Étape 1 : Présentation et lecture…;
 Consolidation…"), and from week 3 a Graphisme session is a title alone ("Tracer des
 courbes"). Each of these activities is told in full once, in week 1 (week 2 for the
 tracing, week 9 or 15 for the formative review and fluency), so that telling becomes a
-routine and the short sessions link to it the same way, by activity title. An alphabet
-remediation in weeks 2–7 is three of those activities run as steps ("Étape 1 :
-Chanson de l'alphabet"), so it links to each (`matchedBy: "step title"`). A session
-with no activity heading is matched by its own title.
+routine and the short sessions link to it the same way, by activity title. A session
+with no activity heading is matched by its own title, unless it opens on a later step
+("Étape 4 :"), which marks the rest of an activity cut off by a misprinted heading.
 
-With that, 532 of the 546 lesson sessions (homework left aside) reach a full script
-through a routine and 7 more are a full script on their own. The 7 left are short and
-have no telling anywhere in the guide (five "Familiarisation avec le monde de l'écrit"
-mini-lessons of weeks 3–7, "Copier son nom", and a piece the conversion split off a week
-17 session); the report lists them. `CONVERSION_REPORT.md` lists each routine, where it was told in full,
+An alphabet remediation in weeks 2–7 runs three week 1 activities as steps, and links
+to each (`matchedBy: "step title"`), with two cautions an independent review of this
+change surfaced. The alphabet song is told twice in week 1, once to learn it (Jour 1)
+and once to rework it (Jour 2); remediation and the Jour 2/4 sessions take the second.
+And step 3 keeps the title "Identification des composantes sonores" every week while
+teaching that week's skill: it links to the counting routine only when it counts
+syllables, to "Repérer…" or "Manipuler des syllabes" when it says so, and to nothing
+when it works on onset and rhyme or phonemes, which no routine tells.
+
+With that, 529 of the 546 lesson sessions (homework left aside) reach a full script
+through a routine, and 9 more are a full script on their own. The 8 left are short
+with no telling anywhere in the guide (five "Familiarisation avec le monde de l'écrit"
+mini-lessons of weeks 3–7 and "Copier son nom"), or pieces the conversion split off
+the session before them; the report lists them, with the few sessions the matching
+misses because of a misprinted or unnumbered heading.
+
+`CONVERSION_REPORT.md` lists each routine, where it was told in full,
 and two things for the experts: Langage L1 never tells Consolidation in full, so the
 Langage L2 telling is used; and on tome 1 p.7 the guide prints the Langage step names
 one row above the text they name. That table is quoted as printed.
