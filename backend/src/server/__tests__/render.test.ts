@@ -30,7 +30,7 @@ import { renderDocument, proposeFromDocument, pageGeometry } from "../render.js"
 import { PREVIEW_LABEL, PUBLISHED_PREVIEW_LABEL } from "../preview.js";
 import { checkStale } from "../documents.js";
 import { unzip, documentSchema } from "../../render/index.js";
-import { inventedTemplate } from "../../__tests__/index.js";
+import { inventedTemplate, fontFile } from "../../__tests__/index.js";
 import { CONFIG } from "../../config.js";
 import type { StorageAdapter, HistoryFile } from "../../types.js";
 
@@ -1160,6 +1160,8 @@ describe("format: 'idml' — the page written into an InDesign template", () => 
   // The template and font live in the bucket, as a formatter names them; this storage holds them.
   const TEMPLATE_PATH = "assets/indesign/gabarit.idml";
   const FONT_PATH = "assets/indesign/Face.ttf";
+  const NOT_A_FONT_PATH = "assets/indesign/notes.ttf";
+  const OTHER_FONT_PATH = "assets/indesign/Mono.ttf";
   const INDESIGN_BAG = { indesign: { template: TEMPLATE_PATH, fonts: [FONT_PATH] } };
   const PAGE = {
     blocks: [
@@ -1169,7 +1171,7 @@ describe("format: 'idml' — the page written into an InDesign template", () => 
   };
 
   beforeEach(() => {
-    const objects = new Map<string, Buffer>([[TEMPLATE_PATH, inventedTemplate()], [FONT_PATH, Buffer.from("font")]]);
+    const objects = new Map<string, Buffer>([[TEMPLATE_PATH, inventedTemplate()], [FONT_PATH, fontFile("Sans", "Regular")], [OTHER_FONT_PATH, fontFile("Mono", "Regular")], [NOT_A_FONT_PATH, Buffer.from("font")]]);
     __setStorageForTest({ ...storage, downloadObject: async (relPath: string) => objects.get(relPath) ?? null });
   });
 
@@ -1196,6 +1198,24 @@ describe("format: 'idml' — the page written into an InDesign template", () => 
       return renderDocument({ nodeId: sectionId, document: TREE, format: "idml" });
     });
     expect(String(out.error)).toMatch(/« sessionBanner »/);
+    expect(uploads).toHaveLength(0);
+  });
+
+  it("refuses, uploading nothing, a page printing in a face the formatter does not pack", async () => {
+    const out = await withCtx(CURATOR, async () => {
+      await stageRenderBag({ indesign: { template: TEMPLATE_PATH, fonts: [OTHER_FONT_PATH] } });
+      return renderDocument({ nodeId: sectionId, document: PAGE, format: "idml" });
+    });
+    expect(String(out.error)).toMatch(/prints in « Sans Regular » \(style « body »\).*packs Mono Regular/);
+    expect(uploads).toHaveLength(0);
+  });
+
+  it("refuses a font file whose faces cannot be read, since the page's faces are checked against them", async () => {
+    const out = await withCtx(CURATOR, async () => {
+      await stageRenderBag({ indesign: { template: TEMPLATE_PATH, fonts: [NOT_A_FONT_PATH] } });
+      return renderDocument({ nodeId: sectionId, document: PAGE, format: "idml" });
+    });
+    expect(String(out.error)).toMatch(/'assets\/indesign\/notes\.ttf' .* is not a TrueType or OpenType font file/);
     expect(uploads).toHaveLength(0);
   });
 

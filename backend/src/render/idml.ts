@@ -4,7 +4,8 @@
  * The Word renderer lays a page out from the formatter's geometry. This one lays out nothing:
  * the look — styles, colours, master pages, where each frame sits — is in the TEMPLATE, an
  * .idml the formatter points at (`render.indesign.template`). The renderer keeps the template's
- * resources unchanged, keeps only its MODEL PAGE, and fills that page's named frames:
+ * resources unchanged, keeps its MODEL PAGE and the pages the model page's `corps` frame
+ * continues onto, and fills the model page's named frames:
  *
  *   • a frame named like a block style (`numero-lecon`) takes the top-level lines of that style;
  *   • every other block flows, in order, into the frame named `corps`, as one story — a line
@@ -16,13 +17,23 @@
  *
  * A style is looked up in the page's domain group first (`AN/repere`), then at the top level.
  * A name the template does not define is a REFUSAL: an unstyled page that opens looking
- * finished is the failure the Word renderer already refuses.
+ * finished is the failure the Word renderer already refuses. So is a face the page prints in
+ * that the formatter does not pack (`render.indesign.fonts`): InDesign substitutes it silently.
+ *
+ * What the formatter's `render.indesign` adds to the template, all of it data:
+ *   • `variantCharacterStyles` and `spans` — the character style of a line's words, by its
+ *     variant (a gesture in italic, a spoken line in bold), and of the parts a pattern matches;
+ *   • `tabSeparator` — the « | » in « Séance 1 | 30 min » becomes a tab where the paragraph
+ *     style sets tab stops;
+ *   • `floatTable` — a floated picture sits beside its lines, as a two-column table row.
  *
  * Proven on 2026-10-27 by backend/scripts/indesign/spike-idml.mjs, lesson 1 of the CI maths
  * pupil book; see docs/design-notes/indesign-export/README.md, « Spike result ».
  */
 import type { RenderSpec } from "../kg-recipes/index.js";
 import type { Block, Cell, DocumentTree, ImageRun, Run } from "./document.js";
+import type { FontFace } from "./font-names.js";
+import { cellParagraphStyle, cellSideInsetsPt, hasTabStops, printedFace, spaceAfterPt, readStyleIndex, styleDisplayName, type StyleIndex, type StyleKind } from "./idml-styles.js";
 import { imageSize, type ImageSize } from "./image-size.js";
 import { unzip, zip, type ZipEntry } from "./zip.js";
 
@@ -36,6 +47,9 @@ const BODY_FRAME = "corps";
 const NORMAL_PARAGRAPH = "ParagraphStyle/$ID/NormalParagraphStyle";
 const NO_CHARACTER_STYLE = "CharacterStyle/$ID/[No character style]";
 const NO_OBJECT_STYLE = "ObjectStyle/$ID/[None]";
+// A banner's paragraph keeps with the next two lines, so it never ends a page above a lone
+// line of what it announces.
+const KEEP_WITH_NEXT_LINES = 2;
 const NO_BREAK_SPACE = " ";
 
 /** A render the template cannot carry, with every reason found — not just the first. */
@@ -51,9 +65,17 @@ export type IdmlTemplate = {
   parts: Map<string, Buffer>;
   stylesXml: string;
   styleIds: Set<string>;
+  styles: StyleIndex;
   /** The spread holding the model page: the one with a frame named `corps`. */
   modelSpreadPath: string;
   pageId: string;
+  /*
+   * The spreads kept in the output, in the template's order: the model page's, and every one
+   * holding a frame the `corps` text continues into — the guide's séance 2 flows onto page 2.
+   */
+  keptSpreadPaths: string[];
+  /** How many pages those spreads hold: the length of the page-numbering section. */
+  keptPageCount: number;
   /** Each named frame on the model page: its story, and its width in points. */
   frames: Map<string, { storyId: string; widthPt: number }>;
   /** Stories the master pages carry (the footer): kept whatever the page holds. */
@@ -91,15 +113,55 @@ export function readIdmlTemplate(bytes: Buffer): IdmlTemplate {
     for (const m of text(part).matchAll(/ParentStory="([^"]+)"/g)) masterStoryIds.add(m[1]);
   }
 
+  const keptSpreadPaths = spreadsOnTheBodyThread(parts, modelSpreadPath);
   return {
     parts,
     stylesXml,
     styleIds: new Set([...stylesXml.matchAll(/Self="((?:ParagraphStyle|CharacterStyle|ObjectStyle|TableStyle|CellStyle)\/[^"]+)"/g)].map((m) => m[1])),
+    styles: readStyleIndex(stylesXml),
     modelSpreadPath,
     pageId: pageIds[0],
+    keptSpreadPaths,
+    keptPageCount: keptSpreadPaths.reduce((n, path) => n + [...text(parts.get(path)).matchAll(/<Page Self="/g)].length, 0),
     frames: namedFrames(spread),
     masterStoryIds,
   };
+}
+
+/*
+ * The spreads the `corps` story runs through, following the frames' threads both ways from
+ * the model page. A spread the thread never reaches — a sample page — is left out.
+ */
+function spreadsOnTheBodyThread(parts: Map<string, Buffer>, modelSpreadPath: string): string[] {
+  const spreadPaths = designmapSpreadOrder(parts);
+  const frames = new Map<string, { spreadPath: string; previous?: string; next?: string }>();
+  let bodyFrameId: string | undefined;
+  for (const spreadPath of spreadPaths) {
+    for (const m of text(parts.get(spreadPath)).matchAll(/<TextFrame ([^>]*)>/g)) {
+      const read = (name: string) => m[1].match(new RegExp(`(?:^| )${name}="([^"]+)"`))?.[1];
+      const self = read("Self");
+      if (!self) continue;
+      const link = (id: string | undefined) => (id && id !== "n" ? id : undefined);
+      frames.set(self, { spreadPath, previous: link(read("PreviousTextFrame")), next: link(read("NextTextFrame")) });
+      if (spreadPath === modelSpreadPath && read("Name") === BODY_FRAME) bodyFrameId = self;
+    }
+  }
+  const onThread = new Set<string>([modelSpreadPath]);
+  for (const direction of ["previous", "next"] as const) {
+    const seen = new Set<string>();
+    for (let id = bodyFrameId; id && !seen.has(id); id = frames.get(id)?.[direction]) {
+      seen.add(id);
+      const frame = frames.get(id);
+      if (frame) onThread.add(frame.spreadPath);
+    }
+  }
+  return spreadPaths.filter((path) => onThread.has(path));
+}
+
+/** The template's spreads in the order its designmap lists them, which is page order. */
+function designmapSpreadOrder(parts: Map<string, Buffer>): string[] {
+  const listed = [...text(parts.get("designmap.xml")).matchAll(/<idPkg:Spread src="([^"]+)"/g)].map((m) => m[1]);
+  return listed.filter((path) => parts.has(path));
 }
 
 /** The model page's named text frames: which story each one shows, and how wide it is. */
@@ -124,6 +186,11 @@ export type IdmlOptions = {
   styleGroup?: string;
   /** The language this file is in; French gets its no-break spaces. */
   lang?: string;
+  /*
+   * The faces the package carries (read from `render.indesign.fonts`). When given, every face
+   * the page prints in must be one of them; left out, fonts are not checked.
+   */
+  fonts?: FontFace[];
 };
 
 export type IdmlLink = { fileName: string; data: Buffer };
@@ -140,6 +207,8 @@ type Writer = {
   links: Map<string, IdmlLink & { size: ImageSize; format: string }>;
   missing: Set<string>;
   nextId: number;
+  /** Each (paragraph style, character style) pair some words were printed in. */
+  printedWith: Set<string>;
 };
 
 export function renderIdml(tree: DocumentTree, template: IdmlTemplate, options: IdmlOptions): IdmlOutput {
@@ -150,15 +219,21 @@ export function renderIdml(tree: DocumentTree, template: IdmlTemplate, options: 
     links: new Map(),
     missing: new Set(),
     nextId: 0,
+    printedWith: new Set(),
   };
+  checkDeclaredStyles(writer);
 
   const blocks = pictogramsRideTheNextLine(writer, tree.blocks);
   const { byFrame, body } = routeBlocksToFrames(template, blocks);
   const stories = new Map<string, string>();
   for (const [frameName, frame] of template.frames) {
-    const frameBlocks = frameName === BODY_FRAME ? body : byFrame.get(frameName) ?? [];
-    stories.set(frame.storyId, blocksXml(writer, frameBlocks, frame.widthPt));
+    const place = { widthPt: frame.widthPt, paragraphStyle: NORMAL_PARAGRAPH };
+    const storyXml = frameName === BODY_FRAME
+      ? itemsXml(writer, picturesBesideTheirLines(writer, body, frame.widthPt), place)
+      : blocksXml(writer, byFrame.get(frameName) ?? [], place);
+    stories.set(frame.storyId, storyXml);
   }
+  checkFaces(writer);
 
   if (writer.missing.size > 0) {
     throw new IdmlRefusal([...writer.missing]);
@@ -188,8 +263,6 @@ function routeBlocksToFrames(template: IdmlTemplate, blocks: Block[]): { byFrame
 }
 
 // ── Styles ────────────────────────────────────────────────────────────────────────────────────
-
-type StyleKind = "ParagraphStyle" | "ObjectStyle" | "TableStyle" | "CellStyle";
 
 /** The domain group first, then the top level; a name in neither is recorded as missing. */
 function styleRef(writer: Writer, kind: StyleKind, name: string): string {
@@ -224,6 +297,69 @@ function styleAnchorsItsFrame(writer: Writer, objectStyle: string): boolean {
   const openingTag = xml.slice(start, xml.indexOf(">", start));
   const element = xml.slice(start, xml.indexOf("</ObjectStyle>", start));
   return /EnableAnchoredObjectOptions="true"/.test(openingTag) && /AnchoredPosition="Anchored"/.test(element);
+}
+
+/*
+ * Every style `render.indesign` names must be in the template — checked whether or not this
+ * page happens to use it, so a misspelt name is refused on the first page rendered.
+ */
+function checkDeclaredStyles(writer: Writer): void {
+  const indesign = writer.options.spec.indesign;
+  if (!indesign) return;
+  const declaredVariants = new Set((writer.options.spec.language?.variants ?? []).map((v) => v.id));
+  const checkVariant = (variant: string, key: string) => {
+    if (declaredVariants.size > 0 && !declaredVariants.has(variant)) {
+      writer.missing.add(`render.indesign.${key} names a variant « ${variant} » that language.variants does not declare`);
+    }
+  };
+  for (const [variant, style] of Object.entries(indesign.variantCharacterStyles ?? {})) {
+    checkVariant(variant, "variantCharacterStyles");
+    styleRef(writer, "CharacterStyle", style);
+  }
+  for (const span of indesign.spans ?? []) {
+    if (typeof span.characterStyle === "string") {
+      styleRef(writer, "CharacterStyle", span.characterStyle);
+      continue;
+    }
+    for (const [variant, style] of Object.entries(span.characterStyle)) {
+      checkVariant(variant, "spans");
+      styleRef(writer, "CharacterStyle", style);
+    }
+  }
+  if (indesign.floatTable) {
+    styleRef(writer, "TableStyle", indesign.floatTable.style);
+    styleRef(writer, "CellStyle", indesign.floatTable.style);
+  }
+}
+
+/*
+ * Every face some words print in must be packed: opened on a machine without it, InDesign
+ * substitutes another font and says so only in a dialog.
+ */
+function checkFaces(writer: Writer): void {
+  const packed = writer.options.fonts;
+  if (!packed) return;
+  const same = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivity: "base" }) === 0;
+  const packedNames = packed.map((f) => `${f.family} ${f.face}`).join(", ") || "none";
+  for (const pair of writer.printedWith) {
+    const [paragraphStyle, characterStyle] = pair.split("\n");
+    const face = printedFace(writer.template.styles, paragraphStyle, characterStyle);
+    if (!face || packed.some((f) => same(f.family, face.family) && same(f.face, face.face))) continue;
+    const via = characterStyle === NO_CHARACTER_STYLE ? styleDisplayName(paragraphStyle) : styleDisplayName(characterStyle);
+    writer.missing.add(`the page prints in « ${face.family} ${face.face} » (style « ${via} »), which render.indesign.fonts does not pack (it packs ${packedNames}) — add the font file, or InDesign substitutes it`);
+  }
+}
+
+/** The character style a line's words take: its variant's, else none. */
+function lineCharacterStyle(writer: Writer, line: LineBlock): string {
+  const name = line.variant ? writer.options.spec.indesign?.variantCharacterStyles?.[line.variant] : undefined;
+  return name ? styleRef(writer, "CharacterStyle", name) : NO_CHARACTER_STYLE;
+}
+
+/** A span rule's style for this line, or undefined when the rule names none for its variant. */
+function spanCharacterStyle(writer: Writer, choice: string | Record<string, string>, variant: string | undefined): string | undefined {
+  const name = typeof choice === "string" ? choice : variant ? choice[variant] : undefined;
+  return name ? styleRef(writer, "CharacterStyle", name) : undefined;
 }
 
 // ── Blocks ────────────────────────────────────────────────────────────────────────────────────
@@ -265,50 +401,131 @@ function prependRuns(block: Block, runs: Run[]): Block {
   return { ...block, rows: [[{ ...firstCell, blocks: cellBlocks }, ...otherCells], ...otherRows] };
 }
 
-function blocksXml(writer: Writer, blocks: Block[], widthPt: number): string {
-  // An empty frame still needs one paragraph, or InDesign keeps the template's placeholder.
-  if (blocks.length === 0) return paragraphXml(writer, undefined, "", true);
-  return blocks.map((block, i) => blockXml(writer, block, widthPt, i === blocks.length - 1)).join("");
+type LineBlock = Extract<Block, { kind: "line" }>;
+type TableBlock = Extract<Block, { kind: "table" }>;
+
+/*
+ * Where blocks are being written: how wide it is, and the paragraph style a line with no
+ * style of its own takes there — the document's normal one, or the one a cell style names.
+ */
+type Place = { widthPt: number; paragraphStyle: string };
+
+function blocksXml(writer: Writer, blocks: Block[], place: Place): string {
+  return itemsXml(writer, blocks.map((block) => ({ block })), place);
 }
 
-function blockXml(writer: Writer, block: Block, widthPt: number, last: boolean): string {
+function itemsXml(writer: Writer, items: BodyItem[], place: Place): string {
+  // An empty frame still needs one paragraph, or InDesign keeps the template's placeholder.
+  if (items.length === 0) return paragraphXml(NORMAL_PARAGRAPH, "", true);
+  return items.map((item, i) => {
+    const last = i === items.length - 1;
+    return "row" in item ? pictureRowXml(writer, item.row, place, last) : blockXml(writer, item.block, place, last);
+  }).join("");
+}
+
+function blockXml(writer: Writer, block: Block, place: Place, last: boolean): string {
   switch (block.kind) {
-    case "line":
-      return paragraphXml(writer, block.style, block.runs.map((run) => runXml(writer, run, widthPt)).join(""), last, block.pageBreak);
+    case "line": {
+      const paragraphStyle = block.style ? styleRef(writer, "ParagraphStyle", block.style) : place.paragraphStyle;
+      return paragraphXml(paragraphStyle, lineRunsXml(writer, block, paragraphStyle, place.widthPt), last, { pageBreak: block.pageBreak });
+    }
     case "table":
-      return paragraphXml(writer, undefined, characterRange(tableXml(writer, block, widthPt)), last, block.pageBreak);
+      return paragraphXml(NORMAL_PARAGRAPH, characterRange(tableXml(writer, block, place.widthPt)), last, {
+        pageBreak: block.pageBreak,
+        keepWithNext: tableKeepsWithNext(writer, block),
+      });
     // Spacing is the paragraph styles' job in InDesign; a `clear` has nothing to end, since
-    // nothing floats — pictures are inline or placed by their style.
+    // nothing floats — pictures are inline, placed by their style, or set beside their lines.
     case "spacer":
     case "clear":
       return "";
   }
 }
 
-const characterRange = (inner: string) => `<CharacterStyleRange AppliedCharacterStyle="${NO_CHARACTER_STYLE}">${inner}</CharacterStyleRange>`;
-
-/** One paragraph; the last one in a story or cell has no closing break, as InDesign writes it. */
-function paragraphXml(writer: Writer, style: string | undefined, inner: string, last: boolean, pageBreak?: "before"): string {
-  const styleId = style ? styleRef(writer, "ParagraphStyle", style) : NORMAL_PARAGRAPH;
-  const startsPage = pageBreak === "before" ? ` StartParagraph="NextPage"` : "";
-  return `<ParagraphStyleRange AppliedParagraphStyle="${styleId}"${startsPage}>${inner}${last ? "" : characterRange("<Br/>")}</ParagraphStyleRange>\n`;
+/*
+ * A banner never ends a page above what it announces: when the formatter says so of its
+ * style (`blocks.<style>.keepWithNext`, the rule the Word renderer already follows), the
+ * paragraph the table sits in keeps with the next lines. A banner's style is the table's or,
+ * as the teacher sheet writes it, its cells'.
+ */
+function tableKeepsWithNext(writer: Writer, table: TableBlock): boolean {
+  const styles = [table.style, ...table.rows.flat().map((cell) => cell.style)];
+  return styles.some((style) => style !== undefined && writer.options.spec.blocks?.[style]?.keepWithNext === true);
 }
 
-function runXml(writer: Writer, run: Run, widthPt: number): string {
-  if ("text" in run) return characterRange(`<Content>${escapeText(typeset(writer, run.text))}</Content>`);
-  return characterRange(pictureXml(writer, run.image, widthPt));
+const characterRange = (inner: string, characterStyle = NO_CHARACTER_STYLE) =>
+  `<CharacterStyleRange AppliedCharacterStyle="${characterStyle}">${inner}</CharacterStyleRange>`;
+
+type ParagraphSettings = { pageBreak?: "before"; keepWithNext?: boolean; overrides?: string };
+
+/** One paragraph; the last one in a story or cell has no closing break, as InDesign writes it. */
+function paragraphXml(styleId: string, inner: string, last: boolean, settings: ParagraphSettings = {}): string {
+  const startsPage = settings.pageBreak === "before" ? ` StartParagraph="NextPage"` : "";
+  const keeps = settings.keepWithNext ? ` KeepWithNext="${KEEP_WITH_NEXT_LINES}"` : "";
+  return `<ParagraphStyleRange AppliedParagraphStyle="${styleId}"${startsPage}${keeps}${settings.overrides ?? ""}>${inner}${last ? "" : characterRange("<Br/>")}</ParagraphStyleRange>\n`;
+}
+
+/*
+ * A line's runs. Its words take the line's character style — by variant — except where a
+ * `spans` pattern restyles part of them; a picture takes none. Patterns match the words as
+ * composed, across runs, and the later rule wins where two overlap.
+ */
+function lineRunsXml(writer: Writer, line: LineBlock, paragraphStyle: string, widthPt: number): string {
+  const base = lineCharacterStyle(writer, line);
+  const words = line.runs.map((run) => ("text" in run ? run.text : "")).join("");
+  const styleAt = characterStylesByPosition(writer, line, words, base);
+  const separator = writer.options.spec.indesign?.tabSeparator;
+  const tabbed = separator !== undefined && hasTabStops(writer.template.styles, paragraphStyle);
+
+  let offset = 0;
+  return line.runs.map((run) => {
+    if ("image" in run) return characterRange(pictureXml(writer, run.image, widthPt));
+    // Typesetting replaces one character with one, so positions in the words still hold.
+    const typeset = typesetFor(writer, run.text);
+    const pieces = piecesByStyle(typeset, styleAt.slice(offset, offset + run.text.length), base);
+    offset += run.text.length;
+    return pieces.map(({ words: piece, style }) => {
+      writer.printedWith.add(`${paragraphStyle}\n${style}`);
+      const content = tabbed ? piece.split(separator).join("\t") : piece;
+      return characterRange(`<Content>${escapeText(content)}</Content>`, style);
+    }).join("");
+  }).join("");
+}
+
+/** The character style of each position in a line's words: the base, then each span rule over it. */
+function characterStylesByPosition(writer: Writer, line: LineBlock, words: string, base: string): string[] {
+  const styleAt = Array<string>(words.length).fill(base);
+  for (const span of writer.options.spec.indesign?.spans ?? []) {
+    const style = spanCharacterStyle(writer, span.characterStyle, line.variant);
+    const match = style ? new RegExp(span.pattern, "u").exec(words) : null;
+    if (!style || !match) continue;
+    styleAt.fill(style, match.index, match.index + match[0].length);
+  }
+  return styleAt;
+}
+
+/** A run's words cut where their character style changes; an empty run stays one piece. */
+function piecesByStyle(words: string, styleAt: string[], base: string): { words: string; style: string }[] {
+  if (words.length === 0) return [{ words, style: base }];
+  const pieces: { words: string; style: string }[] = [];
+  for (let i = 0; i < words.length; i += 1) {
+    const current = pieces[pieces.length - 1];
+    if (current && current.style === styleAt[i]) current.words += words[i];
+    else pieces.push({ words: words[i], style: styleAt[i] });
+  }
+  return pieces;
 }
 
 /*
  * French typography: the space before ? ! : ; » and after « does not break, so a closing
  * guillemet never starts a line alone. Compositions are typed with ordinary spaces.
  */
-function typeset(writer: Writer, words: string): string {
+function typesetFor(writer: Writer, words: string): string {
   if (!writer.options.lang?.toLowerCase().startsWith("fr")) return words;
   return words.replace(/ ([?!:;»])/g, `${NO_BREAK_SPACE}$1`).replace(/« /g, `«${NO_BREAK_SPACE}`);
 }
 
-function tableXml(writer: Writer, table: Extract<Block, { kind: "table" }>, widthPt: number): string {
+function tableXml(writer: Writer, table: TableBlock, widthPt: number): string {
   const columnCount = Math.max(...table.rows.map((row) => row.reduce((n, cell) => n + (cell.span ?? 1), 0)));
   const columnWidths = table.columnsCm
     ? table.columnsCm.map((cm) => cm * PT_PER_CM)
@@ -316,29 +533,137 @@ function tableXml(writer: Writer, table: Extract<Block, { kind: "table" }>, widt
   const id = newId(writer, "t");
   const tableStyle = table.style ? styleRef(writer, "TableStyle", table.style) : "TableStyle/$ID/[Basic Table]";
 
-  const rows = table.rows.map((_, r) => `<Row Self="${id}Row${r}" Name="${r}" AutoGrow="true" MinimumHeight="3"/>`).join("");
-  const columns = columnWidths.map((w, c) => `<Column Self="${id}Column${c}" Name="${c}" SingleColumnWidth="${w}"/>`).join("");
   const cells = table.rows.flatMap((row, r) => {
     let column = 0;
     return row.map((cell) => {
-      const xml = cellXml(writer, table, cell, `${id}i${column}i${r}`, `${column}:${r}`, spannedWidth(columnWidths, column, cell.span ?? 1));
+      // A cell names its own style when it differs from the table's — the evaluation box in a grid.
+      const style = cell.style ?? table.style;
+      const cellStyle = style ? styleRef(writer, "CellStyle", style) : "CellStyle/$ID/[None]";
+      const place = { widthPt: spannedWidth(columnWidths, column, cell.span ?? 1) - CELL_INSETS_PT, paragraphStyle: paragraphStyleOfCell(writer, cellStyle) };
+      const xml = cellXml(`${id}i${column}i${r}`, `${column}:${r}`, cell.span ?? 1, cellStyle, blocksXml(writer, cell.blocks, place));
       column += cell.span ?? 1;
       return xml;
     });
   }).join("\n");
+  return tableShellXml(id, table.rows.length, columnWidths, tableStyle, cells);
+}
 
-  return `<Table Self="${id}" HeaderRowCount="0" FooterRowCount="0" BodyRowCount="${table.rows.length}" ColumnCount="${columnWidths.length}" AppliedTableStyle="${tableStyle}" TableDirection="LeftToRightDirection">${rows}${columns}\n${cells}</Table>`;
+function tableShellXml(id: string, rowCount: number, columnWidths: number[], tableStyle: string, cells: string): string {
+  const rows = Array.from({ length: rowCount }, (_, r) => `<Row Self="${id}Row${r}" Name="${r}" AutoGrow="true" MinimumHeight="3"/>`).join("");
+  const columns = columnWidths.map((w, c) => `<Column Self="${id}Column${c}" Name="${c}" SingleColumnWidth="${w}"/>`).join("");
+  return `<Table Self="${id}" HeaderRowCount="0" FooterRowCount="0" BodyRowCount="${rowCount}" ColumnCount="${columnWidths.length}" AppliedTableStyle="${tableStyle}" TableDirection="LeftToRightDirection">${rows}${columns}\n${cells}</Table>`;
 }
 
 const spannedWidth = (widths: number[], from: number, span: number) =>
   widths.slice(from, from + span).reduce((sum, w) => sum + w, 0);
 
-function cellXml(writer: Writer, table: Extract<Block, { kind: "table" }>, cell: Cell, self: string, name: string, widthPt: number): string {
-  // A cell names its own style when it differs from the table's — the evaluation box in a grid.
-  const style = cell.style ?? table.style;
-  const cellStyle = style ? styleRef(writer, "CellStyle", style) : "CellStyle/$ID/[None]";
-  const content = blocksXml(writer, cell.blocks, widthPt - CELL_INSETS_PT);
-  return `<Cell Self="${self}" Name="${name}" RowSpan="1" ColumnSpan="${cell.span ?? 1}" AppliedCellStyle="${cellStyle}" AppliedCellStylePriority="0">\n${content}</Cell>`;
+function cellXml(self: string, name: string, span: number, cellStyle: string, content: string): string {
+  return `<Cell Self="${self}" Name="${name}" RowSpan="1" ColumnSpan="${span}" AppliedCellStyle="${cellStyle}" AppliedCellStylePriority="0">\n${content}</Cell>`;
+}
+
+/*
+ * A line typed into a cell with no style of its own takes the paragraph style the template's
+ * cell style names — the banner's bold white with its tab stop. Writing the normal paragraph
+ * there instead would override the cell style, which is how the banners lost their look.
+ */
+function paragraphStyleOfCell(writer: Writer, cellStyle: string): string {
+  return cellParagraphStyle(writer.template.styles, cellStyle) ?? NORMAL_PARAGRAPH;
+}
+
+// ── Pictures beside their lines ───────────────────────────────────────────────────────────────
+
+type PictureRow = { picture: ImageRun; lines: LineBlock[]; pageBreak?: "before"; leftPt: number; rightPt: number };
+type BodyItem = { block: Block } | { row: PictureRow };
+
+const floatedPicture = (block: Block): ImageRun | undefined =>
+  block.kind === "line" ? block.runs.find((run): run is { image: ImageRun } => "image" in run && run.image.float === true)?.image : undefined;
+
+/*
+ * With `render.indesign.floatTable`, a floated picture and the lines after it become one
+ * table row: the lines on the left, the picture on the right. An anchored frame with text
+ * wrap would do it in principle, but InDesign does not push anchored frames apart, so two
+ * pictures close together overlap; a table row is as tall as its taller column.
+ *
+ * Only as many lines join as fit beside the picture — estimated, since only InDesign sets
+ * type; the rest run full width after it. The group ends early at a banner, a page break,
+ * or the next floated picture. Without `floatTable`, a floated picture stays inline.
+ */
+function picturesBesideTheirLines(writer: Writer, blocks: Block[], widthPt: number): BodyItem[] {
+  const rule = writer.options.spec.indesign?.floatTable;
+  if (!rule) return blocks.map((block) => ({ block }));
+  const cellStyle = styleRef(writer, "CellStyle", rule.style);
+  const items: BodyItem[] = [];
+  for (let i = 0; i < blocks.length; ) {
+    const block = blocks[i];
+    const picture = floatedPicture(block);
+    const size = picture && block.kind === "line" ? linkedPictureSize(writer, picture, widthPt) : undefined;
+    if (!picture || !size || block.kind !== "line") {
+      items.push({ block });
+      i += 1;
+      continue;
+    }
+    const rightPt = size.width + rule.gutterPt;
+    const leftPt = widthPt - rightPt;
+    const heightOf = lineHeightEstimate(writer, cellStyle, leftPt);
+    // The picture's own line, without the picture; its page break moves to the row.
+    const ownLine: LineBlock = { ...block, runs: block.runs.filter((run) => !("image" in run && run.image === picture)), pageBreak: undefined };
+    const lines: LineBlock[] = ownLine.runs.length > 0 ? [ownLine] : [];
+    let usedPt = lines.reduce((sum, line) => sum + heightOf(line), 0);
+    i += 1;
+    while (usedPt < size.height && i < blocks.length && joinsThePicture(blocks[i])) {
+      const next = blocks[i] as LineBlock;
+      lines.push(next);
+      usedPt += heightOf(next);
+      i += 1;
+    }
+    items.push({ row: { picture, lines, pageBreak: block.pageBreak, leftPt, rightPt } });
+  }
+  return items;
+}
+
+const joinsThePicture = (block: Block) => block.kind === "line" && !block.pageBreak && !floatedPicture(block);
+
+/*
+ * How tall a line will set in the row's left column: lines × leading, a line holding as many
+ * characters as fit at the measured advance, plus the space its paragraph style leaves after
+ * it. The column's text width is its width less the cell style's insets — both read from the
+ * template, so the estimate follows the designer's settings.
+ */
+function lineHeightEstimate(writer: Writer, cellStyle: string, columnPt: number): (line: LineBlock) => number {
+  const rule = writer.options.spec.indesign!.floatTable!;
+  const styles = writer.template.styles;
+  const insets = cellSideInsetsPt(styles, cellStyle);
+  const textWidthPt = columnPt - (insets.left ?? CELL_INSETS_PT / 2) - (insets.right ?? CELL_INSETS_PT / 2);
+  const cellParagraph = paragraphStyleOfCell(writer, cellStyle);
+  return (line) => {
+    const characters = line.runs.reduce((n, run) => n + ("text" in run ? run.text.length : 0), 0);
+    const lineCount = Math.ceil((Math.max(1, characters) * rule.advancePt) / textWidthPt);
+    const paragraphStyle = line.style ? styleRef(writer, "ParagraphStyle", line.style) : cellParagraph;
+    return lineCount * rule.leadingPt + spaceAfterPt(styles, paragraphStyle);
+  };
+}
+
+function linkedPictureSize(writer: Writer, image: ImageRun, roomPt: number): { width: number; height: number } | undefined {
+  const link = linkFor(writer, image.media);
+  return link ? pictureSizePt(writer.options.spec, image, link.size, roomPt) : undefined;
+}
+
+/** The row in the template's table and cell style; the picture's cell aligns it right. */
+function pictureRowXml(writer: Writer, row: PictureRow, place: Place, last: boolean): string {
+  const styleName = writer.options.spec.indesign!.floatTable!.style;
+  const id = newId(writer, "t");
+  const tableStyle = styleRef(writer, "TableStyle", styleName);
+  const cellStyle = styleRef(writer, "CellStyle", styleName);
+  const cellParagraph = paragraphStyleOfCell(writer, cellStyle);
+
+  const lines = blocksXml(writer, row.lines, { widthPt: row.leftPt - CELL_INSETS_PT, paragraphStyle: cellParagraph });
+  // Sized against the whole frame, as when it was measured: its column was cut to fit it.
+  const picture = paragraphXml(cellParagraph, characterRange(pictureXml(writer, row.picture, place.widthPt)), true, {
+    overrides: ` Justification="RightAlign" LeftIndent="0"`,
+  });
+  const cells = [cellXml(`${id}i0i0`, "0:0", 1, cellStyle, lines), cellXml(`${id}i1i0`, "1:0", 1, cellStyle, picture)].join("\n");
+  const table = tableShellXml(id, 1, [row.leftPt, row.rightPt], tableStyle, cells);
+  return paragraphXml(NORMAL_PARAGRAPH, characterRange(table), last, { pageBreak: row.pageBreak });
 }
 
 // ── Pictures ──────────────────────────────────────────────────────────────────────────────────
@@ -421,8 +746,9 @@ const escapeText = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;")
 const escapeAttribute = (s: string) => escapeText(s).replace(/"/g, "&quot;");
 
 /*
- * The new .idml: the template's resources and masters as they are, its model page's spread,
- * the filled stories, and a designmap that lists only what is kept.
+ * The new .idml: the template's resources and masters as they are, the model page's spread and
+ * the spreads its body text continues onto, the filled stories, and a designmap that lists
+ * only what is kept.
  */
 function assembleIdml(template: IdmlTemplate, filled: Map<string, string>): Buffer {
   const keptStories = new Set([...template.masterStoryIds, ...filled.keys()]);
@@ -430,7 +756,7 @@ function assembleIdml(template: IdmlTemplate, filled: Map<string, string>): Buff
 
   for (const [path, data] of template.parts) {
     if (path === "mimetype" || path === "designmap.xml" || path.endsWith("/")) continue;
-    if (path.startsWith("Spreads/") && path !== template.modelSpreadPath) continue;
+    if (path.startsWith("Spreads/") && !template.keptSpreadPaths.includes(path)) continue;
     const storyId = path.match(/^Stories\/Story_(.+)\.xml$/)?.[1];
     if (storyId !== undefined && !keptStories.has(storyId)) continue;
     const content = storyId !== undefined && filled.has(storyId) ? Buffer.from(withParagraphs(text(data), filled.get(storyId)!)) : data;
@@ -449,15 +775,15 @@ function withParagraphs(storyXml: string, paragraphs: string): string {
 }
 
 function designmapFor(template: IdmlTemplate, keptStories: Set<string>): string {
-  const modelSpreadFile = template.modelSpreadPath.replace(/^Spreads\//, "");
+  const pages = template.keptPageCount;
   return text(template.parts.get("designmap.xml"))
-    .replace(/\s*<idPkg:Spread src="Spreads\/([^"]+)"\s*\/>/g, (line, file) => (file === modelSpreadFile ? line : ""))
+    .replace(/\s*<idPkg:Spread src="(Spreads\/[^"]+)"\s*\/>/g, (line, path) => (template.keptSpreadPaths.includes(path) ? line : ""))
     .replace(/\s*<idPkg:Story src="Stories\/Story_([^"]+)\.xml"\s*\/>/g, (line, id) => (keptStories.has(id) ? line : ""))
     .replace(/StoryList="[^"]*"/, `StoryList="${[...keptStories].join(" ")}"`)
-    // One page now: the page numbering section starts on it and spans it alone.
-    .replace(/<Section ([^>]*?)Length="\d+"/, `<Section $1Length="1"`)
+    // The page numbering section starts on the model page and spans the pages kept.
+    .replace(/<Section ([^>]*?)Length="\d+"/, `<Section $1Length="${pages}"`)
     .replace(/(<Section [^>]*?)PageStart="[^"]+"/, `$1PageStart="${template.pageId}"`)
-    .replace(/(<Section [^>]*?)AlternateLayoutLength="\d+"/, `$1AlternateLayoutLength="1"`);
+    .replace(/(<Section [^>]*?)AlternateLayoutLength="\d+"/, `$1AlternateLayoutLength="${pages}"`);
 }
 
 /*

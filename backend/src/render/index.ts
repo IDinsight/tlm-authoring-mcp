@@ -22,3 +22,4 @@ export { proposeEdits, editItems, documentText, normalise, type Proposal, type T
 export { hashContent, sourcesFrom, staleness, type DocumentSource, type Staleness } from "./sources.js";
 export { zip, unzip, type ZipEntry } from "./zip.js";
 export { readIdmlTemplate, renderIdml, packageIdml, IdmlRefusal, type IdmlTemplate, type IdmlOptions, type IdmlOutput, type IdmlLink } from "./idml.js";
+export { readFontFace, type FontFace } from "./font-names.js";

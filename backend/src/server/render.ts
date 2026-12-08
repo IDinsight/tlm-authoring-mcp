@@ -34,7 +34,7 @@ import { getKgStore, kgNamespace, toAuditActor, nextAuditSeq } from "../kg-store
 import { currentActor } from "../actor.js";
 import { getStorageAdapter } from "../storage/index.js";
 import { formatterStackFor, type RenderFormat } from "../curriculum/index.js";
-import { readIdmlTemplate, renderIdml, packageIdml, IdmlRefusal, type IdmlTemplate } from "../render/index.js";
+import { readIdmlTemplate, renderIdml, packageIdml, readFontFace, IdmlRefusal, type FontFace, type IdmlTemplate } from "../render/index.js";
 import type { RenderSpec } from "../kg-recipes/index.js";
 import type { CurriculumModel } from "../types.js";
 import { documentSchema, renderDocx, resolveRenderSpec, missingMediaNames, splitByVariant, deriveVariant, hasVariant, measureDocx, measureSideBySide, fontAsDeclared, readDocx, proposeEdits, editItems, documentText, normalise, rasterizeSvgMedia, markAnswerCells, type AnswerMark, usableWidthCm, imageSizeCm, floatGutterCm, PAGE_CM, type DocumentTree, type TextSlot, type TranslateLines } from "../render/index.js";
@@ -429,10 +429,15 @@ async function deliverIdmlFiles(a: {
   }
 
   const fonts: { fileName: string; data: Buffer }[] = [];
+  // The faces those files carry: every face the page prints in must be one of them.
+  const faces: FontFace[] = [];
   for (const fontPath of indesign.fonts ?? []) {
     const data = await storage.downloadObject(fontPath);
     if (!data) return refuse(`No font file at '${fontPath}' (render.indesign.fonts). Without it InDesign substitutes the face silently.`);
+    const face = readFontFace(data);
+    if (!face) return refuse(`'${fontPath}' (render.indesign.fonts) is not a TrueType or OpenType font file, so the faces it packs cannot be read.`);
     fonts.push({ fileName: fontPath.split("/").pop() as string, data });
+    faces.push(face);
   }
 
   const styleGroup = styleGroupFor(a.spec, a.model.rawGraph, a.nodeId);
@@ -443,7 +448,7 @@ async function deliverIdmlFiles(a: {
   for (const variant of a.variants) {
     const lang = variant.lang || a.spec.language?.variants?.[0]?.lang;
     try {
-      const output = renderIdml(variant.tree, template, { spec: a.spec, styleGroup: styleGroup.group, lang });
+      const output = renderIdml(variant.tree, template, { spec: a.spec, styleGroup: styleGroup.group, lang, fonts: faces });
       const idmlName = `${(suffixed(a.relPath, variant.fileSuffix).split("/").pop() as string).replace(/\.zip$/i, "")}.idml`;
       packages.push({ variant, bytes: packageIdml(idmlName, output, fonts) });
     } catch (error) {
@@ -862,7 +867,7 @@ export function registerRenderTools(server: McpServer) {
         translateInto: z.string().optional(),
         measure: z.boolean().optional(),
         pagePictures: z.boolean().optional(),
-        format: z.enum(["docx", "idml"]).optional().describe("'docx' (default): a Word file laid out from the formatter's geometry. 'idml': an InDesign package — the page written into the designer's template the formatter names in `render.indesign.template` (its styles, colours, master pages and named frames), with its pictures in Links/ and its fonts, as a .zip to unzip and open in InDesign. A line whose style names a frame on the template's model page fills that frame; everything else flows into the frame named `corps`. Every style the page names must exist in the template, or nothing is written and the response names the missing ones. The server has no InDesign, so `measure` cannot count an .idml's pages: open it and look for overflowing text (InDesign marks it with a red +)."),
+        format: z.enum(["docx", "idml"]).optional().describe("'docx' (default): a Word file laid out from the formatter's geometry. 'idml': an InDesign package — the page written into the designer's template the formatter names in `render.indesign.template` (its styles, colours, master pages and named frames), with its pictures in Links/ and its fonts, as a .zip to unzip and open in InDesign. A line whose style names a frame on the template's model page fills that frame; everything else flows into the frame named `corps`. Every style the page or `render.indesign` names must exist in the template, and every font face the page prints in must be packed by `render.indesign.fonts`, or nothing is written and the response names what is missing. The server has no InDesign, so `measure` cannot count an .idml's pages: open it and look for overflowing text (InDesign marks it with a red +)."),
       },
     },
     guarded(async (a: RenderArgs) => asJson(await renderDocument(a))),

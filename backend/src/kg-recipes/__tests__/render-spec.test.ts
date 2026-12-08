@@ -292,3 +292,34 @@ describe("partial amendment through the dotted bag", () => {
     expect(validateRenderInBag({ "metadata.assemblyGuide": "…", content: "…" }, "edit_nodes")).toEqual([]);
   });
 });
+
+describe("render.indesign — what a teacher sheet adds to its InDesign template", () => {
+  // The CI maths guide's InDesign formatter, as the 2026-12-08 brief writes it.
+  const GUIDE_INDESIGN = {
+    template: "assets/indesign/gabarit-guide-modele.idml",
+    tabSeparator: " | ",
+    variantCharacterStyles: { N: "txt fr italique", FR: "txt fr bold", WO: "txt LN bold" },
+    spans: [
+      { pattern: "^(RÉPONSE|Travail juste)\\b.*$", characterStyle: "txt fr" },
+      { pattern: "\\sRÉPONSES?\\s*:.*$", characterStyle: { FR: "txt fr", WO: "txt LN", N: "txt fr" } },
+    ],
+    floatTable: { style: "item", advancePt: 5.2, leadingPt: 13, gutterPt: 6 },
+  };
+
+  it("holds the guide's formatter as written", () => {
+    expect(validateRenderSpec({ indesign: GUIDE_INDESIGN }, "edit_nodes")).toEqual([]);
+  });
+
+  it("refuses a key it does not know, a pattern that does not compile and a float table missing a measure", () => {
+    expect(validateRenderSpec({ indesign: { ...GUIDE_INDESIGN, tabSeperator: " | " } }, "edit_nodes").join(" ")).toMatch(/tabSeperator/);
+    expect(validateRenderSpec({ indesign: { ...GUIDE_INDESIGN, spans: [{ pattern: "(RÉPONSE", characterStyle: "txt fr" }] } }, "edit_nodes").join(" "))
+      .toMatch(/render\.indesign\.spans\.0\.pattern' — is not a valid regular expression/);
+    expect(validateRenderSpec({ indesign: { ...GUIDE_INDESIGN, floatTable: { style: "item", advancePt: 5.2, gutterPt: 6 } } }, "edit_nodes").join(" "))
+      .toMatch(/render\.indesign\.floatTable\.leadingPt/);
+  });
+
+  it("validates a dotted edit of one key the same way", () => {
+    expect(validateRenderInBag({ "render.indesign.floatTable": { style: "item", advancePt: 5.2, leadingPt: 13, gutterPt: 6 } }, "edit_nodes")).toEqual([]);
+    expect(validateRenderInBag({ "render.indesign.spans": [{ pattern: "[", characterStyle: "x" }] }, "edit_nodes")).not.toEqual([]);
+  });
+});
