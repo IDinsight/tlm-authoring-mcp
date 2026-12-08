@@ -22,6 +22,22 @@ Layout mirrors the namespace: `imports/<workspace>/<grade>/<subject>/knowledge_g
 Nigeria's corrected maths graph lives under `test/fixtures/nigeria/…` instead — it
 is a pre-existing test context whose data was replaced.
 
+## CI reading, built from the teacher's guide (`senegal/ci/reading/`)
+
+Not yet imported. There is no curriculum file for CI reading, so this graph is built from
+the Ministry's teacher's guide (two PDFs, not in the repo) by `scripts/convert-ci-guide.mjs`,
+with the reading standards the guide never quotes reconstructed from
+`seeds/senegal/ci/reading/inferred-standards.mjs` (938 nodes / 2168 edges). Every
+reconstructed standard is marked `provenance: "inferred-from-guide"`. `CONVERSION_REPORT.md`
+beside it lists what the converter corrected or guessed, for the experts. Rebuild it with:
+
+```bash
+node scripts/convert-ci-guide.mjs <tome1.pdf> <tome2.pdf> imports/senegal/ci/reading/knowledge_graph.json \
+  imports/senegal/ci/reading/CONVERSION_REPORT.md --inferred seeds/senegal/ci/reading/inferred-standards.mjs
+```
+
+See `docs/design-notes/ci-reading-from-guide.md`.
+
 ## Subject-graph backup (`senegal/ci/maths/`)
 
 `imports/senegal/ci/maths/knowledge_graph.json` is a **dated backup point, not a live mirror**:
