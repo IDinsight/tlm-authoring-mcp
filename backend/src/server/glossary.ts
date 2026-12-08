@@ -81,6 +81,7 @@ async function stageAndPublish<A>(
 // One entry as the tool receives it (no id — ids are minted server-side).
 type TermInput = {
   renderings: Record<string, string>;
+  kind?: "term" | "pattern";
   subject?: string;
   grade?: string;
   example?: string;
@@ -115,6 +116,7 @@ export async function runAddTerms(a: {
 export async function runEditTerm(a: {
   id: string;
   renderings?: Record<string, string>;
+  kind?: "term" | "pattern";
   subject?: string;
   grade?: string;
   example?: string;
@@ -125,7 +127,7 @@ export async function runEditTerm(a: {
 }): Promise<unknown> {
   const namespace = glossaryNamespace(activeWorkspace());
   const candidate: Partial<LexiconEntryInput> = {
-    renderings: a.renderings, subject: a.subject, grade: a.grade, example: a.example, tags: a.tags, notes: a.notes,
+    renderings: a.renderings, kind: a.kind, subject: a.subject, grade: a.grade, example: a.example, tags: a.tags, notes: a.notes,
   };
   const patch = Object.fromEntries(Object.entries(candidate).filter(([, v]) => v !== undefined)) as Partial<LexiconEntryInput>;
   const args: EditTermArgs = { namespace, id: a.id, patch };
@@ -150,11 +152,12 @@ export function registerGlossaryTools(server: McpServer) {
       title: "Add lexicon terms (one or many)",
       annotations: WRITES,
       description:
-        "Add ONE or MANY bilingual lexicon entries to the active WORKSPACE's glossary (shared across its grades/subjects — used for translation grounding and terminology lookup). Each `entries[i]` has `renderings` (a language-keyed map, e.g. { fr: 'compter', wo: 'waññ' } — at least one language), optional `subject`/`grade` to NARROW an entry to one context (omit for workspace-wide), and optional `example`/`tags`/`notes`. Entries may be single terms OR longer preferred phrases. Two-phase: the dry-run returns a diff + confirmationToken + `mintedNodeIds` (in item order); to confirm, call again with confirm:true, the token, the SAME `entries`, and `mintedNodeIds` echoed back. On a successful confirm the glossary is published automatically. Approver only (the confirm auto-publishes the lexicon).",
+        "Add ONE or MANY bilingual lexicon entries to the active WORKSPACE's glossary (shared across its grades/subjects — used for translation grounding and terminology lookup). Each `entries[i]` has `renderings` (a language-keyed map, e.g. { fr: 'compter', wo: 'waññ' } — at least one language), optional `subject`/`grade` to NARROW an entry to one context (omit for workspace-wide), and optional `example`/`tags`/`notes`. Entries may be single terms OR longer preferred phrases. Set `kind: 'pattern'` for a SENTENCE PATTERN rather than a term: the frame experts always use for one recurring classroom sentence, with the changing part in [square brackets] on both sides, e.g. { fr: \"Écris le signe [de l'objet] qui [condition].\", wo: \"Bindal màndarga [këf ki] [condition].\" }. A pattern needs both `fr` and `wo`, at least one [slot], and enough fixed words to match on; put one real sentence that follows it in `example` (French → Wolof). `translate` and render_document's translateInto hand the translator every pattern whose fixed French words a line uses, and walk_document_section hands the patterns to whoever composes a document that prints Wolof. Two-phase: the dry-run returns a diff + confirmationToken + `mintedNodeIds` (in item order); to confirm, call again with confirm:true, the token, the SAME `entries`, and `mintedNodeIds` echoed back. On a successful confirm the glossary is published automatically. Approver only (the confirm auto-publishes the lexicon).",
       inputSchema: {
         entries: z.array(
           z.object({
             renderings: z.record(z.string()),
+            kind: z.enum(["term", "pattern"]).optional(),
             subject: z.string().optional(),
             grade: z.string().optional(),
             example: z.string().optional(),
@@ -177,10 +180,11 @@ export function registerGlossaryTools(server: McpServer) {
       title: "Edit a lexicon term",
       annotations: WRITES,
       description:
-        "Edit one glossary entry in place by `id` (get ids from add_terms or the graph). Supply only the fields to change: `renderings` MERGE key-by-key (a blank value drops that language; the edit cannot leave the entry with zero renderings), while `subject`/`grade`/`example`/`tags`/`notes` REPLACE (pass an empty string to clear one). Two-phase: dry-run returns a diff + confirmationToken; confirm with confirm:true, the token, and the same fields. Auto-publishes on confirm. Approver only (the confirm auto-publishes the lexicon).",
+        "Edit one glossary entry in place by `id` (get ids from add_terms or the graph). Supply only the fields to change: `renderings` MERGE key-by-key (a blank value drops that language; the edit cannot leave the entry with zero renderings), while `kind` ('term' | 'pattern' — see add_terms) and `subject`/`grade`/`example`/`tags`/`notes` REPLACE (pass an empty string to clear one). Two-phase: dry-run returns a diff + confirmationToken; confirm with confirm:true, the token, and the same fields. Auto-publishes on confirm. Approver only (the confirm auto-publishes the lexicon).",
       inputSchema: {
         id: z.string(),
         renderings: z.record(z.string()).optional(),
+        kind: z.enum(["term", "pattern"]).optional(),
         subject: z.string().optional(),
         grade: z.string().optional(),
         example: z.string().optional(),
@@ -191,7 +195,7 @@ export function registerGlossaryTools(server: McpServer) {
       },
     },
     guarded(async (a: {
-      id: string; renderings?: Record<string, string>; subject?: string; grade?: string;
+      id: string; renderings?: Record<string, string>; kind?: "term" | "pattern"; subject?: string; grade?: string;
       example?: string; tags?: string[]; notes?: string; confirm?: boolean; confirmationToken?: string;
     }) => asJson(await runEditTerm(a))),
   );

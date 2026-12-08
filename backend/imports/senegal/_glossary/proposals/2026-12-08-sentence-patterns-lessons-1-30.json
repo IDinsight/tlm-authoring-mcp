@@ -1,0 +1,372 @@
+{
+  "title": "CI maths sentence patterns, from lessons 1-30 only (for the Wolof test)",
+  "lessons": [
+    "bank"
+  ],
+  "changes": [
+    {
+      "action": "add",
+      "kind": "pattern",
+      "subject": "maths",
+      "grade": "ci",
+      "fr": "Écris le signe [de ce qui est demandé]. Réponse : le signe [X/O/–].",
+      "wo": "Bindal màndarga [li ñu laaj]. Tontu li : màndarga [X/O/–].",
+      "example": "Écris le signe du groupe qui a 5 oranges. Réponse : le signe - . → Bindal màndarga mboole mi am 5 orãas. Tontu li : màndarga - .",
+      "evidence": {
+        "sentences": 132,
+        "expertsFollowed": 55,
+        "example": "L21-14"
+      }
+    },
+    {
+      "action": "add",
+      "kind": "pattern",
+      "subject": "maths",
+      "grade": "ci",
+      "fr": "Écrivez le signe [de ce qui est demandé]. Réponse : le signe [X/O/–].",
+      "wo": "Bindleen màndarga [li ñu laaj]. Tontu li : màndarga [X/O/–].",
+      "example": "Si la première forme est un triangle, écrivez sur votre ardoise le signe – . Sinon, écrivez le signe X . Réponse : le signe – . → Su fekkee ni melo wi jëkk, tiryàngal la, bindleen ci seen arduwaas màndarga – . Su dul noonu, bindleen màndarga X . Tontu li : màndarga – .",
+      "evidence": {
+        "sentences": 5,
+        "expertsFollowed": 5,
+        "example": "L20-01"
+      }
+    },
+    {
+      "action": "add",
+      "kind": "pattern",
+      "subject": "maths",
+      "grade": "ci",
+      "fr": "Si [condition], écrivez sur votre ardoise le signe [–]. Sinon, écrivez le signe [X].",
+      "wo": "Su fekkee ni [condition], bindleen ci seen arduwaas màndarga [–]. Su dul noonu, bindleen màndarga [X].",
+      "example": "Si le livre est derrière moi, écrivez sur votre ardoise le signe – . Sinon, écrivez le signe X . Réponse : devant : X . → Su fekkee ni téere bee ngi ci sama ginnaaw, bindleen ci seen arduwaas màndarga – . Su dul noonu, bindleen màndarga X . Tontu li : ci kanam : X .",
+      "evidence": {
+        "sentences": 8,
+        "expertsFollowed": 8,
+        "example": "L23-01"
+      }
+    },
+    {
+      "action": "add",
+      "kind": "pattern",
+      "subject": "maths",
+      "grade": "ci",
+      "fr": "Écrivez le nombre [demandé] [sur votre ardoise].",
+      "wo": "Bindleen lim [bi ñu laaj] [ci seen arduwaas].",
+      "example": "Le cadre de dix montre 5 et combien ? Écrivez le nombre sur votre ardoise. Réponse : 1. → Kërale fukk gi wone na 5 ak ñaata ? Bindleen lim bi ci seen arduwaas. Tontu li : 1.",
+      "evidence": {
+        "sentences": 2,
+        "expertsFollowed": 2,
+        "example": "L27-01"
+      }
+    },
+    {
+      "action": "add",
+      "kind": "pattern",
+      "subject": "maths",
+      "grade": "ci",
+      "fr": "Qu'est-ce qu'on a appris aujourd'hui ? [(Réponse attendue : …)]",
+      "wo": "Tey, lan lanu jàng ? [(Tontu li ñuy xaar : …)]",
+      "example": "Qu’est-ce qu’on a appris aujourd’hui ? → Tey, lan lanu jàng ?",
+      "evidence": {
+        "sentences": 17,
+        "expertsFollowed": 16,
+        "example": "L20-21"
+      }
+    },
+    {
+      "action": "add",
+      "kind": "pattern",
+      "subject": "maths",
+      "grade": "ci",
+      "fr": "(Réponse attendue : [la réponse].)",
+      "wo": "(Tontu li ñuy xaar : [la réponse].)",
+      "example": "Qu’est-ce qu’on a appris aujourd’hui ? (Réponse attendue : identifier un intrus.) → Tey, lan lanu jàng ? (Tontu li ñuy xaar : ràññe njóox mi.)",
+      "evidence": {
+        "sentences": 13,
+        "expertsFollowed": 11,
+        "example": "L10-13"
+      }
+    },
+    {
+      "action": "add",
+      "kind": "pattern",
+      "subject": "maths",
+      "grade": "ci",
+      "fr": "Réponse : [la réponse].",
+      "wo": "Tontu li : [la réponse].",
+      "example": "Réponse : je me lève. → Tontu li : damay jóg",
+      "evidence": {
+        "sentences": 225,
+        "expertsFollowed": 219,
+        "example": "L20-08"
+      }
+    },
+    {
+      "action": "add",
+      "kind": "pattern",
+      "subject": "maths",
+      "grade": "ci",
+      "fr": "Aujourd'hui, nous allons [apprendre…].",
+      "wo": "Tey, dañuy [jàng…].",
+      "example": "Aujourd’hui, nous allons découvrir le nombre zéro. → Tey, danuy jàng lim 0.",
+      "evidence": {
+        "sentences": 13,
+        "expertsFollowed": 13,
+        "example": "L22-04"
+      }
+    },
+    {
+      "action": "add",
+      "kind": "pattern",
+      "subject": "maths",
+      "grade": "ci",
+      "fr": "Aujourd'hui, vous allez me montrer ce que vous savez déjà faire [en …].",
+      "wo": "Tey, dangeen may won li ngeen [mën a def] [ci …].",
+      "example": "Aujourd’hui, vous allez me montrer ce que vous savez déjà faire en géométrie. → Tey, dangeen may won li ngeen mën ci xam-xamu dénd.",
+      "evidence": {
+        "sentences": 3,
+        "expertsFollowed": 3,
+        "example": "L28-01"
+      }
+    },
+    {
+      "action": "add",
+      "kind": "pattern",
+      "subject": "maths",
+      "grade": "ci",
+      "fr": "Que voyez-vous [sur ce dessin] ?",
+      "wo": "Lan ngeen gis [ci nataal bi] ?",
+      "example": "Que voyez-vous dans le grand panier ? → Lan ngeen gis ci pañe bu mag bi ?",
+      "evidence": {
+        "sentences": 9,
+        "expertsFollowed": 8,
+        "example": "L01-03"
+      }
+    },
+    {
+      "action": "add",
+      "kind": "pattern",
+      "subject": "maths",
+      "grade": "ci",
+      "fr": "Quel [dessin] montre [ce qui est demandé] ?",
+      "wo": "Ban [nataal] mooy wone [li ñu laaj] ?",
+      "example": "Quel dessin montre un ensemble d’oranges ? Réponse : le signe O . → Ban ci nataal yi mooy wone mboolem orãas yi ? Tontu li : O .",
+      "evidence": {
+        "sentences": 6,
+        "expertsFollowed": 4,
+        "example": "L01-09"
+      }
+    },
+    {
+      "action": "add",
+      "kind": "pattern",
+      "subject": "maths",
+      "grade": "ci",
+      "fr": "Qui a le plus de [légumes] ?",
+      "wo": "Kan moo ëpple ay [lujum] ?",
+      "example": "On veut savoir qui a le plus de tomates. Écris le signe de l’image où on peut répondre. Réponse : le signe X . → Dañu bëgg a xam kan moo ëpple ay tamaate. Bindal màndarga nataal bi fi ñu mën a tontu. Tontu li : màndarga X .",
+      "evidence": {
+        "sentences": 2,
+        "expertsFollowed": 2,
+        "example": "L15-09"
+      }
+    },
+    {
+      "action": "add",
+      "kind": "pattern",
+      "subject": "maths",
+      "grade": "ci",
+      "fr": "Combien de [objets] […] ?",
+      "wo": "Ñaata [yëf] […] ?",
+      "example": "Combien de groupes peut-on avoir ? → Ñaata mboole lañu mën a am ?",
+      "evidence": {
+        "sentences": 14,
+        "expertsFollowed": 14,
+        "example": "L07-03"
+      }
+    },
+    {
+      "action": "add",
+      "kind": "pattern",
+      "subject": "maths",
+      "grade": "ci",
+      "fr": "Où faut-il regarder pour savoir [ce qu'on cherche] ?",
+      "wo": "Fan lañu war a xool ngir xam [li ñuy seet] ?",
+      "example": "Où faut-il regarder pour savoir lequel en a le plus ? Réponse : au bout des rangées, là où un objet reste sans voisin. → Fan lañu war a xool ngir xam ban moo ëppiy yëf ? Tontu li : ci catu raŋ yi, ab këf nekkee moom doŋŋ.",
+      "evidence": {
+        "sentences": 2,
+        "expertsFollowed": 2,
+        "example": "L12-11"
+      }
+    },
+    {
+      "action": "add",
+      "kind": "pattern",
+      "subject": "maths",
+      "grade": "ci",
+      "fr": "Comment peut-on [regrouper des fruits] ?",
+      "wo": "Naka lañu mën a [boolee ay meññeef] ?",
+      "example": "Comment peut-on regrouper des fruits ? → Naka lañu mën a boolee ay meññeef ?",
+      "evidence": {
+        "sentences": 2,
+        "expertsFollowed": 2,
+        "example": "L02-03"
+      }
+    },
+    {
+      "action": "add",
+      "kind": "pattern",
+      "subject": "maths",
+      "grade": "ci",
+      "fr": "Pourquoi […] ?",
+      "wo": "Lu tax […] ?",
+      "example": "Pourquoi avez-vous mis ces objets-là ensemble ? → Lu tax ngeen boole yëf yee ?",
+      "evidence": {
+        "sentences": 15,
+        "expertsFollowed": 15,
+        "example": "L01-02"
+      }
+    },
+    {
+      "action": "add",
+      "kind": "pattern",
+      "subject": "maths",
+      "grade": "ci",
+      "fr": "[A] est plus [long] que [B].",
+      "wo": "[A] gën a [gudd] [B].",
+      "example": "Un crayon est plus court que l’autre. L’autre est plus long. → Benn kereyoŋ bi moo gën a gàtt beneen bi. Beneen bi moo gën a gudd.",
+      "evidence": {
+        "sentences": 13,
+        "expertsFollowed": 13,
+        "example": "L14-08"
+      }
+    },
+    {
+      "action": "add",
+      "kind": "pattern",
+      "subject": "maths",
+      "grade": "ci",
+      "fr": "[N], c'est 5 et [M].",
+      "wo": "[N], mooy 5 ak [M].",
+      "example": "7, c’est 5 et 2. → 6, c’est 5 et 1. 7, mooy 5 ak 2.",
+      "evidence": {
+        "sentences": 6,
+        "expertsFollowed": 4,
+        "example": "L26-14"
+      }
+    },
+    {
+      "action": "add",
+      "kind": "pattern",
+      "subject": "maths",
+      "grade": "ci",
+      "fr": "Avant de commencer, nous allons tracer ensemble [les signes …].",
+      "wo": "Laata nuy tàmbali, dañuy rëdd [màndarga yii …].",
+      "example": "Avant de commencer, nous allons tracer ensemble les signes X , O et – . Copie ce que je fais au tableau sur ton ardoise. → Laata nuy tàmbali, dañuy rëdd màndarga yii X , O ak – . Na ku nekk sotti lii may rëdd ci sa arduwaas.",
+      "evidence": {
+        "sentences": 3,
+        "expertsFollowed": 2,
+        "example": "L01-12"
+      }
+    },
+    {
+      "action": "add",
+      "kind": "pattern",
+      "subject": "maths",
+      "grade": "ci",
+      "fr": "Mets le doigt sur [le dessin] et ensuite sur [le signe à côté].",
+      "wo": "Njëkk, na ku nekk teg baaraamam ci [nataal bi], bu noppee teg ko ci [màndarga mi ci wetam].",
+      "example": "Mets le doigt sur le dessin et ensuite sur le signe à côté. → Njëkk, na ku nekk teg baaraamam ci nataal bi, bu noppee teg ko ci màndarga mi ci wetam.",
+      "evidence": {
+        "sentences": 2,
+        "expertsFollowed": 2,
+        "example": "L01-13"
+      }
+    },
+    {
+      "action": "add",
+      "kind": "pattern",
+      "subject": "maths",
+      "grade": "ci",
+      "fr": "Regardez bien [l'image].",
+      "wo": "Xoolleen bu baax [nataal bi].",
+      "example": "Regardez bien ces trois récipients. Que remarquez-vous par rapport aux capsules ? → Xoolleen bu baax ñetti ndefu yii. Lan ngeen seetlu ci kapsil yi ?",
+      "evidence": {
+        "sentences": 2,
+        "expertsFollowed": 2,
+        "example": "L06-06"
+      }
+    },
+    {
+      "action": "add",
+      "kind": "pattern",
+      "subject": "maths",
+      "grade": "ci",
+      "fr": "Regarde [bien] l'image [du panier].",
+      "wo": "Xoolal [bu baax] [nataalu pañe bi].",
+      "example": "Regarde l’image du panier. Écris le signe du morceau qui va dans le trou. Réponse : le signe - . → Xoolal bu baax nataalu pañe bi. Bindal màndarga wàll wi koy mottali. Tontu li : màndarga - .",
+      "evidence": {
+        "sentences": 5,
+        "expertsFollowed": 3,
+        "example": "L15-11"
+      }
+    },
+    {
+      "action": "add",
+      "kind": "pattern",
+      "subject": "maths",
+      "grade": "ci",
+      "fr": "Montrez-moi [vos mains].",
+      "wo": "Wonleen ma [seeni loxo].",
+      "example": "Montrez-moi vos pieds. Comment distinguer un pied de l’autre ? → Wonleen ma seeni tànk. Naka lañuy ràññe sunu ñaari tànk ?",
+      "evidence": {
+        "sentences": 2,
+        "expertsFollowed": 2,
+        "example": "L03-02"
+      }
+    },
+    {
+      "action": "add",
+      "kind": "pattern",
+      "subject": "maths",
+      "grade": "ci",
+      "fr": "Trace une boucle pour représenter l'ensemble [des billes blanches].",
+      "wo": "Rëddal aw wërngal ngir jëmmal mboole [bul yu weex yi].",
+      "example": "Trace une boucle pour représenter l’ensemble de toutes les billes. → Rëddal aw wërngal ngir jëmmal mboole bul yépp.",
+      "evidence": {
+        "sentences": 3,
+        "expertsFollowed": 3,
+        "example": "L17-12"
+      }
+    },
+    {
+      "action": "add",
+      "kind": "pattern",
+      "subject": "maths",
+      "grade": "ci",
+      "fr": "On veut savoir [qui a le plus de tomates].",
+      "wo": "Dañu bëgg a xam [kan moo ëpple ay tamaate].",
+      "example": "On veut savoir qui a le plus d’oignons. Écris le signe de l’image où on peut répondre. Réponse : le signe X . → Dañu bëgg a xam kan moo ëpple ay soble. Bindal màndarga nataal bi fi ñu mën a tontu. Tontu li : màndarga X .",
+      "evidence": {
+        "sentences": 4,
+        "expertsFollowed": 4,
+        "example": "L15-15"
+      }
+    },
+    {
+      "action": "add",
+      "kind": "pattern",
+      "subject": "maths",
+      "grade": "ci",
+      "fr": "Vous devez répondre à des questions. [Pour chaque question, il faut observer attentivement l'image.]",
+      "wo": "Dangeen war a tontu ci ay laaj. [Ci laaj bu nekk, dangeen war a xool bu baax nataal bi.]",
+      "example": "Vous devez répondre à des questions. Pour chaque question, il faut observer attentivement l’image. La bonne réponse s’y trouve. → Dangeen war a tontu ci ay laaj. Ci laaj bu nekk, dangeen di xool bu baax nataal bi. Tontu bu baax bi a ngi ci nataal bi.",
+      "evidence": {
+        "sentences": 3,
+        "expertsFollowed": 2,
+        "example": "L18-04"
+      }
+    }
+  ]
+}

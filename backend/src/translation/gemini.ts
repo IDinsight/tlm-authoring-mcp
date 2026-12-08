@@ -19,10 +19,19 @@ export type TranslateDirection = "auto" | "fr>wo" | "wo>fr";
 // glossary has a French headword but no Wolof equivalent yet.
 export type GlossaryTerm = { francais: string; wolof: string | null };
 
+/*
+ * A sentence pattern: the frame experts always use for one recurring sentence,
+ * with [slots] for the part that changes (glossary/pattern.ts). `example` is one
+ * real sentence that follows it, French → Wolof, which shows the model how a
+ * slot gets filled better than any instruction does.
+ */
+export type SentencePattern = { francais: string; wolof: string; example?: string };
+
 export type TranslateInput = {
   text: string;
   direction?: TranslateDirection;
   glossary?: GlossaryTerm[];
+  patterns?: SentencePattern[];
 };
 
 export type TranslateResult = {
@@ -42,6 +51,12 @@ export type TranslateResult = {
    * reading Wolof at all. The count is `glossaryTerms.length`.
    */
   glossaryTerms: GlossaryTerm[];
+  /*
+   * The sentence patterns it was handed, for the same reason as the terms: a
+   * line that came out in an unexpected shape can be traced to the frame that
+   * shaped it — or to the absence of one.
+   */
+  patterns: SentencePattern[];
 };
 
 // Human-readable direction instruction handed to the model.
@@ -81,14 +96,32 @@ function glossaryBlock(glossary: GlossaryTerm[]): string {
   );
 }
 
-function buildSystemInstruction(direction: TranslateDirection, glossary: GlossaryTerm[]): string {
+// Render the patterns as frames to follow. Said as frames to REUSE, not text to
+// copy: the slots are filled from the passage, and a passage that only half
+// follows a frame keeps its own meaning.
+function patternBlock(patterns: SentencePattern[]): string {
+  if (patterns.length === 0) return "";
+  const lines = patterns
+    .map((p) => `- French: ${p.francais}\n  Wolof: ${p.wolof}` + (p.example ? `\n  Example: ${p.example}` : ""))
+    .join("\n");
+  return (
+    "\n\nThe curriculum's experts write these recurring sentences with fixed frames. " +
+    "When the input follows one of them, write the translation with the matching frame, " +
+    "filling each [bracketed] slot with the translation of what fills it in the input. " +
+    "Keep the input's meaning wherever it departs from the frame:\n" +
+    lines
+  );
+}
+
+function buildSystemInstruction(direction: TranslateDirection, glossary: GlossaryTerm[], patterns: SentencePattern[]): string {
   return (
     "You are a professional translator for Senegalese primary-school teaching " +
     "materials, fluent in French and Wolof. " +
     DIRECTION_INSTRUCTION[direction] +
     " Preserve meaning, register, and any formatting or numbering. Translate " +
     "only — do not explain or add commentary." +
-    glossaryBlock(glossary)
+    glossaryBlock(glossary) +
+    patternBlock(patterns)
   );
 }
 
@@ -107,11 +140,12 @@ export async function translate(input: TranslateInput): Promise<TranslateResult>
 
   const direction = input.direction ?? "auto";
   const glossary = input.glossary ?? [];
+  const patterns = input.patterns ?? [];
   const { model, baseUrl, apiKey } = CONFIG.gemini;
 
   const url = `${baseUrl}/v1beta/models/${encodeURIComponent(model)}:generateContent`;
   const body = {
-    systemInstruction: { parts: [{ text: buildSystemInstruction(direction, glossary) }] },
+    systemInstruction: { parts: [{ text: buildSystemInstruction(direction, glossary, patterns) }] },
     contents: [{ role: "user", parts: [{ text }] }],
     generationConfig: {
       temperature: 0.2,
@@ -146,5 +180,6 @@ export async function translate(input: TranslateInput): Promise<TranslateResult>
     targetLanguage: parsed.targetLanguage as TranslateResult["targetLanguage"],
     model,
     glossaryTerms: usableTerms(glossary),
+    patterns,
   };
 }

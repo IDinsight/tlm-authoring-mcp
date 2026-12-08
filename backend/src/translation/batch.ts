@@ -21,7 +21,7 @@
  * ground every item on terms drawn from its neighbours — trading the very
  * consistency the glossary exists to provide for throughput.
  */
-import { translate, type TranslateDirection, type TranslateResult, type GlossaryTerm } from "./gemini.js";
+import { translate, type TranslateDirection, type TranslateResult, type GlossaryTerm, type SentencePattern } from "./gemini.js";
 
 /** How many passages one call may carry. */
 export const MAX_BATCH = 50;
@@ -46,6 +46,8 @@ export type BatchInput = {
   direction?: TranslateDirection;
   /** The term bank for passage `i` — the caller scans its own glossary per item. */
   glossaryFor: (text: string) => GlossaryTerm[];
+  /** The sentence patterns passage `i` follows — scanned per item, like the terms. */
+  patternsFor?: (text: string) => SentencePattern[];
 };
 
 /*
@@ -66,7 +68,12 @@ export async function translateBatch(input: BatchInput): Promise<BatchItem[]> {
     for (let i = next++; i < input.texts.length; i = next++) {
       const text = input.texts[i];
       try {
-        const result = await translate({ text, direction: input.direction, glossary: input.glossaryFor(text) });
+        const result = await translate({
+          text,
+          direction: input.direction,
+          glossary: input.glossaryFor(text),
+          patterns: input.patternsFor?.(text) ?? [],
+        });
         results[i] = { index: i, text, ok: true, ...result };
       } catch (err) {
         results[i] = { index: i, text, ok: false, error: err instanceof Error ? err.message : String(err) };

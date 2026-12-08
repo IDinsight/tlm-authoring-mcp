@@ -18,9 +18,18 @@ import { LEXICON_ENTRY_KIND, LEXICON_ENTRY_LABEL } from "./namespace.js";
 // langCode → text, e.g. { fr: "compter", wo: "waññ" }. Codes are lowercased.
 export type Renderings = Record<string, string>;
 
+/*
+ * What an entry IS. A term (the default, and every entry written before patterns
+ * existed) grounds a word or phrase; a pattern grounds a whole recurring sentence
+ * through a frame with [slots] (pattern.ts). Absent means term, so no stored
+ * entry had to be rewritten when patterns arrived.
+ */
+export type EntryKind = "term" | "pattern";
+
 // One entry as an author supplies it (no id yet).
 export type LexiconEntryInput = {
   renderings: Renderings;
+  kind?: EntryKind;
   subject?: string; // optional narrowing: applies only to this subject when set
   grade?: string;   // optional narrowing: applies only to this grade when set
   example?: string;
@@ -54,6 +63,8 @@ export function primaryRendering(renderings: Renderings): string {
 function entryMetadata(input: LexiconEntryInput): Record<string, unknown> {
   return {
     renderings: normalizeRenderings(input.renderings),
+    // Only a pattern says so: a term stays byte-identical to the entries before it.
+    ...(input.kind === "pattern" ? { kind: "pattern" } : {}),
     ...(input.subject ? { subject: input.subject } : {}),
     ...(input.grade ? { grade: input.grade } : {}),
     ...(input.example ? { example: input.example } : {}),
@@ -80,6 +91,8 @@ export function buildLexiconNode(input: LexiconEntryInput, id: string, namespace
   };
 }
 
+export const isPattern = (entry: Pick<LexiconEntryInput, "kind">): boolean => entry.kind === "pattern";
+
 export const isLexiconNode = (node: MutationNode): boolean =>
   node.type === LEXICON_ENTRY_KIND || (node.labels ?? []).includes(LEXICON_ENTRY_LABEL);
 
@@ -89,6 +102,7 @@ export function parseEntry(node: MutationNode): LexiconEntry {
   return {
     id: node.id,
     renderings: normalizeRenderings((meta.renderings ?? {}) as Renderings),
+    ...(meta.kind === "pattern" ? { kind: "pattern" as const } : {}),
     subject: meta.subject as string | undefined,
     grade: meta.grade as string | undefined,
     example: meta.example as string | undefined,
@@ -105,6 +119,7 @@ export function mergeEntry(current: LexiconEntry, patch: Partial<LexiconEntryInp
     : current.renderings;
   return {
     renderings,
+    kind: patch.kind ?? current.kind,
     subject: patch.subject ?? current.subject,
     grade: patch.grade ?? current.grade,
     example: patch.example ?? current.example,

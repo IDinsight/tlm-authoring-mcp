@@ -79,7 +79,7 @@ npm run eval:wolof -- --out wolof-eval-before.json
 
 Options: `--split test|bank|all`, `--limit N` (a cheap smoke run), `--no-glossary` (measure
 what the lexicon adds), `--lexicon <terms.json>` (terms from a file, `[{"fr":…,"wo":…}]`,
-instead of the live store), `--lexicon-patch <changes.json>` (a short list of proposed changes applied on top of the lexicon: run once without it and once with it, and the reports differ by exactly the proposal), `--pairs <file>`, and `<workspace> <grade> <subject>` (default
+instead of the live store), `--lexicon-patch <changes.json>` (a short list of proposed changes applied on top of the lexicon: run once without it and once with it, and the reports differ by exactly the proposal; a change `{ "action": "add", "kind": "pattern", … }` adds a [sentence pattern](sentence-patterns.md)), `--no-patterns` (match the patterns but do not hand them to the translator: the baseline for a pattern change), `--pairs <file>`, and `<workspace> <grade> <subject>` (default
 `senegal ci maths`). It translates each French sentence exactly as the `translate` tool does —
 same model, same prompt, same term bank from the live lexicon — so the score is the tool's
 score, not a lookalike's.
@@ -93,6 +93,10 @@ score, not a lookalike's.
   **expert** wrote with the lexicon's Wolof word, and how many the **translator** did. A term
   the experts rarely follow is a lexicon entry to check with them. A term the experts follow
   and the translator does not is a grounding problem.
+- **`patterns`**: for each sentence pattern the French follows, how many sentences and their
+  chrF. **`patternChrf`** scores only the sentences some pattern matches. A pattern change moves
+  only those, so compare `patternChrf` between a run with the patterns and one with
+  `--no-patterns`: the corpus score dilutes it.
 - **`worst`**: the 15 lowest-scoring pairs, for a person to read.
 - **`items`**: every pair with both Wolof versions.
 
@@ -100,7 +104,7 @@ For scale: a translator that hands back the French unchanged scores **13.6**. Th
 
 ## Results so far
 
-All on the 275 test pairs, `gemini-3.6-flash`. Two identical runs differ by about 0.2, so a
+All on the 275 test pairs, `gemini-3.6-flash` unless the row says otherwise. The translator's default has been `gemini-4-hydrogen` since 2026-12-08 (a `GEMINI_MODEL` set on the server still wins), so score new changes with it. Two identical runs differ by about 0.2, so a
 change smaller than about 0.5 is noise.
 
 | date | translator | chrF |
@@ -111,8 +115,18 @@ change smaller than about 0.5 is noise.
 | 2026-12-07 | + lexicon proposal, first draft (`--lexicon-patch`; 271 of 275 scored) | 52.8 |
 | 2026-12-07 | `gemini-4-hydrogen`, live lexicon, no proposal | 56.3 |
 | 2026-12-07 | `gemini-4-hydrogen` + lexicon proposal (revised: « Sur » reworked, « en tout », « groupe » added) | **60.2** |
+| 2026-12-08 | `gemini-4-hydrogen`, live lexicon, sentence patterns matched but not sent (`--no-patterns`) | 59.7 (62.1 on the 163 pattern sentences) |
+| 2026-12-08 | `gemini-4-hydrogen` + 26 [sentence patterns](sentence-patterns.md) from lessons 1–30 | **62.6** (**66.2** on the same 163) |
 
-The last row fixed a real defect. The term bank used to match runs of letters, so « jour »
+The patterns moved the score on every frame that came up more than twice. The biggest gains
+were on whole-sentence frames: « Qu'est-ce qu'on a appris aujourd'hui ? » went from 51.8 to 69
+(9 sentences), and « Écrivez le nombre … » from 62.9 to 76.7 (5). « Réponse : » alone, on 121
+sentences, went from 63.3 to 66.2. Of the 163 pattern sentences, 55 improved by more than 5 points
+and 17 got worse by as much. The worse ones are mostly run-to-run variation in names (« Faatu »
+against « Fatou ») and the letter answers (« Tontu li : arafu a »), which lessons 1–30 never use
+and so no pattern in this set covers.
+
+The row « terms matched as words » fixed a real defect. The term bank used to match runs of letters, so « jour »
 was found inside « aujourd'hui » (29 sentences), « mag » inside « image », and « angle »
 inside « triangle ». About 170 wrong term hand-offs went away. The score barely moved,
 because the translator mostly ignored those terms anyway. What moves the score is the lexicon
