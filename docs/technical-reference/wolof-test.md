@@ -115,8 +115,18 @@ change smaller than about 0.5 is noise.
 | 2026-12-07 | + lexicon proposal, first draft (`--lexicon-patch`; 271 of 275 scored) | 52.8 |
 | 2026-12-07 | `gemini-4-hydrogen`, live lexicon, no proposal | 56.3 |
 | 2026-12-07 | `gemini-4-hydrogen` + lexicon proposal (revised: « Sur » reworked, « en tout », « groupe » added) | **60.2** |
+| 2026-12-08 | `gemini-4-hydrogen`, live lexicon, sentence patterns matched but not sent (`--no-patterns`) | 59.7 (62.1 on the 163 pattern sentences) |
+| 2026-12-08 | `gemini-4-hydrogen` + 26 [sentence patterns](sentence-patterns.md) from lessons 1–30 | **62.6** (**66.2** on the same 163) |
 
-The last row fixed a real defect. The term bank used to match runs of letters, so « jour »
+The patterns moved the score on every frame that came up more than twice. The biggest gains
+were on whole-sentence frames: « Qu'est-ce qu'on a appris aujourd'hui ? » went from 51.8 to 69
+(9 sentences), and « Écrivez le nombre … » from 62.9 to 76.7 (5). « Réponse : » alone, on 121
+sentences, went from 63.3 to 66.2. Of the 163 pattern sentences, 55 improved by more than 5 points
+and 17 got worse by as much. The worse ones are mostly run-to-run variation in names (« Faatu »
+against « Fatou ») and the letter answers (« Tontu li : arafu a »), which lessons 1–30 never use
+and so no pattern in this set covers.
+
+The row « terms matched as words » fixed a real defect. The term bank used to match runs of letters, so « jour »
 was found inside « aujourd'hui » (29 sentences), « mag » inside « image », and « angle »
 inside « triangle ». About 170 wrong term hand-offs went away. The score barely moved,
 because the translator mostly ignored those terms anyway. What moves the score is the lexicon

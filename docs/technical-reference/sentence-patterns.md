@@ -75,5 +75,8 @@ never use the letter wording, so the lessons 1–30 set has no frame for it. A n
 exercise needs a new pattern: patterns only cover sentence shapes the experts have already
 written.
 
+**First score (2026-12-08, `gemini-4-hydrogen`):** the lessons 1–30 set took the 163 test
+sentences it matches from 62.1 to 66.2 chrF, and the whole test from 59.7 to 62.6.
+
 Score a set with the Wolof test, once with the patterns and once with `--no-patterns`. Both
 runs match the same sentences, so their `patternChrf` compare (see [the Wolof test](wolof-test.md)).
