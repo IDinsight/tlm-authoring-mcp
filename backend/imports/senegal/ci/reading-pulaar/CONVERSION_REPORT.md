@@ -7,7 +7,7 @@
 | Activity | 646 |
 | Assessment | 5 |
 | Course | 1 |
-| InstructionalRoutine | 130 |
+| InstructionalRoutine | 170 |
 | Lesson | 100 |
 | LessonGrouping (Leçon) | 60 |
 | LessonGrouping (Semaine) | 25 |
@@ -21,8 +21,8 @@
 |---|---|
 | hasChild | 77 |
 | hasEducationalAlignment | 820 |
-| hasPart | 942 |
-| usesRoutine | 517 |
+| hasPart | 971 |
+| usesRoutine | 683 |
 
 ## Routines
 
@@ -32,15 +32,15 @@ Some sessions write a routine's activity out again instead of referring back: at
 
 | Routine | Steps | First told in full | Written in full again | Content only |
 |---|---|---|---|---|
-| Langage L1 – Acquisition | 12 | Semaine 1, Tome 1 p.7, 8 |  |  |
-| Langage L1 – Exploitation | 4 | Semaine 1, Tome 1 p.10 |  |  |
+| Langage L1 – Acquisition | 12 | Semaine 1, Tome 1 p.7, 8 | 3 |  |
+| Langage L1 – Exploitation | 4 | Semaine 1, Tome 1 p.10 | 3 |  |
 | Chanter des comptines | 4 | Semaine 1, Tome 1 p.13 |  | 11 |
-| Langage L2 – Acquisition | 6 | Semaine 1, Tome 1 p.12, 13 |  |  |
-| Langage L2 – Consolidation | 4 | Semaine 1, Tome 1 p.15 |  |  |
-| Langage L2 – Exploitation | 3 | Semaine 1, Tome 1 p.16 |  |  |
-| Langage L1 – Consolidation | 4 | Semaine 1, Tome 1 p.15 (told for Langage L2) |  |  |
+| Langage L2 – Acquisition | 6 | Semaine 1, Tome 1 p.12, 13 | 3 |  |
+| Langage L2 – Consolidation | 4 | Semaine 1, Tome 1 p.15 | 3 | 1 |
+| Langage L2 – Exploitation | 3 | Semaine 1, Tome 1 p.16 | 3 |  |
+| Langage L1 – Consolidation | 4 | Semaine 1, Tome 1 p.15 (told for Langage L2) | 2 |  |
 | Compréhension à l'audition (L1) | 4 | Semaine 1, Tome 1 p.22, 23 | 8 |  |
-| Compréhension à l'audition (L2) | 4 | Semaine 1, Tome 1 p.24 | 3 |  |
+| Compréhension à l'audition (L2) | 4 | Semaine 1, Tome 1 p.24 | 3 | 1 |
 | Récitation L2 | 5 | Semaine 9, Tome 1 p.134, 135 |  |  |
 | Dictée à l'adulte | 5 | Semaine 1, Tome 1 p.30, 31 | 5 |  |
 | Repérer des syllabes identiques et différentes | 3 | Semaine 2, Tome 1 p.42, 43 | 2 |  |
@@ -52,14 +52,47 @@ Some sessions write a routine's activity out again instead of referring back: at
 | Dictée de mots | 3 | Semaine 9, Tome 1 p.129 | 5 |  |
 | Remédiation systématique | 2 | Semaine 9, Tome 1 p.133, 134 | 2 |  |
 | Lecture et compréhension de petits textes | 4 | Semaine 9, Tome 1 p.131, 132 | 9 | 1 |
-| Langage L2 – Révision | 5 | Semaine 9, Tome 1 p.146 |  |  |
+| Langage L2 – Révision | 5 | Semaine 9, Tome 1 p.146 | 2 |  |
 | Remédiation ciblée | 5 | Semaine 9, Tome 1 p.144 | 2 | 4 |
 | Écriture interactive | 6 | Semaine 15, Tome 2 p.14, 15 | 1 |  |
+| Chanson de l'alphabet | 5 | Semaine 1, Tome 1 p.8, 9 | 1 | 24 |
+| Révision des lettres | 2 | Semaine 1, Tome 1 p.20 |  | 11 |
+| Identification de lettres dans son prénom | 2 | Semaine 1, Tome 1 p.9 | 1 | 11 |
+| Présentation des nouvelles lettres | 5 | Semaine 1, Tome 1 p.10, 11 | 1 | 11 |
+| Identification de lettres avec des étiquettes | 1 | Semaine 1, Tome 1 p.18 | 1 | 11 |
+| Identification des composantes sonores | 1 | Semaine 1, Tome 1 p.18 | 1 | 11 |
+| L'outil de classe | 3 | Semaine 1, Tome 1 p.26, 27 | 1 | 6 |
+| Révision avec évaluation formative | 4 | Semaine 9, Tome 1 p.145 | 2 | 10 |
+| Dictée avec évaluation formative | 1 | Semaine 9, Tome 1 p.145 | 2 | 1 |
+| Développement de la fluidité | 2 | Semaine 15, Tome 2 p.34, 35 | 2 | 10 |
+| Graphisme : tracer des formes | 3 | Semaine 2, Tome 1 p.35 |  | 16 |
 
-Routines: 24.
+Routines: 35.
+
+### Sessions no routine covers (14, homework left aside)
+
+A long one is its own full script. A short one has no full script anywhere in the guide; an untitled one is usually a piece the conversion split off the session before it.
+
+- Semaine 1, Graphisme: 934 characters
+- Semaine 1, Lecture L1 : Familiarisation avec le monde de l'écrit: 1542 characters
+- Semaine 1, Graphisme: 2398 characters
+- Semaine 1, Graphisme: 1576 characters
+- Semaine 1, Lecture L1 : Révision: 2420 characters
+- Semaine 3, Lecture L1 : Familiarisation avec le monde de l'écrit: 81 characters
+- Semaine 5, Lecture L1 : Familiarisation avec le monde de l'écrit: 180 characters
+- Semaine 6, Lecture L1 : Identification des composantes sonores du langage: 3575 characters
+- Semaine 6, Lecture L1 : Familiarisation avec le monde de l'écrit: 92 characters
+- Semaine 7, Lecture L1 : Familiarisation avec le monde de l'écrit: 138 characters
+- Semaine 7, Graphisme: 85 characters
+- Semaine 7, Lecture L1 : Familiarisation avec le monde de l'écrit: 182 characters
+- Semaine 17, Langage L1: 650 characters
+- Semaine 18, Langage L1: 911 characters
 
 ### Notes on the routines
 
+- **L'outil de classe.** Told in week 1 as "L'organisation d'un livre" (the cover, the back); weeks 2–4 take the class book further page by page and list only their step titles. They are linked for the method, not the pages.
+- **Graphisme : tracer des formes.** The name is ours. The guide tells the method once, as "Tracer des ronds" (week 2); every later "Tracer des …" session is a title only.
+- **Développement de la fluidité.** Week 9 tells it too, but under no title; the week 15 telling is used.
 - **Langage L1 – Acquisition.** On p.7 the guide prints each step name one row above the text it names (the first row is headed "Daawe/ Étapes" and holds the phonétique préventive; "Explication des structures" holds the conjugation that the next row repeats). Quoted as printed, for the experts to realign.
 - **Langage L1 – Consolidation.** The guide never tells it for Langage L1; the Langage L2 telling, which has the same steps, is used.
 - **Production individuelle.** The guide says "(voir fiche)": the script is on a separate sheet that is not in the guide.

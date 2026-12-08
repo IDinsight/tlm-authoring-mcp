@@ -45,9 +45,12 @@ reconstructed (see *Where each node comes from*).
   script is an `InstructionalRoutine` whose steps are child `InstructionalRoutine`s
   (`hasPart`, in `position` order). Sessions point to it with `usesRoutine` — those
   that refer back, and those that write the activity out again (at the start of each
-  period, weeks 9, 15 and 20, and the weekly comptines). Such a link carries
-  `metadata.matchedBy: "activity title"` and `writtenInFull` (true when the session is
-  at least half as long as the first telling).
+  period, weeks 9, 15 and 20, and the weekly comptines), and those that list only an
+  activity's step titles and that week's letters (the alphabet weeks 1–7, the
+  Graphisme tracings). Such a link carries `metadata.matchedBy` (`"activity title"`,
+  or `"step title"` for an alphabet remediation that runs a routine as one of its
+  steps) and `writtenInFull` (true when the session is at least half as long as the
+  first telling).
 - **Standards spine (what the sessions teach).** A `StandardsFramework` (CBEB, étape 1,
   niveau 1) —`hasChild`→ three domain SFIs (`statementType` `strand`: Communication
   orale; Communication écrite – Production d'écrits; Communication écrite –

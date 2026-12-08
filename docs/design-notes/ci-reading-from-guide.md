@@ -164,8 +164,24 @@ least half the length of the first telling).
 Targeted remediation shows why the routine has to be the right telling. Weeks 2–7
 only list three alphabet steps; week 9 tells the five-phase démarche that weeks 16–23
 refer back to. The routine is therefore taken from week 9 on, as for systematic
-remediation. The alphabet remediation of weeks 1–7 is never told in full and stays
-unlinked. `CONVERSION_REPORT.md` lists each routine, where it was told in full,
+remediation.
+
+A third group never refers back and is never written out again: from week 2 to week
+7 the guide prints only an activity's step titles and that week's letters ("Présentation
+des nouvelles lettres: j – J, k – K; Étape 1 : Présentation et lecture…; Étape 2 :
+Consolidation…"), and from week 3 a Graphisme session is a title alone ("Tracer des
+courbes"). Each of these activities is told in full once, in week 1 (week 2 for the
+tracing, week 9 or 15 for the formative review and fluency), so that telling becomes a
+routine and the short sessions link to it the same way, by activity title. An alphabet
+remediation in weeks 2–7 is three of those activities run as steps ("Étape 1 :
+Chanson de l'alphabet"), so it links to each (`matchedBy: "step title"`). A session
+with no activity heading is matched by its own title.
+
+With that, 532 of the 546 lesson sessions (homework left aside) reach a full script
+through a routine and 7 more are a full script on their own. The 7 left are short and
+have no telling anywhere in the guide (five "Familiarisation avec le monde de l'écrit"
+mini-lessons of weeks 3–7, "Copier son nom", and a piece the conversion split off a week
+17 session); the report lists them. `CONVERSION_REPORT.md` lists each routine, where it was told in full,
 and two things for the experts: Langage L1 never tells Consolidation in full, so the
 Langage L2 telling is used; and on tome 1 p.7 the guide prints the Langage step names
 one row above the text they name. That table is quoted as printed.

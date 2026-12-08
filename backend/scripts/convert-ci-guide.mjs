@@ -432,10 +432,35 @@ const ROUTINE_TABLE = [
   { refers: /^Je fais – Nous faisons – Tu fais, E fait manipuler/i, name: "Manipuler des syllabes", toldIn: { discipline: "^Lecture L1", activity: "^manipuler des syllabes" } },
   { refers: /écriture interactive/i, name: "Écriture interactive", toldIn: { discipline: "^Production", activity: "écriture interactive" } },
   { refers: /production individuelle/i, name: "Production individuelle", toldIn: { discipline: "^Production", activity: "production individuelle" } },
+
+  // Activities the guide never refers back to, but tells in full once and then
+  // writes again as step titles and that week's letters or text only. `week`
+  // pins the telling. `stepOf` also links a session that lists the routine as one
+  // of its steps: weeks 2–7 remediate the alphabet as "Étape 1 : Chanson de
+  // l'alphabet, Étape 2 : Identification de lettres avec des étiquettes, …".
+  { refers: null, name: "Chanson de l'alphabet", toldIn: { discipline: "^Lecture L1", activity: "^chanson de l'alphabet", week: 1 }, stepOf: { activity: "^remédiation", toWeek: 8 } },
+  { refers: null, name: "Révision des lettres", toldIn: { discipline: "^Lecture L1", activity: "^révision des lettres", week: 1 } },
+  { refers: null, name: "Identification de lettres dans son prénom", toldIn: { discipline: "^Lecture L1", activity: "^identification de lettres dans son prénom", week: 1 } },
+  { refers: null, name: "Présentation des nouvelles lettres", toldIn: { discipline: "^Lecture L1", activity: "^présentation des nouvelles lettres", week: 1 } },
+  { refers: null, name: "Identification de lettres avec des étiquettes", toldIn: { discipline: "^Lecture L1", activity: "^identification de lettres avec des étiquettes", week: 1 }, stepOf: { activity: "^remédiation", toWeek: 8 } },
+  { refers: null, name: "Identification des composantes sonores", toldIn: { discipline: "^Lecture L1", activity: "^identification des composantes sonores", week: 1 }, stepOf: { activity: "^remédiation", toWeek: 8 } },
+  { refers: null, name: "L'outil de classe", toldIn: { discipline: "^Lecture L1", activity: "^l'organisation d'un livre$|^l'outil de classe", week: 1 } },
+  { refers: null, name: "Révision avec évaluation formative", toldIn: { discipline: "^Lecture L1", activity: "^révision avec évaluation formative", week: 9 } },
+  { refers: null, name: "Dictée avec évaluation formative", toldIn: { discipline: "^Lecture L1", activity: "^dictée avec évaluation formative", week: 9 } },
+  { refers: null, name: "Développement de la fluidité", toldIn: { discipline: "^Lecture L1", activity: "^développement de la fluidité", week: 15 } },
+  { refers: null, name: "Graphisme : tracer des formes", toldIn: { discipline: "^Graphisme", activity: "^tracer des ", week: 2 }, linkBy: { discipline: "^Graphisme", activity: "tracer" } },
 ];
 
 // What the experts should know about a routine's telling, printed in the report.
 const ROUTINE_NOTES = {
+  "L'outil de classe":
+    "Told in week 1 as \"L'organisation d'un livre\" (the cover, the back); weeks 2–4 take the class " +
+    "book further page by page and list only their step titles. They are linked for the method, not the pages.",
+  "Graphisme : tracer des formes":
+    "The name is ours. The guide tells the method once, as \"Tracer des ronds\" (week 2); every later " +
+    "\"Tracer des …\" session is a title only.",
+  "Développement de la fluidité":
+    "Week 9 tells it too, but under no title; the week 15 telling is used.",
   "Langage L1 – Acquisition":
     "On p.7 the guide prints each step name one row above the text it names (the first row is headed " +
     "\"Daawe/ Étapes\" and holds the phonétique préventive; \"Explication des structures\" holds the " +
@@ -459,13 +484,15 @@ function routineReferencesIn(sessionText) {
         lessonDiscipline: discipline,
         name: `${discipline} – ${activity}`,
         toldIn: { discipline: `^${discipline}`, activity: `^${activity}$`, sibling: `^${sibling}` },
+        // A period re-telling names several parts at once: "Acquisition et Consolidation".
+        linkBy: { discipline: `^${discipline}`, activity: `\\b${activity}\\b` },
       });
     }
   }
   const unexplained = [];
   if (!references.length) {
     for (const found of text.matchAll(ANY_REFERENCE)) {
-      const entry = ROUTINE_TABLE.find((routine) => routine.refers.test(found[1]));
+      const entry = ROUTINE_TABLE.find((routine) => routine.refers?.test(found[1]));
       if (entry) references.push(entry);
       else unexplained.push(found[1].slice(0, 70));
     }
@@ -607,22 +634,30 @@ function splitIntoSteps(lines, pdfPath) {
 
 // The parts of a session that write a routine's activity out (rather than refer
 // back to it): the blocks whose session title and activity title match `toldIn`,
-// from `fromWeek` on. An empty `activity` means the whole session.
-function writtenOutBlocks(session, toldIn, discipline = toldIn.discipline) {
+// from `fromWeek` on. An empty `activity` means the whole session. A block with
+// nothing under its title ("Activité : Tracer des courbes") counts when linking
+// (its title is its content) but can never be a telling.
+function writtenOutBlocks(session, toldIn, discipline = toldIn.discipline, { allowEmpty = false } = {}) {
   if (toldIn.fromWeek && session.week < toldIn.fromWeek) return [];
   if (discipline && !new RegExp(discipline, "i").test(session.title)) return [];
-  const blocks = toldIn.activity
-    ? session.activities.filter((block) => new RegExp(toldIn.activity, "i").test(block.title)).map((block) => block.lines)
-    : [session.lines];
+  const activity = new RegExp(toldIn.activity, "i");
+  // A session with no activity headings is one activity, named by its own title.
+  // ("Lecture L1 : Développement de la fluidité" is named by what follows the colon).
+  const sessionName = session.title.replace(/^[^:]*:\s*/, "");
+  const wholeSession = !toldIn.activity || (!session.activities.length && activity.test(sessionName));
+  const blocks = wholeSession
+    ? [session.lines]
+    : session.activities.filter((block) => activity.test(block.title)).map((block) => block.lines);
   return blocks
     .map((lines) => ({ lines, text: linesToContent(lines) }))
-    .filter(({ text }) => text && !REFERS_BACK.test(normalizeText(text)));
+    .filter(({ text }) => (allowEmpty || text) && !REFERS_BACK.test(normalizeText(text)));
 }
 
 // The first place the guide tells a routine in full: the earliest session that
 // writes its activity out.
 function findTelling(sessions, toldIn, discipline = toldIn.discipline) {
   for (const session of sessions) {
+    if (toldIn.week && session.week !== toldIn.week) continue;
     const [block] = writtenOutBlocks(session, toldIn, discipline);
     if (block) return { session, lines: block.lines, length: block.text.length };
   }
@@ -645,9 +680,13 @@ function addRoutine(graph, reference, sessions, report) {
       description: reference.name,
       metadata: { provenance: "named-by-guide" },
     });
-    return { id, telling: null };
+    return { id, telling: null, reference };
   }
-  const { intro, steps } = splitIntoSteps(telling.lines, pdfPaths[telling.session.tome - 1]);
+  const split = splitIntoSteps(telling.lines, pdfPaths[telling.session.tome - 1]);
+  // A telling with no marked steps is one step, so every routine is read the same way.
+  const { intro, steps } = split.steps.length
+    ? split
+    : { intro: "", steps: [{ title: reference.name, text: split.intro, pages: pagesOf(telling.lines) }] };
   const source = { tome: telling.session.tome, pages: pagesOf(telling.lines), week: telling.session.week };
   const routineId = graph.node(`routine|${key}`, "InstructionalRoutine", {
     ...SOURCE_PROPS,
@@ -665,7 +704,7 @@ function addRoutine(graph, reference, sessions, report) {
   });
   graph.edge("usesRoutine", telling.session.id, routineId);
   report.routines.push({ name: reference.name, steps: steps.length, ...source, toldFor, writtenOut: { inFull: 0, contentOnly: 0 } });
-  return { id: routineId, telling };
+  return { id: routineId, telling, reference };
 }
 
 // The guide also writes a routine's activity out again without referring back:
@@ -676,20 +715,38 @@ function addRoutine(graph, reference, sessions, report) {
 // in what they leave out. `writtenInFull` only estimates how much that is — set
 // when the session's text is at least half as long as the first telling.
 function linkWrittenOutSessions(graph, sessions, routines, report) {
-  for (const entry of ROUTINE_TABLE) {
-    const routine = routines.get(entry.name);
-    if (!routine?.telling) continue;
-    const tally = report.routines.find((r) => r.name === entry.name).writtenOut;
+  for (const { id, telling, reference } of routines.values()) {
+    if (!telling) continue;
+    const tally = report.routines.find((r) => r.name === reference.name).writtenOut;
     for (const session of sessions) {
-      if (session.id === routine.telling.session.id || graph.hasEdge("usesRoutine", session.id, routine.id)) continue;
-      const blocks = writtenOutBlocks(session, entry.toldIn);
-      if (!blocks.length) continue;
-      const longest = Math.max(...blocks.map((block) => block.text.length));
-      const writtenInFull = longest >= routine.telling.length / 2;
-      graph.edge("usesRoutine", session.id, routine.id, { matchedBy: "activity title", writtenInFull });
-      tally[writtenInFull ? "inFull" : "contentOnly"] += 1;
+      if (session.id === telling.session.id || graph.hasEdge("usesRoutine", session.id, id)) continue;
+      const blocks = writtenOutBlocks(session, reference.linkBy ?? reference.toldIn, undefined, { allowEmpty: true });
+      if (blocks.length) {
+        const longest = Math.max(...blocks.map((block) => block.text.length));
+        const writtenInFull = longest >= telling.length / 2;
+        graph.edge("usesRoutine", session.id, id, { matchedBy: "activity title", writtenInFull });
+        tally[writtenInFull ? "inFull" : "contentOnly"] += 1;
+      } else if (listsAsStep(session, reference)) {
+        graph.edge("usesRoutine", session.id, id, { matchedBy: "step title", writtenInFull: false });
+        tally.contentOnly += 1;
+      }
     }
   }
+}
+
+// Does the session run this routine as one of its steps ("Étape 1 : Chanson de
+// l'alphabet" inside an alphabet remediation)?
+function listsAsStep(session, reference) {
+  const { stepOf } = reference;
+  if (!stepOf || session.week > stepOf.toWeek) return false;
+  const stepLine = new RegExp(`^\\s*(?:Étape|Etape|Phase)\\s*\\d+\\s*:\\s*${escapeRegExp(reference.name)}`, "i");
+  return session.activities
+    .filter((block) => new RegExp(stepOf.activity, "i").test(block.title))
+    .some((block) => block.lines.some((line) => stepLine.test(normalizeText(line.text))));
+}
+
+function escapeRegExp(text) {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
 function addRoutines(graph, sessions, report) {
@@ -707,7 +764,14 @@ function addRoutines(graph, sessions, report) {
       references.every((reference) => !report.routinesWithoutSource.includes(reference.name));
     if (reachesFullTelling) report.sessionsReachingFullTelling += 1;
   }
+  // The routines no session refers back to.
+  for (const entry of ROUTINE_TABLE.filter((routine) => !routine.refers)) {
+    routines.set(entry.name, addRoutine(graph, entry, sessions, report));
+  }
   linkWrittenOutSessions(graph, sessions, routines, report);
+  report.sessionsWithoutRoutine = sessions.filter(
+    (session) => session.discipline !== "Activités pour la maison" && ![...routines.values()].some((r) => graph.hasEdge("usesRoutine", session.id, r.id)),
+  );
   return routines.size;
 }
 
@@ -755,6 +819,7 @@ function newReport() {
     unexplainedReferences: new Map(), // phrase after "la démarche" → count
     sessionsReferringBack: 0,
     sessionsReachingFullTelling: 0,
+    sessionsWithoutRoutine: [],
     palierWordings: new Map(), // "strand|Palier N" → Set of wordings
     weeksQuotingAPalier: new Set(),
     alignmentKinds: new Map(), // session id → Set of "quoted" | "inferred" | "palier" | "carried forward"
@@ -1192,6 +1257,14 @@ function writeReport(envelope, tomes, report, routineCount, sessions, inferred) 
       `| ${r.writtenOut.inFull || ""} | ${r.writtenOut.contentOnly || ""} |`),
     "",
     `Routines: ${routineCount}.`,
+    "",
+    `### Sessions no routine covers (${report.sessionsWithoutRoutine.length}, homework left aside)`,
+    "",
+    "A long one is its own full script. A short one has no full script anywhere in the guide; an " +
+      "untitled one is usually a piece the conversion split off the session before it.",
+    "",
+    list(report.sessionsWithoutRoutine.map((session) =>
+      `Semaine ${session.week}, ${session.title || "(untitled)"}: ${session.content.length} characters`)),
     "",
     "### Notes on the routines",
     "",

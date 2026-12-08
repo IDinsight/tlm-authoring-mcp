@@ -28,7 +28,7 @@ There is no curriculum file for CI reading, so each graph is built from the Mini
 teacher's guide (two PDFs per edition, not in the repo) by `scripts/convert-ci-guide.mjs`.
 The guide has one edition per first language, and each edition is its own graph, since the
 letters, texts and dialogues differ. Only the Pulaar edition exists so far
-(`reading-pulaar/`, 1,045 nodes / 2,356 edges). Once imported, the live graph is edited
+(`reading-pulaar/`, 1,085 nodes / 2,551 edges). Once imported, the live graph is edited
 through the curator loop, so this file is what it started from, not a mirror of it.
 
 The reading standards the guide never quotes are reconstructed from
