@@ -104,7 +104,7 @@ For scale: a translator that hands back the French unchanged scores **13.6**. Th
 
 ## Results so far
 
-All on the 275 test pairs, `gemini-3.6-flash`. Two identical runs differ by about 0.2, so a
+All on the 275 test pairs, `gemini-3.6-flash` unless the row says otherwise. The translator's default has been `gemini-4-hydrogen` since 2026-12-08 (a `GEMINI_MODEL` set on the server still wins), so score new changes with it. Two identical runs differ by about 0.2, so a
 change smaller than about 0.5 is noise.
 
 | date | translator | chrF |

@@ -39,7 +39,9 @@ export const CONFIG = {
   // routing. No key set → the translate tool reports a clear config error.
   gemini: {
     apiKey: env.GEMINI_API_KEY ?? "",
-    model: (env.GEMINI_MODEL ?? "gemini-3.6-flash").trim(),
+    // gemini-4-hydrogen scored 56.3 on the Wolof test against 51.4 for
+    // gemini-3.6-flash, same lexicon (docs/technical-reference/wolof-test.md).
+    model: (env.GEMINI_MODEL ?? "gemini-4-hydrogen").trim(),
     baseUrl: (env.GEMINI_BASE_URL ?? "https://generativelanguage.googleapis.com").replace(/\/+$/, ""),
   },
 };
