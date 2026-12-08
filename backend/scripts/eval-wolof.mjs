@@ -83,7 +83,13 @@ function parseArgs(argv) {
     else if (arg === "--no-patterns") flags.patterns = false;
     else if (arg === "--lexicon") flags.lexicon = resolve(argv[++i]);
     else if (arg === "--lexicon-patch") flags.patch = resolve(argv[++i]);
-    else positional.push(arg);
+    // An unknown flag is refused rather than read as a workspace name: an older
+    // copy of this script once took « --lexicon-patch » for the workspace and
+    // failed on a lexicon « --lexicon-patch/_glossary/terms ».
+    else if (arg.startsWith("--")) {
+      console.error(`eval-wolof: unknown option ${arg}`);
+      process.exit(1);
+    } else positional.push(arg);
   }
   const [workspace = "senegal", grade = "ci", subject = "maths"] = positional;
   return { ...flags, workspace, grade, subject };
