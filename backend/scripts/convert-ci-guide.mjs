@@ -421,7 +421,8 @@ const ROUTINE_TABLE = [
   { refers: /^pour la dictée à l'adulte/i, name: "Dictée à l'adulte", toldIn: { discipline: "^Production", activity: "dictée à l'adulte" } },
   // Weeks 1–7 remediate the alphabet; from week 9 on it is the combinatoire one that is referred back to.
   { refers: /^pour la remédiation systématique/i, name: "Remédiation systématique", toldIn: { discipline: "^Lecture L1", activity: "remédiation systématique", fromWeek: 9 } },
-  { refers: /^pour la remédiation ciblée/i, name: "Remédiation ciblée", toldIn: { discipline: "^Lecture L1", activity: "remédiation ciblée" } },
+  // Same for targeted remediation: weeks 2–7 only list the alphabet steps; week 9 tells the five phases later weeks refer back to.
+  { refers: /^pour la remédiation ciblée/i, name: "Remédiation ciblée", toldIn: { discipline: "^Lecture L1", activity: "remédiation ciblée", fromWeek: 9 } },
   { refers: /^pour la compréhension à l'audition \(L1\)/i, name: "Compréhension à l'audition (L1)", toldIn: { discipline: "", activity: "compréhension à l'audition \\(?L1" } },
   { refers: /^pour la compréhension à l'audition \(L2\)/i, name: "Compréhension à l'audition (L2)", toldIn: { discipline: "", activity: "compréhension à l'audition \\(?L2" } },
   { refers: /^pour (?:la leçon de |la )?récitation L1/i, name: "Récitation L1", toldIn: { discipline: "^Poésie – Récitation", activity: "" } },
@@ -536,17 +537,22 @@ function frenchNameOf(title) {
 // reports stray two-column "tables" spanning a page; their rows are skipped.
 // A row with an empty first cell continues the step above, and so does a row
 // opening a page under the same step name (the guide repeats it after a break).
+// The table runs on across a page break, never into a second table on the same
+// page: that one is the homework box ("Activités pour la maison") under it.
 function tableSteps(pdfPath, pages) {
   const tablesByPage = readTables(pdfPath, pages);
   const steps = [];
   let started = false;
+  let startedOnPage = null;
   for (const page of pages) {
     for (const table of tablesByPage[page] ?? []) {
+      if (started && page === startedOnPage) return steps;
       for (const cells of table) {
         const row = stepRowOf(cells);
         const isHeader = row !== null && TABLE_HEADER.test(row[1]);
         if (!started) {
           started = isHeader;
+          if (started) startedOnPage = page;
           continue;
         }
         if (isHeader || cells.some((cell) => NEXT_TITLE.test(cell))) return steps;
@@ -599,19 +605,26 @@ function splitIntoSteps(lines, pdfPath) {
   };
 }
 
-// The first place the guide tells a routine in full: the earliest session (from
-// `fromWeek`) whose title and activity match and which does not itself refer back.
+// The parts of a session that write a routine's activity out (rather than refer
+// back to it): the blocks whose session title and activity title match `toldIn`,
+// from `fromWeek` on. An empty `activity` means the whole session.
+function writtenOutBlocks(session, toldIn, discipline = toldIn.discipline) {
+  if (toldIn.fromWeek && session.week < toldIn.fromWeek) return [];
+  if (discipline && !new RegExp(discipline, "i").test(session.title)) return [];
+  const blocks = toldIn.activity
+    ? session.activities.filter((block) => new RegExp(toldIn.activity, "i").test(block.title)).map((block) => block.lines)
+    : [session.lines];
+  return blocks
+    .map((lines) => ({ lines, text: linesToContent(lines) }))
+    .filter(({ text }) => text && !REFERS_BACK.test(normalizeText(text)));
+}
+
+// The first place the guide tells a routine in full: the earliest session that
+// writes its activity out.
 function findTelling(sessions, toldIn, discipline = toldIn.discipline) {
   for (const session of sessions) {
-    if (toldIn.fromWeek && session.week < toldIn.fromWeek) continue;
-    if (discipline && !new RegExp(discipline, "i").test(session.title)) continue;
-    const blocks = toldIn.activity
-      ? session.activities.filter((block) => new RegExp(toldIn.activity, "i").test(block.title)).map((block) => block.lines)
-      : [session.lines];
-    for (const lines of blocks) {
-      const text = linesToContent(lines);
-      if (text && !REFERS_BACK.test(normalizeText(text))) return { session, lines };
-    }
+    const [block] = writtenOutBlocks(session, toldIn, discipline);
+    if (block) return { session, lines: block.lines, length: block.text.length };
   }
   return null;
 }
@@ -627,11 +640,12 @@ function addRoutine(graph, reference, sessions, report) {
   const key = matchingKey(reference.name);
   if (!telling) {
     report.routinesWithoutSource.push(reference.name);
-    return graph.node(`routine|${key}`, "InstructionalRoutine", {
+    const id = graph.node(`routine|${key}`, "InstructionalRoutine", {
       ...SOURCE_PROPS,
       description: reference.name,
       metadata: { provenance: "named-by-guide" },
     });
+    return { id, telling: null };
   }
   const { intro, steps } = splitIntoSteps(telling.lines, pdfPaths[telling.session.tome - 1]);
   const source = { tome: telling.session.tome, pages: pagesOf(telling.lines), week: telling.session.week };
@@ -650,26 +664,51 @@ function addRoutine(graph, reference, sessions, report) {
     graph.edge("hasPart", routineId, stepId);
   });
   graph.edge("usesRoutine", telling.session.id, routineId);
-  report.routines.push({ name: reference.name, steps: steps.length, ...source, toldFor });
-  return routineId;
+  report.routines.push({ name: reference.name, steps: steps.length, ...source, toldFor, writtenOut: { inFull: 0, contentOnly: 0 } });
+  return { id: routineId, telling };
+}
+
+// The guide also writes a routine's activity out again without referring back:
+// at the start of each period (weeks 9, 15 and 20, with that period's letters),
+// and every week for an activity whose content is the week's own text. Those
+// sessions are linked too, matched by their activity title. Whatever the link, a
+// generator reads it one way: the session's own words win, and the routine fills
+// in what they leave out. `writtenInFull` only estimates how much that is — set
+// when the session's text is at least half as long as the first telling.
+function linkWrittenOutSessions(graph, sessions, routines, report) {
+  for (const entry of ROUTINE_TABLE) {
+    const routine = routines.get(entry.name);
+    if (!routine?.telling) continue;
+    const tally = report.routines.find((r) => r.name === entry.name).writtenOut;
+    for (const session of sessions) {
+      if (session.id === routine.telling.session.id || graph.hasEdge("usesRoutine", session.id, routine.id)) continue;
+      const blocks = writtenOutBlocks(session, entry.toldIn);
+      if (!blocks.length) continue;
+      const longest = Math.max(...blocks.map((block) => block.text.length));
+      const writtenInFull = longest >= routine.telling.length / 2;
+      graph.edge("usesRoutine", session.id, routine.id, { matchedBy: "activity title", writtenInFull });
+      tally[writtenInFull ? "inFull" : "contentOnly"] += 1;
+    }
+  }
 }
 
 function addRoutines(graph, sessions, report) {
-  const routineIds = new Map();
+  const routines = new Map(); // name → { id, telling }
   for (const session of sessions) {
     const { references, unexplained } = routineReferencesIn(session.content);
     for (const phrase of unexplained) report.unexplainedReferences.set(phrase, (report.unexplainedReferences.get(phrase) ?? 0) + 1);
     if (references.length || unexplained.length) report.sessionsReferringBack += 1;
     for (const reference of references) {
-      if (!routineIds.has(reference.name)) routineIds.set(reference.name, addRoutine(graph, reference, sessions, report));
-      graph.edge("usesRoutine", session.id, routineIds.get(reference.name));
+      if (!routines.has(reference.name)) routines.set(reference.name, addRoutine(graph, reference, sessions, report));
+      graph.edge("usesRoutine", session.id, routines.get(reference.name).id);
     }
     const reachesFullTelling =
       references.length > 0 && !unexplained.length &&
       references.every((reference) => !report.routinesWithoutSource.includes(reference.name));
     if (reachesFullTelling) report.sessionsReachingFullTelling += 1;
   }
-  return routineIds.size;
+  linkWrittenOutSessions(graph, sessions, routines, report);
+  return routines.size;
 }
 
 // ─── Building the graph ───────────────────────────────────────────────────────
@@ -686,6 +725,10 @@ class GraphBuilder {
       this.nodes.set(id, { id, labels: [label], properties: { identifier: id, ...properties } });
     }
     return id;
+  }
+
+  hasEdge(type, start, end) {
+    return this.relationships.has(stableId(`${type}|${start}|${end}`));
   }
 
   edge(type, start, end, metadata = null) {
@@ -1136,10 +1179,17 @@ function writeReport(envelope, tomes, report, routineCount, sessions, inferred) 
       `Each full telling is kept once, as a routine split into its steps. ` +
       `${report.sessionsReachingFullTelling} of the ${report.sessionsReferringBack} sessions that refer back reach a full telling.`,
     "",
-    "| Routine | Steps | First told in full |",
-    "|---|---|---|",
+    "Some sessions write a routine's activity out again instead of referring back: at the start of " +
+      "each period (weeks 9, 15 and 20, with that period's letters), and every week for the comptines, " +
+      "whose content is the week's own text. They are linked by their activity title. On every link " +
+      "the session's own words win and the routine fills in what they leave out; *written in full* " +
+      "marks a session at least half as long as the first telling, *content only* a shorter one.",
+    "",
+    "| Routine | Steps | First told in full | Written in full again | Content only |",
+    "|---|---|---|---|---|",
     ...report.routines.map((r) =>
-      `| ${r.name} | ${r.steps} | Semaine ${r.week}, Tome ${r.tome} p.${r.pages.join(", ")}${r.toldFor ? ` (told for ${r.toldFor})` : ""} |`),
+      `| ${r.name} | ${r.steps} | Semaine ${r.week}, Tome ${r.tome} p.${r.pages.join(", ")}${r.toldFor ? ` (told for ${r.toldFor})` : ""} ` +
+      `| ${r.writtenOut.inFull || ""} | ${r.writtenOut.contentOnly || ""} |`),
     "",
     `Routines: ${routineCount}.`,
     "",

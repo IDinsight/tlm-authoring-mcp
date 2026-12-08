@@ -7,7 +7,7 @@
 | Activity | 646 |
 | Assessment | 5 |
 | Course | 1 |
-| InstructionalRoutine | 128 |
+| InstructionalRoutine | 130 |
 | Lesson | 100 |
 | LessonGrouping (Leçon) | 60 |
 | LessonGrouping (Semaine) | 25 |
@@ -21,38 +21,40 @@
 |---|---|
 | hasChild | 77 |
 | hasEducationalAlignment | 820 |
-| hasPart | 940 |
-| usesRoutine | 443 |
+| hasPart | 942 |
+| usesRoutine | 517 |
 
 ## Routines
 
 The guide tells an activity in full once, then refers back to it ("E suit la démarche pour…"). Each full telling is kept once, as a routine split into its steps. 352 of the 353 sessions that refer back reach a full telling.
 
-| Routine | Steps | First told in full |
-|---|---|---|
-| Langage L1 – Acquisition | 12 | Semaine 1, Tome 1 p.7, 8 |
-| Langage L1 – Exploitation | 4 | Semaine 1, Tome 1 p.10 |
-| Chanter des comptines | 4 | Semaine 1, Tome 1 p.13 |
-| Langage L2 – Acquisition | 6 | Semaine 1, Tome 1 p.12, 13 |
-| Langage L2 – Consolidation | 4 | Semaine 1, Tome 1 p.15 |
-| Langage L2 – Exploitation | 3 | Semaine 1, Tome 1 p.16 |
-| Langage L1 – Consolidation | 4 | Semaine 1, Tome 1 p.15 (told for Langage L2) |
-| Compréhension à l'audition (L1) | 4 | Semaine 1, Tome 1 p.22, 23 |
-| Compréhension à l'audition (L2) | 4 | Semaine 1, Tome 1 p.24 |
-| Récitation L2 | 5 | Semaine 9, Tome 1 p.134, 135 |
-| Dictée à l'adulte | 5 | Semaine 1, Tome 1 p.30, 31 |
-| Repérer des syllabes identiques et différentes | 3 | Semaine 2, Tome 1 p.42, 43 |
-| Manipuler des syllabes | 3 | Semaine 2, Tome 1 p.43, 44 |
-| Récitation L1 | 4 | Semaine 1, Tome 1 p.28, 29 |
-| Écriture | 6 | Semaine 9, Tome 1 p.132, 133 |
-| Apprentissage de lettres | 5 | Semaine 9, Tome 1 p.121, 122 |
-| Construction et lecture de mots | 5 | Semaine 9, Tome 1 p.124 |
-| Dictée de mots | 3 | Semaine 9, Tome 1 p.129 |
-| Remédiation systématique | 2 | Semaine 9, Tome 1 p.133, 134 |
-| Lecture et compréhension de petits textes | 4 | Semaine 9, Tome 1 p.131, 132 |
-| Langage L2 – Révision | 5 | Semaine 9, Tome 1 p.146 |
-| Remédiation ciblée | 3 | Semaine 2, Tome 1 p.45 |
-| Écriture interactive | 6 | Semaine 15, Tome 2 p.14, 15 |
+Some sessions write a routine's activity out again instead of referring back: at the start of each period (weeks 9, 15 and 20, with that period's letters), and every week for the comptines, whose content is the week's own text. They are linked by their activity title. On every link the session's own words win and the routine fills in what they leave out; *written in full* marks a session at least half as long as the first telling, *content only* a shorter one.
+
+| Routine | Steps | First told in full | Written in full again | Content only |
+|---|---|---|---|---|
+| Langage L1 – Acquisition | 12 | Semaine 1, Tome 1 p.7, 8 |  |  |
+| Langage L1 – Exploitation | 4 | Semaine 1, Tome 1 p.10 |  |  |
+| Chanter des comptines | 4 | Semaine 1, Tome 1 p.13 |  | 11 |
+| Langage L2 – Acquisition | 6 | Semaine 1, Tome 1 p.12, 13 |  |  |
+| Langage L2 – Consolidation | 4 | Semaine 1, Tome 1 p.15 |  |  |
+| Langage L2 – Exploitation | 3 | Semaine 1, Tome 1 p.16 |  |  |
+| Langage L1 – Consolidation | 4 | Semaine 1, Tome 1 p.15 (told for Langage L2) |  |  |
+| Compréhension à l'audition (L1) | 4 | Semaine 1, Tome 1 p.22, 23 | 8 |  |
+| Compréhension à l'audition (L2) | 4 | Semaine 1, Tome 1 p.24 | 3 |  |
+| Récitation L2 | 5 | Semaine 9, Tome 1 p.134, 135 |  |  |
+| Dictée à l'adulte | 5 | Semaine 1, Tome 1 p.30, 31 | 5 |  |
+| Repérer des syllabes identiques et différentes | 3 | Semaine 2, Tome 1 p.42, 43 | 2 |  |
+| Manipuler des syllabes | 3 | Semaine 2, Tome 1 p.43, 44 | 1 |  |
+| Récitation L1 | 4 | Semaine 1, Tome 1 p.28, 29 | 3 |  |
+| Écriture | 6 | Semaine 9, Tome 1 p.132, 133 | 2 | 2 |
+| Apprentissage de lettres | 5 | Semaine 9, Tome 1 p.121, 122 | 8 |  |
+| Construction et lecture de mots | 5 | Semaine 9, Tome 1 p.124 | 4 | 1 |
+| Dictée de mots | 3 | Semaine 9, Tome 1 p.129 | 5 |  |
+| Remédiation systématique | 2 | Semaine 9, Tome 1 p.133, 134 | 2 |  |
+| Lecture et compréhension de petits textes | 4 | Semaine 9, Tome 1 p.131, 132 | 9 | 1 |
+| Langage L2 – Révision | 5 | Semaine 9, Tome 1 p.146 |  |  |
+| Remédiation ciblée | 5 | Semaine 9, Tome 1 p.144 | 2 | 4 |
+| Écriture interactive | 6 | Semaine 15, Tome 2 p.14, 15 | 1 |  |
 
 Routines: 24.
 

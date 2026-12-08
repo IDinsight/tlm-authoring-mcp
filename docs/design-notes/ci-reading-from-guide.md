@@ -148,7 +148,24 @@ The guide marks steps three ways, and the script reads all three: numbered lines
 and ruled tables whose first column names the step beside the teacher's and the
 pupils' roles. 352 of the 353 sessions that refer back reach a full script. The one
 that does not points to "la production individuelle (voir fiche)", a sheet that is not
-in the guide. `CONVERSION_REPORT.md` lists each routine, where it was told in full,
+in the guide.
+
+Some sessions write a routine's activity out again instead of referring back, 74
+of them, for two reasons. Each period opens with a full re-telling: weeks 9, 15
+and 20 follow the review-and-assessment weeks (8, 14, 19) and bring new letters, so
+the guide tells letter learning, dictation, short texts and remediation again with
+those letters. And the comptines are written out every week of weeks 2–7, because
+the week's comptine is the content. These sessions are linked to their routine by
+activity title (`metadata.matchedBy: "activity title"` on the edge). A generator
+reads every link the same way: the session's own words win, the routine fills in the
+steps they leave out. `writtenInFull` only estimates how much the session says (at
+least half the length of the first telling).
+
+Targeted remediation shows why the routine has to be the right telling. Weeks 2–7
+only list three alphabet steps; week 9 tells the five-phase démarche that weeks 16–23
+refer back to. The routine is therefore taken from week 9 on, as for systematic
+remediation. The alphabet remediation of weeks 1–7 is never told in full and stays
+unlinked. `CONVERSION_REPORT.md` lists each routine, where it was told in full,
 and two things for the experts: Langage L1 never tells Consolidation in full, so the
 Langage L2 telling is used; and on tome 1 p.7 the guide prints the Langage step names
 one row above the text they name. That table is quoted as printed.
