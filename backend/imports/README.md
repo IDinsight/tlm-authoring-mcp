@@ -22,12 +22,17 @@ Layout mirrors the namespace: `imports/<workspace>/<grade>/<subject>/knowledge_g
 Nigeria's corrected maths graph lives under `test/fixtures/nigeria/…` instead — it
 is a pre-existing test context whose data was replaced.
 
-## CI reading, built from the teacher's guide (`senegal/ci/reading/`)
+## CI reading, built from the teacher's guide (`senegal/ci/reading-<edition>/`)
 
-Not yet imported. There is no curriculum file for CI reading, so this graph is built from
-the Ministry's teacher's guide (two PDFs, not in the repo) by `scripts/convert-ci-guide.mjs`,
-with the reading standards the guide never quotes reconstructed from
-`seeds/senegal/ci/reading/inferred-standards.mjs` (1,043 nodes / 2,280 edges). Every
+There is no curriculum file for CI reading, so each graph is built from the Ministry's
+teacher's guide (two PDFs per edition, not in the repo) by `scripts/convert-ci-guide.mjs`.
+The guide has one edition per first language, and each edition is its own graph, since the
+letters, texts and dialogues differ. Only the Pulaar edition exists so far
+(`reading-pulaar/`, 1,043 nodes / 2,280 edges). Once imported, the live graph is edited
+through the curator loop, so this file is what it started from, not a mirror of it.
+
+The reading standards the guide never quotes are reconstructed from
+`seeds/senegal/ci/reading-<edition>/inferred-standards.mjs`. Every
 reconstructed standard is marked `provenance: "inferred-from-guide"`. Each activity the
 guide tells in full once is kept once, as a routine split into its steps, which later
 sessions point to. `CONVERSION_REPORT.md` beside it lists what the converter corrected or
@@ -35,8 +40,9 @@ guessed, for the experts. Rebuilding needs `pdftotext` and python3 with `pdfplum
 (`scripts/read-guide-tables.py` reads the step tables):
 
 ```bash
-node scripts/convert-ci-guide.mjs <tome1.pdf> <tome2.pdf> imports/senegal/ci/reading/knowledge_graph.json \
-  imports/senegal/ci/reading/CONVERSION_REPORT.md --inferred seeds/senegal/ci/reading/inferred-standards.mjs
+node scripts/convert-ci-guide.mjs --edition pulaar <tome1.pdf> <tome2.pdf> \
+  imports/senegal/ci/reading-pulaar/knowledge_graph.json imports/senegal/ci/reading-pulaar/CONVERSION_REPORT.md \
+  --inferred seeds/senegal/ci/reading-pulaar/inferred-standards.mjs
 ```
 
 See `docs/design-notes/ci-reading-from-guide.md`.

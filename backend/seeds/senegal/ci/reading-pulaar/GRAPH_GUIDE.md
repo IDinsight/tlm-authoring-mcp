@@ -13,7 +13,7 @@
   brand-new namespace, and it is not shipped in the production image.
 -->
 
-# CI Reading — graph guide
+# CI Reading, Pulaar edition — graph guide
 
 How the CI-reading knowledge graph is shaped, and how to author it. Guidance for
 you (the LLM), not machine config: the server already parses the graph; read this
@@ -23,13 +23,16 @@ to know the conventions before you walk or edit it.
 
 A **bilingual** (Pulaar L1 / French L2) first-year reading and language programme,
 organised by **week**, built from the Ministry's teacher's guide (*Guide de
-l'enseignant(e) CI – Pulaar*, two tomes). There was no curriculum file: the course,
+l'enseignant(e) CI – Pulaar*, two tomes). Each first language has its own edition of
+that guide, and its own graph (`ci/reading-pulaar`, …): the letters taught each week,
+the texts and the dialogues differ, so never carry Pulaar content into another edition
+by translating it. There was no curriculum file: the course,
 the sessions and the routines are the guide's own; part of the standards are
 reconstructed (see *Where each node comes from*).
 
 ## Three layers
 
-- **Content layer (what a teacher delivers).** A `Course` root (**Lecture CI – Guide
+- **Content layer (what a teacher delivers).** A `Course` root (**Lecture CI (Pulaar) – Guide
   de l'enseignant(e)**) —`hasPart`→ 25 `Semaine` groupings —`hasPart`→ their `Leçon`
   groupings —`hasPart`→ their day `Lesson`s (`Jour 1`…`Jour 5`) —`hasPart`→ that day's
   session `Activity`s. One lesson spans two days in this guide (*Leçon a* on Jours 1–2,

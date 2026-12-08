@@ -52,7 +52,9 @@ const PROFILES: Record<string, SubjectProfile> = Object.fromEntries(
   Object.entries({
     "senegal/ci/maths": CI_MATHS_PROFILE,
     "senegal/ce1/reading": CE1_READING_PROFILE,
-    "senegal/ci/reading": CI_READING_PROFILE,
+    // One graph per language edition of the CI guide (the letters, texts and
+    // dialogues differ by first language); every edition reads the same way.
+    "senegal/ci/reading-pulaar": CI_READING_PROFILE,
     "nigeria/primary-1-3/maths": NIGERIA_MATHS_PROFILE,
     "cbse/class-9-10/science": CBSE_SCIENCE_PROFILE,
     "ghana/basic-1-3/english": GHANA_ENGLISH_PROFILE,
