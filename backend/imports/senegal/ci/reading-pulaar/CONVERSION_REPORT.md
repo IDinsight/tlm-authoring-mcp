@@ -1,4 +1,4 @@
-# CI reading: conversion report
+# CI reading (Pulaar edition): conversion report
 
 ## What was built
 
@@ -135,7 +135,7 @@ Reconstructed objectives that matched no session: none.
   - Intégrer le vocabulaire adéquat, les comportements non verbaux, le schéma intonatif et des règles syntaxiques simples dans des situations de production d'énoncés oraux relatifs à la recherche d'informations en langue nationale (L1) et en français (L2)
   - Intégrer le vocabulaire adéquat, les comportements non verbaux, le schéma intonatif et des règles syntaxiques simples dans des situations de production d'énoncés oraux relatifs à la demande de permission et de services en langue nationale (L1) et en français (L2)
 
-### Paliers that say "en wolof" in a Pulaar guide (2)
+### Paliers that name another language than Pulaar (2)
 
 - Tome 1 p.116: Palier 2 says "en wolof".
 - Tome 1 p.125: Palier 2 says "en wolof".

@@ -1,7 +1,8 @@
 # CI reading, rebuilt from the teacher's guide
 
-> **Status: Agreed (2026-12-08), being built.** The four choices at the end are
-> decided. The conversion script is the first piece.
+> **Status: Agreed (2026-12-08); the Pulaar edition is live as `senegal/ci/reading-pulaar`.**
+> The four choices at the end are decided; choice 2 was revised the same day (one graph
+> per language edition).
 
 ## What we want
 
@@ -163,15 +164,15 @@ one row above the text they name. That table is quoted as printed.
    skills written from what the sessions make pupils do, each marked
    `metadata.provenance: "inferred-from-guide"` with the pages it came from, then
    aligned to their sessions.
-3. **Import it** with `import:kg-store` as `senegal/ci/reading`, register the profile
-   (CE1's, plus the `Leçon` grouping), deploy, and check with `walk_graph` and
-   `check_draft`.
+3. **Import it** with `import:kg-store` as `senegal/ci/reading-<edition>`, register the
+   profile (CE1's; the `Leçon` grouping needs no change), deploy, and check with
+   `walk_graph` and `check_draft`.
 4. **Experts review it in the curator loop**, one week per draft.
 5. **Documents come last**, cloned from the CE1 reading formatters.
 
 ## The reconstructed standards
 
-They live as data in `backend/seeds/senegal/ci/reading/inferred-standards.mjs`, applied by
+They live as data in `backend/seeds/senegal/ci/reading-pulaar/inferred-standards.mjs`, applied by
 `convert-ci-guide.mjs --inferred`. Experts review that file, not code.
 
 **One reading Palier per period.** The quoted Paliers change at weeks 1, 9, 15 and 20, right
@@ -212,9 +213,18 @@ does, would leave a lesson's objective nowhere to live and make every lesson edi
 two nodes. Storing lessons only would lose the day, which is how a teacher plans and
 how CE1's templates are cut. Keeping both costs one level and ~60 nodes.
 
-**2. Language: it does not matter.** What we are after is the structure: standards,
-course, sessions and activities. We build `senegal/ci/reading` from the Pulaar guide as
-it is, and leave the lexicon and translator out of scope.
+**2. Language: one graph per edition of the guide** (revised 2026-12-08). We first built
+one `senegal/ci/reading` from the Pulaar guide, on the view that only the structure
+mattered. But the guide has one edition per first language, and the first-language half
+differs between them: each alphabet has its own letters (Pulaar's ɓ, ɗ, ƴ), so the
+letters taught each week differ, and with them the sessions, the routines' examples, the
+texts, the dialogues and the reconstructed reading objectives. Translating one edition
+into another would teach the wrong letter sequence. A class also uses exactly one first
+language, so each edition's teacher guide is its own document. So each edition is its own
+graph, `senegal/ci/reading-<edition>` (`reading-pulaar` first), built by the same converter
+(`--edition`) and read by the same profile. The cost is that the French half and the
+Palier wording are copied into each graph; if that starts to hurt, the language-neutral
+routines can move into the workspace catalog. The lexicon and translator stay out of scope.
 
 **3. Standards: reconstruct them from the guide.** Quoted Paliers go in verbatim; the
 reading objectives and skills are inferred and marked as such. If the official "Guide

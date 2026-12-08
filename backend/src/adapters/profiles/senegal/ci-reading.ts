@@ -1,5 +1,6 @@
 /*
- * Subject profile: CI reading (data, not behavior).
+ * Subject profile: CI reading (data, not behavior), shared by every language
+ * edition of the guide (ci/reading-pulaar, …): each edition is its own graph.
  *
  * Built from the Ministry's teacher's guide, not from a curriculum file (see
  * docs/design-notes/ci-reading-from-guide.md). Same shape as CE1 reading with one
@@ -8,7 +9,7 @@
  * day `Lesson`s. The parser needs nothing new for that level: a grouping's kind is
  * its own `groupName`, and the lessons sit under the weeks the prune starts from.
  *
- * The graph guide is data, at seeds/senegal/ci/reading/GRAPH_GUIDE.md.
+ * Each edition's graph guide is data, at seeds/senegal/ci/reading-<edition>/GRAPH_GUIDE.md.
  */
 import type { SubjectProfile } from "../../profile.js";
 

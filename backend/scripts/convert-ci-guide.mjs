@@ -19,12 +19,17 @@
  * reads. Everything the script had to guess, or could not place, goes into a
  * markdown report for the experts rather than silently into the graph.
  *
+ * The guide comes in one edition per first language (Pulaar, Wolof, …), and each
+ * edition is its own graph: the letters taught each week, the texts and the
+ * dialogues differ. `--edition` names the one being converted (see EDITIONS).
+ *
  * With `--inferred <file>` it also applies the reading standards we reconstructed
- * (seeds/senegal/ci/reading/inferred-standards.mjs): those nodes and alignments
- * carry `provenance: "inferred-from-guide"` so experts can tell them from quotes.
+ * (seeds/senegal/ci/reading-<edition>/inferred-standards.mjs): those nodes and
+ * alignments carry `provenance: "inferred-from-guide"` so experts can tell them
+ * from quotes.
  *
  * Usage:
- *   node scripts/convert-ci-guide.mjs <tome1.pdf> <tome2.pdf> <out.json> [report.md] [--inferred <file>]
+ *   node scripts/convert-ci-guide.mjs --edition <name> <tome1.pdf> <tome2.pdf> <out.json> [report.md] [--inferred <file>]
  *
  * Needs `pdftotext` (poppler) on PATH, and python3 with pdfplumber for the routines'
  * step tables (scripts/read-guide-tables.py). Ids are deterministic, so a re-run after a
@@ -36,11 +41,28 @@ import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
+// The editions of the guide this converter knows. An edition sets the graph's
+// namespace (every node id is derived from it) and the language its guide is in.
+// The parser's patterns also carry each edition's own words — step names
+// ("Golle jannginoowo"), week labels ("Tabitingol", "Ɓeto") — so a new edition
+// adds its words beside the Pulaar ones there.
+const EDITIONS = {
+  pulaar: { language: "Pulaar", namespace: "senegal/ci/reading-pulaar" },
+};
+
+function takeOption(list, flag) {
+  const at = list.indexOf(flag);
+  return at === -1 ? undefined : list.splice(at, 2)[1] ?? null;
+}
+
 const args = process.argv.slice(2);
-const inferredFlag = args.indexOf("--inferred");
-const inferredPath = inferredFlag === -1 ? null : args.splice(inferredFlag, 2)[1];
-if (args.length < 3 || (inferredFlag !== -1 && !inferredPath)) {
-  console.error("convert-ci-guide: expected `<tome1.pdf> <tome2.pdf> <out.json> [report.md] [--inferred <file>]`.");
+const inferredPath = takeOption(args, "--inferred");
+const edition = EDITIONS[takeOption(args, "--edition")];
+if (args.length < 3 || inferredPath === null || !edition) {
+  console.error(
+    "convert-ci-guide: expected `--edition <" + Object.keys(EDITIONS).join("|") + "> " +
+      "<tome1.pdf> <tome2.pdf> <out.json> [report.md] [--inferred <file>]`.",
+  );
   process.exit(1);
 }
 const [tome1Path, tome2Path, outPath, reportPath] = args;
@@ -53,7 +75,7 @@ const SOURCE_PROPS = {
   author: "Ministère de l’Éducation nationale",
   attributionStatement:
     "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. " +
-    "Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+    `Source: Guide de l’enseignant(e) CI – ${edition.language}, Tomes 1 et 2.`,
   license: "All rights reserved (source PDF)",
   provider: "IDinsight | Learning Commons",
   inLanguage: "fr",
@@ -93,7 +115,7 @@ function strandOfDiscipline(discipline) {
 
 // A UUID derived from a stable key (UUIDv5-shaped), so re-runs keep ids.
 function stableId(key) {
-  const bytes = createHash("sha1").update(`senegal/ci/reading|${key}`).digest().subarray(0, 16);
+  const bytes = createHash("sha1").update(`${edition.namespace}|${key}`).digest().subarray(0, 16);
   bytes[6] = (bytes[6] & 0x0f) | 0x50;
   bytes[8] = (bytes[8] & 0x3f) | 0x80;
   const hex = bytes.toString("hex");
@@ -168,7 +190,7 @@ function isHeaderLine(line) {
 }
 
 function isFooterLine(line) {
-  return /Guide de l.enseignant\(e\) CI\s*-\s*Pulaar/.test(line) || /^\s*\d{1,3}\s*$/.test(line);
+  return new RegExp(`Guide de l.enseignant\\(e\\) CI\\s*-\\s*${edition.language}`).test(line) || /^\s*\d{1,3}\s*$/.test(line);
 }
 
 // Split a page into its header fields and its body lines.
@@ -684,7 +706,7 @@ function newReport() {
     headerFixes: [],
     unknownDisciplines: [],
     untitledSessions: [],
-    wolofSlips: [],
+    otherLanguageSlips: [], // a Palier naming another edition's language, e.g. "en wolof" in the Pulaar guide
     routines: [], // { name, steps, tome, pages, week, toldFor }
     routinesWithoutSource: [],
     unexplainedReferences: new Map(), // phrase after "la démarche" → count
@@ -813,7 +835,11 @@ function addStandards(graph, frameworkId, session, sessionId, weekId, report) {
     `Palier ${reference.palierNumber} : ${palierWording}`, { palierNumber: reference.palierNumber, wordingsInGuide: [] });
   const wordingsInGuide = graph.nodes.get(palierId).properties.metadata.wordingsInGuide;
   if (!wordingsInGuide.includes(reference.palier)) wordingsInGuide.push(reference.palier);
-  if (/en wolof/i.test(reference.palier)) report.wolofSlips.push(`${session.tome === 1 ? "Tome 1" : "Tome 2"} p.${pagesOf(session.lines)[0]}: Palier ${reference.palierNumber} says "en wolof".`);
+  const namedLanguage = reference.palier.match(/en (pulaar|wolof) et en français/i)?.[1];
+  if (namedLanguage && matchingKey(namedLanguage) !== matchingKey(edition.language)) {
+    const where = `${session.tome === 1 ? "Tome 1" : "Tome 2"} p.${pagesOf(session.lines)[0]}`;
+    report.otherLanguageSlips.push(`${where}: Palier ${reference.palierNumber} says "en ${namedLanguage}".`);
+  }
   graph.edge("hasChild", strandId, palierId);
   graph.edge("hasEducationalAlignment", weekId, palierId);
   report.weeksQuotingAPalier.add(session.week);
@@ -951,11 +977,11 @@ function buildGraph(tomes, report, inferred) {
   const graph = new GraphBuilder();
   const courseId = graph.node("course", "Course", {
     ...SOURCE_PROPS,
-    description: "Lecture CI – Guide de l’enseignant(e)",
+    description: `Lecture CI (${edition.language}) – Guide de l’enseignant(e)`,
     normalizedType: "Course",
     position: 1,
     audience: "teacher",
-    metadata: { gradeLevel: "CI", firstLanguage: "Pulaar", tomes: 2 },
+    metadata: { gradeLevel: "CI", firstLanguage: edition.language, tomes: 2 },
   });
   const frameworkId = graph.node("framework", "StandardsFramework", {
     ...SOURCE_PROPS,
@@ -1092,7 +1118,7 @@ function writeReport(envelope, tomes, report, routineCount, sessions, inferred) 
   const list = (items) => (items.length ? items.map((item) => `- ${item}`).join("\n") : "- none");
 
   const lines = [
-    "# CI reading: conversion report",
+    `# CI reading (${edition.language} edition): conversion report`,
     "",
     "## What was built",
     "",
@@ -1162,9 +1188,9 @@ function writeReport(envelope, tomes, report, routineCount, sessions, inferred) 
     "",
     ...palierConflicts.flatMap(([key, wordings]) => [`- **${key}**`, ...[...wordings].map((w) => `  - ${w}`)]),
     "",
-    `### Paliers that say "en wolof" in a Pulaar guide (${report.wolofSlips.length})`,
+    `### Paliers that name another language than ${edition.language} (${report.otherLanguageSlips.length})`,
     "",
-    list(report.wolofSlips),
+    list(report.otherLanguageSlips),
     "",
     `### Teaching weeks that quote no Palier (${weeksWithoutPalier.length})`,
     "",
