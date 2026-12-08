@@ -321,7 +321,8 @@ carries a text frame named `corps`. `backend/scripts/indesign/build-gabarit.jsx`
 one (`gabarit-eleve-modele.idml`, 176 KB).
 
 **How a page is written.** The template's resources and masters are kept as they are; of its pages,
-only the model page. Then:
+the model page and every page its `corps` frame continues onto (the teacher guide's séance 2 flows
+onto page 2). A sample page the thread never reaches is dropped. Then:
 
 - a top-level line whose `style` names a frame on the model page fills that frame — `numero-lecon`,
   `titre-lecon`;
@@ -329,15 +330,56 @@ only the model page. Then:
   picture an inline frame, a table an InDesign table (a cell may name its own cell style);
 - a picture whose object style anchors it at a custom position (the pictograms in the margin) takes
   no line of its own: it rides the next line and its style places it;
+- a line typed into a cell with no `style` of its own takes the paragraph style the template's cell
+  style names (the banner's bold white), never the normal paragraph, which would override it;
+- a table whose style or cells' style has `blocks.<style>.keepWithNext` is kept with the next two
+  lines, so a banner never ends a page above what it announces;
 - French text gets its no-break spaces before `? ! : ; »` and after `«`;
 - `pageBreak: "before"` starts the paragraph on the next page; `spacer` and `clear` write nothing
-  (spacing is the styles' job, and nothing floats).
+  (spacing is the styles' job).
+
+**What the teacher guide adds**, all of it in `render.indesign`, all of it optional, and every style
+name in it checked against the template on every render:
+
+```json
+"tabSeparator": " | ",
+"variantCharacterStyles": { "N": "txt fr italique", "FR": "txt fr bold", "WO": "txt LN bold" },
+"spans": [
+  { "pattern": "^(RÉPONSE|Travail juste)\\b.*$", "characterStyle": "txt fr" },
+  { "pattern": "\\sRÉPONSES?\\s*:.*$", "characterStyle": { "FR": "txt fr", "WO": "txt LN", "N": "txt fr" } }
+],
+"floatTable": { "style": "item", "advancePt": 5.2, "leadingPt": 13, "gutterPt": 6 }
+```
+
+- `tabSeparator` — in a paragraph whose style sets tab stops, the separator becomes a tab: the
+  « 4 min » of « RÉVISION | 4 min » sits flush right.
+- `variantCharacterStyles` — a line's words take the character style of its `variant`: a gesture
+  in italic, a spoken line in bold. A line with no variant (a banner) takes none.
+- `spans` — a pattern restyles the part of a line it matches, across runs, in order, a later rule
+  over an earlier one; `characterStyle` is one name, or one per variant (a rule naming none for the
+  line's variant leaves it alone). Patterns are checked when the formatter is written.
+- `floatTable` — a picture with `float: true` and the lines after it become one two-column row in
+  the template's table and cell style `style`: the lines left, the picture right (its width plus
+  `gutterPt`). A line joins while the lines before it are shorter than the picture, estimated at
+  ⌈characters × `advancePt` ÷ text width⌉ × `leadingPt`, plus the paragraph style's space after; the
+  text width is the column less the cell style's insets. The group also ends at a banner, a page
+  break or the next floated picture; the rest runs full width. An anchored frame with text wrap was
+  tried and rejected: InDesign does not push anchored frames apart, so two pictures overlap. Without
+  `floatTable`, a floated picture stays inline.
 
 **Styles** are looked up in the page's style group first (`AN/repere`), then at the top level. The
 group comes from what the section covers, through `styleGroup.map`; a value the map does not name, or
 covered nodes in two groups, is a refusal. **A paragraph, table or cell style the template does not
-define is a refusal**, naming every one, and nothing is uploaded. An object style is optional: a
+define is a refusal**, naming every one, and nothing is uploaded — so is a character style the
+formatter names, and a variant `language.variants` does not declare. An object style is optional: a
 picture with none still sizes.
+
+**Fonts are checked.** Every face the page prints in — family and face, read through the styles'
+`BasedOn` chain for each paragraph and character style the page applies — must be one the formatter
+packs (`render.indesign.fonts`, read from each file's own name table). A missing one is a refusal
+naming the face and the style: opened on a machine without it, InDesign would substitute it. Built-in
+styles (`$ID/…`) are not read: their font is InDesign's default, which no designer chose. A font file
+whose names cannot be read is refused.
 
 **Picture sizes** come from the same knobs as Word — `images.inlineHeightCm[role]`, else
 `images.maxHeightCm[role]`, else 2 cm; then `images.maxWidthCm` — capped by the width of the frame or

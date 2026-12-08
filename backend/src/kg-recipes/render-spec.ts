@@ -273,15 +273,58 @@ const overflowSchema = z.object({
  * already in the graph, and a group passed by hand per call colours a lesson in
  * the wrong domain without a sound.
  */
+const templateStyleName = z.string().min(1);
+
+// A pattern is data a renderer runs: one that does not compile is refused here, not at render.
+const regexPattern = z.string().min(1).refine((pattern) => {
+  try {
+    new RegExp(pattern, "u");
+    return true;
+  } catch {
+    return false;
+  }
+}, "is not a valid regular expression");
+
+/*
+ * A character style named for every line, or per line variant (`{ "FR": "txt fr", … }`):
+ * the « RÉPONSE : … » after a spoken question is roman in French, roman Wolof in Wolof.
+ */
+const characterStyleChoice = z.union([templateStyleName, z.record(z.string(), templateStyleName)]);
+
+/*
+ * A floated picture beside the lines it goes with, as one two-column row of the template's
+ * table style `style`: the lines on the left, the picture on the right. As many lines join it
+ * as fit beside the picture, estimated at `advancePt` per character and `leadingPt` per line —
+ * MEASURED values for the template's body type (Andika 11/13: 5.2 pt and 13 pt), which is why
+ * they are data. `gutterPt` is the room left beside the picture in its column.
+ */
+const floatTableSchema = z.object({
+  style: templateStyleName,
+  advancePt: positive,
+  leadingPt: positive,
+  gutterPt: z.number().nonnegative(),
+}).strict();
+
 const indesignSchema = z.object({
   template: z.string().min(1),
   // Font files packed beside the .idml, so InDesign does not substitute them.
   // Only fonts whose licence allows it: the package is handed to whoever opens it.
+  // Every face a rendered page prints in must be among them, or the render is refused.
   fonts: z.array(z.string().min(1)).optional(),
   styleGroup: z.union([
     z.object({ from: z.string().min(1), map: z.record(z.string(), z.string().min(1)) }).strict(),
     z.object({ standard: z.object({ statementType: z.string().min(1) }).strict(), map: z.record(z.string(), z.string().min(1)) }).strict(),
   ]).optional(),
+  // Written where a banner's words are typed « Séance 1 | 30 min »: in a paragraph whose
+  // style sets tab stops, it becomes a tab, so the duration sits flush right.
+  tabSeparator: z.string().min(1).optional(),
+  // The character style a line's words take, by the line's variant (`language.variants`):
+  // a gesture in italic, a spoken line in bold.
+  variantCharacterStyles: z.record(z.string(), templateStyleName).optional(),
+  // Parts of a line restyled by pattern, in order, a later rule over an earlier one: the
+  // answer after a spoken question goes back to roman.
+  spans: z.array(z.object({ pattern: regexPattern, characterStyle: characterStyleChoice }).strict()).optional(),
+  floatTable: floatTableSchema.optional(),
 }).strict();
 
 /*
@@ -331,10 +374,12 @@ export function validateRenderSpec(render: unknown, tool: string): string[] {
   if (result.success) {
     return [];
   }
-  return result.error.issues.map((issue) => {
-    const path = issue.path.length > 0 ? `render.${issue.path.join(".")}` : "render";
-    return `${tool}: '${path}' — ${issue.message}`;
-  });
+  return result.error.issues.map((issue) => issueMessage(issue.path, issue.message, tool));
+}
+
+function issueMessage(path: PropertyKey[], message: string, tool: string): string {
+  const where = path.length > 0 ? `render.${path.map(String).join(".")}` : "render";
+  return `${tool}: '${where}' — ${message}`;
 }
 
 /**
@@ -419,7 +464,13 @@ export function validateRenderInBag(properties: Record<string, unknown> | undefi
     for (const segment of [...segments].reverse()) {
       nested = { [segment]: nested };
     }
-    errors.push(...validateRenderSpec(nested, tool));
+    // The rebuilt bag holds only the edited branch, so a required key BESIDE it (the
+    // template, when one InDesign key is edited) reads as missing. It is not this edit's
+    // to supply: only what lies on or under the edited path is judged.
+    const result = renderSpecSchema.safeParse(nested);
+    if (result.success) continue;
+    const onTheEditedPath = (path: PropertyKey[]) => segments.every((segment, i) => i >= path.length || String(path[i]) === segment);
+    errors.push(...result.error.issues.filter((issue) => onTheEditedPath(issue.path)).map((issue) => issueMessage(issue.path, issue.message, tool)));
   }
   return errors;
 }
