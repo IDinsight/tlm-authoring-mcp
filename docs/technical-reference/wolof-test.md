@@ -79,7 +79,7 @@ npm run eval:wolof -- --out wolof-eval-before.json
 
 Options: `--split test|bank|all`, `--limit N` (a cheap smoke run), `--no-glossary` (measure
 what the lexicon adds), `--lexicon <terms.json>` (terms from a file, `[{"fr":…,"wo":…}]`,
-instead of the live store), `--lexicon-patch <changes.json>` (a short list of proposed changes applied on top of the lexicon: run once without it and once with it, and the reports differ by exactly the proposal), `--pairs <file>`, and `<workspace> <grade> <subject>` (default
+instead of the live store), `--lexicon-patch <changes.json>` (a short list of proposed changes applied on top of the lexicon: run once without it and once with it, and the reports differ by exactly the proposal; a change `{ "action": "add", "kind": "pattern", … }` adds a [sentence pattern](sentence-patterns.md)), `--no-patterns` (match the patterns but do not hand them to the translator: the baseline for a pattern change), `--pairs <file>`, and `<workspace> <grade> <subject>` (default
 `senegal ci maths`). It translates each French sentence exactly as the `translate` tool does —
 same model, same prompt, same term bank from the live lexicon — so the score is the tool's
 score, not a lookalike's.
@@ -93,6 +93,10 @@ score, not a lookalike's.
   **expert** wrote with the lexicon's Wolof word, and how many the **translator** did. A term
   the experts rarely follow is a lexicon entry to check with them. A term the experts follow
   and the translator does not is a grounding problem.
+- **`patterns`**: for each sentence pattern the French follows, how many sentences and their
+  chrF. **`patternChrf`** scores only the sentences some pattern matches. A pattern change moves
+  only those, so compare `patternChrf` between a run with the patterns and one with
+  `--no-patterns`: the corpus score dilutes it.
 - **`worst`**: the 15 lowest-scoring pairs, for a person to read.
 - **`items`**: every pair with both Wolof versions.
 

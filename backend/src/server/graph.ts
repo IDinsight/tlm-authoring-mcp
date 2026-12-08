@@ -22,6 +22,7 @@ import { READS_ONLY } from "./tool-effects.js";
 import { withContextOverride, contextField, type WithContext } from "./context-override.js";
 import { SECTION_PARTS, type SectionPart } from "../curriculum/index.js";
 import { freshnessFor } from "./freshness.js";
+import { patternsForComposing } from "./composer-patterns.js";
 import { getActiveAdapter } from "../adapters/index.js";
 import { activeWorkspace, sessionState } from "../context/index.js";
 import { getKgStore, kgNamespace, toAuditActor, diffGraphs, type GraphDiff, nextAuditSeq } from "../kg-store/index.js";
@@ -283,7 +284,23 @@ async function sectionResolved(args: SectionToolArgs): Promise<Record<string, un
     ? undefined
     : await freshnessFor(namespace, resolved.model, section.covers);
 
-  return { slot, physicalSlot: resolved.physicalSlot, ...section, ...(freshness ? { sourceFreshness: freshness } : {}) };
+  /*
+   * The Wolof sentence patterns, for a document that prints Wolof. They belong
+   * with the formatter stack — the stack is what says the document prints Wolof,
+   * and they are the same for every section of it — so they ride the first page
+   * whenever the formatters do, and a later section read with include:[] leaves
+   * them out along with everything else already held.
+   */
+  const wantsFormatters = !args.cursor && (args.include === undefined || args.include.includes("formatters"));
+  const wolofPatterns = wantsFormatters ? await patternsForComposing(resolved.model, args.sectionId) : undefined;
+
+  return {
+    slot,
+    physicalSlot: resolved.physicalSlot,
+    ...section,
+    ...(freshness ? { sourceFreshness: freshness } : {}),
+    ...(wolofPatterns ? { wolofPatterns } : {}),
+  };
 }
 
 /**
@@ -555,6 +572,7 @@ export function registerGraphTools(server: McpServer) {
       description:
         "The PER-PIECE generation entry: everything needed to produce ONE slot of a document, which is the unit a `.docx` is produced from section by section. Section ids come from walk_document's `sections` spine, or walk_graph (nodeTypes ['DocumentSection']). A DocumentSection already IS the document↔curriculum binding — it hangs under exactly one document and `covers` its curriculum — so its document, routine and formatters are unambiguous, never reverse-searched. " +
         "Returns `section` (its position + any per-section assemblyGuide); `pictures` (the images attached to the covered curriculum with attach_image — each with the `name` a page places it by, its `id` for a render `media` entry {name, nodeId}, and `description`, what it shows); `document` (the owning TLM: id, assemblyGuide, audience/mediumType — null if not under one yet; a `metadata.journal`, the dated decision history a document keeps for its rules and a section for its own page, is never part of a generation read — read it on the node with walk_graph when someone asks WHY a rule is so); `covers` (the curriculum id(s) it renders; EMPTY marks front matter); `curriculum` (the covered subtree, pure hasPart/hasChild); `routine` (the one that APPLIES, nearest-wins document-first — the section's own usesRoutine, else its parent sections' nearest-first, else the TLM's, else up the covered curriculum's ancestry — with `resolvedFrom` and `resolvedFromScope`; null when nothing in the chain uses one); and `formatters` (every stack on this section's own path — its own, its parent sections', the TLM's doc-wide one; sibling sections' stacks excluded), with `formatterStackOrder` giving their PRECEDENCE as ids: merge their `render` bags in that order, so nearest wins. Look each id up in `formatters.nodes`. " +
+        "When the document prints Wolof (a formatter's render.language declares a 'wo' variant) and the lexicon holds sentence patterns, the first page also carries `wolofPatterns`: the frames the experts write recurring sentences with, French ⇄ Wolof with [slots] — write the document's Wolof lines with them. They come with the formatters, so include:[] leaves them out. " +
         "SELF-BOUNDS THE FORMATTER STACK, which is the only part that can page: when it does not fit one response you get `formattersTruncated` + `nextCursor` + `stackNote`, and a CONTINUATION page (one fetched with `cursor`) carries ONLY the remaining formatters — the section guide, document, routine and covered curriculum came on the first page, and re-sending them is what once stopped the loop converging — so it arrives thin and `continued:true`, with `omitted` naming the shed parts. Merge the `render` bags in the order received ACROSS pages and nearest still wins. The FIRST page's own context is not paged, so on a few of the fattest sections it alone exceeds the cap and the read is refused with a remedy: pass `detail:'skeleton'` (trims the covered curriculum and the owning TLM's node, never the section's node or the stack) and/or `include` to drop parts you already hold. Read-only. `slot`: 'published' (default) or 'draft' (curators/approvers only). " +
         "`context` (optional {workspace, grade, subject}) reads against THAT namespace for this one call, leaving the session's active context untouched — the active context belongs to the CONNECTION, not to you, so anything sharing the connection (a subagent, a parallel call) can move it under you. Pass `context` whenever you fan out or cannot be sure you are alone; omit it to use the active context.",
       inputSchema: {

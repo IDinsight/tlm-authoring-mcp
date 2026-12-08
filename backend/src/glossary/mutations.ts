@@ -14,7 +14,25 @@
  * Lexicon nodes carry no edges, so the no-orphan rule is trivially satisfied.
  */
 import type { GraphMutation, MutationGraph, MutationNode } from "../kg-store/index.js";
-import { buildEntryProps, buildLexiconNode, hasAnyRendering, isLexiconNode, mergeEntry, parseEntry, type LexiconEntryInput } from "./model.js";
+import { buildEntryProps, buildLexiconNode, hasAnyRendering, isLexiconNode, isPattern, mergeEntry, normalizeRenderings, parseEntry, type LexiconEntryInput } from "./model.js";
+import { frameProblem } from "./pattern.js";
+
+/*
+ * Why an entry cannot be a pattern, as messages — empty for a term, or for a
+ * pattern that will match. A pattern needs its French frame (that is what a
+ * passage is matched against) and its Wolof frame (that is what it teaches), and
+ * the French must hold a slot and enough fixed words to match on.
+ */
+function patternErrors(tool: string, label: string, entry: LexiconEntryInput): string[] {
+  if (!isPattern(entry)) return [];
+  const renderings = normalizeRenderings(entry.renderings);
+  const errors: string[] = [];
+  if (!renderings.fr) errors.push(`${tool}: ${label} is a pattern but has no French frame (renderings.fr).`);
+  if (!renderings.wo) errors.push(`${tool}: ${label} is a pattern but has no Wolof frame (renderings.wo).`);
+  const problem = renderings.fr ? frameProblem(renderings.fr) : null;
+  if (problem) errors.push(`${tool}: ${label}'s French frame cannot be matched: ${problem}.`);
+  return errors;
+}
 
 const nodeById = (graph: MutationGraph, id: string): MutationNode | undefined =>
   graph.nodes.find((node) => node.id === id);
@@ -35,6 +53,7 @@ export const addTerms: GraphMutation<AddTermsArgs> = {
     const seen = new Set<string>();
     args.entries.forEach((entry, index) => {
       if (!hasAnyRendering(entry.renderings)) errors.push(`add_terms: entry ${index} has no renderings — supply at least one language (e.g. { fr, wo }).`);
+      else errors.push(...patternErrors("add_terms", `entry ${index}`, entry));
       if (seen.has(entry.newNodeId)) errors.push(`add_terms: minted id '${entry.newNodeId}' is used twice in this batch (retry).`);
       seen.add(entry.newNodeId);
       if (nodeById(base, entry.newNodeId)) errors.push(`add_terms: minted id '${entry.newNodeId}' already exists (retry).`);
@@ -67,6 +86,7 @@ export const editTerm: GraphMutation<EditTermArgs> = {
     else {
       const merged = mergeEntry(parseEntry(target), args.patch);
       if (!hasAnyRendering(merged.renderings)) errors.push(`edit_term: the edit would leave term '${args.id}' with no renderings.`);
+      else errors.push(...patternErrors("edit_term", `term '${args.id}'`, merged));
     }
     return { errors, warnings: [] };
   },

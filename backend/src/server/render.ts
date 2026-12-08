@@ -40,7 +40,7 @@ import type { CurriculumModel } from "../types.js";
 import { documentSchema, renderDocx, resolveRenderSpec, missingMediaNames, splitByVariant, deriveVariant, hasVariant, measureDocx, measureSideBySide, fontAsDeclared, readDocx, proposeEdits, editItems, documentText, normalise, rasterizeSvgMedia, markAnswerCells, type AnswerMark, usableWidthCm, imageSizeCm, floatGutterCm, PAGE_CM, type DocumentTree, type TextSlot, type TranslateLines } from "../render/index.js";
 import { displayName, descriptionBody, imageMimeFor } from "../utils/index.js";
 import { translateBatch } from "../translation/index.js";
-import { effectiveTerms, filterByText } from "./glossary-read.js";
+import { effectiveTerms, groundingFor } from "./glossary-read.js";
 import { denyUnlessMember } from "./membership.js";
 import { CONFIG } from "../config.js";
 import { resolveDraftModel, denyIfNotDraftReader, PREVIEW_LABEL, PUBLISHED_PREVIEW_LABEL } from "./preview.js";
@@ -115,9 +115,9 @@ function suffixed(relPath: string, suffix: string): string {
 /*
  * The glossary-grounded translator, in the shape render/ asks for.
  *
- * It scans each line for terms the curriculum already fixes a Wolof wording for
- * and hands those to Gemini as a term bank — the same grounding the `translate`
- * tool uses. Without it a page would drift from the wording of every material
+ * It scans each line for terms the curriculum already fixes a Wolof wording for,
+ * and for the sentence patterns the line follows, and hands both to Gemini — the
+ * same grounding the `translate` tool uses. Without it a page would drift from the wording of every material
  * already in classrooms, one line at a time.
  *
  * The lines go through `translateBatch`, the same path the `translate` tool
@@ -128,8 +128,9 @@ function suffixed(relPath: string, suffix: string): string {
 function glossaryTranslator(terms: Awaited<ReturnType<typeof effectiveTerms>>): TranslateLines {
   return async (texts: string[], from: string, to: string): Promise<string[]> => {
     const direction = from === "fr" && to === "wo" ? "fr>wo" : from === "wo" && to === "fr" ? "wo>fr" : "auto";
-    const glossaryFor = (text: string) => filterByText(terms, text, 40).map((e) => ({ francais: e.francais, wolof: e.wolof }));
-    const items = await translateBatch({ texts, direction, glossaryFor });
+    const glossaryFor = (text: string) => groundingFor(terms, text).glossary;
+    const patternsFor = (text: string) => groundingFor(terms, text).patterns;
+    const items = await translateBatch({ texts, direction, glossaryFor, patternsFor });
     const failed = items.filter((item) => !item.ok);
     if (failed.length > 0) {
       const named = failed.slice(0, 3).map((item) => `« ${item.text} »`).join(", ");

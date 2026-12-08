@@ -28,6 +28,9 @@ current architecture summary; [DEPLOY.md](../../DEPLOY.md) is the production run
   and the golden corpus that verifies it.
 - [`wolof-test.md`](wolof-test.md) — the Wolof test: expert sentence pairs from the
   finished lessons, how to extract them, and how to score the translator against them.
+- [`sentence-patterns.md`](sentence-patterns.md) — the experts' recurring sentence frames,
+  stored in the lexicon as entries of kind `pattern`: how a line is matched, how the translator
+  and the composer use them, and how a set is mined and tested.
 - [`deployment.md`](deployment.md) — production deployment, remote (HTTP) mode +
   per-request actor identity, what a client needs from the server to sign in (Claude,
   Codex, ChatGPT, Gemini) and which have been through it, wiring into a host.

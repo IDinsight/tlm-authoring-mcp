@@ -97,6 +97,11 @@ Deux options qui comptent :
   déclaré par la mise en forme du document** (`language.variants`) : lisez-la, ne la devinez pas et
   ne l'écrivez jamais en dur — un autre document en livre une autre. Un arbre qui porte déjà la
   langue cible est laissé tel quel : on ne retraduit jamais ce qu'un auteur a écrit à la main.
+  Le traducteur suit aussi les **phrases types** du lexique (les entrées de type `pattern` : la
+  tournure que les experts emploient toujours pour une même consigne, avec des [cases] pour ce
+  qui change). Si vous écrivez vous-même des lignes en wolof, `walk_document_section` vous donne
+  ces phrases types dans `wolofPatterns` : écrivez chaque ligne qui dit ce que dit une phrase
+  type avec sa tournure wolof.
 - **`measure:true`** — il met la page en page et **compte les pages**. Le compte se fait sur le
   RENDU, jamais sur la lecture du guide : une estimation a déjà donné 2,5 pages pour un document
   qui en faisait onze. Là où le déploiement n'a pas de moteur de mise en page, il répond

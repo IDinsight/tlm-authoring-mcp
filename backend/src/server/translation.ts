@@ -22,7 +22,7 @@ import { getActiveAdapter } from "../adapters/index.js";
 import { activeWorkspace } from "../context/index.js";
 import { kgNamespace } from "../kg-store/index.js";
 import { CONFIG } from "../config.js";
-import { effectiveTerms, filterByText } from "./glossary-read.js";
+import { effectiveTerms, groundingFor } from "./glossary-read.js";
 import { translate, translateBatch, MAX_BATCH, type TranslateDirection } from "../translation/index.js";
 
 export function registerTranslationTools(server: McpServer) {
@@ -35,7 +35,7 @@ export function registerTranslationTools(server: McpServer) {
       description:
         "Translate text between French and Wolof using Google Gemini, grounded in the active subject's MOHEBS FR/Wolof glossary (relevant terms are passed to the model as a term bank so wording stays consistent with existing materials). Direction defaults to auto-detect; pass 'fr>wo' or 'wo>fr' to pin it. Unlike get_terminology (glossary lookup only), this generates a full translation. " +
         "Pass `texts` (an ARRAY) to translate several passages in one call: results come back in the same order, one per input, so a numbered list cannot slide out of alignment the way it does when you concatenate lines and split the answer. Each passage gets its OWN term bank, scanned from its own text. Pass `text` OR `texts`. " +
-        "Every result reports `glossaryTerms` — the actual FR/Wolof pairs it was grounded in, not a count — so you can see whether a term was grounded on the sense you meant. " +
+        "Every result reports `glossaryTerms` — the actual FR/Wolof pairs it was grounded in, not a count — so you can see whether a term was grounded on the sense you meant — and `patterns`, the lexicon's sentence patterns (entries of kind 'pattern') whose fixed words the passage uses, which the model was told to follow. " +
         "Requires an active grade/subject, a ROLE in the active workspace (it spends a metered backend, unlike the open curriculum reads), and a server-side Gemini API key.",
       inputSchema: {
         text: z.string().optional().describe("One passage to translate. Use `texts` for several."),
@@ -78,16 +78,18 @@ export function registerTranslationTools(server: McpServer) {
         // runs against that in-memory list, so grounding stays per item without
         // paying for a store read per item.
         const terms = await effectiveTerms();
-        const glossaryFor = (text: string) => filterByText(terms, text, 40).map((e) => ({ francais: e.francais, wolof: e.wolof }));
+        const glossaryFor = (text: string) => groundingFor(terms, text).glossary;
+        const patternsFor = (text: string) => groundingFor(terms, text).patterns;
 
         // A lone `text` keeps its original flat response — a batch of one is not
         // what a caller passing `text` asked for, and reshaping it would break
         // every existing caller for no gain.
         if (a.texts === undefined) {
-          return asJson({ namespace, ...(await translate({ text: passages[0], direction: a.direction ?? "auto", glossary: glossaryFor(passages[0]) })) });
+          const { glossary, patterns } = groundingFor(terms, passages[0]);
+          return asJson({ namespace, ...(await translate({ text: passages[0], direction: a.direction ?? "auto", glossary, patterns })) });
         }
 
-        const results = await translateBatch({ texts: passages, direction: a.direction ?? "auto", glossaryFor });
+        const results = await translateBatch({ texts: passages, direction: a.direction ?? "auto", glossaryFor, patternsFor });
         const failed = results.filter((r) => !r.ok).length;
         return asJson({
           namespace,

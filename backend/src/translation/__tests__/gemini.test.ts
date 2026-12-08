@@ -42,6 +42,31 @@ describe("translate — Gemini FR↔Wolof service", () => {
     expect(body.generationConfig.responseMimeType).toBe("application/json");
   });
 
+  it("folds sentence patterns into the system instruction and reports them back", async () => {
+    const fetchMock = stubGemini({ sourceLanguage: "French", targetLanguage: "Wolof", translation: "..." });
+    const pattern = {
+      francais: "Écris le signe [de l'objet] qui [condition].",
+      wolof: "Bindal màndarga [këf ki] [condition].",
+      example: "Écris le signe du panier vide. → Bindal màndarga pañe bi amul dara.",
+    };
+    const result = await translate({ text: "Écris le signe du ballon qui est rouge.", direction: "fr>wo", patterns: [pattern] });
+
+    const init = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    const instruction = JSON.parse(init[1].body as string).systemInstruction.parts[0].text as string;
+    expect(instruction).toContain("French: Écris le signe [de l'objet] qui [condition].");
+    expect(instruction).toContain("Wolof: Bindal màndarga [këf ki] [condition].");
+    expect(instruction).toContain("Example: Écris le signe du panier vide.");
+    expect(result.patterns).toEqual([pattern]);
+  });
+
+  it("says nothing about patterns when there are none", async () => {
+    const fetchMock = stubGemini({ sourceLanguage: "French", targetLanguage: "Wolof", translation: "..." });
+    const result = await translate({ text: "Bonjour", direction: "fr>wo" });
+    const init = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    expect(JSON.parse(init[1].body as string).systemInstruction.parts[0].text).not.toContain("fixed frames");
+    expect(result.patterns).toEqual([]);
+  });
+
   it("folds glossary terms and an explicit direction into the system instruction", async () => {
     const fetchMock = stubGemini({ sourceLanguage: "French", targetLanguage: "Wolof", translation: "..." });
     await translate({
