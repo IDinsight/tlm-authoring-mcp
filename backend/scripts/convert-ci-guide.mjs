@@ -26,7 +26,8 @@
  * Usage:
  *   node scripts/convert-ci-guide.mjs <tome1.pdf> <tome2.pdf> <out.json> [report.md] [--inferred <file>]
  *
- * Needs `pdftotext` (poppler) on PATH. Ids are deterministic, so a re-run after a
+ * Needs `pdftotext` (poppler) on PATH, and python3 with pdfplumber for the routines'
+ * step tables (scripts/read-guide-tables.py). Ids are deterministic, so a re-run after a
  * parser fix keeps every node's id.
  */
 import { execFileSync } from "node:child_process";
@@ -43,6 +44,7 @@ if (args.length < 3 || (inferredFlag !== -1 && !inferredPath)) {
   process.exit(1);
 }
 const [tome1Path, tome2Path, outPath, reportPath] = args;
+const pdfPaths = [tome1Path, tome2Path];
 
 // ─── Shared properties ────────────────────────────────────────────────────────
 
@@ -367,58 +369,285 @@ function readCurriculumReference(lines) {
 }
 
 // ─── Routines ─────────────────────────────────────────────────────────────────
+//
+// The guide tells each recurring activity in full the first time (every step,
+// what the teacher says, what the pupils do) and afterwards writes only "E suit
+// la démarche pour … avec le contenu suivant : …". The full telling is kept once,
+// as an InstructionalRoutine split into its steps (as CE1's routines are); each
+// later session keeps its own content and points to it with `usesRoutine`, so a
+// full lesson plan is the routine's steps filled with that session's content.
 
-// "E suit la démarche pour la leçon de Langage L1, Activité : Acquisition, …"
-const LESSON_ROUTINE_REFERENCE =
-  /E suit (?:la|les) démarches? (?:pour|de) (?:la|les) leçons? de (.+?),\s*Activités?\s*:\s*(.+?)(?:,|\.|\s+en se r|\s+avec|$)/gi;
-// "E suit la démarche pour la dictée à l'adulte …", "… la démarche Je fais – Nous faisons – Tu fais"
-const OTHER_ROUTINE_REFERENCE =
-  /(?:E suit|En suivant) la démarche (?:pour |de )?(?:la |le |les |l')?(.+?)(?:,|\.|\s+avec|\s+en se r|$)/gi;
+// A session that only refers back. "En suivant la démarche Je fais…" is one too.
+const REFERS_BACK = /(?:E suit|En suivant) (?:la|les) démarches? /;
 
+// "E suit la démarche pour la leçon de Langage L1, Activité : Acquisition et Consolidation, …"
+// "E suit la démarche pour la leçon de Langage L2 : Révision avec le contenu suivant"
+const LANGAGE_REFERENCE =
+  /(?:E suit|En suivant) (?:la|les) démarches? (?:pour|de) (?:la|les) leçons? de (Langage L[12])\s*(?:,\s*Activités?\s*:|:)\s*(.+?)(?:,|\.|\s+en se r|\s+avec|$)/gi;
+const ANY_REFERENCE = /(?:E suit|En suivant) (?:la|les) démarches? (.{0,120})/g;
+
+// The other ways the guide refers back, and where each routine is first told in
+// full. `refers` is matched against the words after "la démarche"; `toldIn`
+// against the session title (`discipline`) and the activity title (`activity`;
+// empty means the whole session is the telling).
+const ROUTINE_TABLE = [
+  { refers: /^pour l'apprentissage de lettres/i, name: "Apprentissage de lettres", toldIn: { discipline: "^Lecture L1", activity: "apprentissage de nouvelles lettres" } },
+  { refers: /^pour la leçon d'écriture/i, name: "Écriture", toldIn: { discipline: "^Écriture", activity: "^écriture$" } },
+  { refers: /^pour dicter les mots/i, name: "Dictée de mots", toldIn: { discipline: "^Lecture L1", activity: "^dictée$" } },
+  { refers: /^pour la construction et lecture de mots/i, name: "Construction et lecture de mots", toldIn: { discipline: "^Lecture L1", activity: "construction et lecture de mots" } },
+  { refers: /^pour la lecture de petits textes/i, name: "Lecture et compréhension de petits textes", toldIn: { discipline: "^Lecture L1", activity: "petits textes" } },
+  { refers: /^pour la dictée à l'adulte/i, name: "Dictée à l'adulte", toldIn: { discipline: "^Production", activity: "dictée à l'adulte" } },
+  // Weeks 1–7 remediate the alphabet; from week 9 on it is the combinatoire one that is referred back to.
+  { refers: /^pour la remédiation systématique/i, name: "Remédiation systématique", toldIn: { discipline: "^Lecture L1", activity: "remédiation systématique", fromWeek: 9 } },
+  { refers: /^pour la remédiation ciblée/i, name: "Remédiation ciblée", toldIn: { discipline: "^Lecture L1", activity: "remédiation ciblée" } },
+  { refers: /^pour la compréhension à l'audition \(L1\)/i, name: "Compréhension à l'audition (L1)", toldIn: { discipline: "", activity: "compréhension à l'audition \\(?L1" } },
+  { refers: /^pour la compréhension à l'audition \(L2\)/i, name: "Compréhension à l'audition (L2)", toldIn: { discipline: "", activity: "compréhension à l'audition \\(?L2" } },
+  { refers: /^pour (?:la leçon de |la )?récitation L1/i, name: "Récitation L1", toldIn: { discipline: "^Poésie – Récitation", activity: "" } },
+  { refers: /^pour (?:la leçon de |la )?récitation L2/i, name: "Récitation L2", toldIn: { discipline: "^Poésie – Récitation L2", activity: "" } },
+  { refers: /^pour l'Activité de chanter des comptines/i, name: "Chanter des comptines", toldIn: { discipline: "^Lecture L1", activity: "comptines" } },
+  { refers: /^Je fais – Nous faisons – Tu fais, E fait repérer/i, name: "Repérer des syllabes identiques et différentes", toldIn: { discipline: "^Lecture L1", activity: "repérer des syllabes" } },
+  { refers: /^Je fais – Nous faisons – Tu fais, E fait manipuler/i, name: "Manipuler des syllabes", toldIn: { discipline: "^Lecture L1", activity: "^manipuler des syllabes" } },
+  { refers: /écriture interactive/i, name: "Écriture interactive", toldIn: { discipline: "^Production", activity: "écriture interactive" } },
+  { refers: /production individuelle/i, name: "Production individuelle", toldIn: { discipline: "^Production", activity: "production individuelle" } },
+];
+
+// What the experts should know about a routine's telling, printed in the report.
+const ROUTINE_NOTES = {
+  "Langage L1 – Acquisition":
+    "On p.7 the guide prints each step name one row above the text it names (the first row is headed " +
+    "\"Daawe/ Étapes\" and holds the phonétique préventive; \"Explication des structures\" holds the " +
+    "conjugation that the next row repeats). Quoted as printed, for the experts to realign.",
+  "Langage L1 – Consolidation":
+    "The guide never tells it for Langage L1; the Langage L2 telling, which has the same steps, is used.",
+  "Production individuelle":
+    "The guide says \"(voir fiche)\": the script is on a separate sheet that is not in the guide.",
+};
+
+// Which routines a session refers back to, and the phrases no routine explains.
 function routineReferencesIn(sessionText) {
   const text = normalizeText(sessionText);
   const references = [];
-  for (const found of text.matchAll(LESSON_ROUTINE_REFERENCE)) {
-    for (const activity of found[2].split(/\s+et\s+/)) {
-      references.push({ discipline: normalizeText(found[1]), activity: normalizeText(activity) });
+  for (const found of text.matchAll(LANGAGE_REFERENCE)) {
+    const discipline = found[1];
+    const sibling = discipline.endsWith("L1") ? discipline.replace("L1", "L2") : discipline.replace("L2", "L1");
+    for (const part of found[2].split(/\s+et\s+/)) {
+      const activity = normalizeText(part);
+      references.push({
+        lessonDiscipline: discipline,
+        name: `${discipline} – ${activity}`,
+        toldIn: { discipline: `^${discipline}`, activity: `^${activity}$`, sibling: `^${sibling}` },
+      });
     }
   }
-  if (references.length) return references;
-  for (const found of text.matchAll(OTHER_ROUTINE_REFERENCE)) {
-    references.push({ discipline: null, activity: normalizeText(found[1]) });
+  const unexplained = [];
+  if (!references.length) {
+    for (const found of text.matchAll(ANY_REFERENCE)) {
+      const entry = ROUTINE_TABLE.find((routine) => routine.refers.test(found[1]));
+      if (entry) references.push(entry);
+      else unexplained.push(found[1].slice(0, 70));
+    }
   }
-  return references;
+  return { references, unexplained };
 }
 
-// The free-form references run on into the example that follows them
-// ("…dictée à l'adulte Structure Avoir mal…"); keep only the routine's name.
-const ROUTINE_NAME_END = /\s*(?::|\bStructure\b|\bContexte\b|\bcomme pour\b|\(voir).*/i;
-const ROUTINE_SYNONYMS = [
-  [/^dict[ée]e à l'adulte/i, "Dictée à l'adulte"],
-  [/^dicter les mots/i, "Dictée de mots"],
-  [/comptines/i, "Chanter des comptines"],
-  [/^(?:leçon de )?r[ée]citation (L[12])/i, "Récitation $1"],
-  [/^leçon d'[ée]criture/i, "Écriture"],
-  [/^Je fais/i, "Je fais – Nous faisons – Tu fais"],
-];
+// The guide marks a routine's steps in one of three ways:
+//  - a numbered line, "Étape 2 : Lire l'image" (or "Phase 2 :");
+//  - a phase label, "Mise en situation :", "Expérience d'apprentissage :", "Objectivation :";
+//  - a ruled table whose first column names the step, beside the teacher's and
+//    the pupils' roles ("Étapes | Rôle de l'E | Rôle des élèves").
+// A table's step names wrap over several lines that the text layout interleaves
+// with the other columns, so its rows are read from the PDF's ruling lines instead
+// (scripts/read-guide-tables.py, pdfplumber).
+const NUMBERED_STEP = /^\s*(?:Étape|Etape|Phase)\s*\d+\s*:\s*(.*)$/i;
+const PHASE_LABEL = /^\s*(Mise en situation|Expérience d['’]apprentissage|Objectivation)\s*:\s*(.*)$/i;
+const TABLE_HEADER = /Rôle de l['’]E|Golle jannginoowo|Strat[ée]gies de l['’]E/;
+const TABLE_READER = new URL("./read-guide-tables.py", import.meta.url).pathname;
 
-// A routine is named "<discipline> – <activity>" when the guide says which lesson
-// it comes from, and by the activity alone otherwise. Returns what the routine is
-// called and what to look for when finding its first full telling.
-function resolveRoutine(reference) {
-  const lessonForm = reference.activity.match(/^leçon de (.+?) : (.+)$/i);
-  const discipline = reference.discipline ?? (lessonForm ? normalizeText(lessonForm[1]) : null);
-  const activity = discipline ? (lessonForm ? normalizeText(lessonForm[2]) : reference.activity) : routineName(reference);
-  return { name: discipline ? `${discipline} – ${activity}` : activity, discipline, activity };
+function readTables(pdfPath, pages) {
+  const json = execFileSync("python3", [TABLE_READER, pdfPath, ...pages.map(String)], {
+    encoding: "utf8",
+    maxBuffer: 64 * 1024 * 1024,
+  });
+  return JSON.parse(json);
 }
 
-function routineName(reference) {
-  const name = reference.activity.replace(ROUTINE_NAME_END, "").replace(/^(?:la |le |l')/i, "");
-  for (const [pattern, canonical] of ROUTINE_SYNONYMS) {
-    const found = name.match(pattern);
-    if (found) return canonical.replace("$1", found[1] ?? "");
+// A table cell's text as paragraphs: a line that opens with a dash or a bullet,
+// or follows a colon, starts a new paragraph; any other line continues the one
+// above (rejoining words the layout hyphenated).
+function cellToText(cell) {
+  const paragraphs = [];
+  for (const line of cell.split("\n").map((l) => l.trim()).filter(Boolean)) {
+    const startsItem = /^[-–•]/.test(line) || !paragraphs.length || paragraphs.at(-1).endsWith(":");
+    if (startsItem) paragraphs.push(line);
+    else if (/\p{L}-$/u.test(paragraphs.at(-1)) && /^\p{Ll}/u.test(line)) paragraphs.push(paragraphs.pop().slice(0, -1) + line);
+    else paragraphs.push(`${paragraphs.pop()} ${line}`);
   }
-  return name.charAt(0).toUpperCase() + name.slice(1);
+  return paragraphs.join("\n");
+}
+
+function stepTitleOf(cell) {
+  return normalizeText(cell.replace(/(\p{L})-\n(?=\p{Ll})/gu, "$1").replace(/\n/g, " "));
+}
+
+// The next activity or session, where a step table ends: "Activité 2 : …",
+// "Lecture L1 : …", "Poésie – Récitation L2". ("Activités pour la maison" is not one.)
+const NEXT_TITLE = /^(?:Activité(?:\s*\d+)?\s*:|(?:Lecture|Langage|Production d['’]écrits|Écriture) L[12]\b|Poésie\s*[–-])|S[ée]ance\s*\d+$/u;
+
+// A step row as [step, teacher, pupils]. Some tables carry empty spacer columns
+// ("Étapes |  | Rôle de l'E | Activités des LVs |  "); those are squeezed out,
+// keeping the first cell even when it is empty (a row continuing the step above).
+function stepRowOf(row) {
+  if (row.length === 3) return row;
+  if (row.length < 3) return null;
+  const [label, ...rest] = row;
+  const filled = rest.filter(Boolean);
+  return filled.length === 2 ? [label, ...filled] : null;
+}
+
+// The French half of a bilingual step name: "Paamgol / Compréhension" → "compréhension".
+function frenchNameOf(title) {
+  return matchingKey(title.split("/").at(-1));
+}
+
+// The rows of the step table that starts on the telling's first page, in page
+// order, until the next activity's title or a second header. pdfplumber also
+// reports stray two-column "tables" spanning a page; their rows are skipped.
+// A row with an empty first cell continues the step above, and so does a row
+// opening a page under the same step name (the guide repeats it after a break).
+function tableSteps(pdfPath, pages) {
+  const tablesByPage = readTables(pdfPath, pages);
+  const steps = [];
+  let started = false;
+  for (const page of pages) {
+    for (const table of tablesByPage[page] ?? []) {
+      for (const cells of table) {
+        const row = stepRowOf(cells);
+        const isHeader = row !== null && TABLE_HEADER.test(row[1]);
+        if (!started) {
+          started = isHeader;
+          continue;
+        }
+        if (isHeader || cells.some((cell) => NEXT_TITLE.test(cell))) return steps;
+        if (!row) continue;
+        const [label, teacher, pupils] = row;
+        const title = stepTitleOf(label);
+        const previous = steps.at(-1);
+        const repeatsPrevious = previous && previous.page !== page && frenchNameOf(previous.title) === frenchNameOf(title);
+        if (repeatsPrevious && title.length > previous.title.length) previous.title = title;
+        else if ((label && !repeatsPrevious) || !steps.length) steps.push({ title, page, parts: [[], []] });
+        const step = steps.at(-1);
+        if (teacher) step.parts[0].push(cellToText(teacher));
+        if (pupils) step.parts[1].push(cellToText(pupils));
+      }
+    }
+  }
+  return steps;
+}
+
+function tableStepText(step, columns) {
+  return step.parts
+    .map((part, index) => (part.length ? `${columns[index]} :\n${part.join("\n")}` : ""))
+    .filter(Boolean)
+    .join("\n\n");
+}
+
+function splitIntoSteps(lines, pdfPath) {
+  const headerAt = lines.findIndex((line) => TABLE_HEADER.test(line.text));
+  if (headerAt >= 0) {
+    const steps = tableSteps(pdfPath, pagesOf(lines.slice(headerAt)));
+    const columns = ["Rôle de l'E", "Rôle des élèves"];
+    return {
+      intro: linesToContent(lines.slice(0, headerAt)),
+      steps: steps.map((step) => ({ title: step.title, text: tableStepText(step, columns), pages: [step.page] })),
+    };
+  }
+  const introLines = [];
+  const steps = [];
+  for (const line of lines) {
+    const numbered = line.text.match(NUMBERED_STEP);
+    const phase = line.text.match(PHASE_LABEL);
+    if (numbered) steps.push({ title: normalizeText(numbered[1].split(/\s{2,}/)[0]), lines: [] });
+    else if (phase) steps.push({ title: normalizeText(phase[1]), lines: phase[2].trim() ? [{ ...line, text: phase[2] }] : [] });
+    else if (steps.length) steps.at(-1).lines.push(line);
+    else introLines.push(line);
+  }
+  return {
+    intro: linesToContent(introLines),
+    steps: steps.map((step) => ({ title: step.title, text: linesToContent(step.lines), pages: pagesOf(step.lines) })),
+  };
+}
+
+// The first place the guide tells a routine in full: the earliest session (from
+// `fromWeek`) whose title and activity match and which does not itself refer back.
+function findTelling(sessions, toldIn, discipline = toldIn.discipline) {
+  for (const session of sessions) {
+    if (toldIn.fromWeek && session.week < toldIn.fromWeek) continue;
+    if (discipline && !new RegExp(discipline, "i").test(session.title)) continue;
+    const blocks = toldIn.activity
+      ? session.activities.filter((block) => new RegExp(toldIn.activity, "i").test(block.title)).map((block) => block.lines)
+      : [session.lines];
+    for (const lines of blocks) {
+      const text = linesToContent(lines);
+      if (text && !REFERS_BACK.test(normalizeText(text))) return { session, lines };
+    }
+  }
+  return null;
+}
+
+function addRoutine(graph, reference, sessions, report) {
+  let telling = findTelling(sessions, reference.toldIn);
+  let toldFor = null;
+  if (!telling && reference.toldIn.sibling) {
+    // Langage L1 never tells Consolidation in full; Langage L2 does, with the same steps.
+    telling = findTelling(sessions, reference.toldIn, reference.toldIn.sibling);
+    toldFor = telling?.session.discipline ?? null;
+  }
+  const key = matchingKey(reference.name);
+  if (!telling) {
+    report.routinesWithoutSource.push(reference.name);
+    return graph.node(`routine|${key}`, "InstructionalRoutine", {
+      ...SOURCE_PROPS,
+      description: reference.name,
+      metadata: { provenance: "named-by-guide" },
+    });
+  }
+  const { intro, steps } = splitIntoSteps(telling.lines, pdfPaths[telling.session.tome - 1]);
+  const source = { tome: telling.session.tome, pages: pagesOf(telling.lines), week: telling.session.week };
+  const routineId = graph.node(`routine|${key}`, "InstructionalRoutine", {
+    ...SOURCE_PROPS,
+    description: [reference.name, intro].filter(Boolean).join("\n\n"),
+    metadata: { provenance: "quoted-from-guide", ...source, ...(toldFor ? { toldFor } : {}), steps: steps.length },
+  });
+  steps.forEach((step, index) => {
+    const stepId = graph.node(`routine-step|${key}|${index + 1}`, "InstructionalRoutine", {
+      ...SOURCE_PROPS,
+      description: [step.title || `Étape ${index + 1}`, step.text].filter(Boolean).join("\n\n"),
+      position: index + 1,
+      metadata: { provenance: "quoted-from-guide", tome: source.tome, pages: step.pages },
+    });
+    graph.edge("hasPart", routineId, stepId);
+  });
+  graph.edge("usesRoutine", telling.session.id, routineId);
+  report.routines.push({ name: reference.name, steps: steps.length, ...source, toldFor });
+  return routineId;
+}
+
+function addRoutines(graph, sessions, report) {
+  const routineIds = new Map();
+  for (const session of sessions) {
+    const { references, unexplained } = routineReferencesIn(session.content);
+    for (const phrase of unexplained) report.unexplainedReferences.set(phrase, (report.unexplainedReferences.get(phrase) ?? 0) + 1);
+    if (references.length || unexplained.length) report.sessionsReferringBack += 1;
+    for (const reference of references) {
+      if (!routineIds.has(reference.name)) routineIds.set(reference.name, addRoutine(graph, reference, sessions, report));
+      graph.edge("usesRoutine", session.id, routineIds.get(reference.name));
+    }
+    const reachesFullTelling =
+      references.length > 0 && !unexplained.length &&
+      references.every((reference) => !report.routinesWithoutSource.includes(reference.name));
+    if (reachesFullTelling) report.sessionsReachingFullTelling += 1;
+  }
+  return routineIds.size;
 }
 
 // ─── Building the graph ───────────────────────────────────────────────────────
@@ -456,8 +685,11 @@ function newReport() {
     unknownDisciplines: [],
     untitledSessions: [],
     wolofSlips: [],
+    routines: [], // { name, steps, tome, pages, week, toldFor }
     routinesWithoutSource: [],
-    sessionsWithoutRoutineReference: 0,
+    unexplainedReferences: new Map(), // phrase after "la démarche" → count
+    sessionsReferringBack: 0,
+    sessionsReachingFullTelling: 0,
     palierWordings: new Map(), // "strand|Palier N" → Set of wordings
     weeksQuotingAPalier: new Set(),
     alignmentKinds: new Map(), // session id → Set of "quoted" | "inferred" | "palier" | "carried forward"
@@ -549,14 +781,14 @@ function collectTome(pages, tomeNumber, report) {
 // "E suit la démarche pour la leçon de Langage L1", has a misprinted title.
 function correctMisprintedTitle(session, reference, report) {
   if (!reference || !session.discipline.startsWith("Lecture")) return;
-  const namedLesson = routineReferencesIn(linesToContent(session.lines)).find((ref) => ref.discipline);
-  if (!namedLesson || !startsWithDiscipline(namedLesson.discipline)) return;
+  const namedLesson = routineReferencesIn(linesToContent(session.lines)).references.find((ref) => ref.lessonDiscipline);
+  if (!namedLesson) return;
   report.headerFixes.push(
     `Tome ${session.tome} p.${pagesOf(session.lines)[0]}: session titled "${session.title}" quotes a Palier and ` +
-      `follows the ${namedLesson.discipline} lesson; retitled "${namedLesson.discipline}".`,
+      `follows the ${namedLesson.lessonDiscipline} lesson; retitled "${namedLesson.lessonDiscipline}".`,
   );
-  session.title = namedLesson.discipline;
-  session.discipline = namedLesson.discipline;
+  session.title = namedLesson.lessonDiscipline;
+  session.discipline = namedLesson.lessonDiscipline;
 }
 
 function addStandards(graph, frameworkId, session, sessionId, weekId, report) {
@@ -709,51 +941,6 @@ function carryQuotedObjectivesForward(graph, sessions, inferred, report) {
     graph.edge("hasEducationalAlignment", session.id, quote.objectiveId, { provenance: "carried-forward" });
     noteAlignment(report, session.id, "carried forward");
   });
-}
-
-// A routine's text is the first place the guide tells the activity in full:
-// the earliest session of that discipline whose activity of that name does not
-// itself just say "E suit la démarche".
-function findRoutineSource(sessions, routine) {
-  const discipline = matchingKey(routine.discipline ?? "");
-  const activity = matchingKey(routine.activity);
-  for (const session of sessions) {
-    if (routine.discipline && !matchingKey(session.discipline).startsWith(discipline)) continue;
-    for (const block of session.activities) {
-      if (!matchingKey(block.title).startsWith(activity)) continue;
-      const text = linesToContent(block.lines);
-      if (text && !/E suit (?:la|les) démarche/.test(text)) return { session, text };
-    }
-  }
-  return null;
-}
-
-function addRoutines(graph, sessions, report) {
-  const routineIds = new Map();
-  for (const session of sessions) {
-    const references = routineReferencesIn(session.content);
-    if (!references.length && session.kind === "lesson") report.sessionsWithoutRoutineReference += 1;
-    for (const reference of references) {
-      const routine = resolveRoutine(reference);
-      const name = routine.name;
-      if (!routineIds.has(name)) {
-        const source = findRoutineSource(sessions, routine);
-        if (!source) report.routinesWithoutSource.push(name);
-        const routineId = graph.node(`routine|${matchingKey(name)}`, "InstructionalRoutine", {
-          ...SOURCE_PROPS,
-          description: name,
-          ...(source ? { content: source.text } : {}),
-          metadata: source
-            ? { provenance: "quoted-from-guide", tome: source.session.tome, pages: pagesOf(source.session.lines) }
-            : { provenance: "named-by-guide" },
-        });
-        if (source) graph.edge("usesRoutine", source.session.id, routineId);
-        routineIds.set(name, routineId);
-      }
-      graph.edge("usesRoutine", session.id, routineIds.get(name));
-    }
-  }
-  return routineIds.size;
 }
 
 function minutesOf(activities) {
@@ -917,7 +1104,22 @@ function writeReport(envelope, tomes, report, routineCount, sessions, inferred) 
     "|---|---|",
     ...[...countBy(envelope.relationships, (r) => r.type)].sort().map(([type, n]) => `| ${type} | ${n} |`),
     "",
-    `Routines: ${routineCount}. Lesson sessions that name no routine: ${report.sessionsWithoutRoutineReference}.`,
+    "## Routines",
+    "",
+    `The guide tells an activity in full once, then refers back to it ("E suit la démarche pour…"). ` +
+      `Each full telling is kept once, as a routine split into its steps. ` +
+      `${report.sessionsReachingFullTelling} of the ${report.sessionsReferringBack} sessions that refer back reach a full telling.`,
+    "",
+    "| Routine | Steps | First told in full |",
+    "|---|---|---|",
+    ...report.routines.map((r) =>
+      `| ${r.name} | ${r.steps} | Semaine ${r.week}, Tome ${r.tome} p.${r.pages.join(", ")}${r.toldFor ? ` (told for ${r.toldFor})` : ""} |`),
+    "",
+    `Routines: ${routineCount}.`,
+    "",
+    "### Notes on the routines",
+    "",
+    list(Object.entries(ROUTINE_NOTES).map(([name, note]) => `**${name}.** ${note}`)),
     "",
     ...(inferred
       ? [
@@ -951,6 +1153,10 @@ function writeReport(envelope, tomes, report, routineCount, sessions, inferred) 
     `### Routines named but never told in full (${report.routinesWithoutSource.length})`,
     "",
     list(report.routinesWithoutSource),
+    "",
+    `### "E suit la démarche…" phrases no routine explains (${report.unexplainedReferences.size})`,
+    "",
+    list([...report.unexplainedReferences].map(([phrase, n]) => `${n}× "${phrase}…"`)),
     "",
     `### One Palier number, several wordings (${palierConflicts.length})`,
     "",

@@ -27,9 +27,12 @@ is a pre-existing test context whose data was replaced.
 Not yet imported. There is no curriculum file for CI reading, so this graph is built from
 the Ministry's teacher's guide (two PDFs, not in the repo) by `scripts/convert-ci-guide.mjs`,
 with the reading standards the guide never quotes reconstructed from
-`seeds/senegal/ci/reading/inferred-standards.mjs` (938 nodes / 2168 edges). Every
-reconstructed standard is marked `provenance: "inferred-from-guide"`. `CONVERSION_REPORT.md`
-beside it lists what the converter corrected or guessed, for the experts. Rebuild it with:
+`seeds/senegal/ci/reading/inferred-standards.mjs` (1,043 nodes / 2,280 edges). Every
+reconstructed standard is marked `provenance: "inferred-from-guide"`. Each activity the
+guide tells in full once is kept once, as a routine split into its steps, which later
+sessions point to. `CONVERSION_REPORT.md` beside it lists what the converter corrected or
+guessed, for the experts. Rebuilding needs `pdftotext` and python3 with `pdfplumber`
+(`scripts/read-guide-tables.py` reads the step tables):
 
 ```bash
 node scripts/convert-ci-guide.mjs <tome1.pdf> <tome2.pdf> imports/senegal/ci/reading/knowledge_graph.json \
