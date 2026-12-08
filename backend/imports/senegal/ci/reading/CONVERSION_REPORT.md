@@ -1,0 +1,145 @@
+# CI reading: conversion report
+
+## What was built
+
+| Node | Count |
+|---|---|
+| Activity | 646 |
+| Assessment | 5 |
+| Course | 1 |
+| InstructionalRoutine | 128 |
+| Lesson | 100 |
+| LessonGrouping (Leçon) | 60 |
+| LessonGrouping (Semaine) | 25 |
+| StandardsFramework | 1 |
+| StandardsFrameworkItem (Objectif spécifique) | 47 |
+| StandardsFrameworkItem (expectation) | 14 |
+| StandardsFrameworkItem (strand) | 3 |
+| StandardsFrameworkItem (substage) | 13 |
+
+| Edge | Count |
+|---|---|
+| hasChild | 77 |
+| hasEducationalAlignment | 820 |
+| hasPart | 940 |
+| usesRoutine | 443 |
+
+## Routines
+
+The guide tells an activity in full once, then refers back to it ("E suit la démarche pour…"). Each full telling is kept once, as a routine split into its steps. 352 of the 353 sessions that refer back reach a full telling.
+
+| Routine | Steps | First told in full |
+|---|---|---|
+| Langage L1 – Acquisition | 12 | Semaine 1, Tome 1 p.7, 8 |
+| Langage L1 – Exploitation | 4 | Semaine 1, Tome 1 p.10 |
+| Chanter des comptines | 4 | Semaine 1, Tome 1 p.13 |
+| Langage L2 – Acquisition | 6 | Semaine 1, Tome 1 p.12, 13 |
+| Langage L2 – Consolidation | 4 | Semaine 1, Tome 1 p.15 |
+| Langage L2 – Exploitation | 3 | Semaine 1, Tome 1 p.16 |
+| Langage L1 – Consolidation | 4 | Semaine 1, Tome 1 p.15 (told for Langage L2) |
+| Compréhension à l'audition (L1) | 4 | Semaine 1, Tome 1 p.22, 23 |
+| Compréhension à l'audition (L2) | 4 | Semaine 1, Tome 1 p.24 |
+| Récitation L2 | 5 | Semaine 9, Tome 1 p.134, 135 |
+| Dictée à l'adulte | 5 | Semaine 1, Tome 1 p.30, 31 |
+| Repérer des syllabes identiques et différentes | 3 | Semaine 2, Tome 1 p.42, 43 |
+| Manipuler des syllabes | 3 | Semaine 2, Tome 1 p.43, 44 |
+| Récitation L1 | 4 | Semaine 1, Tome 1 p.28, 29 |
+| Écriture | 6 | Semaine 9, Tome 1 p.132, 133 |
+| Apprentissage de lettres | 5 | Semaine 9, Tome 1 p.121, 122 |
+| Construction et lecture de mots | 5 | Semaine 9, Tome 1 p.124 |
+| Dictée de mots | 3 | Semaine 9, Tome 1 p.129 |
+| Remédiation systématique | 2 | Semaine 9, Tome 1 p.133, 134 |
+| Lecture et compréhension de petits textes | 4 | Semaine 9, Tome 1 p.131, 132 |
+| Langage L2 – Révision | 5 | Semaine 9, Tome 1 p.146 |
+| Remédiation ciblée | 3 | Semaine 2, Tome 1 p.45 |
+| Écriture interactive | 6 | Semaine 15, Tome 2 p.14, 15 |
+
+Routines: 24.
+
+### Notes on the routines
+
+- **Langage L1 – Acquisition.** On p.7 the guide prints each step name one row above the text it names (the first row is headed "Daawe/ Étapes" and holds the phonétique préventive; "Explication des structures" holds the conjugation that the next row repeats). Quoted as printed, for the experts to realign.
+- **Langage L1 – Consolidation.** The guide never tells it for Langage L1; the Langage L2 telling, which has the same steps, is used.
+- **Production individuelle.** The guide says "(voir fiche)": the script is on a separate sheet that is not in the guide.
+
+## How the sessions are aligned
+
+*Quoted*: the session quotes its standard. *Reconstructed* and *Period Palier*: a standard we
+wrote from the guide (`provenance: inferred-from-guide`), for experts to confirm. *Carried
+forward*: the last quoted objective of the same kind, in the same period. A session can count
+in more than one column.
+
+| Sessions | Count | Quoted | Reconstructed | Period Palier | Carried forward | Not aligned |
+|---|---|---|---|---|---|---|
+| Lecture L1 | 244 | 0 | 225 | 97 | 0 | 0 |
+| Activités pour la maison | 100 | 0 | 0 | 100 | 0 | 0 |
+| Langage L2 | 88 | 0 | 0 | 0 | 88 | 0 |
+| Langage L1 | 82 | 8 | 2 | 0 | 74 | 0 |
+| Écriture L1 | 26 | 0 | 26 | 0 | 0 | 0 |
+| Graphisme | 21 | 0 | 21 | 0 | 0 | 0 |
+| Production d'écrits L1 | 20 | 3 | 0 | 0 | 17 | 0 |
+| Production d'écrits L2 | 20 | 2 | 0 | 0 | 18 | 0 |
+| Lecture L2 | 19 | 0 | 19 | 0 | 0 | 0 |
+| Poésie – Récitation L1 | 13 | 1 | 0 | 0 | 12 | 0 |
+| Poésie – Récitation L2 | 5 | 1 | 0 | 0 | 4 | 0 |
+| Compréhension à l'audition | 5 | 0 | 5 | 1 | 0 | 0 |
+| Poésie – Récitation | 2 | 2 | 0 | 0 | 0 | 0 |
+| Langage L1/L2 | 1 | 0 | 0 | 0 | 1 | 0 |
+
+Reconstructed objectives that matched no session: none.
+
+## For the experts
+
+### Page headers corrected (15)
+
+- Tome 1 p.94: header says Leçon 16; Semaine 6 Jour 3 is Leçon 17.
+- Tome 1 p.138: header says Leçon 22; Semaine 9 Jour 3 is Leçon 23.
+- Tome 1 p.182: header says Semaine 23; kept Semaine 12.
+- Tome 1 p.182: header says Leçon 59; Semaine 12 Jour 4 is Leçon 32.
+- Tome 1 p.193: header says Leçon 32; Semaine 13 Jour 3 is Leçon 35.
+- Tome 1 p.195: header says Semaine 23; kept Semaine 13.
+- Tome 1 p.195: header says Leçon 59; Semaine 13 Jour 4 is Leçon 35.
+- Tome 2 p.55: header says Leçon 43; Semaine 17 Jour 3 is Leçon 44.
+- Tome 2 p.56: header says Leçon 43; Semaine 17 Jour 3 is Leçon 44.
+- Tome 2 p.57: header says Leçon 43; Semaine 17 Jour 4 is Leçon 44.
+- Tome 2 p.58: header says Leçon 43; Semaine 17 Jour 4 is Leçon 44.
+- Tome 2 p.127 (Semaine 22): header says Jour 4 before Jour 3's homework; kept Jour 3.
+- Tome 2 p.131 (Semaine 22): header says Jour 5 before Jour 4's homework; kept Jour 4.
+- Tome 2 p.131: header says Leçon 57; Semaine 22 Jour 4 is Leçon 56.
+- Tome 2 p.94: session titled "Lecture L1" quotes a Palier and follows the Langage L1 lesson; retitled "Langage L1".
+
+### Sessions with no title line (3)
+
+- Tome 1 p.47 (Semaine 3 Jour 1): titled "Langage L1".
+- Tome 1 p.55 (Semaine 3 Jour 4): titled "Compréhension à l'audition (L2)".
+- Tome 2 p.68 (Semaine 18 Jour 3): "Séance 1" titled "Langage L1".
+
+### Session titles not recognised (0)
+
+- none
+
+### Routines named but never told in full (1)
+
+- Production individuelle
+
+### "E suit la démarche…" phrases no routine explains (0)
+
+- none
+
+### One Palier number, several wordings (2)
+
+- **Communication écrite – Production d'écrits · Palier 3**
+  - Intégrer le vocabulaire adéquat, des règles syntaxiques simples dans des situations de production d'énoncés écrits d'une à deux phrases adaptées à la situation de communication
+  - Intégrer le vocabulaire adéquat, des règles syntaxiques simples dans des situations de production d'énoncés écrits d'une à deux phrases adaptées à la situation de communication relative à l'expression de besoins, de goûts et de préférences
+- **Communication orale · Palier 4**
+  - Intégrer le vocabulaire adéquat, les comportements non verbaux, le schéma intonatif et des règles syntaxiques simples dans des situations de production d'énoncés oraux relatifs à la recherche d'informations en langue nationale (L1) et en français (L2)
+  - Intégrer le vocabulaire adéquat, les comportements non verbaux, le schéma intonatif et des règles syntaxiques simples dans des situations de production d'énoncés oraux relatifs à la demande de permission et de services en langue nationale (L1) et en français (L2)
+
+### Paliers that say "en wolof" in a Pulaar guide (2)
+
+- Tome 1 p.116: Palier 2 says "en wolof".
+- Tome 1 p.125: Palier 2 says "en wolof".
+
+### Teaching weeks that quote no Palier (16)
+
+Semaines 2, 3, 4, 5, 6, 7, 10, 11, 12, 13, 16, 17, 18, 21, 22, 23.
