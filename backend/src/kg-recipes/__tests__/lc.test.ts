@@ -57,3 +57,51 @@ describe("deriveTemplate — first-of-kind InstructionalRoutine", () => {
     expect(template.normalizedType).toBeUndefined();     // seeded routines carry none
   });
 });
+
+// One graph can hold several sources: ci/reading holds every edition of the
+// guide, one course each. A node added to the Wolof course must cite the Wolof
+// guide, not whichever edition's node happens to come first in the graph.
+describe("deriveTemplate — provenance from the node's own corner of the graph", () => {
+  const cites = (edition: string) => ({ attributionStatement: `Source: Guide CI – ${edition}`, inLanguage: "fr" });
+  const node = (id: string, label: string, raw: Record<string, unknown>) =>
+    ({ id, type: label, namespace: "ns", labels: [label], spine: true, properties: { raw } });
+  const contains = (from: string, to: string) =>
+    ({ id: `${from}>${to}`, type: "hasPart", from, to, namespace: "ns", properties: {} });
+
+  const twoEditions: MutationGraph = {
+    nodes: [
+      node("day-pulaar", "Lesson", cites("Pulaar")),
+      node("session-pulaar", "Activity", { ...cites("Pulaar"), position: 1 }),
+      node("day-wolof", "Lesson", cites("Wolof")),
+      node("session-wolof", "Activity", { ...cites("Wolof"), position: 1 }),
+      node("day-wolof-empty", "Lesson", cites("Wolof")),
+    ],
+    edges: [
+      contains("day-pulaar", "session-pulaar"),
+      contains("day-wolof", "session-wolof"),
+    ],
+  };
+
+  it("copies a sibling of the same label under the same parent", () => {
+    const template = deriveTemplate(twoEditions, "Activity", "day-wolof");
+    expect(template.boilerplate.attributionStatement).toBe("Source: Guide CI – Wolof");
+  });
+
+  it("takes the parent's values when the parent holds no node of that label yet", () => {
+    const template = deriveTemplate(twoEditions, "Activity", "day-wolof-empty");
+    expect(template.boilerplate.attributionStatement).toBe("Source: Guide CI – Wolof");
+  });
+
+  it("keeps only the fields the label's example carries", () => {
+    const parentWithMore: MutationGraph = {
+      nodes: [...twoEditions.nodes, node("day-extra", "Lesson", { ...cites("Seereer"), gradeLevel: "CI" })],
+      edges: twoEditions.edges,
+    };
+    const template = deriveTemplate(parentWithMore, "Activity", "day-extra");
+    expect(template.boilerplate).toEqual({ attributionStatement: "Source: Guide CI – Seereer", inLanguage: "fr" });
+  });
+
+  it("still copies the first example when no parent is given", () => {
+    expect(deriveTemplate(twoEditions, "Activity").boilerplate.attributionStatement).toBe("Source: Guide CI – Pulaar");
+  });
+});

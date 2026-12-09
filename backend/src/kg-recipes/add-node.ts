@@ -59,7 +59,7 @@ export const addNode: GraphMutation<AddNodeArgs> = {
     // return base (→ clean "blocked" from validate) rather than throw here.
     if (args.parentId && !nodeById(base, args.parentId)) return base;
 
-    const template = deriveTemplate(base, args.label);
+    const template = deriveTemplate(base, args.label, args.parentId);
     const edgeType = args.via ?? containmentEdgeFor(args.label);
     const position = args.position ?? (args.parentId ? nextPosition(base, args.parentId, edgeType) : 1);
     const isAssessment = args.properties?.educationalUse === "Assessment";

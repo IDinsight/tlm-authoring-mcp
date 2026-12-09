@@ -1,0 +1,199 @@
+#!/usr/bin/env node
+/**
+ * Merge the CI reading editions into one graph: one shared set of standards and
+ * one course per edition (docs/design-notes/ci-reading-from-guide.md, "One graph
+ * for every edition").
+ *
+ * Each input is one edition's graph as convert-ci-guide.mjs writes it. The
+ * curriculum (course, weeks, lessons, days, sessions, routines) is copied across
+ * untouched, ids included. Only the standards change: a standard is identified by
+ * its wording and the wording of every standard above it, so two editions that
+ * quote the same Palier under the same parents get ONE node, and a standard only
+ * one edition has stays its own. The id comes from that same key, so adding an
+ * edition later never changes the id of a standard already in the graph.
+ *
+ *   node scripts/merge-ci-editions.mjs <out.json> <edition>=<graph.json> [<edition>=<graph.json> …]
+ *   node scripts/merge-ci-editions.mjs imports/senegal/ci/reading/knowledge_graph.json \
+ *     pulaar=imports/senegal/ci/reading-pulaar/knowledge_graph.json \
+ *     wolof=imports/senegal/ci/reading-wolof/knowledge_graph.json \
+ *     sereer=imports/senegal/ci/reading-sereer/knowledge_graph.json
+ */
+import { createHash } from "node:crypto";
+import { readFileSync, writeFileSync } from "node:fs";
+
+export const MERGED_NAMESPACE = "senegal/ci/reading";
+
+// The first language each edition teaches, as a BCP 47 code and a name. The
+// guide's own text is French in every edition, so `inLanguage` stays "fr"; this
+// is a different fact and is written once, on the edition's course.
+export const EDITION_LANGUAGES = {
+  pulaar: { code: "fuc", name: "Pulaar" },
+  wolof: { code: "wo", name: "Wolof" },
+  sereer: { code: "srr", name: "Seereer" },
+};
+
+const STANDARD_LABELS = new Set(["StandardsFramework", "StandardsFrameworkItem"]);
+
+const isStandard = (node) => STANDARD_LABELS.has(node.labels[0]);
+const squashSpaces = (text) => String(text ?? "").replace(/\s+/g, " ").trim();
+
+// A UUID derived from a stable key (UUIDv5-shaped), the converter's scheme.
+function stableId(key) {
+  const bytes = createHash("sha1").update(`${MERGED_NAMESPACE}|${key}`).digest().subarray(0, 16);
+  bytes[6] = (bytes[6] & 0x0f) | 0x50;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = bytes.toString("hex");
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+}
+
+/**
+ * Key every standard of one edition by its own wording plus its ancestors'.
+ * The parent is part of the key so that the same objective under two different
+ * Paliers stays two standards, each with one parent.
+ */
+function keyStandards(graph) {
+  const nodesById = new Map(graph.nodes.map((node) => [node.id, node]));
+  const parentOf = new Map();
+  for (const edge of graph.relationships) {
+    if (edge.type === "hasChild" && isStandard(nodesById.get(edge.end))) parentOf.set(edge.end, edge.start);
+  }
+  const keyOf = (id) => {
+    const node = nodesById.get(id);
+    const own = `${node.labels[0]}:${node.properties.statementType ?? ""}:${squashSpaces(node.properties.description)}`;
+    const parent = parentOf.get(id);
+    return parent ? `${keyOf(parent)} > ${own}` : own;
+  };
+  return new Map(graph.nodes.filter(isStandard).map((node) => [node.id, keyOf(node.id)]));
+}
+
+// "© …, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Wolof, Tomes 1 et 2."
+function attributionFor(editionNames, template) {
+  const names = editionNames.map((edition) => EDITION_LANGUAGES[edition].name).join(", ");
+  return template.replace(/CI – [^,]+, Tomes/, `CI – ${names}, Tomes`);
+}
+
+/**
+ * One node for a standard that one or more editions hold. The first edition's
+ * node is the template; where each edition read it (tome, pages) moves into
+ * `metadata.sources`, and the guides' own wordings of a Palier are pooled.
+ */
+function mergeStandard(newId, copies) {
+  const [first] = copies;
+  const editions = copies.map((copy) => copy.edition);
+  const { tome, pages, wordingsInGuide, ...restOfMetadata } = first.node.properties.metadata ?? {};
+  const metadata = {
+    ...restOfMetadata,
+    editions,
+    sources: copies.map((copy) => ({
+      edition: copy.edition,
+      tome: copy.node.properties.metadata?.tome,
+      pages: copy.node.properties.metadata?.pages,
+    })),
+  };
+  const pooledWordings = [...new Set(copies.flatMap((copy) => copy.node.properties.metadata?.wordingsInGuide ?? []))];
+  if (pooledWordings.length > 0) metadata.wordingsInGuide = pooledWordings;
+  return {
+    id: newId,
+    labels: first.node.labels,
+    properties: {
+      ...first.node.properties,
+      identifier: newId,
+      attributionStatement: attributionFor(editions, first.node.properties.attributionStatement),
+      metadata,
+    },
+  };
+}
+
+function markFirstLanguage(course, edition) {
+  return {
+    ...course,
+    properties: {
+      ...course.properties,
+      metadata: { ...(course.properties.metadata ?? {}), firstLanguage: EDITION_LANGUAGES[edition] },
+    },
+  };
+}
+
+export function mergeEditions(editionGraphs) {
+  const standardCopiesByKey = new Map(); // key → [{ edition, node }]
+  const mergedIdOf = new Map(); // an edition's standard id → the merged standard's id
+  const nodes = [];
+
+  for (const [edition, graph] of editionGraphs) {
+    if (!EDITION_LANGUAGES[edition]) throw new Error(`merge-ci-editions: unknown edition '${edition}'`);
+    const keys = keyStandards(graph);
+    for (const node of graph.nodes) {
+      if (isStandard(node)) {
+        const key = keys.get(node.id);
+        if (!standardCopiesByKey.has(key)) standardCopiesByKey.set(key, []);
+        standardCopiesByKey.get(key).push({ edition, node });
+        mergedIdOf.set(node.id, stableId(`standard|${key}`));
+      } else if (node.labels[0] === "Course") {
+        nodes.push(markFirstLanguage(node, edition));
+      } else {
+        nodes.push(node);
+      }
+    }
+  }
+  for (const [key, copies] of standardCopiesByKey) {
+    nodes.push(mergeStandard(stableId(`standard|${key}`), copies));
+  }
+
+  const nodeIds = new Set(nodes.map((node) => node.id));
+  if (nodeIds.size !== nodes.length) throw new Error("merge-ci-editions: two editions share a curriculum node id");
+
+  // Re-point every edge at the merged standards. Edges inside the standards
+  // hierarchy arrive once per edition that holds them, so they are keyed by
+  // what they join and kept once, with an id from that same key.
+  const relationships = [];
+  const seenStandardEdges = new Set();
+  for (const [, graph] of editionGraphs) {
+    for (const edge of graph.relationships) {
+      const start = mergedIdOf.get(edge.start) ?? edge.start;
+      const end = mergedIdOf.get(edge.end) ?? edge.end;
+      if (!nodeIds.has(start) || !nodeIds.has(end)) throw new Error(`merge-ci-editions: edge ${edge.id} points outside the graph`);
+      const joinsTwoStandards = mergedIdOf.has(edge.start) && mergedIdOf.has(edge.end);
+      if (!joinsTwoStandards) {
+        relationships.push({ ...edge, start, end });
+        continue;
+      }
+      const edgeKey = `${edge.type}|${start}|${end}`;
+      if (seenStandardEdges.has(edgeKey)) continue;
+      seenStandardEdges.add(edgeKey);
+      const id = stableId(`edge|${edgeKey}`);
+      relationships.push({ ...edge, id, start, end, properties: { ...edge.properties, identifier: id } });
+    }
+  }
+
+  return { nodes, relationships, standardCopiesByKey };
+}
+
+// How many standards each set of editions shares, for the conversion report.
+function sharingSummary(standardCopiesByKey) {
+  const countByEditionSet = new Map();
+  for (const copies of standardCopiesByKey.values()) {
+    const editionSet = copies.map((copy) => copy.edition).join(" + ");
+    countByEditionSet.set(editionSet, (countByEditionSet.get(editionSet) ?? 0) + 1);
+  }
+  return [...countByEditionSet].sort((a, b) => b[0].split(" + ").length - a[0].split(" + ").length || b[1] - a[1]);
+}
+
+function main(args) {
+  const [outPath, ...editionArgs] = args;
+  if (!outPath || editionArgs.length === 0 || editionArgs.some((arg) => !arg.includes("="))) {
+    console.error("usage: merge-ci-editions.mjs <out.json> <edition>=<graph.json> [<edition>=<graph.json> …]");
+    process.exit(2);
+  }
+  const editionGraphs = editionArgs.map((arg) => {
+    const [edition, path] = arg.split("=");
+    return [edition, JSON.parse(readFileSync(path, "utf8"))];
+  });
+  const { nodes, relationships, standardCopiesByKey } = mergeEditions(editionGraphs);
+  writeFileSync(outPath, JSON.stringify({ nodes, relationships }, null, 2) + "\n");
+
+  console.log(`${nodes.length} nodes, ${relationships.length} edges → ${outPath}`);
+  console.log(`${standardCopiesByKey.size} standards, held by:`);
+  for (const [editionSet, count] of sharingSummary(standardCopiesByKey)) console.log(`  ${editionSet}: ${count}`);
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) main(process.argv.slice(2));

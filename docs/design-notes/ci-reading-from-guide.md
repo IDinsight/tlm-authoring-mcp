@@ -1,10 +1,10 @@
 # CI reading, rebuilt from the teacher's guide
 
-> **Status: Agreed (2026-12-08); the Pulaar edition is live as `senegal/ci/reading-pulaar`,
-> and the Wolof and Seereer editions are built as `senegal/ci/reading-wolof` and
-> `senegal/ci/reading-sereer`.**
-> The four choices at the end are decided; choice 2 was revised the same day (one graph
-> per language edition).
+> **Status: Agreed (2026-12-08); the three editions are live as `senegal/ci/reading-pulaar`,
+> `senegal/ci/reading-wolof` and `senegal/ci/reading-sereer`.**
+> The four choices at the end are decided. Choice 2 was revised twice: one graph per
+> edition (2026-12-08), then one graph holding every edition, one course each
+> (agreed 2026-12-09, not built — see *One graph for every edition* at the end).
 
 ## What we want
 
@@ -265,7 +265,9 @@ does, would leave a lesson's objective nowhere to live and make every lesson edi
 two nodes. Storing lessons only would lose the day, which is how a teacher plans and
 how CE1's templates are cut. Keeping both costs one level and ~60 nodes.
 
-**2. Language: one graph per edition of the guide** (revised 2026-12-08). We first built
+**2. Language: one graph per edition of the guide** (revised 2026-12-08; superseded
+2026-12-09 by *One graph for every edition*, which keeps this reasoning about what
+differs and changes only where the editions live). We first built
 one `senegal/ci/reading` from the Pulaar guide, on the view that only the structure
 mattered. But the guide has one edition per first language, and the first-language half
 differs between them: each alphabet has its own letters (Pulaar's ɓ, ɗ, ƴ), so the
@@ -410,3 +412,156 @@ Per edition, the graph gains two sessions and their links, and loses one `usesRo
 Session ids are derived from a session's place in its day, so on those two days the
 Production d'écrits L2 session and the homework move to new ids. The live graphs need
 `import-kg --replace-published` to take this in.
+
+## One graph for every edition
+
+> **Status: agreed 2026-12-09, not built.** The open questions at the end of this section
+> are still to be decided.
+
+The three editions move into one graph, `senegal/ci/reading`. It holds one set of
+standards shared by every edition and one course per edition. A new edition adds a
+course; it does not add a graph.
+
+```mermaid
+flowchart TB
+  F[Shared standards<br/>CBEB framework, domains, Paliers] 
+  P[Course: Pulaar] -. hasEducationalAlignment .-> F
+  W[Course: Wolof] -. hasEducationalAlignment .-> F
+  S[Course: Seereer] -. hasEducationalAlignment .-> F
+  N[Course: a new edition<br/>added as a draft] -. hasEducationalAlignment .-> F
+```
+
+### What is shared, and what stays per course
+
+Decision 2's reasoning still holds: an edition differs in its letters, so in its
+sessions, texts and reading objectives. What changes is that the parts which do not
+differ are written once. The three graphs were compared node by node on 2026-12-09:
+
+- **Standards, partly shared.** A standard is one node when several editions word it
+  the same under the same parents; the converter already makes the language name
+  generic in the Paliers ("en langue nationale (L1) et en français (L2)"; each guide's
+  own wording stays on the node). The merge gives 171 standards where the three graphs
+  held 235: 26 held by all three editions, 12 by two, and 133 by one. Most of the
+  one-edition standards are the reconstructed reading objectives: 24 of each edition's
+  30 read the same, but they sit under the reading Paliers 2–4, which name the
+  edition's own letters, so each edition keeps its own. Experts rewording those Paliers
+  generically would let them merge; that is a content choice, not a merge rule.
+  Each standard lists the editions that hold it (`metadata.editions`) and where each
+  guide states it (`metadata.sources`).
+- **Sessions, not shared.** Even the French (L2) sessions match word for word in only
+  3 of 88 Langage L2 sessions: each cites its own guide's page numbers, and the wording
+  drifts. The editions also hold 648, 651 and 649 sessions (Pulaar, Wolof, Seereer), because each guide prints a
+  few sessions differently. Sharing sessions would mean reconciling 650 sessions by
+  hand, so each course keeps its own weeks, lessons, days, sessions and routines.
+- **Routines, per course.** Their scripts carry the edition's examples (the alphabet
+  song is the edition's alphabet).
+- **Documents, per course.** A teacher guide covers one course, so each edition's guide
+  is still its own document.
+
+### Where the language is written
+
+The guide's text is French in every edition, so every node's `inLanguage` stays `fr`:
+LC means the language the content is written in. The edition's first language is a
+different fact, recorded once on its course as `metadata.firstLanguage` (a BCP 47 code
+and a name: `fuc` Pulaar, `wo` Wolof, `srr` Seereer). Everything under a course belongs
+to that edition, and a session's L1/L2 is already in its `discipline` ("Langage L1"), so
+nothing below the course needs a language field. A reader tells two editions' "Semaine 3"
+apart by the course in its path, which `find_node` returns.
+
+This is not the language a document is produced in (`FR`/`WO`, a file's `variant`): a
+Wolof-edition teacher guide can still be rendered in French.
+
+### Ids
+
+Every curriculum node keeps the id it has today, so the three graphs' courses, sessions,
+routines and their edges move across unchanged. Every standard gets a new id, seeded from
+its wording and its parents' wording, and the alignments that pointed to an edition's copy
+are re-pointed to the merged node. No document, draft or
+file record exists yet in any of the three namespaces (checked 2026-12-09), so nothing
+outside the graph refers to the ids that go away. That stops being true once documents
+are produced, which is why the merge comes first.
+
+### What the server needs
+
+Two code changes, both small:
+
+1. **A new node copies its provenance from its own course.** `add_nodes` fills a new
+   node's licence and attribution from the first node of the same label anywhere in the
+   graph (`kg-recipes/lc.ts`). In a merged graph a session added to the Wolof course
+   would cite the Pulaar guide. It should copy from a node under the same parent, then
+   the same course, then anywhere.
+2. **Adding an edition lands as a draft.** Today a new edition is a new namespace,
+   imported whole. Once experts edit the merged graph, rebuilding it and importing with
+   `--replace-published` would erase their edits. `scripts/stage-kg-additions.mjs` puts
+   onto the draft only the nodes and edges the live graph does not hold, by id, and
+   skips everything it does hold even where the prepared copy reads differently. It runs
+   through the same two-phase, audited path as every edit (the `stageAdditions`
+   mutation, `kg-store/additions.ts`), so the curator loop reviews and publishes it. One
+   edition is about 3 MB and an audit record, which carries its edit's whole diff, is
+   capped at 1 MiB by Firestore, so the additions go in as several draft edits of about
+   500 KB each: nodes first, then the edges between them.
+
+The parser needs nothing: it reads containment by id, so three courses with weeks 1–25
+each do not collide. Checked 2026-12-09 by parsing the three current graphs together:
+2,700 curriculum units and 790 roots, exactly the sum of the three parsed alone, and
+75 weeks. A merge step (`scripts/merge-ci-editions.mjs`) reads the edition graphs and writes one
+envelope: shared standards kept once, alignments re-pointed, one course per edition. A
+standard's id comes from its wording and its parents' wording, so adding an edition later
+never changes an id already in the graph.
+
+### Adding an edition
+
+1. Teach the converter the new guide's words, as for Wolof and Seereer (`EDITIONS`, week
+   labels, field labels).
+2. Run it for the new edition. Its standards that read the same as a shared one get that
+   shared node's id; the rest are new.
+3. Rebuild the merged graph with every edition (`merge-ci-editions.mjs`), stage what is
+   new onto the draft (`npm run stage:kg-additions -- senegal ci reading
+   imports/senegal/ci/reading/knowledge_graph.json --by <who>`, then `--apply`), review
+   it like any other draft, publish.
+4. Add its section to the graph guide (each edition's guide differs from the others by
+   about a dozen lines: its letters and its words).
+
+### Retiring the three old graphs
+
+Once the merged graph is live and checked, the three edition graphs are retired
+(decided 2026-12-09). Nothing in the server removes a namespace today, so without this
+step they would stay listed beside `senegal/ci/reading`, and an expert could keep
+editing a graph nobody reads.
+
+**Retired means hidden, not deleted.** Every place that offers a graph (`set_context`,
+`get_context`, the KG explorer) reads one list, built from the store's namespace
+pointers (`activate.ts::refreshAvailableContexts`). A retired namespace has a record
+`{ namespace, replacedBy, at, by }` in its own collection (`kg_retired`), and that list
+skips it. The record is not a field on the pointer because publishing and discarding a
+draft rewrite the pointer whole. A `set_context` that
+names it is refused with the name of its replacement:
+
+> `senegal/ci/reading-wolof` was retired on 2026-12-… and replaced by
+> `senegal/ci/reading`: the Wolof edition is its course « Lecture CI (Wolof) ».
+
+The nodes, edges, profile cell and audit trail stay where they are. Deleting them would
+gain nothing worth the risk: the audit trail is the record of who changed what, and a
+deletion cannot be taken back. Undoing a retirement removes the record.
+
+**A script, like import and export.** `npm run retire:kg -- <workspace> <grade>
+<subject> --replaced-by <subject> --by <who>` does a dry run by default and writes only
+with `--apply`. It refuses a namespace with an open draft (someone's work in progress), or a
+replacement that does not exist, and records a `retire` audit event, read back by `read_audit`.
+`--undo` removes the record.
+
+**A running server learns of it at restart.** The list is built at startup, and rebuilt
+only when a `set_context` names a graph the list lacks (PR 327). A graph retired while the
+server runs is still in its list, so nothing triggers that rebuild for it: the retirement
+reaches the connector at the next deploy or restart.
+
+**Order.** Import `senegal/ci/reading`, check it (`namespace_stats`, `check_draft`, a
+walk of each course), retire the three, restart. The three profile registrations in
+`src/adapters/index.ts` stay until the retirement has held for a while, so an undo
+still finds an adapter; removing them is a later cleanup.
+
+### Open questions
+
+- **The graph guide.** One guide with a section per edition, written from the three
+  current ones.
+- **The profile.** `CI_READING_PROFILE` is registered under one key instead of three.
