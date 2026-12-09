@@ -61583,20 +61583,6 @@
       }
     },
     {
-      "id": "270accae-e09c-56f3-a4d5-9c8605a42cb4",
-      "type": "usesRoutine",
-      "start": "307a3791-e39d-57cd-83c7-a558b0c9c626",
-      "end": "9c040fcd-79d2-528b-bbf5-409adbf3dbbe",
-      "properties": {
-        "identifier": "270accae-e09c-56f3-a4d5-9c8605a42cb4",
-        "relationshipType": "usesRoutine",
-        "metadata": {
-          "matchedBy": "step title",
-          "writtenInFull": false
-        }
-      }
-    },
-    {
       "id": "e14305f4-fb14-55cd-be11-bb925af82fbd",
       "type": "usesRoutine",
       "start": "6d318e16-665f-518d-9e7a-efec5b8fc9d6",

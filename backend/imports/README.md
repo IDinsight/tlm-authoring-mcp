@@ -27,8 +27,9 @@ is a pre-existing test context whose data was replaced.
 There is no curriculum file for CI reading, so each graph is built from the Ministry's
 teacher's guide (two PDFs per edition, not in the repo) by `scripts/convert-ci-guide.mjs`.
 The guide has one edition per first language, and each edition is its own graph, since the
-letters, texts and dialogues differ. Only the Pulaar edition exists so far
-(`reading-pulaar/`, 1,087 nodes / 2,545 edges). Once imported, the live graph is edited
+letters, texts and dialogues differ. Two editions exist so far: Pulaar
+(`reading-pulaar/`, 1,087 nodes / 2,544 edges) and Wolof (`reading-wolof/`, 1,088 nodes /
+2,527 edges). Once imported, the live graph is edited
 through the curator loop, so this file is what it started from, not a mirror of it.
 
 The reading standards the guide never quotes are reconstructed from
@@ -44,6 +45,8 @@ node scripts/convert-ci-guide.mjs --edition pulaar <tome1.pdf> <tome2.pdf> \
   imports/senegal/ci/reading-pulaar/knowledge_graph.json imports/senegal/ci/reading-pulaar/CONVERSION_REPORT.md \
   --inferred seeds/senegal/ci/reading-pulaar/inferred-standards.mjs
 ```
+
+The Wolof edition is the same command with `wolof` in place of `pulaar`.
 
 See `docs/design-notes/ci-reading-from-guide.md`.
 

@@ -22,7 +22,7 @@
 | hasChild | 77 |
 | hasEducationalAlignment | 820 |
 | hasPart | 972 |
-| usesRoutine | 676 |
+| usesRoutine | 675 |
 
 ## Routines
 
@@ -44,7 +44,7 @@ Some sessions write a routine's activity out again instead of referring back: at
 | Récitation L2 | 5 | Semaine 9, Tome 1 p.134, 135 |  |  |
 | Dictée à l'adulte | 5 | Semaine 1, Tome 1 p.30, 31 | 5 |  |
 | Repérer des syllabes identiques et différentes | 3 | Semaine 2, Tome 1 p.42, 43 | 2 | 2 |
-| Manipuler des syllabes | 3 | Semaine 2, Tome 1 p.43, 44 | 1 | 3 |
+| Manipuler des syllabes | 3 | Semaine 2, Tome 1 p.43, 44 | 1 | 2 |
 | Récitation L1 | 4 | Semaine 1, Tome 1 p.28, 29 | 2 |  |
 | Écriture | 6 | Semaine 9, Tome 1 p.132, 133 | 2 | 2 |
 | Apprentissage de lettres | 5 | Semaine 9, Tome 1 p.121, 122 | 8 |  |
