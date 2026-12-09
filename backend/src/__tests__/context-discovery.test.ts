@@ -107,6 +107,23 @@ describe("activateContext re-lists the store on a miss", () => {
     expect(listing).toHaveBeenCalledTimes(1);
   });
 
+  // Live 2026-12-09: a set_context and a namespace_stats sent together on a graph just
+  // imported; the second miss was throttled and refused instead of waiting for the read.
+  it("activates every simultaneous miss on the same new name, from one store read", async () => {
+    const store = await seedStore({ only: [CI_MATHS] });
+    setAvailableContexts([]);
+    __setKgStoreForTest(store);
+    const listing = vi.spyOn(store, "listNamespaces");
+
+    const results = await Promise.all([
+      runInSession(newSessionState(), () => activateContext("senegal", "ci", "maths")),
+      runInSession(newSessionState(), () => activateContext("senegal", "ci", "maths")),
+    ]);
+
+    expect(results.map((r) => r.ok)).toEqual([true, true]);
+    expect(listing).toHaveBeenCalledTimes(1);
+  });
+
   it("refuses as before when the re-list itself fails", async () => {
     setAvailableContexts([]);
     const store = createMemoryKgStore();
