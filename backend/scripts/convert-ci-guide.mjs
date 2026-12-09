@@ -50,6 +50,11 @@ const EDITIONS = {
   pulaar: { language: "Pulaar", namespace: "senegal/ci/reading-pulaar" },
   wolof: { language: "Wolof", namespace: "senegal/ci/reading-wolof" },
   sereer: { language: "Seereer", namespace: "senegal/ci/reading-sereer" },
+  // The guide spells it "Sooninke"; a few of its Paliers write "Soninké".
+  soninke: { language: "Sooninke", otherSpellings: ["Soninké"], namespace: "senegal/ci/reading-soninke" },
+  mandinka: { language: "Mandinka", namespace: "senegal/ci/reading-mandinka" },
+  balant: { language: "Balant", namespace: "senegal/ci/reading-balant" },
+  saafi: { language: "Saafi-Saafi", namespace: "senegal/ci/reading-saafi" },
 };
 
 function takeOption(list, flag) {
@@ -88,8 +93,10 @@ const SOURCE_PROPS = {
 const LESSON_INDEX_BY_DAY = { 1: 0, 2: 0, 3: 1, 4: 1, 5: 2 };
 
 // Session titles as the guide spells them, longest first so "Langage L1/L2" wins
-// over "Langage L1". "Kaalgol" (Pulaar), "Waxin" (Wolof) and "A layooƭ" (Seereer, once
-// misprinted "A layoot") title a Langage L1 session.
+// over "Langage L1". "Kaalgol" (Pulaar), "Waxin" (Wolof), "A layooƭ" (Seereer, once
+// misprinted "A layoot"), "Sefe moxo" (Sooninke), "Diyaamuñaa" (Mandinka), "Fnsaante"
+// (Balant) and "Woyohaaɗ" (Saafi-Saafi) title a Langage L1 session. Keys are matchingKey's
+// form: lower case, accents and tildes dropped ("diyaamunaa").
 const DISCIPLINES = [
   "Langage L1/L2",
   "Langage L1",
@@ -106,7 +113,17 @@ const DISCIPLINES = [
   "Poésie – Récitation L2",
   "Poésie – Récitation",
 ];
-const DISCIPLINE_ALIASES = { kaalgol: "Langage L1", waxin: "Langage L1", "a layooƭ": "Langage L1", "a layoot": "Langage L1" };
+const DISCIPLINE_ALIASES = {
+  kaalgol: "Langage L1",
+  waxin: "Langage L1",
+  "a layooƭ": "Langage L1",
+  "a layoot": "Langage L1",
+  "sefe moxo": "Langage L1",
+  sefemoxo: "Langage L1",
+  diyaamunaa: "Langage L1",
+  fnsaante: "Langage L1",
+  woyohaaɗ: "Langage L1",
+};
 
 // The standards strand a quoted Palier belongs to, by the session that quotes it.
 function strandOfDiscipline(discipline) {
@@ -176,7 +193,7 @@ function readTableOfContents(pages) {
     weeks.push({
       number: Number(entry[1]),
       label,
-      kind: lessons ? "teaching" : /valuation|Ɓeto|Natt|liiƥ o podel/i.test(label) ? "evaluation" : "integration",
+      kind: lessons ? "teaching" : /valuation|Ɓeto|Natt|liiƥ o podel|Xencende|Tenbesumaŋo|Ginliigi|Ɓees teembin/iu.test(label) ? "evaluation" : "integration",
       firstLesson: lessons ? Number(lessons[1]) : null,
     });
   }
@@ -185,20 +202,38 @@ function readTableOfContents(pages) {
 
 // Header lines carry only these words and numbers: "Semaine 3  Jour 1  Leçon 7",
 // "Semaine 8  Tabitingol  Intégration" ("Boole mooñ" in Wolof; week 25 is "Ɓeto
-// tolno" / "Nattum tolluwaay"; Seereer "A tokrand", "A liiƥ o podel"), or a stray "12"
+// tolno" / "Nattum tolluwaay"; Seereer "A tokrand", "A liiƥ o podel"; Sooninke "Yeregende",
+// "Xencende"; Mandinka "Kafuñoomoo", "Tenbesumaŋo"; Balant "Ginhótir", "NƁuuru ma nhotirre",
+// "Ginɓuurur" (also "Gimbuurur"), "Ginliigi bjete"; Saafi-Saafi "Ɓekɗoh", "Ambsoh",
+// "Ɓees teembin"), or a stray "12"
 // from an overlaid layer.
 // \b only knows ASCII letters, so the boundaries are spelled out for "Évaluation" and "ƁETO".
 // Two overlaid layers can also glue a word to the other layer's number ("Semaine10"
 // above "9", Seereer T1 p.141): that token marks a header line but is never read as a number.
 const HEADER_WORDS =
-  /(?<![\p{L}\d])((?:semaine|jour|leçon)\d+|semaine|jour|leçon|tabitingol|int[ée]gration|ɓeto|tolno|boole|mooñ|natt|nattum|tolluwaay|a tokrand|a liiƥ o podel|évaluation|de|niveau|\d+)(?![\p{L}\d])/giu;
+  /(?<![\p{L}\d])((?:semaine|jour|leçon)\d+|semaine|jour|leçon|tabitingol|int[ée]gration|ɓeto|tolno|boole|mooñ|natt|nattum|tolluwaay|a tokrand|a liiƥ o podel|yeregende|xencende|kafuñoomoo|tenbesumaŋo|ginhótir|nɓuuru ma nhotirre|ginɓuurur|gimbuurur|ginliigi bjete|ɓekɗoh|ambsoh|ɓees teembin|évaluation|de|niveau|\d+)(?![\p{L}\d])/giu;
 
 function isHeaderLine(line) {
   return line.trim() !== "" && line.replace(HEADER_WORDS, "").trim() === "";
 }
 
+// The Balant tome 2 prints its footer over an older "CI - Wolof" one, which pdftotext
+// splits into staggered fragments ("de l'enseignant(e)", "l'enseignant(e) CI", "CI -- Wolof",
+// "Balant   21"); each fragment is dropped like the footer itself.
+const OVERLAID_FOOTER_FRAGMENT =
+  /^\s*(?:(?:de )?l.enseignant\(e\)(?: CI)?|CI -+ Wolof|Balant(?:\s+\d{1,3})?)\s*$/;
+
+// It also leaves "Guide" and "Guide de" on lines of their own, sometimes beside the page
+// number. Only for Balant: the other guides print a few such lines that are not footers.
+const BALANT_FOOTER_FRAGMENT = /^\s*(?:\d{1,3}\s+)?Guide(?: de)?(?:\s+\d{1,3})?\s*$/;
+
 function isFooterLine(line) {
-  return new RegExp(`Guide de l.enseignant\\(e\\) CI\\s*-\\s*${edition.language}`).test(line) || /^\s*\d{1,3}\s*$/.test(line);
+  return (
+    new RegExp(`Guide de l.enseignant\\(e\\) CI\\s*-\\s*${edition.language}`, "i").test(line) ||
+    /^\s*\d{1,3}\s*$/.test(line) ||
+    OVERLAID_FOOTER_FRAGMENT.test(line) ||
+    (editionName === "balant" && BALANT_FOOTER_FRAGMENT.test(line))
+  );
 }
 
 // Split a page into its header fields and its body lines.
@@ -216,7 +251,7 @@ function readPage(pageText) {
       // An overlaid layer can double the digit ("Jour 22" for Jour 2).
       day: number(/Jour\s+([1-5])(?:\1)?(?!\d)/i),
       lesson: number(/Leçon\s+(\d{1,2})\b/i),
-      isSpecialWeek: /Tabitingol|Int[ée]gration|ƁETO|Boole mooñ|Natt|A tokrand|A liiƥ o podel|Évaluation de niveau/i.test(headerText),
+      isSpecialWeek: /Tabitingol|Int[ée]gration|ƁETO|Boole mooñ|Natt|A tokrand|A liiƥ o podel|Yeregende|Xencende|Kafuñoomoo|Tenbesumaŋo|Ginhótir|NƁuuru ma nhotirre|Ginɓuurur|Gimbuurur|Ginliigi bjete|Ɓekɗoh|Ambsoh|Ɓees teembin|Évaluation de niveau/iu.test(headerText),
     },
     bodyLines: firstBodyLine === -1 ? [] : lines.slice(firstBodyLine).filter((line) => !isFooterLine(line)),
   };
@@ -227,7 +262,7 @@ function readPage(pageText) {
 // Decide which week and day a page belongs to. Pages run in order, so a header
 // that would move us backwards, or to a week this tome does not hold, is a typo:
 // we keep the running position and report it.
-function placePage(header, previous, weeksOfTome, pageRef, report, pageOpensSession) {
+function placePage(header, previous, weeksOfTome, pageRef, report, pageOpensSession, pageOpensFirstSeance) {
   const weekNumbers = new Set(weeksOfTome.map((week) => week.number));
   let week = previous.week;
   if (header.week !== null) {
@@ -243,7 +278,7 @@ function placePage(header, previous, weeksOfTome, pageRef, report, pageOpensSess
   const weekChanged = week !== previous.week;
   const day = weekChanged
     ? header.day ?? 1
-    : correctedDay(header.day, previous, pageOpensSession, `${pageRef} (Semaine ${week})`, report);
+    : correctedDay(header.day, previous, pageOpensSession, pageOpensFirstSeance, `${pageRef} (Semaine ${week})`, report);
   const lesson = weekInfo.firstLesson + LESSON_INDEX_BY_DAY[day];
   if (header.lesson !== null && header.lesson !== lesson) {
     report.headerFixes.push(
@@ -255,13 +290,25 @@ function placePage(header, previous, weeksOfTome, pageRef, report, pageOpensSess
 
 // Every day ends with "Activités pour la maison", which is steadier than the page
 // headers: a header that moves to the next day before the homework, or stays on a
-// day whose homework is done, is a typo (week 22 has one).
-function correctedDay(headerDay, previous, pageOpensSession, pageRef, report) {
+// day whose homework is done, is a typo (week 22 has one). The one exception: a header
+// that moves to the next day on a page opening that day's "Séance 1" is right, and the
+// day before printed its homework with no heading (Sooninke week 20 Jour 1).
+function correctedDay(headerDay, previous, pageOpensSession, pageOpensFirstSeance, pageRef, report) {
   if (previous.day === null) return headerDay ?? 1;
   const day = headerDay ?? previous.day;
+  // A day never goes back within a week: a header that does is a misprint ("Jour 2" after
+  // Jour 3, Sooninke T1 p.82) or a hidden layer of the page ("jour 1" under "2", T2 p.127).
+  if (day < previous.day) {
+    report.headerFixes.push(`${pageRef}: header says Jour ${day} after Jour ${previous.day}; kept Jour ${previous.day}.`);
+    return previous.day;
+  }
   if (day === previous.day && previous.dayClosed && pageOpensSession) {
     report.headerFixes.push(`${pageRef}: Jour ${day} already ended with its homework; this page is Jour ${day + 1}.`);
     return day + 1;
+  }
+  if (day === previous.day + 1 && !previous.dayClosed && pageOpensFirstSeance) {
+    report.headerFixes.push(`${pageRef}: Jour ${previous.day}'s homework has no heading; this page opens Jour ${day}'s Séance 1.`);
+    return day;
   }
   if (day > previous.day && !previous.dayClosed) {
     report.headerFixes.push(`${pageRef}: header says Jour ${day} before Jour ${previous.day}'s homework; kept Jour ${previous.day}.`);
@@ -277,14 +324,20 @@ const HOMEWORK_HEADER = /^\s*Activités pour la maison\s*$/;
 // Some pages write "ACTIVITÉ 4 :", hence the case-insensitive Unicode match.
 // The Wolof guide opens its first Langage L1 sessions bilingually, its own words
 // before a slash: "Jotaayu njàng mu jëkk / Activité 1   Dal / Acquisition   30 min"
-// (a colon or a wide gap after the number). On such a line only the French half
-// of the title is kept; elsewhere a slash belongs to the title ("minuscules / majuscules").
+// (a colon or a wide gap after the number; Sooninke's week 1 prints a single space,
+// "Golli fana / Activité 1 Xaran fanan kitayu / Acquisition"). On such a line only the
+// French half of the title is kept; elsewhere a slash belongs to the title
+// ("minuscules / majuscules"). Mandinka puts its own word after "Activité" instead:
+// "Activité / Baaroo 1 : Acquisition / Dundaa", where the French half comes first.
 const ACTIVITY_LINE =
-  /^\s*(?:[^/:]{1,40}\/\s*(?=Activit))?Activités?\s*(\d+)?(?:\s*:\s*|(?<=\d)\s{2,})(.+?)(?:\s{2,}(\d+)\s*min\b.*)?\s*$/iu;
+  /^\s*(?:[^/:]{1,40}\/\s*(?=Activit))?Activités?(?:\s*\/\s*Baaroo)?\s*(\d+)?(?:\s*:\s*|(?<=\d)\s{2,}|(?<=\/\s*Activité\s*\d+)\s+)(.+?)(?:\s{2,}(\d+)\s*min\b.*)?\s*$/iu;
 const BILINGUAL_ACTIVITY_LINE = /^\s*[^/:]{1,40}\/\s*Activit/iu;
+const LOCAL_WORD_AFTER_ACTIVITY = /^\s*Activités?\s*\/\s*Baaroo/iu;
 
 function activityTitleOf(line, title) {
-  return BILINGUAL_ACTIVITY_LINE.test(line) ? title.split(/\s\/\s/).at(-1) : title;
+  if (BILINGUAL_ACTIVITY_LINE.test(line)) return title.split(/\s\/\s/).at(-1);
+  if (LOCAL_WORD_AFTER_ACTIVITY.test(line)) return title.split(/\s\/\s/)[0];
+  return title;
 }
 
 function disciplineOf(title, report, pageRef) {
@@ -375,15 +428,26 @@ function splitIntoActivities(lines) {
 // ─── Quoted standards ─────────────────────────────────────────────────────────
 
 const STANDARD_FIELD = /^\s*(Palier\s*(\d+)|Objectif d.apprentissage|Objectif sp[ée]cifique)\s*:\s*(.*)$/i;
-// A field runs on until a blank line or the next label (French, Pulaar, Wolof or Seereer).
+// A field runs on until a blank line or the next label (French or a national language:
+// Balant "Gifuuŋin…", Saafi-Saafi "Yuriɗkohaaɗi…", Sooninke "Xaranŋunde muurifo" and
+// Mandinka "Nikindiri bayindikuo" head the session's objective in L1; Sooninke also
+// spells it "Xaranŋundi", and heads the contents "Teŋera").
 const FIELD_STOP =
-  /^\s*(Rogere|Faandaare|Kaɓirɗe|Moyens|Duttorɗe|Documentation|Contenus|Palier|Objectif|Activité|Hito|Ngonka|Kaaldigal|Mbildi|Kelmeendi|Sumb|Nisaru|Jumtukaay|Sukkandikukaay|Digand|Njofnax|Cangnir|A kayit|Tamloor|Pofe|Ndamlooxand)/i;
+  /^\s*(Rogere|Faandaare|Kaɓirɗe|Moyens|Duttorɗe|Documentation|Contenus|Palier|Objectif|Activité|Hito|Ngonka|Kaaldigal|Mbildi|Kelmeendi|Sumb|Nisaru|Jumtukaay|Sukkandikukaay|Digand|Njofnax|Cangnir|A kayit|Tamloor|Pofe|Ndamlooxand|Gifuuŋin|Yuriɗkohaa|Xaranŋund[ei]|Teŋera|Nikindiri)/iu;
 
 // The guide was adapted from a Wolof edition, so a Palier names "pulaar",
 // "wolof", "seereer" or "langue nationale (L1)" for the same CBEB statement. The CBEB wording
 // is the generic one; the guide's own wordings are kept on the node.
 // The Seereer guide writes "en Seereer (L1)" too; Wolof's "en wolof (L1)" is left as it was quoted.
-const LANGUAGE_PAIR = /en (?:pulaar|wolof|(?:seereer|langue nationale)(?: \(L1\))?) et en français(?: \(L2\))?/i;
+// That pattern stays as it is for the first three editions: a Palier's id derives from its
+// wording, and those graphs are live. The editions added later name their own language,
+// with or without a space before "(L1)" ("en Sooninke(L1)"), or wrongly another one (the
+// Balant guide's "en wolof (L1)"), or print "(L2)" with no space or "en en": every such
+// wording is the one CBEB statement.
+const FIRST_EDITIONS = new Set(["pulaar", "wolof", "sereer"]);
+const LANGUAGE_PAIR = FIRST_EDITIONS.has(editionName)
+  ? /en (?:pulaar|wolof|(?:seereer|langue nationale)(?: \(L1\))?) et en français(?: \(L2\))?/i
+  : /en (?:en )?(?:pulaar|wolof|seereer|soonink[eé]|sonink[eé]|mandinka|balant|saafi-saafi|langue nationale) ?(?:\(L1\))? et en français(?: ?\(L2\))?/i;
 
 // The Wolof guide also hyphenates a Palier at line ends ("intona- tif") on some pages.
 function canonicalPalierWording(text) {
@@ -442,14 +506,16 @@ const ANY_REFERENCE = /(?:E suit|En suivant) (?:la|les) démarches? (.{0,120})/g
 
 // The other ways the guide refers back, and where each routine is first told in
 // full. The Wolof guide titles its first écriture interactive in Wolof ("Mbindum mbooloo"); the
-// Seereer guide re-tells it in week 20 as "A pind no leng". `refers` is matched against the words after "la démarche"; `toldIn`
+// Seereer guide re-tells it in week 20 as "A pind no leng"; the later editions tell it under
+// their own L1 title (Sooninke "Kafon safande", Mandinka "Jamaa safeeroo", Balant "Ginsafi
+// fnbúŋ", Saafi-Saafi "Minsin yakak"). `refers` is matched against the words after "la démarche"; `toldIn`
 // against the session title (`discipline`) and the activity title (`activity`;
 // empty means the whole session is the telling).
 const ROUTINE_TABLE = [
   { refers: /^pour l'apprentissage de lettres/i, name: "Apprentissage de lettres", toldIn: { discipline: "^Lecture L1", activity: "apprentissage de nouvelles lettres" } },
   { refers: /^pour la leçon d'écriture/i, name: "Écriture", toldIn: { discipline: "^Écriture", activity: "^écriture$" } },
   { refers: /^pour dicter les mots/i, name: "Dictée de mots", toldIn: { discipline: "^Lecture L1", activity: "^dictée$" } },
-  { refers: /^pour la construction et lecture de mots/i, name: "Construction et lecture de mots", toldIn: { discipline: "^Lecture L1", activity: "construction et lecture de mots" } },
+  { refers: /^pour la construction et lecture de mots/i, name: "Construction et lecture de mots", toldIn: { discipline: "^Lecture L1", activity: "construction et lecture de mots?" } },
   { refers: /^pour la lecture de petits textes/i, name: "Lecture et compréhension de petits textes", toldIn: { discipline: "^Lecture L1", activity: "petits textes" } },
   { refers: /^pour la dictée à l'adulte/i, name: "Dictée à l'adulte", toldIn: { discipline: "^Production", activity: "dictée à l'adulte" } },
   // Weeks 1–7 remediate the alphabet; from week 9 on it is the combinatoire one that is referred back to.
@@ -463,7 +529,7 @@ const ROUTINE_TABLE = [
   { refers: /^pour l'Activité de chanter des comptines/i, name: "Chanter des comptines", toldIn: { discipline: "^Lecture L1", activity: "comptines" } },
   { refers: /^Je fais [–-] Nous faisons [–-] Tu fais, E fait repérer/i, name: "Repérer des syllabes identiques et différentes", toldIn: { discipline: "^Lecture L1", activity: "repérer des syllabes" }, stepOf: SOUND_STEP("E fait repérer") },
   { refers: /^Je fais [–-] Nous faisons [–-] Tu fais, E fait manipuler/i, name: "Manipuler des syllabes", toldIn: { discipline: "^Lecture L1", activity: "^manipuler des syllabes" }, stepOf: SOUND_STEP("E fait manipuler(?! des phonèmes)") },
-  { refers: /écriture interactive/i, name: "Écriture interactive", toldIn: { discipline: "^Production", activity: "écriture interactive|mbindum mbooloo|^a pind no leng" } },
+  { refers: /écriture interactive/i, name: "Écriture interactive", toldIn: { discipline: "^Production", activity: "écriture interactive|mbindum mbooloo|^a pind no leng|^kafon safande|jamaa safeeroo|^ginsafi fnbúŋ|^minsin yakak" } },
   { refers: /production individuelle/i, name: "Production individuelle", toldIn: { discipline: "^Production", activity: "production individuelle" } },
 
   // Activities the guide never refers back to, but tells in full once and then
@@ -613,6 +679,206 @@ const EDITION_ROUTINE_NOTES = {
       "First told in full in week 9 (T1 p.146–147), with the same two steps; the week 15 telling (T2 p.33) " +
       "is used.",
   },
+  // From reviews of the four 2026-12-09 editions against their pages (each about 220
+  // links by title: Sooninke 214 right / 8 partly / 1 wrong, Mandinka 208 / 8 / 2,
+  // Balant 211 / 9 / 1, Saafi-Saafi 203 / 14 / 3).
+  soninke: {
+    "Langage L1 – Acquisition":
+      "Told in week 1 (T1 p.6–8) under a heading with no colon (\"Golli fana / Activité 1 Xaran fanan kitayu / " +
+      "Acquisition\"). In this edition its table also holds the consolidation (Fixation des notions, a second " +
+      "Production de dialogues).",
+    "Langage L1 – Consolidation":
+      "The L1 sessions headed \"Acquisition et Consolidation\" (T2 p.6–8, p.81–83) hold the consolidation in their " +
+      "own table; this routine only adds the French examples of the Langage L2 telling.",
+    "Chanson de l'alphabet":
+      "Step 5 (\"Apprentissage de la chanson\") is printed wrong in this first telling (T1 p.9): it opens on reading " +
+      "sentences \"sous le mouton\" and ends on reading letters. The second telling (T1 p.21) has the right step: go " +
+      "to page 10, touch each letter and sing. Both open on week 1's letters and page.",
+    "Chanson de l'alphabet (remédiation)":
+      "Opens with \"Préparation : Divers journaux…\", which belongs to \"Différents écrits de l'environnement\" on T1 p.17.",
+    "Révision des lettres":
+      "Its one step is printed \"Étape 1 : Oralisation de toute la chanson\" (T1 p.21) but has the pupils point at, " +
+      "name and underline the letter.",
+    "Récitation L1":
+      "Step 3 (\"xaraŋŋe / Apprentissage\") is empty: on T1 p.30 its label sits halfway down the rows, so the reciting " +
+      "rows went to step 2 (Compréhension). Read step 2's last six lines as step 3.",
+    "Récitation L2":
+      "T1 p.87 and p.113 head a session \"Récitation L1\", with a Sooninke poem, and refer back to Récitation L2; " +
+      "T2 p.115 heads one \"Récitation L2\", with a French poem, and refers back to L1.",
+    "Apprentissage de lettres":
+      "Told from the vowel lesson a–aa (T1 p.122–123), which has no syllable step; the f \"(suite)\" on T1 p.124–125 " +
+      "tells that part.",
+    "L'outil de classe":
+      "Told in week 1 as \"L'organisation d'un livre\" (T1 p.27–28); weeks 2–4 take the class book further (T1 p.39, " +
+      "p.45, p.59, p.72) and are linked for the method only. T1 p.66 (week 4: counting the spaces and the words of a " +
+      "sentence) teaches something else.",
+    "Graphisme : tracer des formes":
+      "The name is ours: told once, as \"Tracer des ronds\" (week 2, T1 p.36). Week 7's two sessions (a path on the " +
+      "slate, T1 p.103; ruled lines, T1 p.106) fit it loosely.",
+    "Développement de la fluidité":
+      "First told in full in week 9 (T1 p.147–148), with the same two steps; the week 15 telling (T2 p.33–34) is used.",
+    "Remédiation ciblée":
+      "T1 p.146 prints the same teacher's role for Entraînement/Renforcement and for Évaluation de l'effet.",
+  },
+  mandinka: {
+    "L'outil de classe":
+      "Told in week 1 as \"L'organisation d'un livre\" (T1 p.27–28); weeks 2–4 take the class book further (T1 p.39, " +
+      "p.45, p.59, p.72) and are linked for the method only. T1 p.66 (week 4: counting the spaces and the words of a " +
+      "sentence) teaches something else.",
+    "Apprentissage de lettres":
+      "Told from the vowel lesson o–oo (T1 p.123), which has no syllable step; the t \"(suite)\" on T1 p.124–125 tells " +
+      "that part. T2 p.84–85 (week 20) is headed \"Apprentissage de nouvelles lettres (suite)\" but builds and reads " +
+      "words with h, i.e. Construction et lecture de mots.",
+    "Construction et lecture de mots":
+      "T2 p.38, p.51 and p.64 refer back to \"l'apprentissage de lettres\", and T2 p.122 to the Langage L1 " +
+      "Exploitation (week 22 Jour 1 prints no Exploitation session); linked as the guide says. T2 p.25–26 announces " +
+      "« ó et óo » and models « paanoo » while it builds words with p – pp.",
+    "Chanson de l'alphabet":
+      "Step 5 (\"Apprentissage de la chanson\") is printed wrong in this first telling (T1 p.9): the pupils are told " +
+      "to read sentences under the sheep. The second telling (T1 p.21) has the right step: go to page 10, touch each " +
+      "letter and sing. Both open on week 1's letters and page.",
+    "Écriture":
+      "Teaches o, oo and t (T1 p.134), but its objectivation says \"(Écrire a et l)\" and its last line \"E répète la " +
+      "même procédure avec totoo\": both misprints.",
+    "Écriture interactive":
+      "Told in week 15 by the Production d'écrits L1 session \"MIIRAKUU SAFEE : jamaa safeeroo\" (T2 p.12–14); later " +
+      "weeks refer back under \"Jamaa safeeroo\" or \"Kunkiliŋ safeeroo\" (individual writing, T2 p.85, p.109). In " +
+      "step 6 the words to learn (koleyaa, sotoo, lopitaanoo, ñaato) are not in the dictated text (« N na, konkoo be " +
+      "n na »), as printed (T2 p.14). T2 p.122 and p.135 still carry an editor's note, \"insérer la fiche allégée\".",
+    "Dictée à l'adulte":
+      "T2 p.26–27 (week 15, L2) is headed \"Production d'écrits : Écriture interactive\" but is a Dictée à l'adulte L2 " +
+      "(the teacher writes), and is linked here. T1 p.163 is headed \"Dictée à l'adulte L1\" but refers back to " +
+      "\"production individuelle (voir fiche)\".",
+    "Récitation L1":
+      "Weeks 15 and 20 tell a Mandinka poem in full under \"Poésie – Récitation\" (T2 p.21–22, p.92–93) with the " +
+      "five-step L2 table; linked here by language. T1 p.87 and p.113 head a session \"Récitation L1\", with a " +
+      "Mandinka poem, but refer back to the Récitation L2 démarche. T1 p.192 is headed and referred back as L1 but " +
+      "holds the French poem « Mon école ».",
+    "Récitation L2":
+      "First told in week 9 (T1 p.135–136); weeks 2–7 refer back to it before that (T1 p.46, 73, 100). T1 p.153 is " +
+      "headed \"Poésie – Récitation L2\" but runs Récitation L1 with a Mandinka poem; T2 p.41 and p.67 are headed " +
+      "\"Poésie – Récitation L1\" but run Récitation L2 with a French poem.",
+    "Langage L1 – Exploitation":
+      "Week 9 writes it out again (T1 p.124) under a heading in Mandinka only, \"Baara 2 ŋo : Taamandiroo\", so that " +
+      "session is not linked.",
+    "Langage L1 – Acquisition":
+      "Week 18, T2 p.62 prints a Langage L1 session's contents with no activity and no \"E suit la démarche\", so it " +
+      "is not linked. T2 p.55 (\"DIYAAMUÑAA\", week 17) refers back to Langage L2 by mistake.",
+    "Compréhension à l'audition (L2)":
+      "T2 p.70 (week 18) refers back to the Langage L2 acquisition by mistake.",
+    "Remédiation ciblée":
+      "T2 p.73 (week 18) refers back to \"remédiation systématique\" under a Remédiation ciblée heading; T2 p.54 " +
+      "(week 17) is headed Remédiation ciblée but runs a Remédiation systématique.",
+    "Graphisme : tracer des formes":
+      "The name is ours: the guide tells the method once, as \"Tracer des ronds\" (week 2, T1 p.36). Week 7's " +
+      "\"Tracer un chemin sur son ardoise\" (T1 p.103) fits it loosely; T1 p.106 and p.108 are not linked.",
+    "Développement de la fluidité":
+      "First told in full in week 9 (T1 p.146–147), under no activity heading; the week 15 telling (T2 p.34–35) is used.",
+  },
+  balant: {
+    "L'outil de classe":
+      "Told in week 1 as \"L'organisation d'un livre\" (T1 p.27–28); weeks 2–4 list their own steps (T1 p.39, p.45, " +
+      "p.58, p.71) and are linked for the method only. T1 p.64 (counting the spaces and the words of a sentence) " +
+      "teaches something else.",
+    "Apprentissage de lettres":
+      "Told from the i–ii lesson (T1 p.122), which has no syllable step and says \"E pointe a et A\" for i; the b " +
+      "lesson (T1 p.134–136) tells the syllable part. T2 p.65 (Construction et lecture de mots) refers back to this " +
+      "routine by mistake.",
+    "Chanson de l'alphabet":
+      "Step 5 (\"Apprentissage de la chanson\") is printed wrong in this first telling (T1 p.9): it opens on reading " +
+      "sentences \"sous le mouton\". The second telling (T1 p.21) has the right step. Both open on week 1's letters " +
+      "and page.",
+    "Langage L1 – Acquisition":
+      "Words printed in colour inside the table cells come out of place: step 1 (T1 p.6) reads \"mots ng contenant " +
+      "[ ] en position médiane anguunti reeng ( )…\" for \"[ng] en position médiane (anguunti), finale (reeng)…\", " +
+      "and step 9 (T1 p.8) \"faire Wóyde utiliser « »\"; read them off the page. T1 p.188 (a Langage L2 session) " +
+      "refers back to this routine by mistake; T2 p.63 prints Langage L1 contents with no activity heading and no " +
+      "\"E suit la démarche\", so it is not linked.",
+    "Dictée à l'adulte":
+      "Step 5 (T1 p.32) has its coloured words out of place (\"Raani Fait montrer le mot ciblé (ex. )\"); read it off " +
+      "the page.",
+    "Langage L2 – Acquisition":
+      "Three sessions refer back to it by mistake: T1 p.191 (headed Langage L1), T2 p.56 (headed \"Fnsaante\", " +
+      "\"Acquisition et Consolidation\") and T2 p.72–73 (Compréhension à l'audition L2). The retellings on T2 p.17 " +
+      "and p.90 say \"structures étudiées en wolof\".",
+    "Langage L1 – Exploitation":
+      "T2 p.102 (Langage L2, Activité 1 : Acquisition) refers back to this routine by mistake.",
+    "Langage L2 – Consolidation":
+      "Weeks 16, 22 and 23 (T2 p.41, 127, 140) print \"E suit la démarche pour la lecture de petits textes\" under a " +
+      "Langage L2 Consolidation and Exploitation heading: a misprint. They are linked to this routine by their " +
+      "heading, and wrongly to \"Lecture et compréhension de petits textes\" by the sentence.",
+    "Remédiation ciblée":
+      "T2 p.55 (week 17 Jour 2) is headed \"Remédiation ciblée\" but is the day's remédiation systématique; T2 p.75 " +
+      "(week 18 Jour 4) is headed Remédiation ciblée and refers back to \"remédiation systématique\". Both are linked " +
+      "to Remédiation systématique, as their sentence says.",
+    "Récitation L2":
+      "Told only in week 9 (T1 p.132–133); weeks 2–7 already refer back to it (T1 p.46, 72, 99). T1 p.112 is headed " +
+      "Récitation L1 (Balant poem) but refers back to Récitation L2; T1 p.150 is headed Récitation L2 (Balant poem) " +
+      "but refers back to Récitation L1.",
+    "Récitation L1":
+      "T2 p.69 (week 18) is headed and referred back as Récitation L1 but holds the French poem \"A toi ma sœur\" of " +
+      "week 16. T2 p.24 (week 15) has a Wolof activity title, « Tëralinu njàng mi/doxalin », and opens on a Révision " +
+      "step, as the L2 method does.",
+    "Écriture interactive":
+      "Told under \"Ginsafi fnbúŋ\" (T2 p.14–16). Its example words (gdímbaaya; armuwaar, mtaande, btuur, ordinatóor) " +
+      "are not in the dictated text (\"Nna, ngí ngi gul\"). Weeks 20–21 (T2 p.88, 112) title the activity in Wolof, " +
+      "« Mbindum mbooloo ».",
+    "Écriture":
+      "The first telling (T1 p.131) teaches i–ii but announces « a » et « l » and mimes \"la lettre a\"; Dictée de " +
+      "mots (T1 p.127–128) likewise ends on \"Écrire la lettre a\". Left over from another edition.",
+    "Graphisme : tracer des formes":
+      "The name is ours: the guide tells the method once, as \"Tracer des ronds\" (week 2, T1 p.36). Week 7's two " +
+      "sessions (T1 p.102, p.105) fit it loosely. Week 4's \"Tracer des ponts\" (T1 p.67) runs on into the listening " +
+      "session after it, whose heading is missing, so its node holds both.",
+    "Développement de la fluidité":
+      "First told in full in week 9 (T1 p.143–144, under no activity heading), with the same two steps; the week 15 " +
+      "telling (T2 p.35–36) is used.",
+  },
+  saafi: {
+    "L'outil de classe":
+      "Told in week 1 as \"L'organisation d'un livre\" (T1 p.27–28); weeks 2–4 take the class book further (T1 p.39, " +
+      "p.45, p.58, p.71) and are linked for the method only. T1 p.64 (week 4: counting the spaces and the words of a " +
+      "sentence) teaches something else.",
+    "Apprentissage de lettres":
+      "Told from the vowel lesson a (T1 p.122; its \"(suite)\" on p.123 only reads the letter), which has no syllable " +
+      "step; the lessons after it build and read syllables (ɗ T1 p.134–135; t T2 p.10–11; e p.24–26; l–g p.83–84; " +
+      "nd–p p.95–97). Two \"(suite)\" sessions linked here by title build and read words, i.e. Construction et " +
+      "lecture de mots (T2 p.12–13 t; p.85–86 l–g). T2 p.64 (week 18) refers back to this routine by mistake.",
+    "Chanson de l'alphabet":
+      "Step 5 (\"Apprentissage de la chanson\") is printed wrong in this first telling (T1 p.9): it opens \"Nous allons " +
+      "lire des phrases…\" and the pupils read letters. The second telling (T1 p.21) has the right step: go to page " +
+      "10, touch each letter and sing.",
+    "Développement de la fluidité":
+      "First told in full in week 9 (T1 p.143–144), with the same two steps; the week 15 telling (T2 p.34–35) is used.",
+    "Graphisme : tracer des formes":
+      "The name is ours: the guide tells the method once, as \"Tracer des ronds\" (week 2, T1 p.36). Week 7's two " +
+      "sessions (a path on the slate, T1 p.102; lines traced with a ruler, p.105) fit it loosely.",
+    "Langage L2 – Acquisition":
+      "The telling (T1 p.14, again p.127) has the pupils compare structures \"en wolof et en français\": the Wolof " +
+      "guide's wording; read L1.",
+    "Langage L1 – Acquisition":
+      "Wrong back-references: T1 p.187 (a Langage L2 session → Langage L1), T1 p.190 (Langage L1 → Langage L2), T2 " +
+      "p.55 (Langage L1 → Langage L2), T2 p.100 (Langage L2 Acquisition → \"Langage L1, Activité : Exploitation\"). " +
+      "Week 18, T2 p.62 prints Langage L1 contents with no activity heading and no démarche, so it is not linked.",
+    "Langage L2 – Consolidation":
+      "Weeks 16 and 22 (T2 p.40, p.125) print \"E suit la démarche pour la lecture de petits textes\" under a Langage " +
+      "L2 Consolidation and Exploitation heading: a misprint. They are linked here by the heading, and wrongly to " +
+      "\"Lecture et compréhension de petits textes\" by the sentence. Week 15 Jour 4 (T2 p.29–33) prints no " +
+      "Consolidation or Exploitation.",
+    "Compréhension à l'audition (L2)":
+      "T2 p.71 (week 18) refers back to the Langage L2 acquisition by mistake.",
+    "Remédiation ciblée":
+      "T2 p.74 (week 18) refers back to \"remédiation systématique\" under a Remédiation ciblée heading.",
+    "Récitation L2":
+      "Told only in week 9 (T1 p.132–133), but weeks 2, 4 and 6 (T1 p.46, 72, 99) already refer back to it. T1 p.112 " +
+      "is headed Récitation L1, with a Saafi-Saafi poem, but refers back to the Récitation L2 démarche. T1 p.150 is " +
+      "headed L2, with a Saafi-Saafi poem, and refers back to L1. T2 p.68 is headed and referred back as Récitation " +
+      "L1 but holds a French poem (\"A toi ma sœur\", week 16's L2 poem).",
+    "Écriture interactive":
+      "Told under the Saafi-Saafi title \"minsin yakak\" (T2 p.13–15), the words Tome 1 uses for the dictée à " +
+      "l'adulte. Step 6 targets words (holaaɗi, ros, nungi, neɓsuu) that are not in the dictated text (\"Yaay, ŋ " +
+      "adkiɗ !\"). T2 p.38 (week 16) titles the session in Wolof (\"Mbindum mbooloo\").",
+  },
 };
 // Misprints in an edition's pages that the converter keeps as printed (a wrong heading, a
 // heading printed late or not at all), for the experts. Printed in the report only when an
@@ -629,6 +895,73 @@ const EDITION_PAGE_NOTES = {
     "T2 p.62–63 (week 18 Jour 1): the \"Lecture L1 Séance 3\" heading is printed after the presentation of " +
       "the letter c, so that activity sits inside the Langage L1 session above it and is not aligned to the " +
       "letter objective.",
+  ],
+  // From the 2026-12-09 reviews of the four new editions.
+  soninke: [
+    "T1 p.52 (week 3 Jour 2): the remediation's Chanson de l'alphabet prints week 2's letters (f g h i j).",
+    "T1 p.93 (week 6 Jour 2): the remediation's \"Chanson de l'alphabet\" step prints \"[Comptine du jour…]\".",
+    "T1 p.82–83 (week 5 Jour 3) is headed \"Lecture L1 : Remédiation systématique\" but is the day's Compréhension " +
+      "à l'audition (L1); it is kept under its printed title.",
+    "T1 p.164 (week 11 Jour 1) is headed \"Dictée à l'adulte L1\" but refers back to \"production individuelle (voir fiche)\".",
+    "T2 p.40 (week 16 Jour 2): the remediation is printed \"Activité Remédiation systématique…\" (no colon) under a " +
+      "bare \"Lecture L1\" heading, so it is not linked; the Récitation L2 after it is headed \"Activité : Écriture\".",
+    "T2 p.43 (week 16 Jour 4) prints a Langage L2 session's contents with no activity heading and no \"E suit la " +
+      "démarche\", so it is not linked.",
+    "T2 p.48–50 (week 17 Jour 1): the \"Lecture L1 Séance 2\" heading is missing, so the Révision and the j–jj " +
+      "letter lesson sit inside the Compréhension à l'audition session.",
+    "T2 p.54, p.121 and p.128 print the remediation activity with no Lecture L1 séance heading, so it sits inside " +
+      "the Écriture session.",
+    "T2 p.102 (week 20 Jour 4) opens on \"Langage L1/L2 … Exploitation\" referring to Langage L1, where the day's " +
+      "Langage L2 Acquisition belongs; on p.104 the Langage L2 Consolidation and Exploitation have no session heading " +
+      "and sit inside the Lecture L1 session.",
+    "T2 p.13 and p.26 word Palier 3 differently (\"de deux phrases … en soninké et en français\" / \"d'une à deux phrases\").",
+  ],
+  mandinka: [
+    "T1 p.82–83 (week 5 Jour 3) is headed \"Lecture L1 : Remédiation systématique\" but is the day's Compréhension " +
+      "à l'audition (L1); it is kept under its printed title.",
+    "T1 p.129 (week 9 Jour 2) prints the Contenus L1/L2 table above the \"Langage L2 Séance 1\" heading; the table " +
+      "is kept as a session of its own, titled Langage L2.",
+    "T2 p.49–50 (week 17 Jour 1): the \"Langage L1\" heading sits over the Compréhension à l'audition (L1), and the " +
+      "Langage L1 Acquisition sits inside the \"Lecture L1 Séance 2\" session with the letter activities.",
+    "T2 p.65 (week 18 Jour 2) is headed \"Langage L1\" but holds a Langage L2 session; the next session takes its " +
+      "title from a stray line, \"Compréhension à l'audition (L2)\", but holds Révision, Dictée and Vocabulaire.",
+    "T2 p.81 (week 20 Jour 1) prints no session heading over the Compréhension à l'audition (L1), so it sits inside " +
+      "the Langage L1 session before it.",
+    "T2 p.100–101 (week 20 Jour 4): the Langage L2 Consolidation and Exploitation are printed with no session " +
+      "heading, inside the Lecture L1 session before them.",
+    "T2 p.122 (week 22 Jour 1) prints no Langage L1 Exploitation session; its \"E suit la démarche\" line sits under " +
+      "Construction et lecture de mots.",
+    "The Production d'écrits Palier 3 is printed cut short on T2 p.12 (L1) and in full on T2 p.26 (L2): it is the same Palier.",
+  ],
+  balant: [
+    "T1 p.146–147 (week 10 Jour 1) prints \"Activité 4 : Construction et lecture de mots\" with no Lecture L1 " +
+      "heading, so it sits inside the Langage L1 Exploitation session above it and is not linked to its routine.",
+    "T2 p.56 (week 17 Jour 3) and p.70 (week 18 Jour 3) head the Langage L1 session \"Fnsaante\" (the Balant name); " +
+      "kept as printed.",
+    "T2 p.66 (week 18 Jour 2) is headed \"Langage L1\" but holds the Langage L2 session; under the next heading a " +
+      "stray \"Compréhension à l'audition (L2)\" line titles the Révision / Dictée / Vocabulaire session.",
+    "Tome 2 is printed over the Wolof edition: the footer reads \"CI - Wolof\" under \"Balant\", and five Paliers " +
+      "(T2 p.6, 23, 25, 95, 97) say \"en wolof (L1)\"; kept as printed.",
+    "T2 p.14 prints Palier 3 of Production d'écrits cut short; T2 p.28 has the full wording.",
+  ],
+  saafi: [
+    "T1 p.40, 48, 61 head the Langage L1 session \"woyohaaɗ\"; T2 p.55 and p.69 head it \"Waxin\" (the Wolof word). " +
+      "Kept as printed.",
+    "T1 p.67–68 (week 4 Jour 3): no heading separates \"Tracer des ponts\" from the Compréhension à l'audition (L1) " +
+      "after it, so the Graphisme session holds the listening session.",
+    "T1 p.117, 124 and 134 (week 9): the Palier 2 says \"en wolof et en français\", kept as printed.",
+    "T1 p.147 (week 10 Jour 1): \"Activité 4 : Construction et lecture de mots\" has no Lecture L1 heading, so it " +
+      "sits inside the Langage L1 session before it and is not linked to its routine.",
+    "T1 p.197 (week 14, Intégration): the footer reads \"CI - Wolof\".",
+    "T2 p.54 (week 17 Jour 2) is headed \"Lecture L1 : Remédiation ciblée\" but runs the Jour 2 remédiation " +
+      "systématique sur la combinatoire.",
+    "T2 p.65 (week 18 Jour 2) is headed \"Langage L1\" but holds a Langage L2 session; below it, a stray " +
+      "\"Compréhension à l'audition (L2)\" line titles the session holding Révision, Dictée and Vocabulaire.",
+    "T2 p.138 (week 23 Jour 2) prints the Consolidation and Exploitation headings with nothing under them; a " +
+      "sentence hidden behind the heading band (\"E suit la démarche pour la lecture de petits textes\") is read " +
+      "into the session's text, interleaved with the heading.",
+    "Production d'écrits Palier 3 is printed in two wordings: shorter for L1 (T2 p.13), with \"relative à " +
+      "l'expression de besoins, de goûts et de préférences\" for L2 (T2 p.27).",
   ],
 };
 
@@ -688,7 +1021,10 @@ function routineReferencesIn(sessionText) {
 // (scripts/read-guide-tables.py, pdfplumber).
 const NUMBERED_STEP = /^\s*(?:Étape|Etape|Phase)\s*\d+\s*:\s*(.*)$/i;
 const PHASE_LABEL = /^\s*(Mise en situation|Expérience d['’]apprentissage|Objectivation)\s*:\s*(.*)$/i;
-const TABLE_HEADER = /Rôle de l['’]E|Golle jannginoowo|Yëngute [Mm]use|Strat[ée]gies de l['’]E/;
+// The Sooninke guide heads one table "Musen sikken / Activités de l'E".
+// Balant prints its own header line above the French one ("Bjete   Wii yaan Múse ma …"),
+// which would otherwise end the routine's introduction.
+const TABLE_HEADER = /Rôle de l['’]E|Golle jannginoowo|Yëngute [Mm]use|Strat[ée]gies de l['’]E|Activités de l['’]E|Wii yaan Múse ma/;
 const TABLE_READER = new URL("./read-guide-tables.py", import.meta.url).pathname;
 
 function readTables(pdfPath, pages) {
@@ -882,8 +1218,11 @@ function writtenOutBlocks(session, toldIn, discipline = toldIn.discipline, { all
   // A session with no activity headings is one activity, named by its own title
   // ("Lecture L1 : Développement de la fluidité" is named by what follows the colon) —
   // unless it opens on a later step ("Étape 4 :"), the rest of an activity begun before
-  // a misprinted heading.
-  const sessionName = session.title.replace(/^[^:]*:\s*/, "");
+  // a misprinted heading. A title with no colon can be named on the line under it
+  // instead ("Production d'écrits L1" / "MIIRAKUU SAFEE : jamaa safeeroo", Mandinka).
+  const firstLine = normalizeText(session.lines.find((line) => line.text.trim())?.text ?? "");
+  const nameUnderTitle = firstLine.match(/^[^:]{2,40}:\s*(.{2,60})$/)?.[1];
+  const sessionName = session.title.includes(":") || !nameUnderTitle ? session.title.replace(/^[^:]*:\s*/, "") : nameUnderTitle;
   const openingStep = (session.lines.find((line) => line.text.trim())?.text ?? "").match(/^\s*(?:Étape|Etape)\s*(\d+)\s*:/i);
   const isContinuation = openingStep !== null && Number(openingStep[1]) > 1;
   const wholeSession =
@@ -1122,7 +1461,8 @@ function collectTome(pages, tomeNumber, report) {
     const { header, bodyLines } = readPage(pageText);
     if (!bodyLines.some((line) => line.trim())) return;
     const firstLine = bodyLines.find((line) => line.trim()) ?? "";
-    const place = placePage(header, position, weeksOfTome, pageRef, report, looksLikeSessionStart(firstLine));
+    const opensFirstSeance = looksLikeSessionStart(firstLine) && /S[ée]ance\s*1\b/i.test(firstLine);
+    const place = placePage(header, position, weeksOfTome, pageRef, report, looksLikeSessionStart(firstLine), opensFirstSeance);
     if (!place) return;
 
     if (place.day === null) {
@@ -1219,8 +1559,11 @@ function addStandards(graph, frameworkId, session, sessionId, weekId, report) {
     `Palier ${reference.palierNumber} : ${palierWording}`, { palierNumber: reference.palierNumber, wordingsInGuide: [] });
   const wordingsInGuide = graph.nodes.get(palierId).properties.metadata.wordingsInGuide;
   if (!wordingsInGuide.includes(reference.palier)) wordingsInGuide.push(reference.palier);
-  const namedLanguage = reference.palier.match(/en (pulaar|wolof) et en français/i)?.[1];
-  if (namedLanguage && matchingKey(namedLanguage) !== matchingKey(edition.language)) {
+  const namedLanguage = reference.palier.match(
+    /en (pulaar|wolof|seereer|soonink[eé]|sonink[eé]|mandinka|balant|saafi-saafi) ?(?:\(L1\))? et en français/i,
+  )?.[1];
+  const ownNames = [edition.language, ...(edition.otherSpellings ?? [])].map(matchingKey);
+  if (namedLanguage && !ownNames.includes(matchingKey(namedLanguage))) {
     const where = `${session.tome === 1 ? "Tome 1" : "Tome 2"} p.${pagesOf(session.lines)[0]}`;
     report.otherLanguageSlips.push(`${where}: Palier ${reference.palierNumber} says "en ${namedLanguage}".`);
   }
@@ -1271,9 +1614,15 @@ function periodOfWeek(inferred, week) {
 }
 
 // A rule names sessions by their title (`discipline`) and activity titles
-// (`activity`); an empty pattern matches every session.
+// (`activity`); an empty pattern matches every session. A session whose activity
+// heading is misprinted ("Activité Remédiation…" with no colon, Sooninke T2 p.40) or
+// missing ("E suit la démarche pour la construction…", Mandinka T1 p.176) is named
+// by its opening line instead.
 function matchesRule(session, rule) {
-  const titles = [session.title, ...session.activities.map((activity) => activity.title)];
+  const openingLine = session.activities.length
+    ? []
+    : [normalizeText(session.lines.find((line) => line.text.trim())?.text ?? "")];
+  const titles = [session.title, ...session.activities.map((activity) => activity.title), ...openingLine];
   const disciplineMatches = !rule.discipline || new RegExp(rule.discipline, "i").test(session.title);
   const activityMatches = !rule.activity || titles.some((title) => new RegExp(rule.activity, "i").test(title));
   return disciplineMatches && activityMatches;

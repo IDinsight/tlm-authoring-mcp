@@ -27,9 +27,12 @@ is a pre-existing test context whose data was replaced.
 There is no curriculum file for CI reading, so each graph is built from the Ministry's
 teacher's guide (two PDFs per edition, not in the repo) by `scripts/convert-ci-guide.mjs`.
 The guide has one edition per first language, and each edition is its own graph, since the
-letters, texts and dialogues differ. Three editions exist so far: Pulaar
+letters, texts and dialogues differ. Seven editions exist: Pulaar
 (`reading-pulaar/`, 1,089 nodes / 2,549 edges), Wolof (`reading-wolof/`, 1,090 nodes /
-2,532 edges) and Seereer (`reading-sereer/`, 1,091 nodes / 2,556 edges). Once imported, the live graph is edited
+2,532 edges), Seereer (`reading-sereer/`, 1,091 nodes / 2,556 edges), and, added on
+2026-12-09, Sooninke (`reading-soninke/`), Mandinka (`reading-mandinka/`), Balant
+(`reading-balant/`) and Saafi-Saafi (`reading-saafi/`), about 1,090 nodes each.
+Only the merged graph below is imported; the edition graphs are what it is built from. Once imported, the live graph is edited
 through the curator loop, so this file is what it started from, not a mirror of it.
 
 The reading standards the guide never quotes are reconstructed from
@@ -46,12 +49,13 @@ node scripts/convert-ci-guide.mjs --edition pulaar <tome1.pdf> <tome2.pdf> \
   --inferred seeds/senegal/ci/reading-pulaar/inferred-standards.mjs
 ```
 
-The Wolof and Seereer editions are the same command with `wolof` or `sereer` in place of `pulaar`.
+The other editions are the same command with `wolof`, `sereer`, `soninke`, `mandinka`,
+`balant` or `saafi` in place of `pulaar`.
 
-**The merged graph (`reading/`, 3,206 nodes / 7,575 edges)** holds every edition in one
+**The merged graph (`reading/`, 7,439 nodes / 17,563 edges)** holds every edition in one
 namespace, `senegal/ci/reading`: one course per edition, each marked with the language it
 teaches (`metadata.firstLanguage`), and one set of standards. A standard worded the same,
-under the same parents, in several editions is one node (38 of the 171 are shared); every
+under the same parents, in several editions is one node (40 of the 359 are shared); every
 other node keeps its edition graph's id. It is built from the edition graphs, not from the
 PDFs:
 
@@ -59,8 +63,15 @@ PDFs:
 node scripts/merge-ci-editions.mjs imports/senegal/ci/reading/knowledge_graph.json \
   pulaar=imports/senegal/ci/reading-pulaar/knowledge_graph.json \
   wolof=imports/senegal/ci/reading-wolof/knowledge_graph.json \
-  sereer=imports/senegal/ci/reading-sereer/knowledge_graph.json
+  sereer=imports/senegal/ci/reading-sereer/knowledge_graph.json \
+  soninke=imports/senegal/ci/reading-soninke/knowledge_graph.json \
+  mandinka=imports/senegal/ci/reading-mandinka/knowledge_graph.json \
+  balant=imports/senegal/ci/reading-balant/knowledge_graph.json \
+  saafi=imports/senegal/ci/reading-saafi/knowledge_graph.json
 ```
+
+Keep the first three in that order: a shared standard takes its wording from the first
+edition that holds it, so the order decides what the live nodes say.
 
 See `docs/design-notes/ci-reading-from-guide.md`.
 

@@ -38,10 +38,14 @@ reconstructed (see *Where each node comes from*).
 | Pulaar | **Lecture CI (Pulaar) – Guide de l'enseignant(e)** | `fuc` |
 | Wolof | **Lecture CI (Wolof) – Guide de l'enseignant(e)** | `wo` |
 | Seereer | **Lecture CI (Seereer) – Guide de l'enseignant(e)** | `srr` |
+| Sooninke | **Lecture CI (Sooninke) – Guide de l'enseignant(e)** | `snk` |
+| Mandinka | **Lecture CI (Mandinka) – Guide de l'enseignant(e)** | `mnk` |
+| Balant | **Lecture CI (Balant) – Guide de l'enseignant(e)** | `bjt` |
+| Saafi-Saafi | **Lecture CI (Saafi-Saafi) – Guide de l'enseignant(e)** | `sav` |
 
 - **Find the edition first.** Every week, lesson, day, session and routine belongs to
   exactly one course, so start from the edition's course (`namespace_stats` lists the
-  three as roots) and walk down from it. Two editions both have a « Semaine 3 »:
+  seven as roots) and walk down from it. Two editions both have a « Semaine 3 »:
   `find_node` returns each match's `path`, which names its course.
 - **The language of the text is French** in every edition (`inLanguage: "fr"`). The
   language an edition teaches is its course's `metadata.firstLanguage`; a session's own
@@ -52,8 +56,12 @@ reconstructed (see *Where each node comes from*).
   Paliers 2–4 name each edition's own letters, so each edition has its own, with its own
   objectives under them. Editing a shared standard changes it for every edition listed.
 - **Each edition's own words.** Integration and evaluation weeks: Pulaar *Tabitingol* /
-  *Ɓeto tolno*, Wolof *Boole mooñ* / *Natt*, Seereer *A tokrand* / *A liiƥ o podel*. A few
-  Langage L1 sessions are titled in the first language (Wolof *Waxin*, Seereer *A layooƭ*).
+  *Ɓeto tolno*, Wolof *Boole mooñ* / *Natt*, Seereer *A tokrand* / *A liiƥ o podel*,
+  Sooninke *Yeregende* / *Xencende*, Mandinka *Kafuñoomoo* / *Tenbesumaŋo*, Balant
+  *Ginhótir*, *NƁuuru ma nhotirre*, *Ginɓuurur* / *Ginliigi bjete*, Saafi-Saafi *Ɓekɗoh*,
+  *Ambsoh* / *Ɓees teembin*. A few Langage L1 sessions are titled in the first language
+  (Wolof *Waxin*, Seereer *A layooƭ*, Sooninke *Sefe moxo*, Mandinka *Diyaamuñaa*, Balant
+  *Fnsaante*, Saafi-Saafi *Woyohaaɗ*).
 
 ## Three layers
 
@@ -188,3 +196,14 @@ first language at native quality, keeping its letters exactly:
 - **Seereer:** every special letter (ɓ, ƥ, ɗ, ƈ, ƴ, ƭ, ñ, ŋ), the prenasalised consonants
   as written (mb, nd, nj, ng, nq), the doubled letters of long vowels (aa, ee, ii, oo,
   uu), and the mark of the glottal stop (ʹ, as in yuʹ).
+- **Sooninke:** every special letter (x, q, ñ, ŋ), the doubled letters of long vowels and
+  geminate consonants (aa, ee, oo, uu; tt, gg, bb, kk, ll…), and the prenasalised consonants
+  as the guide writes them (nb, nd, nj, ng).
+- **Mandinka:** every special letter (c, x, ñ, ŋ), the doubled letters of long vowels and
+  geminate consonants (aa, ee, ii, oo, uu; kk, pp, ll, jj), and the prenasalised consonants
+  as the guide writes them (nb, nd, ng, nj).
+- **Balant:** the accented vowels and their long forms (í/íi, ú/úu, ó/óo, é/ée), every special
+  letter as the guide prints it (ŧ, ƃ, ŋ, ñ), the doubled letters (aa, ii, rr…), and the
+  prenasalised consonants (mb, nd, nt, ng, nh, nw, nf, nŧ, nŋ, nɓ, nr, nj, nñ).
+- **Saafi-Saafi:** every special letter (ɓ, ɗ, ŋ, ñ), the long vowels (aa, ee, ii, oo, uu) and
+  ŋŋ, the prenasalised consonants (ng, nd, mb, nj), and the hyphen.
