@@ -121,6 +121,36 @@ function boilerplateOf(example: MutationNode): Record<string, unknown> {
 
 const rawOf = (node: MutationNode): Record<string, any> => (node.properties?.raw as Record<string, any>) ?? {};
 
+const hasLabel = (node: MutationNode, label: string) => (node.labels ?? []).includes(label);
+
+// A node of `label` that `parentId` already contains, if any.
+function childWithLabel(graph: MutationGraph, parentId: string, label: string): MutationNode | undefined {
+  for (const edge of graph.edges) {
+    if (edge.from !== parentId) continue;
+    const child = graph.nodes.find((node) => node.id === edge.to);
+    if (child && hasLabel(child, label)) return child;
+  }
+  return undefined;
+}
+
+// The provenance (licence, attribution, language…) a created node copies. One
+// graph can hold several sources — ci/reading holds every edition of the guide,
+// one course each — so the first node of the label anywhere may cite the wrong
+// one. Nearest first: a node of the same label under the same parent; else the
+// label's example, with each value the parent also carries taken from the parent.
+function provenanceNear(graph: MutationGraph, label: string, example: MutationNode, parentId?: string): Record<string, unknown> {
+  const fromExample = boilerplateOf(example);
+  if (!parentId) return fromExample;
+  const sibling = childWithLabel(graph, parentId, label);
+  if (sibling) return boilerplateOf(sibling);
+  const parent = graph.nodes.find((node) => node.id === parentId);
+  if (!parent) return fromExample;
+  const fromParent = boilerplateOf(parent);
+  const provenance: Record<string, unknown> = {};
+  for (const key of Object.keys(fromExample)) provenance[key] = fromParent[key] ?? fromExample[key];
+  return provenance;
+}
+
 // The raw path(s) a node stores its ordinal at — read off a node so a created
 // sibling mirrors the SAME source convention (some sources, e.g. CI maths, carry
 // BOTH `raw.position` AND `raw.metadata.order` as mirrors; the parser reads one,
@@ -135,14 +165,16 @@ export function orderPathsOf(node: MutationNode): string[] {
 }
 
 // Derive the template for `label` from the graph (copy an existing example's
-// skeleton), or fall back to canonical LC defaults when none exists yet.
-export function deriveTemplate(graph: MutationGraph, label: string): NodeTemplate {
+// skeleton), or fall back to canonical LC defaults when none exists yet. Pass the
+// parent the node will hang under so its provenance comes from its own corner of
+// the graph (provenanceNear).
+export function deriveTemplate(graph: MutationGraph, label: string, parentId?: string): NodeTemplate {
   // Grouping-ness is a property of the LABEL (a LessonGrouping/Course is a grouping),
   // not of the SFI-only `normalizedStatementType`. That field is copied only when the
   // example actually has it (standards nodes do; canonical content groupings don't),
   // and synthesised for a first-of-kind only for standards labels.
   const isGrouping = GROUPING_LABELS.has(label);
-  const example = graph.nodes.find((node) => (node.labels ?? []).includes(label));
+  const example = graph.nodes.find((node) => hasLabel(node, label));
   if (example) {
     const raw = rawOf(example);
     const orderPaths = orderPathsOf(example);
@@ -154,7 +186,7 @@ export function deriveTemplate(graph: MutationGraph, label: string): NodeTemplat
       normalizedType: raw.normalizedType,
       normalizedStatementType: raw.normalizedStatementType,
       role: raw.metadata?.role,
-      boilerplate: boilerplateOf(example),
+      boilerplate: provenanceNear(graph, label, example, parentId),
     };
   }
   // A cross-cutting routine carries no normalizedType and a fixed role, matching

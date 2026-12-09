@@ -18,7 +18,7 @@
  */
 import { createRequire } from "node:module";
 import { CONFIG } from "../config.js";
-import type { AuditQuery, AuditRecord, KgNodeStore, PendingEntry, Slot, SlotDelta, StoredConfig, StoredEdge, StoredMeta, StoredNode, StoredPointer } from "./types.js";
+import type { AuditQuery, AuditRecord, KgNodeStore, PendingEntry, Slot, SlotDelta, StoredConfig, StoredEdge, StoredMeta, StoredNode, StoredPointer, StoredRetirement } from "./types.js";
 import { otherSlot } from "./types.js";
 import { matchesAuditQuery, sortAuditNewestFirst } from "./audit.js";
 import { toFirestoreShape, fromFirestoreShape } from "./firestore-shape.js";
@@ -105,6 +105,8 @@ const docId = (ns: string, slot: Slot, id: string) => `${nsSlug(ns)}::${slot}::$
 const NODES = "kg_nodes";
 const EDGES = "kg_edges";
 const POINTERS = "kg_pointers";
+// One doc per retired namespace, keyed like its pointer (see StoredRetirement).
+const RETIRED = "kg_retired";
 // Append-only audit collection. Every state-changing graph op writes a doc
 // here in the SAME transaction as its state write; blocked-attempt records
 // are plain `create` writes (no state to join). No code path calls update()
@@ -267,6 +269,20 @@ export function createFirestoreKgStore(): KgNodeStore {
     async listNamespaces() {
       const snap = await db.collection(POINTERS).get();
       return snap.docs.map((d) => d.id.replace(/__/g, "/"));
+    },
+
+    async listRetirements() {
+      const snap = await db.collection(RETIRED).get();
+      return snap.docs.map((d) => d.data() as StoredRetirement);
+    },
+
+    async setRetirement(namespace, retirement, audit) {
+      await db.runTransaction(async (tx) => {
+        const ref = db.collection(RETIRED).doc(nsSlug(namespace)) as unknown as FsDocRef;
+        if (retirement) tx.set(ref, { ...retirement });
+        else tx.delete(ref);
+        tx.set(db.collection(AUDIT).doc(audit.id) as unknown as FsDocRef, toFirestoreShape(audit as unknown as Record<string, unknown>));
+      });
     },
 
     async writeSlot(namespace, slot, batch, audit) {

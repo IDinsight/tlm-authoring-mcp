@@ -48,6 +48,20 @@ node scripts/convert-ci-guide.mjs --edition pulaar <tome1.pdf> <tome2.pdf> \
 
 The Wolof and Seereer editions are the same command with `wolof` or `sereer` in place of `pulaar`.
 
+**The merged graph (`reading/`, 3,206 nodes / 7,575 edges)** holds every edition in one
+namespace, `senegal/ci/reading`: one course per edition, each marked with the language it
+teaches (`metadata.firstLanguage`), and one set of standards. A standard worded the same,
+under the same parents, in several editions is one node (38 of the 171 are shared); every
+other node keeps its edition graph's id. It is built from the edition graphs, not from the
+PDFs:
+
+```bash
+node scripts/merge-ci-editions.mjs imports/senegal/ci/reading/knowledge_graph.json \
+  pulaar=imports/senegal/ci/reading-pulaar/knowledge_graph.json \
+  wolof=imports/senegal/ci/reading-wolof/knowledge_graph.json \
+  sereer=imports/senegal/ci/reading-sereer/knowledge_graph.json
+```
+
 See `docs/design-notes/ci-reading-from-guide.md`.
 
 ## Subject-graph backup (`senegal/ci/maths/`)

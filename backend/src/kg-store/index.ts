@@ -8,7 +8,7 @@ export { createFirestoreKgStore, stripUndefined } from "./firestore.js";
 // other Firestore-backed store (storage's file records) so there is one fix.
 export { toFirestoreShape, fromFirestoreShape } from "./firestore-shape.js";
 export { createMemoryKgStore } from "./memory.js";
-export type { KgNodeStore, Slot, StoredNode, StoredEdge, StoredMeta, StoredConfig, StoredPointer } from "./types.js";
+export type { KgNodeStore, Slot, StoredNode, StoredEdge, StoredMeta, StoredConfig, StoredPointer, StoredRetirement } from "./types.js";
 export { otherSlot, edgeId } from "./types.js";
 export { runGraphMutation, diffGraphs, __resetMutationsForTest, readTokenNonce, shouldStorePayload, pendingTtlMs } from "./mutations.js";
 export { publishDraft, discardDraft, diffDraft, publishDraftWithConfirm, discardDraftWithConfirm, __resetDraftTokensForTest } from "./publish-flow.js";
@@ -22,6 +22,7 @@ export type { EditProfileResult, EditProfileOpts, ConfigDiff, WholeDraftProfileD
 export { readAtPath, writeAtPath } from "./paths.js";
 export { createNode, linkNodes, unlinkNodes, deleteNode, deleteEdges, deleteNodes, mintNodeId } from "./structural.js";
 export type { CreateNodeArgs, LinkNodesArgs, UnlinkNodesArgs, DeleteNodeArgs, DeleteEdgesArgs, DeleteNodesArgs } from "./structural.js";
+export { stageAdditions, missingFrom, type StageAdditionsArgs } from "./additions.js";
 // The composite curriculum recipes moved OUT to the `kg-recipes` module (generic
 // verbs, no RecipeProfile). kg-store no longer knows them — it exposes only the
 // structural primitives + the two-phase framework that kg-recipes composes.

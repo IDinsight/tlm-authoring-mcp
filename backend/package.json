@@ -15,6 +15,8 @@
     "start:http": "node dist/http.js",
     "import:kg-store": "npm run build && node scripts/import-kg.mjs",
     "export:kg-store": "npm run build && node scripts/export-kg.mjs",
+    "retire:kg": "npm run build && node scripts/retire-kg.mjs",
+    "stage:kg-additions": "npm run build && node scripts/stage-kg-additions.mjs",
     "write:profile": "npm run build && node scripts/write-profile.mjs",
     "seed:catalog": "npm run build && node scripts/seed-catalog.mjs",
     "import:glossary": "npm run build && node scripts/import-glossary.mjs",

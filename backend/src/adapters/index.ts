@@ -52,8 +52,10 @@ const PROFILES: Record<string, SubjectProfile> = Object.fromEntries(
   Object.entries({
     "senegal/ci/maths": CI_MATHS_PROFILE,
     "senegal/ce1/reading": CE1_READING_PROFILE,
-    // One graph per language edition of the CI guide (the letters, texts and
-    // dialogues differ by first language); every edition reads the same way.
+    // Every language edition of the CI guide, one course each over shared
+    // standards. The three edition graphs below it are the ones it was merged
+    // from: kept registered while they are retired, so a retirement can be undone.
+    "senegal/ci/reading": CI_READING_PROFILE,
     "senegal/ci/reading-pulaar": CI_READING_PROFILE,
     "senegal/ci/reading-wolof": CI_READING_PROFILE,
     "senegal/ci/reading-sereer": CI_READING_PROFILE,

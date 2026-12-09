@@ -437,13 +437,17 @@ Decision 2's reasoning still holds: an edition differs in its letters, so in its
 sessions, texts and reading objectives. What changes is that the parts which do not
 differ are written once. The three graphs were compared node by node on 2026-12-09:
 
-- **Standards, mostly shared.** 50 of the Pulaar graph's 78 standards are worded the
-  same in all three editions once the language name is made generic, which the
-  converter already does for the Paliers ("en langue nationale (L1) et en français
-  (L2)"; each guide's own wording stays on the node). They become one node each. The
-  other 28 stay per edition, attached under the same parents: mostly quoted objectives
-  that name a lesson's own poem or dialogue, and the reading Paliers worded from the
-  edition's letters.
+- **Standards, partly shared.** A standard is one node when several editions word it
+  the same under the same parents; the converter already makes the language name
+  generic in the Paliers ("en langue nationale (L1) et en français (L2)"; each guide's
+  own wording stays on the node). The merge gives 171 standards where the three graphs
+  held 235: 26 held by all three editions, 12 by two, and 133 by one. Most of the
+  one-edition standards are the reconstructed reading objectives: 24 of each edition's
+  30 read the same, but they sit under the reading Paliers 2–4, which name the
+  edition's own letters, so each edition keeps its own. Experts rewording those Paliers
+  generically would let them merge; that is a content choice, not a merge rule.
+  Each standard lists the editions that hold it (`metadata.editions`) and where each
+  guide states it (`metadata.sources`).
 - **Sessions, not shared.** Even the French (L2) sessions match word for word in only
   3 of 88 Langage L2 sessions: each cites its own guide's page numbers, and the wording
   drifts. The editions also hold 648, 651 and 649 sessions (Pulaar, Wolof, Seereer), because each guide prints a
@@ -469,10 +473,10 @@ Wolof-edition teacher guide can still be rendered in French.
 
 ### Ids
 
-Every per-edition node keeps the id it has today (its id seed stays the edition's old
-namespace string), so the three graphs' nodes and edges move across unchanged. Only the
-shared standards get new ids, seeded from their generic wording, and the alignments that
-pointed to an edition's copy are re-pointed to the shared node. No document, draft or
+Every curriculum node keeps the id it has today, so the three graphs' courses, sessions,
+routines and their edges move across unchanged. Every standard gets a new id, seeded from
+its wording and its parents' wording, and the alignments that pointed to an edition's copy
+are re-pointed to the merged node. No document, draft or
 file record exists yet in any of the three namespaces (checked 2026-12-09), so nothing
 outside the graph refers to the ids that go away. That stops being true once documents
 are produced, which is why the merge comes first.
@@ -488,17 +492,22 @@ Two code changes, both small:
    the same course, then anywhere.
 2. **Adding an edition lands as a draft.** Today a new edition is a new namespace,
    imported whole. Once experts edit the merged graph, rebuilding it and importing with
-   `--replace-published` would erase their edits. `import-kg` needs a mode that stages
-   one edition's subtree, plus its new standards, onto the draft, so the curator loop
-   reviews and publishes it like any other edit. The diff is about 1,100 added nodes;
-   whether the draft store holds that as one edit is to be checked.
+   `--replace-published` would erase their edits. `scripts/stage-kg-additions.mjs` puts
+   onto the draft only the nodes and edges the live graph does not hold, by id, and
+   skips everything it does hold even where the prepared copy reads differently. It runs
+   through the same two-phase, audited path as every edit (the `stageAdditions`
+   mutation, `kg-store/additions.ts`), so the curator loop reviews and publishes it. One
+   edition is about 3 MB and an audit record, which carries its edit's whole diff, is
+   capped at 1 MiB by Firestore, so the additions go in as several draft edits of about
+   500 KB each: nodes first, then the edges between them.
 
 The parser needs nothing: it reads containment by id, so three courses with weeks 1–25
 each do not collide. Checked 2026-12-09 by parsing the three current graphs together:
 2,700 curriculum units and 790 roots, exactly the sum of the three parsed alone, and
-75 weeks. The converter gains a merge step that reads the three editions and
-writes one envelope: shared standards deduplicated, alignments re-pointed, one course per
-edition.
+75 weeks. A merge step (`scripts/merge-ci-editions.mjs`) reads the edition graphs and writes one
+envelope: shared standards kept once, alignments re-pointed, one course per edition. A
+standard's id comes from its wording and its parents' wording, so adding an edition later
+never changes an id already in the graph.
 
 ### Adding an edition
 
@@ -506,7 +515,10 @@ edition.
    labels, field labels).
 2. Run it for the new edition. Its standards that read the same as a shared one get that
    shared node's id; the rest are new.
-3. Stage it onto the draft (change 2 above), review it like any other draft, publish.
+3. Rebuild the merged graph with every edition (`merge-ci-editions.mjs`), stage what is
+   new onto the draft (`npm run stage:kg-additions -- senegal ci reading
+   imports/senegal/ci/reading/knowledge_graph.json --by <who>`, then `--apply`), review
+   it like any other draft, publish.
 4. Add its section to the graph guide (each edition's guide differs from the others by
    about a dozen lines: its letters and its words).
 
@@ -519,8 +531,10 @@ editing a graph nobody reads.
 
 **Retired means hidden, not deleted.** Every place that offers a graph (`set_context`,
 `get_context`, the KG explorer) reads one list, built from the store's namespace
-pointers (`activate.ts::refreshAvailableContexts`). A retired namespace's pointer
-carries `retired: { at, by, replacedBy }`, and that list skips it. A `set_context` that
+pointers (`activate.ts::refreshAvailableContexts`). A retired namespace has a record
+`{ namespace, replacedBy, at, by }` in its own collection (`kg_retired`), and that list
+skips it. The record is not a field on the pointer because publishing and discarding a
+draft rewrite the pointer whole. A `set_context` that
 names it is refused with the name of its replacement:
 
 > `senegal/ci/reading-wolof` was retired on 2026-12-… and replaced by
@@ -528,13 +542,13 @@ names it is refused with the name of its replacement:
 
 The nodes, edges, profile cell and audit trail stay where they are. Deleting them would
 gain nothing worth the risk: the audit trail is the record of who changed what, and a
-deletion cannot be taken back. Undoing a retirement clears the flag.
+deletion cannot be taken back. Undoing a retirement removes the record.
 
 **A script, like import and export.** `npm run retire:kg -- <workspace> <grade>
-<subject> --replaced-by <subject>` does a dry run by default and writes only with
-`--apply`. It refuses a namespace with an open draft (someone's work in progress), or a
-replacement that does not exist, and records an audit event like any admin action.
-`--undo` clears the flag.
+<subject> --replaced-by <subject> --by <who>` does a dry run by default and writes only
+with `--apply`. It refuses a namespace with an open draft (someone's work in progress), or a
+replacement that does not exist, and records a `retire` audit event, read back by `read_audit`.
+`--undo` removes the record.
 
 **A running server learns of it at restart.** The list is built at startup (and, once
 PR 327 is deployed, rebuilt when a `set_context` misses), so the retirement reaches the

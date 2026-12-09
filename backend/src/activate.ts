@@ -16,7 +16,7 @@
 import { slug, timed, timedSync } from "./utils/index.js";
 import { setActiveContext, setAvailableContexts, listAvailableContexts, getActiveContext, sessionState, type ActiveContext } from "./context/index.js";
 import { resolveAdapter, buildAdapterFromStoredProfile, setActiveAdapter } from "./adapters/index.js";
-import { getKgStore, kgNamespace, parseNamespace, hashConfig } from "./kg-store/index.js";
+import { getKgStore, kgNamespace, parseNamespace, hashConfig, type StoredRetirement } from "./kg-store/index.js";
 import { toRawEnvelope, readCachedModel, writeCachedModel, PRELOADED_MODEL_KEY, PRELOADED_SLOT_KEY, type ModelVersion } from "./curriculum/index.js";
 import type { CurriculumModel } from "./types.js";
 
@@ -30,19 +30,35 @@ export type ActivateResult =
 // replaces the on-disk sources/ scan. Best-effort: on a store error we leave the
 // list unset so listAvailableContexts falls back to the disk scan. Called at
 // startup (firestore mode) and after an import adds a namespace.
+//
+// A retired namespace is left out, and remembered so that asking for it by name
+// says what replaced it instead of "no graph found" (scripts/retire-kg.mjs).
+let retiredNamespaces = new Map<string, StoredRetirement>();
+
 export async function refreshAvailableContexts(): Promise<void> {
-  const namespaces = await getKgStore().listNamespaces();
+  const store = getKgStore();
+  const [namespaces, retirements] = await Promise.all([store.listNamespaces(), store.listRetirements()]);
+  retiredNamespaces = new Map(retirements.map((retirement) => [retirement.namespace, retirement]));
   const contexts = namespaces
+    .filter((namespace) => !retiredNamespaces.has(namespace))
     .map(parseNamespace)
     .filter((c): c is ActiveContext => c !== null)
     .sort((a, b) => a.workspace.localeCompare(b.workspace) || a.grade.localeCompare(b.grade) || a.subject.localeCompare(b.subject));
   setAvailableContexts(contexts);
 }
 
+function retiredMessage(retirement: StoredRetirement): string {
+  const day = retirement.at.slice(0, 10);
+  return `'${retirement.namespace}' was retired on ${day} and replaced by '${retirement.replacedBy}'. ` +
+    `Its content lives on there: set_context to '${retirement.replacedBy}' and find it with namespace_stats or find_node.`;
+}
+
 export async function activateContext(workspace: string, grade: string, subject: string): Promise<ActivateResult> {
   const w = slug(workspace), g = slug(grade), s = slug(subject);
   const available = listAvailableContexts();
   const match = available.find((c) => c.workspace === w && c.grade === g && c.subject === s);
+  const retirement = retiredNamespaces.get(kgNamespace(w, g, s));
+  if (!match && retirement) return { ok: false, error: retiredMessage(retirement), available };
   if (!match) return { ok: false, error: `No graph found in the store for workspace '${workspace}' / grade '${grade}' / subject '${subject}'. Import it first.`, available };
 
   // The in-repo adapter is the registration check (a subject with no profile is

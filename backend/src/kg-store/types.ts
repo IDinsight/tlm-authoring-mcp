@@ -88,6 +88,17 @@ export type StoredPointer = {
 
 export const otherSlot = (s: Slot): Slot => (s === "a" ? "b" : "a");
 
+// A namespace taken out of use and the one that replaced it. Kept as its own
+// record beside the pointer, not on it: publish and discard rewrite the pointer
+// whole, and a retirement must survive them. A retired namespace keeps all its
+// data; it is only left out of the graphs the server offers (activate.ts).
+export type StoredRetirement = {
+  namespace: string;
+  replacedBy: string;
+  at: string;                              // ISO-8601 UTC
+  by: string;                              // who retired it
+};
+
 // Deterministic edge id — same (type, from, to) always yields the same id, so a
 // re-seed or a re-link overwrites the same document instead of appending. Lives
 // here (leaf) so BOTH curriculum/store-bridge (which builds edges when it
@@ -160,6 +171,13 @@ export interface KgNodeStore {
   // enumerates these instead of scanning on-disk source folders. Includes the
   // reserved catalog partitions (`…/_catalog/routines`); the caller filters.
   listNamespaces(): Promise<string[]>;
+
+  // Every retired namespace. listNamespaces still lists them (an export or an
+  // undo must reach them); the caller that offers graphs to people skips them.
+  listRetirements(): Promise<StoredRetirement[]>;
+  // Retire `namespace` (a record) or bring it back (null), committed together
+  // with its audit record.
+  setRetirement(namespace: string, retirement: StoredRetirement | null, audit: AuditRecord): Promise<void>;
 
   // ── Wholesale slot write (seed + createDraft's internal copy + apply) ──────
   // Idempotent: after this returns, the store's state for (namespace, slot)
@@ -292,7 +310,7 @@ export type AuditActor = {
   unknown: boolean;
 };
 
-export type AuditEventType = "apply" | "createDraft" | "publish" | "discard" | "blocked" | "preview" | "read" | "membership" | "workspace" | "review" | "file";
+export type AuditEventType = "apply" | "createDraft" | "publish" | "discard" | "blocked" | "preview" | "read" | "membership" | "workspace" | "review" | "file" | "retire";
 
 // One flat shape covers every event type. Fields are populated per event;
 // which ones apply is discriminated by `eventType`. Kept flat (rather than a
