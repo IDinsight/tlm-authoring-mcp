@@ -11,13 +11,31 @@ This is where the curriculum's **content** gets written: a course, its groupings
 Course  →  Grouping(s)  →  Lesson  →  Activities
 ```
 
-- The **course** is the root of a subject's content.
+- The **course** is the root of a subject's content. A subject can hold **several side by side** (see below).
 - A **grouping** gathers lessons together. Your curriculum calls it a chapter, unit, module, week or day, and it can nest several levels of them (a week that contains days, for example).
 - The **lesson** is the unit of teaching. It is the lesson that you align to an objective.
 - The **activities** are what the pupil does: each exercise, with its instruction, and its expected answer when it has one. An **assessment** (an end-of-unit review, a test) sits at the same level as a lesson.
 
 !!! tip "The curriculum carries the words"
     The text of an exercise is written **on the activity**, not in a document. That is what lets every document reuse the same instruction word for word, and lets the tool spot a page that strays from it. A new question means a new activity here.
+
+## Several courses in one subject
+
+A subject can hold several courses that share the same standards. **CI reading** in Senegal is one: the teacher's guide comes in one edition per national language, and each edition is a course of the subject.
+
+| Course | National language |
+|---|---|
+| Lecture CI (Pulaar) – Guide de l'enseignant(e) | Pulaar |
+| Lecture CI (Wolof) – Guide de l'enseignant(e) | Wolof |
+| Lecture CI (Seereer) – Guide de l'enseignant(e) | Seereer |
+
+What this changes for you:
+
+- **Name the course.** Every edition has its own "Semaine 3". If you don't say which, the assistant shows you the candidates, each with the course it sits in, and asks you to choose: "In the Wolof course, open week 3."
+- **Stay inside one course.** A lesson or an activity you add goes under an item of the same course, and is aligned to an objective that course uses.
+- **A shared objective changes for everyone.** An objective worded the same way in several editions exists only once. Correcting it corrects it for each of them; the preview says which editions use it. Objectives that name a language's own letters stay with that language's edition.
+
+Adding an edition — a new language — is a developer task: see [Administration](admin-developer.md#adding-a-course-to-an-existing-subject).
 
 ## Create
 

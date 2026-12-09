@@ -96,5 +96,25 @@ npm run export:kg-store -- <espace> <classe> <matière> [sortie.json]
 
 The resulting file can be imported again as it is, to restore or to clone.
 
+### Adding a course to an existing subject
+
+When a new course arrives as a block — say, an edition of a guide in a new language — **do not re-import** the subject: `--replace-published` would erase what the experts have changed since. Build a graph holding the subject *with* the new course, then stage **only what is missing** onto the draft:
+
+```bash
+npm run stage:kg-additions -- <espace> <classe> <matière> <graphe.json> --by <you>
+```
+
+Without `--apply`, the command says what it would add and writes nothing. With it, it adds in several draft edits (each can be undone on its own; discarding the draft removes them all). Nothing that exists is changed. You then review and publish the draft as usual (see [Review and publish](review-approve.md)).
+
+### Retiring a curriculum
+
+When a curriculum is replaced — the three CI reading graphs, one per language, were replaced by the single subject `senegal/ci/reading` — you **retire** it:
+
+```bash
+npm run retire:kg -- <espace> <classe> <matière> --replaced-by <replacement subject> --by <you> --apply
+```
+
+A retired curriculum is no longer offered, and anyone asking for it by name is told what replaced it. **Its data stays**: `--undo` instead of `--replaced-by` makes it available again. The command refuses a curriculum with an open draft. The change takes effect when the server **restarts** (a redeploy).
+
 !!! tip "Changing an existing subject does not need a developer"
     A subject's **guide**, its **documents**, its **formatters**, its **routines** and its **evaluation grids** are all changed through chat, in the draft, like the rest of the curriculum. Only adding a *new* subject goes through the code.

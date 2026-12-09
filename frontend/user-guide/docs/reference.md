@@ -44,7 +44,7 @@ Rien ne s'écrit sans votre confirmation. Mais ce qui se passe ensuite dépend d
 | **Objectif** | Un but d'apprentissage précis. C'est ce sur quoi une leçon s'aligne. |
 | **Composante d'apprentissage** | Un savoir-faire fin qui détaille un objectif. |
 | **Alignement** | Le lien qui dit qu'une leçon **enseigne** (ou qu'une évaluation **évalue**) un objectif. |
-| **Cours** | La racine du contenu d'une matière. |
+| **Cours** | La racine du contenu d'une matière. Une matière peut en porter plusieurs, par exemple une édition par langue. |
 | **Regroupement** | Un ensemble de leçons : chapitre, unité, semaine, jour… selon votre programme. |
 | **Leçon** | L'unité d'enseignement, alignée sur un objectif. |
 | **Activité** | Ce que fait l'élève : un exercice, avec sa consigne et sa réponse attendue. |

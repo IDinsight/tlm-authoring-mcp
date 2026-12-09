@@ -44,7 +44,7 @@ Nothing is written without your confirmation. What happens after that, though, d
 | **Objective** | A specific learning goal. It is what a lesson aligns to. |
 | **Learning component** | A fine-grained skill that spells out part of an objective. |
 | **Alignment** | The link saying that a lesson **teaches** an objective (or that an assessment **assesses** it). |
-| **Course** | The root of a subject's content. |
+| **Course** | The root of a subject's content. A subject can hold several, for example one edition per language. |
 | **Grouping** | A set of lessons: a chapter, unit, week, day… depending on your curriculum. |
 | **Lesson** | The unit of teaching, aligned to an objective. |
 | **Activity** | What the pupil does: an exercise, with its instructions and the expected answer. |

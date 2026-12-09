@@ -11,13 +11,31 @@ C'est ici que s'écrit le **contenu** du programme : un cours, ses regroupements
 Cours  →  Regroupement(s)  →  Leçon  →  Activités
 ```
 
-- Le **cours** est la racine du contenu d'une matière.
+- Le **cours** est la racine du contenu d'une matière. Une matière peut en porter **plusieurs, côte à côte** (voir plus bas).
 - Un **regroupement** rassemble des leçons. Votre programme l'appelle chapitre, unité, module, semaine ou jour, et peut en emboîter plusieurs niveaux (une semaine qui contient des jours, par exemple).
 - La **leçon** est l'unité d'enseignement. C'est elle qu'on aligne sur un objectif.
 - Les **activités** sont ce que fait l'élève : chaque exercice, avec sa consigne, et sa réponse attendue quand il en a une. Une **évaluation** (un bilan, un contrôle) se range au même niveau qu'une leçon.
 
 !!! tip "Le programme porte les mots"
     Le texte d'un exercice s'écrit **sur l'activité**, pas dans un document. C'est ce qui permet à tous les documents de reprendre la même consigne mot pour mot, et à l'outil de repérer une page qui s'en écarte. Une nouvelle question, c'est une nouvelle activité ici.
+
+## Plusieurs cours dans une matière
+
+Une matière peut porter plusieurs cours qui partagent les mêmes standards. C'est le cas de la **lecture au CI** au Sénégal : le guide de l'enseignant existe en une édition par langue nationale, et chaque édition est un cours de la matière.
+
+| Cours | Langue nationale |
+|---|---|
+| Lecture CI (Pulaar) – Guide de l'enseignant(e) | pulaar |
+| Lecture CI (Wolof) – Guide de l'enseignant(e) | wolof |
+| Lecture CI (Seereer) – Guide de l'enseignant(e) | seereer |
+
+Ce qui change pour vous :
+
+- **Nommez le cours.** Chaque édition a sa « Semaine 3 ». Si vous ne dites pas laquelle, l'assistant vous montre les candidates, chacune avec le cours où elle se trouve, et vous demande de choisir : « Dans le cours wolof, ouvre la semaine 3. »
+- **Restez dans un cours.** Une leçon ou une activité ajoutée va sous un élément du même cours, et s'aligne sur un objectif que ce cours utilise.
+- **Un objectif partagé change pour tous.** Un objectif écrit de la même façon dans plusieurs éditions n'existe qu'une fois. Le corriger le corrige pour chacune ; l'aperçu dit quelles éditions s'en servent. Les objectifs qui nomment les lettres propres à une langue restent propres à son édition.
+
+Ajouter une édition — une nouvelle langue — passe par un développeur : voir [Administration](admin-developer.md#ajouter-un-cours-a-une-matiere-existante).
 
 ## Créer
 
