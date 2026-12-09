@@ -107,7 +107,7 @@ The PAEEM graph was copied to `maths-paeem` and `senegal/ci/maths` retired (audi
 `senegal/ci/maths` to `CI_MATHS_GUIDE_PROFILE`):
 
 1. Clear the old copy: `npm run rename:namespace -- senegal ci maths maths-paeem --clear-source --apply`.
-2. Undo the retirement of `senegal/ci/maths`.
+2. Undo the retirement of `senegal/ci/maths`: `npm run retire:kg -- senegal ci maths --undo --by <you> --apply`.
 3. Import: `npm run import:kg-store -- senegal ci maths imports/senegal/ci/maths/knowledge_graph.json --replace-published`
    (the profile cell comes from the registry; the guide from `seeds/senegal/ci/maths/GRAPH_GUIDE.md`).
 4. Verify: `set_context senegal ci maths`, `namespace_stats` (742 nodes), `get_graph_guide`.
