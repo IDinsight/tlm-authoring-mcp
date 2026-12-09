@@ -96,5 +96,25 @@ npm run export:kg-store -- <espace> <classe> <matière> [sortie.json]
 
 Le fichier produit se réimporte tel quel, pour restaurer ou cloner.
 
+### Ajouter un cours à une matière existante
+
+Quand un nouveau cours arrive en bloc — par exemple l'édition d'un guide dans une nouvelle langue —, **ne réimportez pas** la matière : `--replace-published` effacerait ce que les experts ont modifié depuis. Construisez un graphe qui contient la matière *avec* le nouveau cours, puis déposez **seulement ce qui manque** dans le brouillon :
+
+```bash
+npm run stage:kg-additions -- <espace> <classe> <matière> <graphe.json> --by <vous>
+```
+
+Sans `--apply`, la commande dit ce qu'elle ajouterait et n'écrit rien. Avec, elle ajoute en plusieurs modifications de brouillon (chacune s'annule seule ; abandonner le brouillon les retire toutes). Rien de ce qui existe n'est modifié. On relit ensuite le brouillon et on le publie comme d'habitude (voir [Relire, publier ou abandonner](review-approve.md)).
+
+### Retirer un programme
+
+Quand un programme est remplacé — les trois graphes de lecture CI, un par langue, l'ont été par la matière unique `senegal/ci/reading` —, on le **retire** :
+
+```bash
+npm run retire:kg -- <espace> <classe> <matière> --replaced-by <matière de remplacement> --by <vous> --apply
+```
+
+Un programme retiré n'est plus proposé, et qui le demande par son nom apprend par quoi il a été remplacé. **Ses données restent** : `--undo` à la place de `--replaced-by` le rend de nouveau disponible. La commande refuse un programme dont un brouillon est ouvert. Le changement prend effet au **redémarrage** du serveur (un redéploiement).
+
 !!! tip "Faire évoluer une matière existante ne demande pas de développeur"
     Le **guide** d'une matière, ses **documents**, ses **mises en forme**, ses **routines** et ses **grilles** se modifient par la discussion, en brouillon, comme le reste du programme. Seul l'ajout d'une matière *nouvelle* passe par le code.
