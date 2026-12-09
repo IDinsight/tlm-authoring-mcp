@@ -1,10 +1,11 @@
 # CI reading, rebuilt from the teacher's guide
 
-> **Status: Agreed (2026-12-08); the three editions are live as `senegal/ci/reading-pulaar`,
-> `senegal/ci/reading-wolof` and `senegal/ci/reading-sereer`.**
+> **Status: Live (2026-12-09) as one graph, `senegal/ci/reading`, one course per edition;
+> the three edition graphs it replaced are retired. Four more editions (Sooninke, Mandinka,
+> Balant, Saafi-Saafi) are built, not yet imported — see the last section.**
 > The four choices at the end are decided. Choice 2 was revised twice: one graph per
 > edition (2026-12-08), then one graph holding every edition, one course each
-> (agreed 2026-12-09, not built — see *One graph for every edition* at the end).
+> (2026-12-09 — see *One graph for every edition*).
 
 ## What we want
 
@@ -515,7 +516,10 @@ never changes an id already in the graph.
    labels, field labels).
 2. Run it for the new edition. Its standards that read the same as a shared one get that
    shared node's id; the rest are new.
-3. Rebuild the merged graph with every edition (`merge-ci-editions.mjs`), stage what is
+3. Rebuild the merged graph with every edition (`merge-ci-editions.mjs`). If nobody has
+   edited the live graph since its import (read its audit), replace it whole
+   (`import:kg-store … --replace-published`): that also updates `metadata.editions` on the
+   standards the new edition shares, which staging additions cannot. Otherwise stage what is
    new onto the draft (`npm run stage:kg-additions -- senegal ci reading
    imports/senegal/ci/reading/knowledge_graph.json --by <who>`, then `--apply`), review
    it like any other draft, publish.
@@ -565,3 +569,68 @@ still finds an adapter; removing them is a later cleanup.
 - **The graph guide.** One guide with a section per edition, written from the three
   current ones.
 - **The profile.** `CI_READING_PROFILE` is registered under one key instead of three.
+
+## Four more editions: Sooninke, Mandinka, Balant, Saafi-Saafi (2026-12-09)
+
+Built by the same converter from the four guides' two tomes each, then merged with the first
+three into `senegal/ci/reading`: seven courses over 359 standards, 40 of them shared by two
+editions or more (7,439 nodes, 17,563 edges). Each new edition has the 25 weeks, 60 lessons, 100 days, 5 assessments and
+the 36 routines (171–172 routine nodes with their steps), 646–650 sessions, every one aligned.
+The first three editions still rebuild byte for byte, so no live id moves; the merge changes
+38 live nodes, all of them standards gaining editions in `metadata.editions`, and the
+framework's attribution.
+
+The converter learned each guide's words:
+
+| | Integration / evaluation weeks | Langage L1 title | Field labels ending a Palier | *Écriture interactive* told as |
+|---|---|---|---|---|
+| Sooninke | *Yeregende* / *Xencende* | *Sefe moxo* | *Xaranŋunde muurifo* | *Kafon safande* |
+| Mandinka | *Kafuñoomoo* / *Tenbesumaŋo* | *Diyaamuñaa* | *Nikindiri bayindikuo* | *Jamaa safeeroo* (on the line under the title) |
+| Balant | *Ginhótir*, *NƁuuru ma nhotirre*, *Ginɓuurur* (*Gimbuurur*) / *Ginliigi bjete* | *Fnsaante* | *Gifuuŋin…* | *Ginsafi fnbúŋ* |
+| Saafi-Saafi | *Ɓekɗoh*, *Ambsoh* / *Ɓees teembin* | *Woyohaaɗ* | *Yuriɗkohaaɗi…* | *Minsin yakak* |
+
+Printing habits that needed handling, none of which touches the first three editions:
+
+- the Sooninke footer spells the language *Sooninke*, the Saafi-Saafi one *Saafi-saafi*, and
+  the Balant tome 2 prints its footer over an older *CI - Wolof* one, split into fragments;
+- the Balant pages carry a page-sized frame that the table reader took for a table holding
+  every step table on the page; a table that only frames other tables is now skipped;
+- the Sooninke week 20 Jour 1 prints its homework with no heading: a header that moves to
+  the next day on a page opening that day's *Séance 1* is now trusted;
+- one Sooninke step table is headed *Activités de l'E*, not *Rôle de l'E*;
+- the new guides' Paliers name their language as *en Sooninke(L1)*, *en en …*, *(L2)* with
+  no space, or wrongly *en wolof (L1)* (Balant, Saafi-Saafi): for these editions every such
+  wording is read as the one CBEB statement. The first three keep their old pattern, since
+  their Palier ids derive from it;
+- a session whose activity heading is misprinted or missing is matched to its reconstructed
+  objective by its opening line;
+- a header naming an earlier day than the one running (Sooninke T1 p.82 "Jour 2" after Jour 3,
+  or a hidden layer under the printed day, T2 p.127 and p.146) is a misprint: a day never goes
+  back within a week. This rule holds for every edition, and the first three have no such page;
+- two more heading shapes: Sooninke's week 1 "Golli fana / Activité 1 Xaran fanan kitayu /
+  Acquisition" (no colon) and Mandinka's "Activité / Baaroo 1 : Acquisition / Dundaa".
+
+Each edition was then reviewed against its pages, as Wolof and Seereer were: about 220 links
+by title each (Sooninke 214 right, 8 partly, 1 wrong; Mandinka 208 / 8 / 2; Balant 211 / 9 / 1;
+Saafi-Saafi 203 / 14 / 3), every routine's telling, and the structure. The converter errors it
+found are fixed above; the rest are the guides' own misprints, now notes in each conversion
+report. Two things it found are shared with the live editions and left for a later change:
+the bullet "•" comes out as a "y" in some lists, and the week 5 Jour 2 heading printed twice
+over itself (T1 p.78) leaves that activity titled ":Apprentissage".
+
+The reconstructed reading Paliers follow each guide's own letter order, read off its
+*Présenter …* steps (Balant's ŧ and ƃ are printed so):
+
+| Edition | Palier 2 (weeks 9–13) | Palier 3 (15–18) | Palier 4 (20–23) |
+|---|---|---|---|
+| Sooninke | a/aa, f, r, e/ee, t/tt, s, o/oo, g/gg, i/ii, u/uu, d/dd, b/bb, n/nn, m/mm | k/kk, l/ll, x, c/cc, j/jj, p/pp, y, q/qq | ñ/ññ, ŋ/ŋŋ, h, w, nb, nd, nj, ng |
+| Mandinka | o/oo, t, b, a/aa, f, e/ee, r, i/ii, s, d, k/kk, u/uu, n/nn | m, p/pp, g, w, c/cc, x, ñ | h, l/ll, ŋ, nb, j/jj, nd, ng, nj |
+| Balant | i/ii, a/aa, l/ll, b, n/nn, e/ee, m/mm, u/uu, s, o/oo, g/gg, t, í/íi | f, r/rr, h, y, d, ú/úu, w, ŋ, nt, j, nd, ó/óo, ŧ, ñ, mb, é/ée | ƃ, ng, nh, nw, nf, nŧ, nŋ, nɓ, nr, nj, nñ |
+| Saafi-Saafi | a, ɗ, i, k, o, h, s, aa, n, u | t, e, ŋ, ng, ee, w, ɓ, ii, m, oo, r, uu, y | l, g, nd, p, f, ñ, c, mb, nj, ŋŋ, the hyphen |
+
+**Going live.** Nobody had edited the live graph since its import (its audit was empty on
+2026-12-09), so the seven-edition graph replaces it whole with `--replace-published`
+rather than staging additions: that keeps every id and also updates the shared standards'
+edition lists. Check the audit again right before running it. The graph guide gains the
+four editions (table, words, letter rules) through `edit_profile`, since the import keeps
+the live guide.

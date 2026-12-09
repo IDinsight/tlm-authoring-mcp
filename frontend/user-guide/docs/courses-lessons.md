@@ -28,6 +28,10 @@ Une matière peut porter plusieurs cours qui partagent les mêmes standards. C'e
 | Lecture CI (Pulaar) – Guide de l'enseignant(e) | pulaar |
 | Lecture CI (Wolof) – Guide de l'enseignant(e) | wolof |
 | Lecture CI (Seereer) – Guide de l'enseignant(e) | seereer |
+| Lecture CI (Sooninke) – Guide de l'enseignant(e) | sooninke |
+| Lecture CI (Mandinka) – Guide de l'enseignant(e) | mandinka |
+| Lecture CI (Balant) – Guide de l'enseignant(e) | balant |
+| Lecture CI (Saafi-Saafi) – Guide de l'enseignant(e) | saafi-saafi |
 
 Ce qui change pour vous :
 

@@ -30,6 +30,11 @@ export const EDITION_LANGUAGES = {
   pulaar: { code: "fuc", name: "Pulaar" },
   wolof: { code: "wo", name: "Wolof" },
   sereer: { code: "srr", name: "Seereer" },
+  soninke: { code: "snk", name: "Sooninke" },
+  mandinka: { code: "mnk", name: "Mandinka" },
+  // Balanta-Ganja, the Balant of Senegal (Balanta-Kentohe, "ble", is Guinea-Bissau's).
+  balant: { code: "bjt", name: "Balant" },
+  saafi: { code: "sav", name: "Saafi-Saafi" },
 };
 
 const STANDARD_LABELS = new Set(["StandardsFramework", "StandardsFrameworkItem"]);

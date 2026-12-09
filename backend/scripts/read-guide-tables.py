@@ -18,8 +18,17 @@ def cell_text(cell):
     return (cell or "").strip()
 
 
+def encloses(outer, inner):
+    return outer is not inner and outer.bbox[0] <= inner.bbox[0] and outer.bbox[1] <= inner.bbox[1] \
+        and outer.bbox[2] >= inner.bbox[2] and outer.bbox[3] >= inner.bbox[3]
+
+
 def tables_of(page):
-    return [[[cell_text(cell) for cell in row] for row in table.extract()] for table in page.find_tables()]
+    # The Balant guide draws a page-sized frame that pdfplumber reads as one more table,
+    # holding every real table's text in its cells; a "table" around other tables is skipped.
+    found = page.find_tables()
+    tables = [table for table in found if not any(encloses(table, other) for other in found)]
+    return [[[cell_text(cell) for cell in row] for row in table.extract()] for table in tables]
 
 
 with pdfplumber.open(sys.argv[1]) as pdf:

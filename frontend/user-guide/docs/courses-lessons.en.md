@@ -28,6 +28,10 @@ A subject can hold several courses that share the same standards. **CI reading**
 | Lecture CI (Pulaar) – Guide de l'enseignant(e) | Pulaar |
 | Lecture CI (Wolof) – Guide de l'enseignant(e) | Wolof |
 | Lecture CI (Seereer) – Guide de l'enseignant(e) | Seereer |
+| Lecture CI (Sooninke) – Guide de l'enseignant(e) | Sooninke |
+| Lecture CI (Mandinka) – Guide de l'enseignant(e) | Mandinka |
+| Lecture CI (Balant) – Guide de l'enseignant(e) | Balant |
+| Lecture CI (Saafi-Saafi) – Guide de l'enseignant(e) | Saafi-Saafi |
 
 What this changes for you:
 
