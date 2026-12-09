@@ -30,8 +30,14 @@ Both need the Firebase credentials the server uses (`SERVICE_ACCOUNT_KEY_PATH` o
 the runtime prefix so the namespace lines up. `import-kg` also seeds the subject-profile config
 cell from `--profile <path>` or the in-repo literal. The exported JSON is a raw Learning-Commons
 envelope (`{ nodes, relationships }`) — feed it back to `import-kg` to restore or clone a graph.
-Context discovery is store-backed: the server lists its namespaces at startup, so an imported
-graph shows up on the next boot. See [Interchange](#interchange-export--import-round-trip).
+Context discovery is store-backed: the server lists its namespaces at startup, and lists them
+again when `set_context` (or a per-call `context`) names a graph that list lacks — so a graph
+imported while the server is running is reachable on the first try, with no redeploy. A name
+that is still missing after that second look is refused as before ("Import it first"), and the
+same name re-reads the store at most once a minute (`RELIST_ON_MISS_INTERVAL_MS`,
+`src/activate.ts`), so a mistyped name cannot hammer Firestore. Until someone asks for the new
+graph by name, `list_workspaces` and the explorer's namespace list do not show it yet. See
+[Interchange](#interchange-export--import-round-trip).
 
 > **⚠️ `import-kg` writes the published data directly and does not merge.** On a **new**
 > namespace it initialises the pointer; on an **existing** one it prints a WARNING. To publish a

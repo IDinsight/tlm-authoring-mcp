@@ -428,7 +428,8 @@ async function main() {
 
   // Discover installed contexts from the store once at boot (the context list is
   // process-global, not per-session). Best-effort: on a store error the list
-  // stays empty and the first tool call re-prompts. Log what was discovered so an
+  // stays empty, and the first set_context lists the store again (as it does for
+  // any graph imported after boot — activate.ts). Log what was discovered so an
   // operator can confirm, from the startup logs, which namespaces the store holds.
   try {
     await refreshAvailableContexts();

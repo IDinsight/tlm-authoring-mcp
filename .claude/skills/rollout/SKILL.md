@@ -20,7 +20,7 @@ container image. **The server is a self-contained package under `backend/` — r
 | What you're changing | Path | Redeploy? |
 |---|---|---|
 | **Curriculum content, a subject profile, or a graph guide** | The **live curator loop** — edit with the graph tools / `edit_profile`, then `diff_draft` → `publish_draft`. Nothing reaches generation until you publish. | **No** |
-| **A whole graph** (new namespace, restore from backup, clone) | `export:kg-store` (back up first) then `import:kg-store` | No (data only) |
+| **A whole graph** (new namespace, restore from backup, clone) | `export:kg-store` (back up first) then `import:kg-store` | No (data only — the live server finds a new namespace the first time `set_context` names it) |
 | **A new subject** | Register its profile under `backend/src/adapters/profiles/` (**code**) → deploy → `import:kg-store` its graph | Yes (the profile is code) |
 | **Server code** (parser, adapter engine, tools) | Deploy from GitHub Actions (see [`DEPLOY.md`](../../../DEPLOY.md)) | Yes |
 
