@@ -1,6 +1,7 @@
 # CI reading, rebuilt from the teacher's guide
 
-> **Status: Agreed (2026-12-08); the Pulaar edition is live as `senegal/ci/reading-pulaar`.**
+> **Status: Agreed (2026-12-08); the Pulaar edition is live as `senegal/ci/reading-pulaar`,
+> and the Wolof edition is built as `senegal/ci/reading-wolof`.**
 > The four choices at the end are decided; choice 2 was revised the same day (one graph
 > per language edition).
 
@@ -216,8 +217,10 @@ one row above the text they name. That table is quoted as printed.
 
 ## The reconstructed standards
 
-They live as data in `backend/seeds/senegal/ci/reading-pulaar/inferred-standards.mjs`, applied by
-`convert-ci-guide.mjs --inferred`. Experts review that file, not code.
+They live as data in `backend/seeds/senegal/ci/reading-<edition>/inferred-standards.mjs`, applied by
+`convert-ci-guide.mjs --inferred`. Experts review that file, not code. The table below is the
+Pulaar edition's; the Wolof one has the same Paliers and objectives, worded from its own letters
+(see *The Wolof edition* below).
 
 **One reading Palier per period.** The quoted Paliers change at weeks 1, 9, 15 and 20, right
 after each integration week, and the reading sessions change at the same weeks. So the
@@ -280,3 +283,39 @@ id stays, so no session loses its alignment.
 holds the full script, split into its steps. Copying the script into every session
 instead would repeat each one dozens of times, and a correction would have to be made
 in every copy.
+
+## The Wolof edition
+
+Built by the same converter (`--edition wolof`) from *Guide de l'enseignant(e) CI – Wolof*,
+Tomes 1 and 2. It has the Pulaar edition's frame exactly: 25 weeks, 60 lessons, the same
+integration weeks (8, 14, 19, 24) and evaluation (25), 649 sessions, the same 36 routines.
+The Pulaar guide was adapted from this one, so the differences are in the words, not the
+shape. The converter learned these Wolof words:
+
+- week labels: *Boole mooñ* (integration), *Natt* / *Nattum tolluwaay* (evaluation);
+- *Waxin*, the Wolof title of some Langage L1 sessions;
+- the bilingual first line of a step table (*Pàcc / Étapes · Yëngute Muse bi / Rôle de l'E*)
+  and of an activity (*Jotaayu njàng mu jëkk / Activité 1   Dal / Acquisition*);
+- the Wolof field labels after a Palier (*Sumb*, *Nisaru njàng mi*, *Jumtukaay yi*,
+  *Sukkandikukaay*), which end the Palier's text;
+- *Mbindum mbooloo*, the Wolof title of the first *écriture interactive*.
+
+Two printing habits of the Wolof guide also needed handling: a step table that repeats its
+header at the top of the next page, and a Palier hyphenated at a line end ("intona- tif").
+A step table can also start below the end of the previous activity's table on the
+same page (T1 p.14), so a telling's table now starts only below the telling's own heading.
+
+The routines linked by activity title were reviewed one by one (224 links): 193 right,
+16 partly right, 15 wrong. Twelve of the wrong ones had the right routine with the wrong
+steps (the page-14 table above) and are fixed. One week 7 step that manipulates phonemes
+was linked to "Manipuler des syllabes" and no longer is; the Pulaar graph had the same
+link and loses it too (its only change, 2,545 → 2,544 edges). The rest are the guide's own
+misprints or loose fits, listed per routine in the Wolof conversion report for the experts.
+
+The reconstructed reading Paliers follow Wolof's own letter order:
+
+| Palier | Weeks | Letters taught |
+|---|---|---|
+| 2 | 9–13 | a/aa/à, l, s, e, r, f, b, t, i, k, o, m, p, ë, g |
+| 3 | 15–18 | é, ó, u, c, x, q, d, w, n, j, ñ |
+| 4 | 20–23 | y, mb, nd, ng, nj, ŋ, h, and the hyphen of compound words (gaynde-géej) |

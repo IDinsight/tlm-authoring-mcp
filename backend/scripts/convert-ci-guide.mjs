@@ -3,7 +3,7 @@
  * Build the CI reading graph from the Ministry's teacher's guide.
  *
  * We have no curriculum file for CI reading, only the two tomes of the teacher's
- * guide (Guide de l'enseignant(e) CI – Pulaar, MEN 2023). They hold the whole year
+ * guide (Guide de l'enseignant(e) CI – Pulaar, – Wolof…, MEN 2023). They hold the whole year
  * in a regular frame, so the course can be read off them:
  *
  *   Course → Semaine (LessonGrouping) → Leçon (LessonGrouping) → Jour (Lesson)
@@ -44,10 +44,11 @@ import { pathToFileURL } from "node:url";
 // The editions of the guide this converter knows. An edition sets the graph's
 // namespace (every node id is derived from it) and the language its guide is in.
 // The parser's patterns also carry each edition's own words — step names
-// ("Golle jannginoowo"), week labels ("Tabitingol", "Ɓeto") — so a new edition
-// adds its words beside the Pulaar ones there.
+// ("Golle jannginoowo"), week labels ("Tabitingol", "Ɓeto"; Wolof "Boole mooñ",
+// "Natt"), field labels — so a new edition adds its words beside the others there.
 const EDITIONS = {
   pulaar: { language: "Pulaar", namespace: "senegal/ci/reading-pulaar" },
+  wolof: { language: "Wolof", namespace: "senegal/ci/reading-wolof" },
 };
 
 function takeOption(list, flag) {
@@ -57,7 +58,8 @@ function takeOption(list, flag) {
 
 const args = process.argv.slice(2);
 const inferredPath = takeOption(args, "--inferred");
-const edition = EDITIONS[takeOption(args, "--edition")];
+const editionName = takeOption(args, "--edition");
+const edition = EDITIONS[editionName];
 if (args.length < 3 || inferredPath === null || !edition) {
   console.error(
     "convert-ci-guide: expected `--edition <" + Object.keys(EDITIONS).join("|") + "> " +
@@ -85,7 +87,7 @@ const SOURCE_PROPS = {
 const LESSON_INDEX_BY_DAY = { 1: 0, 2: 0, 3: 1, 4: 1, 5: 2 };
 
 // Session titles as the guide spells them, longest first so "Langage L1/L2" wins
-// over "Langage L1". "Kaalgol" is Pulaar for Langage.
+// over "Langage L1". "Kaalgol" (Pulaar) and "Waxin" (Wolof) title a Langage L1 session.
 const DISCIPLINES = [
   "Langage L1/L2",
   "Langage L1",
@@ -102,7 +104,7 @@ const DISCIPLINES = [
   "Poésie – Récitation L2",
   "Poésie – Récitation",
 ];
-const DISCIPLINE_ALIASES = { kaalgol: "Langage L1" };
+const DISCIPLINE_ALIASES = { kaalgol: "Langage L1", waxin: "Langage L1" };
 
 // The standards strand a quoted Palier belongs to, by the session that quotes it.
 function strandOfDiscipline(discipline) {
@@ -172,7 +174,7 @@ function readTableOfContents(pages) {
     weeks.push({
       number: Number(entry[1]),
       label,
-      kind: lessons ? "teaching" : /valuation|Ɓeto/i.test(label) ? "evaluation" : "integration",
+      kind: lessons ? "teaching" : /valuation|Ɓeto|Natt/i.test(label) ? "evaluation" : "integration",
       firstLesson: lessons ? Number(lessons[1]) : null,
     });
   }
@@ -180,10 +182,11 @@ function readTableOfContents(pages) {
 }
 
 // Header lines carry only these words and numbers: "Semaine 3  Jour 1  Leçon 7",
-// "Semaine 8  Tabitingol  Intégration", or a stray "12" from an overlaid layer.
+// "Semaine 8  Tabitingol  Intégration" ("Boole mooñ" in Wolof; week 25 is "Ɓeto
+// tolno" / "Nattum tolluwaay"), or a stray "12" from an overlaid layer.
 // \b only knows ASCII letters, so the boundaries are spelled out for "Évaluation" and "ƁETO".
 const HEADER_WORDS =
-  /(?<![\p{L}\d])(semaine|jour|leçon|tabitingol|int[ée]gration|ɓeto|tolno|évaluation|de|niveau|\d+)(?![\p{L}\d])/giu;
+  /(?<![\p{L}\d])(semaine|jour|leçon|tabitingol|int[ée]gration|ɓeto|tolno|boole|mooñ|natt|nattum|tolluwaay|évaluation|de|niveau|\d+)(?![\p{L}\d])/giu;
 
 function isHeaderLine(line) {
   return line.trim() !== "" && line.replace(HEADER_WORDS, "").trim() === "";
@@ -208,7 +211,7 @@ function readPage(pageText) {
       // An overlaid layer can double the digit ("Jour 22" for Jour 2).
       day: number(/Jour\s+([1-5])(?:\1)?(?!\d)/i),
       lesson: number(/Leçon\s+(\d{1,2})\b/i),
-      isSpecialWeek: /Tabitingol|Int[ée]gration|ƁETO|Évaluation de niveau/i.test(headerText),
+      isSpecialWeek: /Tabitingol|Int[ée]gration|ƁETO|Boole mooñ|Natt|Évaluation de niveau/i.test(headerText),
     },
     bodyLines: firstBodyLine === -1 ? [] : lines.slice(firstBodyLine).filter((line) => !isFooterLine(line)),
   };
@@ -267,7 +270,17 @@ function correctedDay(headerDay, previous, pageOpensSession, pageRef, report) {
 const SESSION_HEADER = /^\s*(\S.*?)\s{3,}S[ée]ance\s*(\d+)\s*$/;
 const HOMEWORK_HEADER = /^\s*Activités pour la maison\s*$/;
 // Some pages write "ACTIVITÉ 4 :", hence the case-insensitive Unicode match.
-const ACTIVITY_LINE = /^\s*Activités?\s*(\d+)?\s*:\s*(.+?)(?:\s{2,}(\d+)\s*min\b.*)?\s*$/iu;
+// The Wolof guide opens its first Langage L1 sessions bilingually, its own words
+// before a slash: "Jotaayu njàng mu jëkk / Activité 1   Dal / Acquisition   30 min"
+// (a colon or a wide gap after the number). On such a line only the French half
+// of the title is kept; elsewhere a slash belongs to the title ("minuscules / majuscules").
+const ACTIVITY_LINE =
+  /^\s*(?:[^/:]{1,40}\/\s*(?=Activit))?Activités?\s*(\d+)?(?:\s*:\s*|(?<=\d)\s{2,})(.+?)(?:\s{2,}(\d+)\s*min\b.*)?\s*$/iu;
+const BILINGUAL_ACTIVITY_LINE = /^\s*[^/:]{1,40}\/\s*Activit/iu;
+
+function activityTitleOf(line, title) {
+  return BILINGUAL_ACTIVITY_LINE.test(line) ? title.split(/\s\/\s/).at(-1) : title;
+}
 
 function disciplineOf(title, report, pageRef) {
   const key = matchingKey(title.replace(/[()]/g, ""));
@@ -336,7 +349,7 @@ function splitIntoActivities(lines) {
     if (found) {
       activities.push({
         number: found[1] ? Number(found[1]) : null,
-        title: normalizeText(found[2]),
+        title: normalizeText(activityTitleOf(line.text, found[2])),
         minutes: found[3] ? Number(found[3]) : null,
         lines: [],
       });
@@ -350,17 +363,21 @@ function splitIntoActivities(lines) {
 // ─── Quoted standards ─────────────────────────────────────────────────────────
 
 const STANDARD_FIELD = /^\s*(Palier\s*(\d+)|Objectif d.apprentissage|Objectif sp[ée]cifique)\s*:\s*(.*)$/i;
-// A field runs on until a blank line or the next label (French or Pulaar).
+// A field runs on until a blank line or the next label (French, Pulaar or Wolof).
 const FIELD_STOP =
-  /^\s*(Rogere|Faandaare|Kaɓirɗe|Moyens|Duttorɗe|Documentation|Contenus|Palier|Objectif|Activité|Hito|Ngonka|Kaaldigal|Mbildi|Kelmeendi)/i;
+  /^\s*(Rogere|Faandaare|Kaɓirɗe|Moyens|Duttorɗe|Documentation|Contenus|Palier|Objectif|Activité|Hito|Ngonka|Kaaldigal|Mbildi|Kelmeendi|Sumb|Nisaru|Jumtukaay|Sukkandikukaay)/i;
 
 // The guide was adapted from a Wolof edition, so a Palier names "pulaar",
 // "wolof" or "langue nationale (L1)" for the same CBEB statement. The CBEB wording
 // is the generic one; the guide's own wordings are kept on the node.
 const LANGUAGE_PAIR = /en (?:pulaar|wolof|langue nationale(?: \(L1\))?) et en français(?: \(L2\))?/i;
 
+// The Wolof guide also hyphenates a Palier at line ends ("intona- tif") on some pages.
 function canonicalPalierWording(text) {
-  return text.replace(LANGUAGE_PAIR, "en langue nationale (L1) et en français (L2)").replace(/\.$/, "");
+  return text
+    .replace(LANGUAGE_PAIR, "en langue nationale (L1) et en français (L2)")
+    .replace(/(\p{Ll})- (?=\p{Ll})/gu, "$1")
+    .replace(/\.$/, "");
 }
 
 // A Langage or Production d'écrits session that opens a new objective quotes its
@@ -409,7 +426,7 @@ const LANGAGE_REFERENCE =
 const ANY_REFERENCE = /(?:E suit|En suivant) (?:la|les) démarches? (.{0,120})/g;
 
 // The other ways the guide refers back, and where each routine is first told in
-// full. `refers` is matched against the words after "la démarche"; `toldIn`
+// full. The Wolof guide titles its first écriture interactive in Wolof ("Mbindum mbooloo"). `refers` is matched against the words after "la démarche"; `toldIn`
 // against the session title (`discipline`) and the activity title (`activity`;
 // empty means the whole session is the telling).
 const ROUTINE_TABLE = [
@@ -429,8 +446,8 @@ const ROUTINE_TABLE = [
   { refers: /^pour (?:la leçon de |la )?récitation L2/i, name: "Récitation L2", toldIn: { discipline: "^Poésie – Récitation L2", activity: "" } },
   { refers: /^pour l'Activité de chanter des comptines/i, name: "Chanter des comptines", toldIn: { discipline: "^Lecture L1", activity: "comptines" } },
   { refers: /^Je fais – Nous faisons – Tu fais, E fait repérer/i, name: "Repérer des syllabes identiques et différentes", toldIn: { discipline: "^Lecture L1", activity: "repérer des syllabes" }, stepOf: SOUND_STEP("E fait repérer") },
-  { refers: /^Je fais – Nous faisons – Tu fais, E fait manipuler/i, name: "Manipuler des syllabes", toldIn: { discipline: "^Lecture L1", activity: "^manipuler des syllabes" }, stepOf: SOUND_STEP("E fait manipuler") },
-  { refers: /écriture interactive/i, name: "Écriture interactive", toldIn: { discipline: "^Production", activity: "écriture interactive" } },
+  { refers: /^Je fais – Nous faisons – Tu fais, E fait manipuler/i, name: "Manipuler des syllabes", toldIn: { discipline: "^Lecture L1", activity: "^manipuler des syllabes" }, stepOf: SOUND_STEP("E fait manipuler(?! des phonèmes)") },
+  { refers: /écriture interactive/i, name: "Écriture interactive", toldIn: { discipline: "^Production", activity: "écriture interactive|mbindum mbooloo" } },
   { refers: /production individuelle/i, name: "Production individuelle", toldIn: { discipline: "^Production", activity: "production individuelle" } },
 
   // Activities the guide never refers back to, but tells in full once and then
@@ -455,40 +472,80 @@ const ROUTINE_TABLE = [
 // Step 3 of an alphabet remediation is always titled "Identification des composantes
 // sonores" but teaches that week's skill, named in its first line: "E fait repérer…",
 // "E fait manipuler…", "E fait (identifier et) compter des syllabes…". Each is linked to
-// the routine for that skill; the skills no routine tells (attaque/rime, phonemes) are not.
+// the routine for that skill; the skills no routine tells (attaque/rime, phonemes —
+// Wolof week 7 says "E fait manipuler des phonèmes") are not.
 function SOUND_STEP(says) {
   return { activity: "^remédiation", toWeek: 8, step: "Identification des composantes sonores", says };
 }
 
 // What the experts should know about a routine's telling, printed in the report.
+// Some notes hold for one edition's printing only (the Wolof p.6 table is aligned).
+const EDITION_ROUTINE_NOTES = {
+  // Written against the Pulaar guide's pages.
+  pulaar: {
+    "L'outil de classe":
+      "Told in week 1 as \"L'organisation d'un livre\" (the cover, the back); weeks 2–4 take the class " +
+      "book further page by page and list only their step titles. They are linked for the method, not the pages. " +
+      "Weeks 5 and 6 sessions under the same heading teach something else and are not linked.",
+    "Chanson de l'alphabet":
+      "Told twice in week 1: learning the song (Jour 1, used for Jours 1, 3 and 5) and reworking it " +
+      "(Jour 2, \"Chanson de l'alphabet (remédiation)\", used for Jours 2 and 4 and for step 1 of every " +
+      "alphabet remediation in weeks 2–7). Both descriptions open on week 1's letters and page, which a " +
+      "generator should replace with the session's own.",
+    "Identification des composantes sonores":
+      "Step 3 of an alphabet remediation keeps this title every week but teaches that week's skill. It is " +
+      "linked here only when it counts syllables; to \"Repérer…\" or \"Manipuler des syllabes\" when it says " +
+      "so; and to nothing when it segments onset and rhyme, blends or locates phonemes (weeks 5–7), " +
+      "which no routine tells.",
+    "Chanter des comptines":
+      "Not linked: week 6 Jour 4 prints \"[Comptine du jour …]\" under a misprinted heading (\"Tracer des " +
+      "combinaisons lignes fermées/ouvertes\"). Weeks 5 and 7 Jour 3 hold alphabet activities inside the " +
+      "Langage L1 session (their \"Lecture L1\" heading has no Séance number), so they are not linked either.",
+    "Graphisme : tracer des formes":
+      "The name is ours. The guide tells the method once, as \"Tracer des ronds\" (week 2); every later " +
+      "\"Tracer des …\" session is a title only.",
+    "Développement de la fluidité":
+      "Week 9 tells it too, but under no title; the week 15 telling is used.",
+    "Langage L1 – Acquisition":
+      "On p.7 the guide prints each step name one row above the text it names (the first row is headed " +
+      "\"Daawe/ Étapes\" and holds the phonétique préventive; \"Explication des structures\" holds the " +
+      "conjugation that the next row repeats). Quoted as printed, for the experts to realign.",
+  },
+  // From a review of every Wolof link made by title (2026-12-09).
+  wolof: {
+    "Apprentissage de lettres":
+      "Told from the vowel lesson a–aa–à (T1 p.122), which has no syllable step; the consonant lessons " +
+      "after it also build and read syllables (the l–ll \"(suite)\" on T1 p.123–124 tells that part). " +
+      "T2 p.86–87 is headed \"Apprentissage de nouvelles lettres (suite)\" but builds and reads words with " +
+      "y–yy, i.e. Construction et lecture de mots. In week 18, T2 p.65 (Construction et lecture de mots) " +
+      "refers back to this routine by mistake.",
+    "Chanson de l'alphabet (remédiation)":
+      "Opens with \"Préparation : divers journaux…\", which belongs to \"Différents écrits de " +
+      "l'environnement\" on T1 p.17.",
+    "L'outil de classe":
+      "Told in week 1 as \"L'organisation d'un livre\"; weeks 2–4 list their own steps (first and last " +
+      "page, sentence, word) and are linked for the method only. T1 p.64 (week 4: counting the spaces and " +
+      "the words of a sentence) teaches something else.",
+    "Graphisme : tracer des formes":
+      "The name is ours: the guide tells the method once, as \"Tracer des ronds\" (week 2, T1 p.36). Week 7's " +
+      "two sessions (a path on the slate, T1 p.102; lines traced with a ruler, T1 p.105) fit it loosely. " +
+      "Week 4's \"Tracer des ponts\" (T1 p.67) is not linked: no heading separates it from the listening " +
+      "session after it, so its node holds both.",
+    "Langage L2 – Consolidation":
+      "Weeks 16, 22 and 23 (T2 p.41, 126, 139) print \"E suit la démarche pour la lecture de petits textes\" " +
+      "under a Langage L2 Consolidation and Exploitation heading: a misprint. They are linked to this " +
+      "routine by their heading, and wrongly to \"Lecture et compréhension de petits textes\" by the sentence.",
+    "Remédiation ciblée":
+      "In week 18, T2 p.75 refers back to \"remédiation systématique\" under a Remédiation ciblée heading; " +
+      "the experts should say which is meant. T2 p.72 (Compréhension à l'audition L2) refers back to the " +
+      "Langage L2 acquisition by mistake.",
+    "Dictée avec évaluation formative":
+      "The sessions of weeks 10–13, 16, 18 and 21–23 refer back to \"dicter les mots\" and are linked only " +
+      "to Dictée de mots.",
+  },
+};
 const ROUTINE_NOTES = {
-  "L'outil de classe":
-    "Told in week 1 as \"L'organisation d'un livre\" (the cover, the back); weeks 2–4 take the class " +
-    "book further page by page and list only their step titles. They are linked for the method, not the pages. " +
-    "Weeks 5 and 6 sessions under the same heading teach something else and are not linked.",
-  "Chanson de l'alphabet":
-    "Told twice in week 1: learning the song (Jour 1, used for Jours 1, 3 and 5) and reworking it " +
-    "(Jour 2, \"Chanson de l'alphabet (remédiation)\", used for Jours 2 and 4 and for step 1 of every " +
-    "alphabet remediation in weeks 2–7). Both descriptions open on week 1's letters and page, which a " +
-    "generator should replace with the session's own.",
-  "Identification des composantes sonores":
-    "Step 3 of an alphabet remediation keeps this title every week but teaches that week's skill. It is " +
-    "linked here only when it counts syllables; to \"Repérer…\" or \"Manipuler des syllabes\" when it says " +
-    "so; and to nothing when it segments onset and rhyme, blends or locates phonemes (weeks 5–7), " +
-    "which no routine tells.",
-  "Chanter des comptines":
-    "Not linked: week 6 Jour 4 prints \"[Comptine du jour …]\" under a misprinted heading (\"Tracer des " +
-    "combinaisons lignes fermées/ouvertes\"). Weeks 5 and 7 Jour 3 hold alphabet activities inside the " +
-    "Langage L1 session (their \"Lecture L1\" heading has no Séance number), so they are not linked either.",
-  "Graphisme : tracer des formes":
-    "The name is ours. The guide tells the method once, as \"Tracer des ronds\" (week 2); every later " +
-    "\"Tracer des …\" session is a title only.",
-  "Développement de la fluidité":
-    "Week 9 tells it too, but under no title; the week 15 telling is used.",
-  "Langage L1 – Acquisition":
-    "On p.7 the guide prints each step name one row above the text it names (the first row is headed " +
-    "\"Daawe/ Étapes\" and holds the phonétique préventive; \"Explication des structures\" holds the " +
-    "conjugation that the next row repeats). Quoted as printed, for the experts to realign.",
+  ...EDITION_ROUTINE_NOTES[editionName],
   "Langage L1 – Consolidation":
     "The guide never tells it for Langage L1; the Langage L2 telling, which has the same steps, is used.",
   "Production individuelle":
@@ -534,7 +591,7 @@ function routineReferencesIn(sessionText) {
 // (scripts/read-guide-tables.py, pdfplumber).
 const NUMBERED_STEP = /^\s*(?:Étape|Etape|Phase)\s*\d+\s*:\s*(.*)$/i;
 const PHASE_LABEL = /^\s*(Mise en situation|Expérience d['’]apprentissage|Objectivation)\s*:\s*(.*)$/i;
-const TABLE_HEADER = /Rôle de l['’]E|Golle jannginoowo|Strat[ée]gies de l['’]E/;
+const TABLE_HEADER = /Rôle de l['’]E|Golle jannginoowo|Yëngute [Mm]use|Strat[ée]gies de l['’]E/;
 const TABLE_READER = new URL("./read-guide-tables.py", import.meta.url).pathname;
 
 function readTables(pdfPath, pages) {
@@ -589,27 +646,42 @@ function frenchNameOf(title) {
 // A row with an empty first cell continues the step above, and so does a row
 // opening a page under the same step name (the guide repeats it after a break).
 // The table runs on across a page break, never into a second table on the same
-// page: that one is the homework box ("Activités pour la maison") under it.
-function tableSteps(pdfPath, pages) {
+// page: that one is the homework box ("Activités pour la maison") under it. Some
+// pages of the Wolof guide repeat the header itself on a continuation page: a
+// header on one of `continuedPages`, before any row of that page, is skipped.
+// The telling's first page can also open on the end of the activity before it, under
+// a header of its own (Wolof T1 p.14: Langage L2, then the comptine). pdfplumber
+// reports each activity heading as a one-cell "table", so when the telling's
+// `heading` is among them, only a header below it can start the table.
+function tableSteps(pdfPath, pages, continuedPages = new Set(), heading = null) {
   const tablesByPage = readTables(pdfPath, pages);
   const steps = [];
   let started = false;
   let startedOnPage = null;
+  const isHeadingRow = (cells) =>
+    heading !== null && cells.filter(Boolean).length === 1 && matchingKey(cells.find(Boolean)).includes(matchingKey(heading));
+  let headingPassed = !(tablesByPage[pages[0]] ?? []).some((table) => table.some(isHeadingRow));
   for (const page of pages) {
+    let rowsReadOnPage = 0;
     for (const table of tablesByPage[page] ?? []) {
       if (started && page === startedOnPage) return steps;
       for (const cells of table) {
         const row = stepRowOf(cells);
         const isHeader = row !== null && TABLE_HEADER.test(row[1]);
         if (!started) {
-          started = isHeader;
+          if (isHeadingRow(cells)) headingPassed = true;
+          started = isHeader && headingPassed;
           if (started) startedOnPage = page;
           continue;
         }
+        const continuesTable = isHeader && rowsReadOnPage === 0 && continuedPages.has(page);
+        if (continuesTable) continue;
         if (isHeader || cells.some((cell) => NEXT_TITLE.test(cell))) return steps;
         if (!row) continue;
+        rowsReadOnPage += 1;
         const [label, teacher, pupils] = row;
-        const title = stepTitleOf(label);
+        // "Rappel des énoncés… (suite)" carries the step above over a page break.
+        const title = stepTitleOf(label).replace(/\s*\(suite\)$/i, "");
         const previous = steps.at(-1);
         const repeatsPrevious = previous && previous.page !== page && frenchNameOf(previous.title) === frenchNameOf(title);
         if (repeatsPrevious && title.length > previous.title.length) previous.title = title;
@@ -630,10 +702,21 @@ function tableStepText(step, columns) {
     .join("\n\n");
 }
 
-function splitIntoSteps(lines, pdfPath) {
+// The later pages of a telling whose first line is the step table's header again.
+function pagesReopeningTheTable(lines, firstPage) {
+  const firstLineOf = new Map();
+  for (const line of lines) {
+    if (line.page !== firstPage && line.text.trim() && !firstLineOf.has(line.page)) firstLineOf.set(line.page, line.text);
+  }
+  return new Set([...firstLineOf].filter(([, text]) => TABLE_HEADER.test(text)).map(([page]) => page));
+}
+
+function splitIntoSteps(lines, pdfPath, heading = null) {
   const headerAt = lines.findIndex((line) => TABLE_HEADER.test(line.text));
   if (headerAt >= 0) {
-    const steps = tableSteps(pdfPath, pagesOf(lines.slice(headerAt)));
+    const tableLines = lines.slice(headerAt);
+    const pages = pagesOf(tableLines);
+    const steps = tableSteps(pdfPath, pages, pagesReopeningTheTable(tableLines, pages[0]), heading);
     const columns = ["Rôle de l'E", "Rôle des élèves"];
     return {
       intro: linesToContent(lines.slice(0, headerAt)),
@@ -677,10 +760,10 @@ function writtenOutBlocks(session, toldIn, discipline = toldIn.discipline, { all
   const wholeSession =
     !toldIn.activity || (!session.activities.length && !isContinuation && activity.test(sessionName));
   const blocks = wholeSession
-    ? [session.lines]
-    : session.activities.filter((block) => activity.test(block.title)).map((block) => block.lines);
+    ? [{ title: session.title, lines: session.lines }]
+    : session.activities.filter((block) => activity.test(block.title));
   return blocks
-    .map((lines) => ({ lines, text: linesToContent(lines) }))
+    .map(({ title, lines }) => ({ title, lines, text: linesToContent(lines) }))
     .filter(({ text }) => (allowEmpty || text) && !REFERS_BACK.test(normalizeText(text)));
 }
 
@@ -691,7 +774,7 @@ function findTelling(sessions, toldIn, discipline = toldIn.discipline) {
     if (toldIn.week && session.week !== toldIn.week) continue;
     if (toldIn.days && !toldIn.days.includes(session.day)) continue;
     const [block] = writtenOutBlocks(session, toldIn, discipline);
-    if (block) return { session, lines: block.lines, length: block.text.length };
+    if (block) return { session, title: block.title, lines: block.lines, length: block.text.length };
   }
   return null;
 }
@@ -714,7 +797,7 @@ function addRoutine(graph, reference, sessions, report) {
     });
     return { id, telling: null, reference };
   }
-  const split = splitIntoSteps(telling.lines, pdfPaths[telling.session.tome - 1]);
+  const split = splitIntoSteps(telling.lines, pdfPaths[telling.session.tome - 1], telling.title);
   // A telling with no marked steps is one step, so every routine is read the same way.
   const { intro, steps } = split.steps.length
     ? split
