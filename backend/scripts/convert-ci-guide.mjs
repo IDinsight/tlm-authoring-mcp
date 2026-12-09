@@ -49,6 +49,7 @@ import { pathToFileURL } from "node:url";
 const EDITIONS = {
   pulaar: { language: "Pulaar", namespace: "senegal/ci/reading-pulaar" },
   wolof: { language: "Wolof", namespace: "senegal/ci/reading-wolof" },
+  sereer: { language: "Seereer", namespace: "senegal/ci/reading-sereer" },
 };
 
 function takeOption(list, flag) {
@@ -87,7 +88,8 @@ const SOURCE_PROPS = {
 const LESSON_INDEX_BY_DAY = { 1: 0, 2: 0, 3: 1, 4: 1, 5: 2 };
 
 // Session titles as the guide spells them, longest first so "Langage L1/L2" wins
-// over "Langage L1". "Kaalgol" (Pulaar) and "Waxin" (Wolof) title a Langage L1 session.
+// over "Langage L1". "Kaalgol" (Pulaar), "Waxin" (Wolof) and "A layooƭ" (Seereer, once
+// misprinted "A layoot") title a Langage L1 session.
 const DISCIPLINES = [
   "Langage L1/L2",
   "Langage L1",
@@ -104,7 +106,7 @@ const DISCIPLINES = [
   "Poésie – Récitation L2",
   "Poésie – Récitation",
 ];
-const DISCIPLINE_ALIASES = { kaalgol: "Langage L1", waxin: "Langage L1" };
+const DISCIPLINE_ALIASES = { kaalgol: "Langage L1", waxin: "Langage L1", "a layooƭ": "Langage L1", "a layoot": "Langage L1" };
 
 // The standards strand a quoted Palier belongs to, by the session that quotes it.
 function strandOfDiscipline(discipline) {
@@ -174,7 +176,7 @@ function readTableOfContents(pages) {
     weeks.push({
       number: Number(entry[1]),
       label,
-      kind: lessons ? "teaching" : /valuation|Ɓeto|Natt/i.test(label) ? "evaluation" : "integration",
+      kind: lessons ? "teaching" : /valuation|Ɓeto|Natt|liiƥ o podel/i.test(label) ? "evaluation" : "integration",
       firstLesson: lessons ? Number(lessons[1]) : null,
     });
   }
@@ -183,10 +185,13 @@ function readTableOfContents(pages) {
 
 // Header lines carry only these words and numbers: "Semaine 3  Jour 1  Leçon 7",
 // "Semaine 8  Tabitingol  Intégration" ("Boole mooñ" in Wolof; week 25 is "Ɓeto
-// tolno" / "Nattum tolluwaay"), or a stray "12" from an overlaid layer.
+// tolno" / "Nattum tolluwaay"; Seereer "A tokrand", "A liiƥ o podel"), or a stray "12"
+// from an overlaid layer.
 // \b only knows ASCII letters, so the boundaries are spelled out for "Évaluation" and "ƁETO".
+// Two overlaid layers can also glue a word to the other layer's number ("Semaine10"
+// above "9", Seereer T1 p.141): that token marks a header line but is never read as a number.
 const HEADER_WORDS =
-  /(?<![\p{L}\d])(semaine|jour|leçon|tabitingol|int[ée]gration|ɓeto|tolno|boole|mooñ|natt|nattum|tolluwaay|évaluation|de|niveau|\d+)(?![\p{L}\d])/giu;
+  /(?<![\p{L}\d])((?:semaine|jour|leçon)\d+|semaine|jour|leçon|tabitingol|int[ée]gration|ɓeto|tolno|boole|mooñ|natt|nattum|tolluwaay|a tokrand|a liiƥ o podel|évaluation|de|niveau|\d+)(?![\p{L}\d])/giu;
 
 function isHeaderLine(line) {
   return line.trim() !== "" && line.replace(HEADER_WORDS, "").trim() === "";
@@ -211,7 +216,7 @@ function readPage(pageText) {
       // An overlaid layer can double the digit ("Jour 22" for Jour 2).
       day: number(/Jour\s+([1-5])(?:\1)?(?!\d)/i),
       lesson: number(/Leçon\s+(\d{1,2})\b/i),
-      isSpecialWeek: /Tabitingol|Int[ée]gration|ƁETO|Boole mooñ|Natt|Évaluation de niveau/i.test(headerText),
+      isSpecialWeek: /Tabitingol|Int[ée]gration|ƁETO|Boole mooñ|Natt|A tokrand|A liiƥ o podel|Évaluation de niveau/i.test(headerText),
     },
     bodyLines: firstBodyLine === -1 ? [] : lines.slice(firstBodyLine).filter((line) => !isFooterLine(line)),
   };
@@ -304,7 +309,8 @@ function readSessionHeader(line, report, pageRef) {
     const title = normalizeText(found[1].replace(/\(suite\)/i, ""));
     return { title, discipline: disciplineOf(title, report, pageRef), seance: Number(found[2]) };
   }
-  const bareTitle = normalizeText(line);
+  // Tome 1 of the Seereer guide writes "Poésie - Récitation L1" with a hyphen.
+  const bareTitle = normalizeText(line).replace(/^(Poésie) - /, "$1 – ");
   if (bareTitle && DISCIPLINES.some((name) => matchingKey(name) === matchingKey(bareTitle))) {
     return { title: bareTitle, discipline: disciplineOf(bareTitle, report, pageRef), seance: null };
   }
@@ -363,14 +369,15 @@ function splitIntoActivities(lines) {
 // ─── Quoted standards ─────────────────────────────────────────────────────────
 
 const STANDARD_FIELD = /^\s*(Palier\s*(\d+)|Objectif d.apprentissage|Objectif sp[ée]cifique)\s*:\s*(.*)$/i;
-// A field runs on until a blank line or the next label (French, Pulaar or Wolof).
+// A field runs on until a blank line or the next label (French, Pulaar, Wolof or Seereer).
 const FIELD_STOP =
-  /^\s*(Rogere|Faandaare|Kaɓirɗe|Moyens|Duttorɗe|Documentation|Contenus|Palier|Objectif|Activité|Hito|Ngonka|Kaaldigal|Mbildi|Kelmeendi|Sumb|Nisaru|Jumtukaay|Sukkandikukaay)/i;
+  /^\s*(Rogere|Faandaare|Kaɓirɗe|Moyens|Duttorɗe|Documentation|Contenus|Palier|Objectif|Activité|Hito|Ngonka|Kaaldigal|Mbildi|Kelmeendi|Sumb|Nisaru|Jumtukaay|Sukkandikukaay|Digand|Njofnax|Cangnir|A kayit|Tamloor|Pofe|Ndamlooxand)/i;
 
 // The guide was adapted from a Wolof edition, so a Palier names "pulaar",
-// "wolof" or "langue nationale (L1)" for the same CBEB statement. The CBEB wording
+// "wolof", "seereer" or "langue nationale (L1)" for the same CBEB statement. The CBEB wording
 // is the generic one; the guide's own wordings are kept on the node.
-const LANGUAGE_PAIR = /en (?:pulaar|wolof|langue nationale(?: \(L1\))?) et en français(?: \(L2\))?/i;
+// The Seereer guide writes "en Seereer (L1)" too; Wolof's "en wolof (L1)" is left as it was quoted.
+const LANGUAGE_PAIR = /en (?:pulaar|wolof|(?:seereer|langue nationale)(?: \(L1\))?) et en français(?: \(L2\))?/i;
 
 // The Wolof guide also hyphenates a Palier at line ends ("intona- tif") on some pages.
 function canonicalPalierWording(text) {
@@ -398,7 +405,9 @@ function readCurriculumReference(lines) {
     }
   }
   if (!fields.palier) return null;
-  const textOf = (field) => (field ? normalizeText(field.parts.join(" ")) : null);
+  // The Seereer guide once prints the label twice: "Objectif spécifique : Objectif Spécifique : Au terme…".
+  const textOf = (field) =>
+    field ? normalizeText(field.parts.join(" ")).replace(/^(?:Objectif sp[ée]cifique\s*:\s*)+/i, "") : null;
   return {
     palierNumber: fields.palier.palierNumber,
     palier: textOf(fields.palier),
@@ -426,7 +435,8 @@ const LANGAGE_REFERENCE =
 const ANY_REFERENCE = /(?:E suit|En suivant) (?:la|les) démarches? (.{0,120})/g;
 
 // The other ways the guide refers back, and where each routine is first told in
-// full. The Wolof guide titles its first écriture interactive in Wolof ("Mbindum mbooloo"). `refers` is matched against the words after "la démarche"; `toldIn`
+// full. The Wolof guide titles its first écriture interactive in Wolof ("Mbindum mbooloo"); the
+// Seereer guide re-tells it in week 20 as "A pind no leng". `refers` is matched against the words after "la démarche"; `toldIn`
 // against the session title (`discipline`) and the activity title (`activity`;
 // empty means the whole session is the telling).
 const ROUTINE_TABLE = [
@@ -445,9 +455,9 @@ const ROUTINE_TABLE = [
   { refers: /^pour (?:la leçon de |la )?récitation L1/i, name: "Récitation L1", toldIn: { discipline: "^Poésie – Récitation(?! L2)", activity: "" } },
   { refers: /^pour (?:la leçon de |la )?récitation L2/i, name: "Récitation L2", toldIn: { discipline: "^Poésie – Récitation L2", activity: "" } },
   { refers: /^pour l'Activité de chanter des comptines/i, name: "Chanter des comptines", toldIn: { discipline: "^Lecture L1", activity: "comptines" } },
-  { refers: /^Je fais – Nous faisons – Tu fais, E fait repérer/i, name: "Repérer des syllabes identiques et différentes", toldIn: { discipline: "^Lecture L1", activity: "repérer des syllabes" }, stepOf: SOUND_STEP("E fait repérer") },
-  { refers: /^Je fais – Nous faisons – Tu fais, E fait manipuler/i, name: "Manipuler des syllabes", toldIn: { discipline: "^Lecture L1", activity: "^manipuler des syllabes" }, stepOf: SOUND_STEP("E fait manipuler(?! des phonèmes)") },
-  { refers: /écriture interactive/i, name: "Écriture interactive", toldIn: { discipline: "^Production", activity: "écriture interactive|mbindum mbooloo" } },
+  { refers: /^Je fais [–-] Nous faisons [–-] Tu fais, E fait repérer/i, name: "Repérer des syllabes identiques et différentes", toldIn: { discipline: "^Lecture L1", activity: "repérer des syllabes" }, stepOf: SOUND_STEP("E fait repérer") },
+  { refers: /^Je fais [–-] Nous faisons [–-] Tu fais, E fait manipuler/i, name: "Manipuler des syllabes", toldIn: { discipline: "^Lecture L1", activity: "^manipuler des syllabes" }, stepOf: SOUND_STEP("E fait manipuler(?! des phonèmes)") },
+  { refers: /écriture interactive/i, name: "Écriture interactive", toldIn: { discipline: "^Production", activity: "écriture interactive|mbindum mbooloo|^a pind no leng" } },
   { refers: /production individuelle/i, name: "Production individuelle", toldIn: { discipline: "^Production", activity: "production individuelle" } },
 
   // Activities the guide never refers back to, but tells in full once and then
@@ -543,7 +553,85 @@ const EDITION_ROUTINE_NOTES = {
       "The sessions of weeks 10–13, 16, 18 and 21–23 refer back to \"dicter les mots\" and are linked only " +
       "to Dictée de mots.",
   },
+  // From a review of every Seereer link made by title (2026-12-09): 205 right, 18 partly, 1 wrong.
+  sereer: {
+    "L'outil de classe":
+      "Told in week 1 as \"L'organisation d'un livre\" (T1 p.27); weeks 2–4 take the class book further " +
+      "(first and last page, T1 p.39; cover, pages, pictures and text, p.45; first and last sentence, p.58; " +
+      "first and last word, p.71) and are linked for the method only. T1 p.65 (week 4: counting the spaces " +
+      "and the words of a sentence) teaches something else.",
+    "Apprentissage de lettres":
+      "Told from the u–uu lesson (T1 p.122), which only presents and reads the letter; the lessons after it " +
+      "also build and read syllables (the n \"(suite)\" on T1 p.123–124 tells that part). Four \"(suite)\" " +
+      "sessions present a new letter but refer back to \"construction et lecture de mots\" (T2 p.37 j, p.50 mb, " +
+      "p.62 c, p.111 nj), so they are not linked here; T2 p.63 (Construction et lecture de mots) refers back " +
+      "to this routine by mistake.",
+    "Dictée à l'adulte":
+      "The L1 production sessions of weeks 16–18 and 21 refer back to \"la dictée à l'adulte\" (the Wolof " +
+      "guide says écriture interactive there) and are linked as the guide says. T2 p.13–14 (week 15, \"Dictée " +
+      "à l'adulte L1 et écriture interactive\") and T2 p.100–101 (week 20, L2) have the pupils write on the " +
+      "board, which is the écriture interactive method, and so do T2 p.50, p.63 and p.111 (\"A pind ndokir\", " +
+      "\"a pind mbokatoor\": the pupils write on the board); T2 p.37 has the teacher write, as the guide says. " +
+      "T2 p.116 is headed \"Écriture interactive\" but has the pupils dictate to the teacher. T1 p.163 is headed " +
+      "\"Dictée à l'adulte L1\" but refers back to \"production individuelle (voir fiche)\".",
+    "Écriture interactive":
+      "Told again in full in week 20 as \"A pind no leng\" (T2 p.86–88), and linked by that title.",
+    "Graphisme : tracer des formes":
+      "The name is ours: the guide tells the method once, as \"Tracer des ronds\" (week 2, T1 p.36). Week 7's " +
+      "two sessions (a path on the slate, T1 p.102; ruled lines traced with a ruler, T1 p.105) fit it loosely. " +
+      "Week 4's \"Tracer des ponts\" (T1 p.67) runs on into the listening session after it, whose heading is " +
+      "missing, so its node holds both.",
+    "Langage L2 – Consolidation":
+      "Week 22, T2 p.126 prints \"E suit la démarche pour la lecture de petits textes\" under a Langage L2 " +
+      "Consolidation and Exploitation heading: a misprint (its Exploitation is not linked). Week 20 Jour 4 (T2 p.104) prints the same two " +
+      "activities with no session heading, so they sit inside the Lecture L1 session before them.",
+    "Langage L1 – Acquisition":
+      "Week 17, T2 p.48 prints a Langage L1 session's contents with no activity heading and no \"E suit la " +
+      "démarche\", so it is not linked. T2 p.54 (\"A LAYOOƬ\", Langage L1 contents) refers back to Langage L2 " +
+      "by mistake.",
+    "Récitation L2":
+      "T1 p.86 and p.112 head a session \"Récitation L1\", with a Seereer poem, and refer back to the Récitation " +
+      "L2 démarche. The other way round, six sessions headed and referred back as Récitation L1 hold a French " +
+      "poem (T1 p.166, p.192; T2 p.40, p.66, p.114, p.140): the weeks alternate Seereer and French poems.",
+    "Dictée avec évaluation formative":
+      "The day-5 sessions headed \"Dictée avec évaluation formative\" (T1 p.160, 173, 186, 199; T2 p.47, 74, " +
+      "121, 134, 147) refer back to \"dicter les mots\" and are linked only to Dictée de mots.",
+    // From a review of every Seereer routine against its pages (2026-12-09).
+    "Chanson de l'alphabet":
+      "Step 5 (\"Apprentissage de la chanson\") is printed wrong in this first telling (T1 p.9): the pupils " +
+      "are told to read sentences and letter grids. The second telling (T1 p.21) has the right step: go to " +
+      "page 10, touch each letter and sing. Both descriptions open on week 1's letters and page, which a " +
+      "generator should replace with the session's own.",
+    "Manipuler des syllabes":
+      "The activity's heading wraps onto a second line (\"…(ajouter/supprimer une syllabe dans un mot " +
+      "donné)\"), whose end opens the intro. Its Je fais / Nous faisons / Tu fais grid (T1 p.44–45) is kept " +
+      "as laid out, and where two columns touch a line runs across them: read the examples off the page.",
+    "Développement de la fluidité":
+      "First told in full in week 9 (T1 p.146–147), with the same two steps; the week 15 telling (T2 p.33) " +
+      "is used.",
+  },
 };
+// Misprints in an edition's pages that the converter keeps as printed (a wrong heading, a
+// heading printed late or not at all), for the experts. Printed in the report only when an
+// edition has some.
+const EDITION_PAGE_NOTES = {
+  // From a review of the Seereer graph's structure against the guide (2026-12-09).
+  sereer: [
+    "T1 p.39 (week 2 Jour 2) prints a \"Graphisme Séance 2\" heading with nothing under it; no session is made for it.",
+    "T1 p.81–82 (week 5 Jour 3) is headed \"Lecture L1 : Remédiation systématique\" but is the day's " +
+      "Compréhension à l'audition (L1); it is kept under its printed title.",
+    "T1 p.100 and p.113 (weeks 6 and 7 Jour 5): the \"Lecture L1 : Révision\" heading has no Séance number, " +
+      "so its three activities sit inside the Production d'écrits L1 session above it (the Pulaar and Wolof " +
+      "graphs have the same merge).",
+    "T1 p.117: the objectif spécifique's example is Wolof (\"Fan la … nekk ? Ana … ?\"), kept as printed.",
+    "T2 p.28 (week 15 Jour 4) and p.64 (week 18 Jour 2) are headed \"Langage L1\" but hold a Langage L2 " +
+      "session (Phonétique préventive L2, Vocabulaire L2, the Langage L2 démarche).",
+    "T2 p.62–63 (week 18 Jour 1): the \"Lecture L1 Séance 3\" heading is printed after the presentation of " +
+      "the letter c, so that activity sits inside the Langage L1 session above it and is not aligned to the " +
+      "letter objective.",
+  ],
+};
+
 const ROUTINE_NOTES = {
   ...EDITION_ROUTINE_NOTES[editionName],
   "Langage L1 – Consolidation":
@@ -665,8 +753,19 @@ function tableSteps(pdfPath, pages, continuedPages = new Set(), heading = null) 
     let rowsReadOnPage = 0;
     for (const table of tablesByPage[page] ?? []) {
       if (started && page === startedOnPage) return steps;
+      // A table nested under its activity heading can open on empty columns
+      // ("|  |  | Étapes | Rôle de l'E | …", Seereer T1 p.14): its header says how
+      // many, and the rest of that table is read without them.
+      let emptyColumnsInFront = 0;
       for (const cells of table) {
-        const row = stepRowOf(cells);
+        let row = stepRowOf(cells.slice(emptyColumnsInFront));
+        if (!started && row === null && cells.findIndex(Boolean) > 0) {
+          const shifted = stepRowOf(cells.slice(cells.findIndex(Boolean)));
+          if (shifted && TABLE_HEADER.test(shifted[1])) {
+            emptyColumnsInFront = cells.findIndex(Boolean);
+            row = shifted;
+          }
+        }
         const isHeader = row !== null && TABLE_HEADER.test(row[1]);
         if (!started) {
           if (isHeadingRow(cells)) headingPassed = true;
@@ -1414,6 +1513,9 @@ function writeReport(envelope, tomes, report, routineCount, sessions, inferred) 
       : []),
     "## For the experts",
     "",
+    ...(EDITION_PAGE_NOTES[editionName]
+      ? [`### Misprints kept as printed (${EDITION_PAGE_NOTES[editionName].length})`, "", list(EDITION_PAGE_NOTES[editionName]), ""]
+      : []),
     `### Page headers corrected (${report.headerFixes.length})`,
     "",
     list(report.headerFixes),

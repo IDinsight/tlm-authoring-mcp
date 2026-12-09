@@ -1,7 +1,8 @@
 # CI reading, rebuilt from the teacher's guide
 
 > **Status: Agreed (2026-12-08); the Pulaar edition is live as `senegal/ci/reading-pulaar`,
-> and the Wolof edition is built as `senegal/ci/reading-wolof`.**
+> and the Wolof and Seereer editions are built as `senegal/ci/reading-wolof` and
+> `senegal/ci/reading-sereer`.**
 > The four choices at the end are decided; choice 2 was revised the same day (one graph
 > per language edition).
 
@@ -319,3 +320,52 @@ The reconstructed reading Paliers follow Wolof's own letter order:
 | 2 | 9–13 | a/aa/à, l, s, e, r, f, b, t, i, k, o, m, p, ë, g |
 | 3 | 15–18 | é, ó, u, c, x, q, d, w, n, j, ñ |
 | 4 | 20–23 | y, mb, nd, ng, nj, ŋ, h, and the hyphen of compound words (gaynde-géej) |
+
+## The Seereer edition
+
+Built by the same converter (`--edition sereer`) from *Guide de l'enseignant(e) CI – Seereer*,
+Tomes 1 and 2: the same 25 weeks, 60 lessons, integration and evaluation weeks, and 36
+routines; 647 sessions against Wolof's 649. The converter learned these Seereer words:
+
+- week labels: *A tokrand* (integration), *A liiƥ o podel* (evaluation);
+- *A layooƭ*, the Seereer title of some Langage L1 sessions (once misprinted *A layoot*);
+- the Seereer field labels around a Palier (*Digand*, *Njofnax*, *Cangnir*, *A kayit*,
+  *Tamloor*, *Pofe*, *Ndamlooxand*), which end a quoted objective;
+- *A pind no leng*, the week-20 re-telling of *écriture interactive*.
+
+Four printing habits of the Seereer guide also needed handling, none of which changes the
+Pulaar or Wolof graphs (both rebuild byte for byte):
+
+- "Je fais - Nous faisons - Tu fais" with hyphens where the other guides use dashes;
+- "Poésie - Récitation" with a hyphen in tome 1, which had folded every tome-1 recitation
+  into the remediation session before it;
+- a page header whose two overlaid layers read "Semaine10" above "9" (T1 p.141), which had
+  split a listening session in two;
+- a step table that pdfplumber reads with empty columns in front, under its activity
+  heading (the comptine, T1 p.14).
+
+The routines linked by activity title were reviewed one by one (224 links): 205 right,
+18 partly right, 1 wrong. The verdicts needed no converter change: they are the guide's own
+wording and misprints, listed per routine in the Seereer conversion report for the experts.
+The same review surfaced the folded recitations above, fixed after it.
+
+A second, fuller review then checked the routines' scripts against their pages (36), every
+"E suit la démarche" link (449) and the structure and standards. Placement, the special
+weeks and the letter order were clean. What it found is either the guide's own misprints,
+now notes in the conversion report, or converter behaviour the Pulaar and Wolof graphs share
+(a Récitation routine keeps its lesson's objective in its intro; the day-5 *dictée avec
+évaluation formative* links to *Dictée de mots*; the Langage L2 session that tells the
+Consolidation also points to the borrowed L1 copy; the weeks 6–7 "Lecture L1 : Révision" has
+no Séance number and folds into the session above). Those four are left for a change made
+across all editions at once. One is
+worth knowing here: where the Wolof guide sends the L1 writing sessions of weeks 16–18 and
+21 to *écriture interactive*, the Seereer guide sends them to *dictée à l'adulte*, and the
+links follow the guide.
+
+The reconstructed reading Paliers follow Seereer's own letter order:
+
+| Palier | Weeks | Letters taught |
+|---|---|---|
+| 2 | 9–13 | u/uu, n, t, o/oo, f, m, a/aa, l, e/ee, i/ii, x, k, d, y, r |
+| 3 | 15–18 | s, w, g, p, j, b, nd, mb, ng, ñ, c, ƭ |
+| 4 | 20–23 | the glottal stop (ʹ), q, ƥ, ƈ, nj, nq, ɓ, ƴ, ŋ, ɗ, h |
