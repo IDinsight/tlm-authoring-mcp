@@ -99,6 +99,8 @@ const LESSON_INDEX_BY_DAY = { 1: 0, 2: 0, 3: 1, 4: 1, 5: 2 };
 // (Balant) and "Woyohaaɗ" (Saafi-Saafi) title a Langage L1 session. Keys are matchingKey's
 // form: lower case, accents and tildes dropped ("diyaamunaa").
 const DISCIPLINES = [
+  // A grade's own session titles, longest first like the rest (CP: "Lecture L1/L2").
+  ...(rules.EXTRA_DISCIPLINES ?? []),
   "Langage L1/L2",
   "Langage L1",
   "Langage L2",
@@ -178,8 +180,18 @@ function readPages(pdfPath) {
     maxBuffer: 256 * 1024 * 1024,
   });
   const quirks = readPrintQuirks(pdfPath);
-  return text.split("\f").map((page, index) => repairPage(page, quirks[index + 1], index + 1));
+  return text
+    .replace(SYMBOL_FONT_CHARACTERS, (char) => SYMBOL_FONT_MEANINGS[char])
+    .split("\f")
+    .map((page, index) => repairPage(page, quirks[index + 1], index + 1));
 }
+
+// The CP guide draws the "|" between a heading's fields ("Révision hebdomadaire | Séance 1 |
+// 30 min") in a symbol font, which pdftotext reports as a private-use code point. No CI
+// guide prints it. (Other private-use code points mean different glyphs in different
+// fonts — U+F0AB is a star block marker in both grades — so they are left as they are.)
+const SYMBOL_FONT_MEANINGS = { "\uF07C": " | " };
+const SYMBOL_FONT_CHARACTERS = new RegExp(`[${Object.keys(SYMBOL_FONT_MEANINGS).join("")}]`, "g");
 
 // Two printing habits the text layout gets wrong, located from the PDF's own characters
 // (scripts/read-guide-glyphs.py): a bullet drawn as a Wingdings "y", and a heading drawn
@@ -198,7 +210,10 @@ function readPrintQuirks(pdfPath) {
 function repairPage(page, quirks, pageNumber) {
   if (!quirks) return page;
   let lines = page.split("\n");
-  for (const visible of quirks.doubledLines ?? []) lines = replaceOverprintedLine(lines, visible, pageNumber);
+  // Only the CI guide draws a heading over an older wording of itself; on CP pages the
+  // same test finds coloured word lists, which are printed once.
+  const overprinted = rules.REPAIRS_OVERPRINTED_LINES === false ? [] : quirks.doubledLines ?? [];
+  for (const visible of overprinted) lines = replaceOverprintedLine(lines, visible, pageNumber);
   for (const word of quirks.bulletsBefore ?? []) lines = restoreBullet(lines, word, pageNumber);
   return lines.join("\n");
 }
@@ -239,7 +254,9 @@ function restoreBullet(lines, word, pageNumber) {
 // The table of contents lists every week with its lessons, or says it is an
 // integration or evaluation week. It is the only reliable week → lessons map:
 // page headers are sometimes wrong (tome 1 has pages headed "Leçon 59").
-function readTableOfContents(pages) {
+// A week numbered no higher than the one before it is a misprint (the CP tome 2 lists
+// "Semaine 21" twice; the second is week 22): it is the next week.
+function readTableOfContents(pages, tomeNumber, report) {
   const tocPage = pages.find((page) => /TABLE DES MATI[ÈE]RES/.test(page));
   const weeks = [];
   for (const line of tocPage.split("\n")) {
@@ -247,8 +264,14 @@ function readTableOfContents(pages) {
     if (!entry) continue;
     const label = entry[2].replace(/[.\s]+$/, "");
     const lessons = label.match(/Leçons?\s+(\d+)\s*-\s*(\d+)/);
+    const previous = weeks.at(-1);
+    let number = Number(entry[1]);
+    if (previous && number <= previous.number) {
+      report.headerFixes.push(`Tome ${tomeNumber} table of contents: "Semaine ${number} : ${label}" follows Semaine ${previous.number}; read as Semaine ${previous.number + 1}.`);
+      number = previous.number + 1;
+    }
     weeks.push({
-      number: Number(entry[1]),
+      number,
       label,
       kind: lessons ? "teaching" : /valuation|Ɓeto|Natt|liiƥ o podel|Xencende|Tenbesumaŋo|Ginliigi|Ɓees teembin/iu.test(label) ? "evaluation" : "integration",
       firstLesson: lessons ? Number(lessons[1]) : null,
@@ -268,10 +291,13 @@ function readTableOfContents(pages) {
 // Two overlaid layers can also glue a word to the other layer's number ("Semaine10"
 // above "9", Seereer T1 p.141): that token marks a header line but is never read as a number.
 const HEADER_WORDS =
-  /(?<![\p{L}\d])((?:semaine|jour|leçon)\d+|semaine|jour|leçon|tabitingol|int[ée]gration|ɓeto|tolno|boole|mooñ|natt|nattum|tolluwaay|a tokrand|a liiƥ o podel|yeregende|xencende|kafuñoomoo|tenbesumaŋo|ginhótir|nɓuuru ma nhotirre|ginɓuurur|gimbuurur|ginliigi bjete|ɓekɗoh|ambsoh|ɓees teembin|évaluation|de|niveau|\d+)(?![\p{L}\d])/giu;
+  /(?<![\p{L}\d])((?:semaine|jour|leçon)\d+|semaine|jour|leçon|tabitingol|int[ée]gration|ɓeto|tolno|boole|mooñ|natt|nattum|tolluwaay|a tokrand|a liiƥ o podel|yeregende|xencende|kafuñoomoo|tenbesumaŋo|ginhótir|nɓuuru ma nhotirre|ginɓuurur|gimbuurur|ginliigi bjete|ɓekɗoh|ambsoh|ɓees teembin|évaluation|sigiran|tolnoévaluation|de|niveau|\d+)(?![\p{L}\d])/giu;
 
+// The CP guide prints "SEMAINE 1 : Jour 1 | Leçon 1", with a colon and a bar between the
+// fields, and its special weeks "SEMAINE 14 : MOOÑ / INTEGRATION", "SEMAINE 25 : Sigiran
+// xencende" (Sooninke) or "Ɓeto tolnoÉvaluation" (Pulaar, two words run together).
 function isHeaderLine(line) {
-  return line.trim() !== "" && line.replace(HEADER_WORDS, "").trim() === "";
+  return line.trim() !== "" && line.replace(HEADER_WORDS, "").replace(/[:|/]/g, "").trim() === "";
 }
 
 // The Balant tome 2 prints its footer over an older "CI - Wolof" one, which pdftotext
@@ -284,8 +310,11 @@ const OVERLAID_FOOTER_FRAGMENT =
 // number. Only for Balant: the other guides print a few such lines that are not footers.
 const BALANT_FOOTER_FRAGMENT = /^\s*(?:\d{1,3}\s+)?Guide(?: de)?(?:\s+\d{1,3})?\s*$/;
 
+const GRADE_FOOTER = rules.PATTERNS?.footer?.(edition.language);
+
 function isFooterLine(line) {
   return (
+    GRADE_FOOTER?.test(line) ||
     new RegExp(`Guide de l.enseignant\\(e\\) ${GRADE.label}\\s*-\\s*${edition.language}`, "i").test(line) ||
     /^\s*\d{1,3}\s*$/.test(line) ||
     OVERLAID_FOOTER_FRAGMENT.test(line) ||
@@ -376,7 +405,8 @@ function correctedDay(headerDay, previous, pageOpensSession, pageOpensFirstSeanc
 
 // ─── Sessions ─────────────────────────────────────────────────────────────────
 
-const SESSION_HEADER = /^\s*(\S.*?)\s{3,}S[ée]ance\s*(\d+)\s*$/;
+// A grade's own way of printing a heading (rules.PATTERNS) replaces CI's, with the same groups.
+const SESSION_HEADER = rules.PATTERNS?.sessionHeader ?? /^\s*(\S.*?)\s{3,}S[ée]ance\s*(\d+)\s*$/;
 const HOMEWORK_HEADER = /^\s*Activités pour la maison\s*$/;
 // Some pages write "ACTIVITÉ 4 :", hence the case-insensitive Unicode match.
 // The Wolof guide opens its first Langage L1 sessions bilingually, its own words
@@ -386,7 +416,7 @@ const HOMEWORK_HEADER = /^\s*Activités pour la maison\s*$/;
 // French half of the title is kept; elsewhere a slash belongs to the title
 // ("minuscules / majuscules"). Mandinka puts its own word after "Activité" instead:
 // "Activité / Baaroo 1 : Acquisition / Dundaa", where the French half comes first.
-const ACTIVITY_LINE =
+const ACTIVITY_LINE = rules.PATTERNS?.activityLine ??
   /^\s*(?:[^/:]{1,40}\/\s*(?=Activit))?Activités?(?:\s*\/\s*Baaroo)?\s*(\d+)?(?:\s*:\s*|(?<=\d)\s{2,}|(?<=\/\s*Activité\s*\d+)\s+)(.+?)(?:\s{2,}(\d+)\s*min\b.*)?\s*$/iu;
 const BILINGUAL_ACTIVITY_LINE = /^\s*[^/:]{1,40}\/\s*Activit/iu;
 const LOCAL_WORD_AFTER_ACTIVITY = /^\s*Activités?\s*\/\s*Baaroo/iu;
@@ -397,19 +427,41 @@ function activityTitleOf(line, title) {
   return title;
 }
 
+// A title's matching key, with any dash spaced the same way: the CP guide writes
+// "Poésie-Récitation L1" as well as "Poésie – Récitation L1".
+function disciplineKey(text) {
+  return matchingKey(text.replace(/[()]/g, "")).replace(/\s*[-–]\s*/g, " – ");
+}
+
+// An edition's own name for a session, with the language after it ("KAALGOL L1", CP Pulaar).
+function aliasWithLanguage(key) {
+  const [, base, language] = key.match(/^(.*?)\s+(l[12])$/) ?? [];
+  const alias = base && DISCIPLINE_ALIASES[base];
+  return alias ? alias.replace(/L[12]$/, language.toUpperCase()) : null;
+}
+
 function disciplineOf(title, report, pageRef) {
-  const key = matchingKey(title.replace(/[()]/g, ""));
-  const alias = DISCIPLINE_ALIASES[key];
+  const key = disciplineKey(title);
+  const alias = DISCIPLINE_ALIASES[key] ?? aliasWithLanguage(key);
   if (alias) return alias;
-  const known = DISCIPLINES.find((name) => key.startsWith(matchingKey(name)));
+  const known = DISCIPLINES.find((name) => key.startsWith(disciplineKey(name)));
   if (known) return known;
+  // The CP guide prefixes the title with the edition's own name for it ("WAXIN / Langage L1",
+  // "SEFEMOXO/Langage L1"), and the layout can glue the end of a sentence from the column
+  // beside it to the title ("… et l'expression. Langage L1"): the title is what follows.
+  const tail = title.match(/(?:\/|\.\s)\s*([^/.]+)$/)?.[1];
+  if (tail && startsWithDiscipline(tail)) return disciplineOf(tail, report, pageRef);
+  // "SEFEMOXO/Langage" (no L1): the edition's own name says which session it is.
+  const ownName = DISCIPLINE_ALIASES[disciplineKey(title.split("/")[0])];
+  if (title.includes("/") && ownName) return ownName;
   report.unknownDisciplines.push(`${pageRef}: "${title}"`);
   return normalizeText(title.split(/\s*:\s*/)[0]);
 }
 
 function startsWithDiscipline(text) {
-  const key = matchingKey(text.replace(/[()]/g, ""));
-  return key in DISCIPLINE_ALIASES || DISCIPLINES.some((name) => key.startsWith(matchingKey(name)));
+  const key = disciplineKey(text);
+  return key in DISCIPLINE_ALIASES || aliasWithLanguage(key) !== null ||
+    DISCIPLINES.some((name) => key.startsWith(disciplineKey(name)));
 }
 
 // Weeks 6 and 7 Jour 5 print their review heading as "Lecture L1 : Révision" (no gap, no
@@ -421,10 +473,17 @@ function readSessionHeader(line, report, pageRef) {
   const found = line.match(SESSION_HEADER);
   if (found) {
     const title = normalizeText(found[1].replace(/\(suite\)/i, ""));
-    return { title, discipline: disciplineOf(title, report, pageRef), seance: Number(found[2]) };
+    const minutes = found[3] ? { minutes: Number(found[3]) } : {};
+    return { title, discipline: disciplineOf(title, report, pageRef), seance: Number(found[2]), ...minutes };
   }
   const review = line.match(REVIEW_HEADING);
   if (review) return { title: normalizeText(line), discipline: review[1], seance: null };
+  // A heading with no Séance number, in a grade that prints them ("Lecture L1/L2 : Remédiation ciblée", CP).
+  const unnumbered = rules.PATTERNS?.unnumberedSessionHeading && line.match(rules.PATTERNS.unnumberedSessionHeading);
+  if (unnumbered) {
+    const title = normalizeText(unnumbered[2] ? `${unnumbered[1]} : ${unnumbered[2]}` : unnumbered[1]);
+    return { title, discipline: disciplineOf(unnumbered[1], report, pageRef), seance: null };
+  }
   // Tome 1 of the Seereer guide writes "Poésie - Récitation L1" with a hyphen.
   const bareTitle = normalizeText(line).replace(/^(Poésie) - /, "$1 – ");
   if (bareTitle && DISCIPLINES.some((name) => matchingKey(name) === matchingKey(bareTitle))) {
@@ -1026,7 +1085,7 @@ function newReport() {
 
 // Walk one tome page by page and collect its sessions and special weeks.
 function collectTome(pages, tomeNumber, report) {
-  const weeksOfTome = readTableOfContents(pages);
+  const weeksOfTome = readTableOfContents(pages, tomeNumber, report);
   const sessions = [];
   const specialWeeks = new Map();
   let position = { week: null, day: null };
