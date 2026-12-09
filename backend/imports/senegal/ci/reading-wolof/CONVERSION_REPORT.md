@@ -80,7 +80,7 @@ A long one is its own full script. A short one has no full script anywhere in th
 - Semaine 1, Graphisme: 1486 characters
 - Semaine 1, Lecture L1 : Révision: 2416 characters
 - Semaine 3, Lecture L1 : Familiarisation avec le monde de l'écrit: 74 characters
-- Semaine 5, Lecture L1 : Familiarisation avec le monde de l'écrit: 4023 characters
+- Semaine 5, Lecture L1 : Familiarisation avec le monde de l'écrit: 3639 characters
 - Semaine 5, Lecture L1 : Familiarisation avec le monde de l'écrit: 175 characters
 - Semaine 6, Lecture L1 : Familiarisation avec le monde de l'écrit: 986 characters
 - Semaine 6, Lecture L1 : Familiarisation avec le monde de l'écrit: 88 characters

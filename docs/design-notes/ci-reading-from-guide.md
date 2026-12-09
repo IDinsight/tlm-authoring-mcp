@@ -614,9 +614,8 @@ Each edition was then reviewed against its pages, as Wolof and Seereer were: abo
 by title each (Sooninke 214 right, 8 partly, 1 wrong; Mandinka 208 / 8 / 2; Balant 211 / 9 / 1;
 Saafi-Saafi 203 / 14 / 3), every routine's telling, and the structure. The converter errors it
 found are fixed above; the rest are the guides' own misprints, now notes in each conversion
-report. Two things it found are shared with the live editions and left for a later change:
-the bullet "•" comes out as a "y" in some lists, and the week 5 Jour 2 heading printed twice
-over itself (T1 p.78) leaves that activity titled ":Apprentissage".
+report. Two things it found were shared with every edition, and were fixed in a second
+change (below).
 
 The reconstructed reading Paliers follow each guide's own letter order, read off its
 *Présenter …* steps (Balant's ŧ and ƃ are printed so):
@@ -634,3 +633,27 @@ rather than staging additions: that keeps every id and also updates the shared s
 edition lists. Check the audit again right before running it. The graph guide gains the
 four editions (table, words, letter rules) through `edit_profile`, since the import keeps
 the live guide.
+
+## Two printing habits fixed in every edition (2026-12-09)
+
+The reviews of the four new editions found two defects the first three shared, both from
+text the plain-text layout cannot read right. A small reader (`scripts/read-guide-glyphs.py`)
+finds them from the PDF's own characters, and the converter repairs the page text before
+reading it:
+
+- **Bullets drawn as a "y".** Some lists use a bullet that is the letter "y" in the
+  Wingdings font, which the layout reads as a "y" ("y Qui parle dans ce texte ? y A qui
+  parle-t-il ?"). A real "y" (the syllable tables' "y u yu") is in the text font, so the
+  font tells them apart: 669 such bullets across the 14 tomes (two more sit off the page, unprinted), found by the word printed
+  after each and turned into "•". The step tables, read from the same characters, get the
+  same bullet, so each item now starts its own line.
+- **A heading drawn over an older wording.** Tome 1 p.78 of the Wolof, Balant and
+  Saafi-Saafi guides draws "Apprentissage (à l'oral) des connecteurs spatiaux et temporels"
+  over "… spatio et temporels", a few points to the right; the layout interleaved the two
+  over nine lines and the activity was titled ":Apprentissage". The copy drawn last is the
+  one a reader sees, and it now heads the session (with its 30 minutes). Page headers and
+  footers drawn over older layers are left alone: the converter already reads those.
+
+Every node keeps its id and every link stays: the merged graph changes in 120 nodes, all
+of them text (86 session texts, 34 titles or step descriptions, and the p.78 session's
+activity and duration in three editions).

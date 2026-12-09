@@ -32,7 +32,8 @@
  *   node scripts/convert-ci-guide.mjs --edition <name> <tome1.pdf> <tome2.pdf> <out.json> [report.md] [--inferred <file>]
  *
  * Needs `pdftotext` (poppler) on PATH, and python3 with pdfplumber for the routines'
- * step tables (scripts/read-guide-tables.py). Ids are deterministic, so a re-run after a
+ * step tables (scripts/read-guide-tables.py) and for two printing habits the text layout
+ * gets wrong (scripts/read-guide-glyphs.py). Ids are deterministic, so a re-run after a
  * parser fix keeps every node's id.
  */
 import { execFileSync } from "node:child_process";
@@ -176,8 +177,64 @@ function readPages(pdfPath) {
     encoding: "utf8",
     maxBuffer: 256 * 1024 * 1024,
   });
-  return text.split("\f");
+  const quirks = readPrintQuirks(pdfPath);
+  return text.split("\f").map((page, index) => repairPage(page, quirks[index + 1], index + 1));
 }
+
+// Two printing habits the text layout gets wrong, located from the PDF's own characters
+// (scripts/read-guide-glyphs.py): a bullet drawn as a Wingdings "y", and a heading drawn
+// over an older wording of itself (tome 1 p.78 of three editions).
+const GLYPH_READER = new URL("./read-guide-glyphs.py", import.meta.url).pathname;
+
+function readPrintQuirks(pdfPath) {
+  const json = execFileSync("python3", [GLYPH_READER, pdfPath], {
+    encoding: "utf8",
+    maxBuffer: 64 * 1024 * 1024,
+    stdio: ["ignore", "pipe", "ignore"],
+  });
+  return JSON.parse(json);
+}
+
+function repairPage(page, quirks, pageNumber) {
+  if (!quirks) return page;
+  let lines = page.split("\n");
+  for (const visible of quirks.doubledLines ?? []) lines = replaceOverprintedLine(lines, visible, pageNumber);
+  for (const word of quirks.bulletsBefore ?? []) lines = restoreBullet(lines, word, pageNumber);
+  return lines.join("\n");
+}
+
+// The layout spreads a line drawn twice over several staggered lines, from one holding
+// its first word ("Activité") to the next blank line; they become the line as printed,
+// its minutes set apart as on any other activity heading.
+function replaceOverprintedLine(lines, visible, pageNumber) {
+  const start = lines.findIndex((line, index) => {
+    const opening = line.trim();
+    return opening && visible.startsWith(opening) && lines[index + 1]?.trim().startsWith(opening);
+  });
+  if (start === -1) {
+    console.warn(`convert-ci-guide: p.${pageNumber}: no staggered lines for "${visible}"`);
+    return lines;
+  }
+  let end = start + 1;
+  while (end < lines.length && lines[end].trim()) end += 1;
+  const indent = lines[start].match(/^\s*/)[0];
+  const line = indent + visible.replace(/\s+(\d+\s*min)$/, "      $1");
+  return [...lines.slice(0, start), line, ...lines.slice(end)];
+}
+
+// A bullet's "y" is found by the word printed after it.
+function restoreBullet(lines, word, pageNumber) {
+  const bulletBefore = new RegExp(`(^|\\s)y(?=\\s+${escapeRegExp(word)})`);
+  const index = lines.findIndex((line) => bulletBefore.test(line));
+  if (index === -1) {
+    console.warn(`convert-ci-guide: p.${pageNumber}: no "y" before "${word}"`);
+    return lines;
+  }
+  const repaired = [...lines];
+  repaired[index] = lines[index].replace(bulletBefore, "$1•");
+  return repaired;
+}
+
 
 // The table of contents lists every week with its lessons, or says it is an
 // integration or evaluation week. It is the only reliable week → lessons map:

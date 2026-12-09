@@ -23,7 +23,16 @@ def encloses(outer, inner):
         and outer.bbox[2] >= inner.bbox[2] and outer.bbox[3] >= inner.bbox[3]
 
 
+def restore_bullets(page):
+    # Some bullets are the letter "y" drawn in Wingdings (see read-guide-glyphs.py); the
+    # cells should read a bullet, not a "y".
+    for char in page.chars:
+        if char["text"] == "y" and char["fontname"].split("+")[-1].startswith("Wingdings"):
+            char["text"] = "•"
+
+
 def tables_of(page):
+    restore_bullets(page)
     # The Balant guide draws a page-sized frame that pdfplumber reads as one more table,
     # holding every real table's text in its cells; a "table" around other tables is skipped.
     found = page.find_tables()
