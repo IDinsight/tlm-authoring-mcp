@@ -78,9 +78,11 @@ See `docs/design-notes/ci-reading-from-guide.md`.
 ## CP reading, built from the teacher's guide (`senegal/cp/reading-<edition>/`)
 
 Built like CI reading, by the same converter with `--grade cp` (its CP rules are in
-`scripts/reading-guide/cp.mjs`). Pulaar is the first edition (`reading-pulaar/`, 1,390 nodes / 2,996 edges); Wolof,
-Seereer, Sooninke and Mandinka follow. Its reading standards are reconstructed from
-`seeds/senegal/cp/reading-<edition>/inferred-standards.mjs`:
+`scripts/reading-guide/cp.mjs`). Five editions, one folder each: Pulaar (`reading-pulaar/`,
+1,407 nodes / 2,981 edges), Wolof (1,413 / 2,994), Seereer (1,409 / 2,986), Sooninke
+(1,419 / 3,002) and Mandinka (1,412 / 2,992). Their reading standards are reconstructed in
+`seeds/senegal/cp/reading-pulaar/inferred-standards.mjs`, which the other four editions'
+files re-export word for word (so the merge shares them). One edition:
 
 ```bash
 node scripts/convert-reading-guide.mjs --grade cp --edition pulaar <tome1.pdf> <tome2.pdf> \
@@ -88,12 +90,18 @@ node scripts/convert-reading-guide.mjs --grade cp --edition pulaar <tome1.pdf> <
   --inferred seeds/senegal/cp/reading-pulaar/inferred-standards.mjs
 ```
 
-**The merged graph (`reading/`, 1,390 nodes / 2,996 edges, one course)** is the one imported, `senegal/cp/reading`:
+**The merged graph (`reading/`, 6,738 nodes / 14,637 edges, five courses)** is the one imported, `senegal/cp/reading`:
 
 ```bash
 node scripts/merge-reading-editions.mjs --namespace senegal/cp/reading imports/senegal/cp/reading/knowledge_graph.json \
-  pulaar=imports/senegal/cp/reading-pulaar/knowledge_graph.json
+  pulaar=imports/senegal/cp/reading-pulaar/knowledge_graph.json wolof=imports/senegal/cp/reading-wolof/knowledge_graph.json \
+  sereer=imports/senegal/cp/reading-sereer/knowledge_graph.json soninke=imports/senegal/cp/reading-soninke/knowledge_graph.json \
+  mandinka=imports/senegal/cp/reading-mandinka/knowledge_graph.json
 ```
+
+The namespace is live, so a rebuilt graph replaces it in place
+(`npm run import:kg-store -- senegal cp reading imports/senegal/cp/reading/knowledge_graph.json --replace-published`),
+after reading the import's dry run: it lists what the live graph loses.
 
 See "CP reading" in `docs/design-notes/ci-reading-from-guide.md`.
 

@@ -37,6 +37,10 @@ each node comes from*).
 | Edition | Its course | `metadata.firstLanguage` |
 |---|---|---|
 | Pulaar | **Lecture CP (Pulaar) – Guide de l'enseignant(e)** | `fuc` |
+| Wolof | **Lecture CP (Wolof) – Guide de l'enseignant(e)** | `wo` |
+| Seereer | **Lecture CP (Seereer) – Guide de l'enseignant(e)** | `srr` |
+| Sooninke | **Lecture CP (Sooninke) – Guide de l'enseignant(e)** | `snk` |
+| Mandinka | **Lecture CP (Mandinka) – Guide de l'enseignant(e)** | `mnk` |
 
 - **Find the edition first.** Every week, lesson, day, session and routine belongs to
   exactly one course, so start from the edition's course (`namespace_stats` lists the
@@ -51,9 +55,13 @@ each node comes from*).
   reconstructed reading standards name no edition (they say « langue nationale (L1) »
   and list only French letters), so editions can share them. Editing a shared standard
   changes it for every edition listed.
-- **Each edition's own words.** Integration and evaluation weeks: Pulaar *Tabitingol* /
-  *Ɓeto tolno*. A few Langage L1 sessions are titled in the first language (Pulaar
-  *Kaalgol L1*).
+- **Each edition's own words.** The graph titles the integration and evaluation weeks in
+  French in every edition (« Semaine 9 – Intégration », « Semaine 25 – Évaluation »);
+  their pages also print the first language's word: Pulaar *Tabitingol* / *Ɓeto tolno*,
+  Wolof *Boole mooñ* / *Nattum tolluwaay*, Seereer *A tokrand* / *A liiƥ o podel*,
+  Sooninke *Yeregende* / *Sigiran xencende*, Mandinka *Kafuñoomoo* / *Tenbesumaŋo*. A few
+  Langage L1 sessions are titled in the first language (Pulaar *Kaalgol*, Wolof *Waxin*,
+  Seereer *A layooƭ*, Sooninke *Sefemoxo*, Mandinka *Diyaamuñaa*).
 
 ## Three layers
 
@@ -182,3 +190,15 @@ statement is missing, insert a visible placeholder
 first language at native quality, keeping its letters exactly:
 
 - **Pulaar:** every special letter (ɓ, ɗ, ŋ, ñ, ƴ) and the apostrophe of the glottal stop.
+- **Wolof:** every accented and special letter (à, é, ë, ó, ñ, ŋ), the doubled letters of
+  long vowels and geminate consonants (aa, ée, ll, mm…), and the hyphen of compound words
+  (gaynde-géej).
+- **Seereer:** every special letter (ɓ, ƥ, ɗ, ƈ, ƴ, ƭ, ñ, ŋ), the prenasalised consonants
+  as written (mb, nd, nj, ng, nq), the doubled letters of long vowels (aa, ee, ii, oo,
+  uu), and the mark of the glottal stop (ʹ, as in yuʹ).
+- **Sooninke:** every special letter (x, q, ñ, ŋ), the doubled letters of long vowels and
+  geminate consonants (aa, ee, oo, uu; tt, gg, bb, kk, ll…), and the prenasalised consonants
+  as the guide writes them (nb, nd, nj, ng).
+- **Mandinka:** every special letter (c, x, ñ, ŋ), the doubled letters of long vowels and
+  geminate consonants (aa, ee, ii, oo, uu; kk, pp, ll, jj), and the prenasalised consonants
+  as the guide writes them (nb, nd, ng, nj).

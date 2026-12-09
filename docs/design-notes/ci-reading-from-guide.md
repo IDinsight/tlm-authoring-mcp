@@ -664,8 +664,8 @@ The CP guide (*Guide de l'enseignant(e) CP*, two tomes per edition) has the CI's
 same converter builds it: `scripts/convert-reading-guide.mjs --grade cp`. What differs between
 the grades lives in one file per grade, `scripts/reading-guide/ci.mjs` and `cp.mjs` (headings,
 footers, routine table, per-edition notes); the seven CI editions rebuild byte for byte. The
-graph is `senegal/cp/reading`, one course per edition as for the CI. Pulaar comes first; Wolof,
-Seereer, Sooninke and Mandinka follow in a second change.
+graph is `senegal/cp/reading`, one course per edition as for the CI: Pulaar first, then Wolof,
+Seereer, Sooninke and Mandinka (see *The other four CP editions* below).
 
 **The year.** 25 weeks: four periods of teaching (weeks 1–8, 10–13, 15–19, 21–23), integration
 weeks 9, 14, 20 and 24, and an evaluation week 25. Three lessons a week as in the CI (60 in all),
@@ -714,3 +714,48 @@ pages: 39 converter errors (fixed above, mostly headings the layout reading miss
 | », a lowercase « séance », « Lecture L 2 : Acquisition globale de mots | 15 min » inside a
 session) and 32 links that follow a misprint of the guide (now read by the rules above or listed
 in the conversion report).
+
+### The other four CP editions
+
+Wolof, Seereer, Sooninke and Mandinka convert with the same rules. Their standards files
+re-export the Pulaar one: from week 10 on, every edition teaches the same French letters on the
+same days, and the Palier 5 statements list none, so the five editions share every
+reconstructed standard (65 standards are shared by all five; the rest are the Langage,
+Récitation and Production d'écrits objectives each guide quotes in its own words).
+
+Reading them taught the converter a few more of the guide's habits, none of which changes a CI
+edition:
+
+- a table's « Activités de l'E » header printed across the activity heading below it, over two
+  lines or one (« Activités de l’EActivité 1 | Acquisition | 30 min ») — Wolof, Seereer,
+  Mandinka and Sooninke, week 1;
+- the end of a paragraph printed on a session heading's line, far to its left or right before
+  it (« absent.   Lecture L2  Séance 2 », « …l’expression. Langage L1 : Séance 2 »);
+- headings misspelt (« nouvellse lettres », « Remédiation systematique »), and a heading with no
+  colon whose next line is a form's label (« ÉTAPE : LANGAGE  Date : »);
+- « la démarche pour la leçon de la semaine 15 » names no method: the session's own activity
+  heading does.
+
+**Reviewed.** Four reviewers checked 50 links per edition against the pages (weighted towards the
+kinds the Pulaar review found wrong). They found two faults of the converter, common to all five
+editions, Pulaar included, and none from a misprint of the guide:
+
+- *Vocabulaire*, *Développement de la fluidité* and *Lecture et compréhension de petits textes*
+  are told once in L1 and once in L2, a day apart, with each language's own words (the L2
+  Vocabulaire teaches French suffixes, the L1 one the first language's). Read as one method, every
+  French session followed the first-language telling. They are now one routine per language, as
+  *Compréhension à l'audition* already was.
+- A weekly review tells its own short vocabulary and dictation steps; they were also linked to
+  the *Vocabulaire* and *Dictée de mots* lessons. They no longer are.
+
+What the reviewers took for wrong links on sessions with two activities (Consolidation then
+Exploitation, Vocabulaire then Acquisition globale) were one link per activity, which is right.
+After the fixes, every flagged session links as the pages say. The CP build also drops a routine
+no session follows (eight Langage L1 Consolidation and Révision tellings: Langage L1 runs those
+the L2 way).
+
+**Going live.** `senegal/cp/reading` was imported with the Pulaar edition alone; the five-edition
+graph replaces it in place. All 738 Pulaar sessions keep their ids; 63 routine nodes give way
+to their per-language versions (or go, unused), and the sessions' links move with them. No
+document covered the graph yet, so nothing points to the ids that go.
+

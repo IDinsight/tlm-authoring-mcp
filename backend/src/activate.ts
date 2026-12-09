@@ -66,7 +66,9 @@ async function findInstalledContext(w: string, g: string, s: string): Promise<Ac
   if (known) return known;
 
   const name = kgNamespace(w, g, s);
-  if (!claimRelist(name, Date.now())) return undefined;
+  // A miss while a re-list is already reading waits for it, even on a throttled name:
+  // two calls sent together on a graph just imported must both find it.
+  if (!relistInFlight && !claimRelist(name, Date.now())) return undefined;
   try {
     relistInFlight ??= refreshAvailableContexts().finally(() => { relistInFlight = null; });
     await relistInFlight;
