@@ -75,6 +75,28 @@ edition that holds it, so the order decides what the live nodes say.
 
 See `docs/design-notes/ci-reading-from-guide.md`.
 
+## CP reading, built from the teacher's guide (`senegal/cp/reading-<edition>/`)
+
+Built like CI reading, by the same converter with `--grade cp` (its CP rules are in
+`scripts/reading-guide/cp.mjs`). Pulaar is the first edition (`reading-pulaar/`, 1,390 nodes / 2,996 edges); Wolof,
+Seereer, Sooninke and Mandinka follow. Its reading standards are reconstructed from
+`seeds/senegal/cp/reading-<edition>/inferred-standards.mjs`:
+
+```bash
+node scripts/convert-reading-guide.mjs --grade cp --edition pulaar <tome1.pdf> <tome2.pdf> \
+  imports/senegal/cp/reading-pulaar/knowledge_graph.json imports/senegal/cp/reading-pulaar/CONVERSION_REPORT.md \
+  --inferred seeds/senegal/cp/reading-pulaar/inferred-standards.mjs
+```
+
+**The merged graph (`reading/`, 1,390 nodes / 2,996 edges, one course)** is the one imported, `senegal/cp/reading`:
+
+```bash
+node scripts/merge-reading-editions.mjs --namespace senegal/cp/reading imports/senegal/cp/reading/knowledge_graph.json \
+  pulaar=imports/senegal/cp/reading-pulaar/knowledge_graph.json
+```
+
+See "CP reading" in `docs/design-notes/ci-reading-from-guide.md`.
+
 ## Subject-graph backup (`senegal/ci/maths/`)
 
 `imports/senegal/ci/maths/knowledge_graph.json` is a **dated backup point, not a live mirror**:

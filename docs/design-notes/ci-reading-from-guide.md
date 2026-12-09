@@ -657,3 +657,60 @@ reading it:
 Every node keeps its id and every link stays: the merged graph changes in 120 nodes, all
 of them text (86 session texts, 34 titles or step descriptions, and the p.78 session's
 activity and duration in three editions).
+
+## CP reading: the second year, from the same converter (2026-12-09)
+
+The CP guide (*Guide de l'enseignant(e) CP*, two tomes per edition) has the CI's shape, so the
+same converter builds it: `scripts/convert-reading-guide.mjs --grade cp`. What differs between
+the grades lives in one file per grade, `scripts/reading-guide/ci.mjs` and `cp.mjs` (headings,
+footers, routine table, per-edition notes); the seven CI editions rebuild byte for byte. The
+graph is `senegal/cp/reading`, one course per edition as for the CI. Pulaar comes first; Wolof,
+Seereer, Sooninke and Mandinka follow in a second change.
+
+**The year.** 25 weeks: four periods of teaching (weeks 1–8, 10–13, 15–19, 21–23), integration
+weeks 9, 14, 20 and 24, and an evaluation week 25. Three lessons a week as in the CI (60 in all),
+100 days. The guide quotes Paliers 5 to 8 of the CBEB (étape 1, niveau 2) for Langage,
+Récitation and Production d'écrits, one per period. Pupils first revisit their first
+language's letters learnt at the CI, then learn to read French: letters carried over from the
+first language (period 1), then French sounds and spellings — nasal vowels, *ch*, *oi*, then
+*er*, *tr*, *tion*, then *eil*, *ouil* (periods 2–4) — while the first language moves to text
+study and comprehension strategies.
+
+**Routines told once per period.** The CI guide tells each method once. The CP guide tells
+it again at the start of each period — weeks 1, 10, 15 and 21 — and the method changes (week
+10's letter lesson presents groups of letters, week 1's carries letters over from Pulaar). So
+each telling is its own routine, named after its week when a method has more than one
+(« Apprentissage de lettres (semaine 10) »). A session follows the telling its sentence names
+(« la démarche de la semaine 15, jour 2 »), else the telling of its own period; a session that
+writes the method out again is linked by its title to its period's telling.
+
+The guide's sentences are less regular than the CI's, and the converter reads them as follows:
+
+- « E utilise la démarche » and « démarchepour » count like « E suit la démarche »;
+- a sentence ends at its full stop, at the colon of « avec le contenu suivant : » (a poem or
+  word list follows), or where the next sentence or activity starts;
+- a sentence pointing to a week that tells no such method falls back to its period's telling,
+  and is listed for the experts;
+- **a session follows its own language's method**: some forty L2 sessions point to « la leçon
+  de Langage L1 » or « la compréhension à l'audition L1 » (a copy-paste from the L1 session);
+  they are read as L2 and listed;
+- « pour la production d'écrits » over an activity headed *Dictée à l'adulte* or *Écriture
+  interactive* means that method;
+- the L1 and L2 weekly reviews are two methods (the L2 one reads groups of letters, syllables
+  and words, then dictates).
+
+One heading the guide misprints is corrected by page, where the guide's own structure settles
+it (`MISPRINTED_TITLES` in `cp.mjs`): Pulaar T2 p.43 titles the French poem of week 15 Jour 4
+« Poésie-Récitation L1 », and the later weeks point to it as the L2 Récitation.
+
+**Reconstructed standards.** As in the CI, the reading and writing sessions quote nothing, so
+`seeds/senegal/cp/reading-<edition>/inferred-standards.mjs` words one reading Palier per period
+(5 to 8, `provenance: inferred-from-guide`) and its objectives. They name no edition — « langue
+nationale (L1) » and French letters only — so the other editions can reuse them word for word
+and the merge shares them.
+
+**Reviewed.** An independent pass checked all 784 links of the first Pulaar build against the
+pages: 39 converter errors (fixed above, mostly headings the layout reading missed — « Séance 2
+| », a lowercase « séance », « Lecture L 2 : Acquisition globale de mots | 15 min » inside a
+session) and 32 links that follow a misprint of the guide (now read by the rules above or listed
+in the conversion report).

@@ -29,15 +29,17 @@ export const FIRST_EDITIONS = new Set();
 export const PATTERNS = {
   // "Langage L1 : Séance 1", "Lecture L1 : Travail sur les CGP  Séance 2", "Écriture L1Séance 3",
   // "Lecture L1 | Séance 1", "Lecture L1 : Révision hebdomadaireSéance 1 30 min" (the layout
-  // glues the séance number to the minutes: "Séance 130 min"), "… Séance 1 | 30 mn".
+  // glues the séance number to the minutes: "Séance 130 min"), "… Séance 1 | 30 mn",
+  // "Lecture L2 : Révision | Séance 2 |", "Lecture L1 | Travail sur les CGP | séance 1".
   // Groups: title, séance number, minutes.
-  sessionHeader: /^\s*(\S.*?)\s*[:|]?\s*S[ée]ance\s*([1-9])(?:\s*\|?\s*(\d{2,3})\s*mi?n)?\s*$/,
+  sessionHeader: /^\s*(\S.*?)\s*[:|]?\s*(?:S|(?<=\|\s*)s)[ée]ance\s*([1-9])(?:\s*\|?\s*(\d{2,3})\s*mi?n)?\s*\|?\s*$/,
   // "Activité 1 : Révision des lettres-sons vues au CI | 30 min", "Activité 2 | Consolidation | 30 min",
   // "Gollal / Activité 1 Jaŋde hesere / Acquisition / 30 min", and a bare "Compréhension à
-  // l’audition | 30 min" (no "Activité", so the minutes are what make it a heading).
+  // l’audition | 30 min" (no "Activité", so the minutes are what make it a heading), also
+  // after a discipline: "Lecture L 2 : Acquisition globale de mots | 15 min".
   // Groups: number, title, minutes.
   activityLine:
-    /^\s*(?:(?:[^/:|]{1,40}\/\s*(?=Activit))?Activit[ée]s?\s*(\d+)?\s*(?::|\||(?<=\d)\s{2,}|(?<=\/\s*Activit[ée]\s*\d+)\s+)\s*|(?=[^|:]{3,70}\|\s*\d+\s*mi?n\s*$))(.+?)(?:\s*[|/]\s*(\d+)\s*mi?n(?!\p{L}).*)?\s*$/iu,
+    /^\s*(?:(?:[^/:|]{1,40}\/\s*(?=Activit))?Activit[ée]s?\s*(\d+)?\s*(?::|\||(?<=\d)\s{2,}|(?<=\/\s*Activit[ée]\s*\d+)\s+)\s*|(?:Lecture\s*L\s*[12]\s*:\s*)?(?=[^|:]{3,70}\|\s*\d+\s*mi?n\s*$))(.+?)(?:\s*[|/]\s*(\d+)\s*mi?n(?!\p{L}).*)?\s*$/iu,
   // A session heading printed without its Séance number: "Lecture L1/L2 : Remédiation ciblée",
   // "Poésie – Récitation L2", "Production d’écrits L1 :". Groups: discipline, the rest of the title.
   unnumberedSessionHeading:
@@ -61,7 +63,9 @@ export const RETELLING_WEEKS = [1, 10, 15, 21];
 // semaine 1, jour 2 pour la leçon d'écriture"); the first entry that matches wins, so
 // "réapprentissage" comes before "apprentissage". `toldIn` names the telling by its session
 // title (`discipline`) and activity title (`activity`, empty for the whole session), as in CI.
-// `byLanguage` takes L1 or L2 from the sentence, else from the session it is in.
+// `byLanguage` takes L1 or L2 from the sentence, else from the session it is in; `{L}` in its
+// patterns stands for that language, and `sibling` is where to look when that language
+// has no telling of its own.
 // The Langage lessons ("pour la leçon de Langage L2, Activité : Consolidation") are read apart.
 export const ROUTINE_TABLE = [
   { refers: /dicter les mots/i, name: "Dictée de mots", toldIn: { discipline: "^Lecture L[12]", activity: "^dictée\\.?$" } },
@@ -72,13 +76,18 @@ export const ROUTINE_TABLE = [
   { refers: /chanson de l'alphabe/i, name: "Chanson de l'alphabet", toldIn: { discipline: "^Lecture L[12]", activity: "chanson de l'alphabet" } },
   { refers: /dictée à l'\s*adulte/i, name: "Dictée à l'adulte", toldIn: { discipline: "^Production", activity: "dictée à l.\\s*adulte" } },
   { refers: /[ée]criture inter-?\s*active/i, name: "Écriture interactive", toldIn: { discipline: "^Production", activity: "[ée]criture inter-?\\s*active" } },
-  { refers: /production d'é?c?ri?ts?/i, name: "Production d'écrits", toldIn: { discipline: "^Production d'écrits L1", activity: "" } },
-  { refers: /révision hebdomadaire/i, name: "Révision hebdomadaire", toldIn: { discipline: "^Lecture L[12] : Révision hebdomadaire", activity: "" } },
-  { refers: /r[ée]vision/i, name: "Révision des lettres", toldIn: { discipline: "^Lecture L1", activity: "^révision\\.?$" } },
+  // "La démarche … pour la production d'écrits" in a session whose activity is a
+  // Dictée à l'adulte or an Écriture interactive means that method (`narrowedBy`).
+  { refers: /production d'é?c?ri?ts?/i, name: "Production d'écrits", narrowedBy: ["Dictée à l'adulte", "Écriture interactive"], toldIn: { discipline: "^Production d'écrits L1", activity: "" } },
+  // The L1 and the L2 weekly reviews are different methods (the L2 one reads groups of
+  // letters, syllables and words, then dictates).
+  { refers: /révision hebdomadaire|leçon de révision/i, name: "Révision hebdomadaire", byLanguage: true, toldIn: { discipline: "^Lecture\\s*{L}\\s*:\\s*Révision", activity: "" } },
+  // The letters' warm-up of the first period; later "Révision" activities are reviews.
+  { refers: /r[ée]vision/i, name: "Révision des lettres", toldIn: { discipline: "^Lecture L1", activity: "^révision\\.?$" }, linkBy: { discipline: "^Lecture L1", activity: "^révision\\.?$", toWeek: 8 } },
   { refers: /[ée]c?ri?ture(?! inter-?\s*active)/i, name: "Écriture", toldIn: { discipline: "^[ÉE]criture", activity: "^[ée]criture" } },
   { refers: /remédiation syst[eéè]matique/i, name: "Remédiation systématique", toldIn: { discipline: "^Lecture L", activity: "remédiation systématique" } },
   { refers: /remédiation cibl[ée]e/i, name: "Remédiation ciblée", toldIn: { discipline: "^Lecture L", activity: "remédiation ciblée" } },
-  { refers: /compr[eé]hension [àa] l'audition/i, name: "Compréhension à l'audition", byLanguage: true, toldIn: { discipline: "^Lecture", activity: "compr[eé]hension [àa] l.audition" } },
+  { refers: /compr[eé]hension [àa] l'audition/i, name: "Compréhension à l'audition", byLanguage: true, toldIn: { discipline: "^Lecture\\s*{L}", activity: "compr[eé]hension [àa] l.audition", sibling: "^Lecture" } },
   { refers: /étude de texte/i, name: "Étude de texte", toldIn: { discipline: "^Lecture L1", activity: "[ée]tude de texte" } },
   { refers: /récitation l1/i, name: "Récitation L1", toldIn: { discipline: "^Poésie\\s*[-–]\\s*Récitation L1", activity: "" } },
   { refers: /récitation l2/i, name: "Récitation L2", toldIn: { discipline: "^Poésie\\s*[-–]\\s*Récitation L2", activity: "" } },
@@ -91,6 +100,20 @@ export const ROUTINE_TABLE = [
 
 export const EDITION_ROUTINE_NOTES = {};
 export const EDITION_PAGE_NOTES = {};
+
+// Session headings an edition misprints, corrected by tome and page. Only where the
+// guide's own structure settles it: the L2 Récitation is taught on Jour 4, in French.
+export const MISPRINTED_TITLES = {
+  pulaar: [
+    {
+      tome: 2,
+      page: 43,
+      printed: "Poésie-Récitation L1",
+      title: "Poésie-Récitation L2",
+      why: "Semaine 15 Jour 4 teaches the French poem « Le jour, la nuit », the L2 Récitation the later weeks point to",
+    },
+  ],
+};
 export const COMMON_ROUTINE_NOTES = {};
 
 // How the report explains the sessions linked by title rather than by "E suit la démarche".

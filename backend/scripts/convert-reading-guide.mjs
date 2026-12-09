@@ -1018,8 +1018,10 @@ const RETELLING_WEEKS = rules.RETELLING_WEEKS ?? null;
 // One referring sentence: from "E suit la démarche" to its full stop, or to the colon
 // of "avec le contenu suivant :" (a poem or a word list follows, often with no full
 // stop for a while), or else its first 200 characters.
+// A sentence also ends where the next one or the next activity starts, when no full stop
+// separates them ("E suit la démarche pour dicter les mots suivants Je fais : … Activité 7").
 const REFERRING_SENTENCE =
-  /(?:E suit|En suivant|E utilise) (?:la|les) démarches?\s*(.{0,200}?(?:(?=\.(?:\s|$))|$|(?<=(?:suivants?|ci-dessous|ci-dessus)\s?:))|.{200})/g;
+  /(?:E suit|En suivant|E utilise) (?:la|les) démarches?\s*(.{0,200}?(?:(?=\.(?:\s|$))|$|(?<=(?:suivants?|ci-dessous|ci-dessus)\s?:)|(?=\s(?:E suit|En suivant|E utilise|Activit[ée]\s*\d)))|.{200})/g;
 // The week the sentence points to: "de la semaine 10, jour 2", "semaine1", "du jour 5 de la semaine 1".
 const POINTED_WEEK = /\bsem[ai]+ne\s*(\d{1,2})\b/i;
 const LANGAGE_LESSON = /\blangage\s*(L[12])\b/i;
@@ -1027,13 +1029,13 @@ const LANGAGE_ACTIVITY = /\b(acquisition|consolidation|exploitation|révision)\b
 
 // What a CP session refers back to: a Langage lesson's activity or a method of the
 // grade's ROUTINE_TABLE, each with the week the sentence points to, if any.
-function pointedReferencesIn(session) {
+function pointedReferencesIn(session, report) {
   const text = normalizeText(session.content);
   const references = [];
   const unexplained = [];
   for (const [, sentence] of text.matchAll(REFERRING_SENTENCE)) {
     const pointedWeek = Number(sentence.match(POINTED_WEEK)?.[1]) || null;
-    const reference = langageReferenceIn(sentence, session) ?? methodReferenceIn(sentence, session);
+    const reference = langageReferenceIn(sentence, session, report) ?? methodReferenceIn(sentence, session, report);
     if (reference) references.push({ ...reference, pointedWeek, sentence });
     else unexplained.push(sentence.slice(0, 70));
   }
@@ -1041,13 +1043,25 @@ function pointedReferencesIn(session) {
 }
 
 // "E suit la démarche pour la leçon de Langage L2, Activité : Acquisition…"; when the
-// sentence names no activity, the session's own activity heading does.
-function langageReferenceIn(sentence, session) {
-  const lesson = sentence.match(LANGAGE_LESSON);
+// sentence names no activity, the session's own activity heading does. A Langage session
+// follows its own language's lesson even when its sentence names the other one (several
+// Langage L2 sessions say "leçon de Langage L1"), and its review sentence may name no
+// lesson at all ("la leçon de révision de la semaine 15, jour 5").
+function langageReferenceIn(sentence, session, report) {
+  const ownLanguage = session.discipline.match(/^Langage\s*(L[12])\b/i)?.[1].toUpperCase() ?? null;
+  const named = sentence.match(LANGAGE_LESSON)?.[1].toUpperCase() ?? null;
+  const language = ownLanguage ?? named;
   const activity =
     sentence.match(LANGAGE_ACTIVITY) ?? session.activities.map((block) => block.title.match(LANGAGE_ACTIVITY)).find(Boolean);
-  if (!lesson || !activity) return null;
-  return langageReference(lesson[1].toUpperCase(), activity[1]);
+  if (!language || !activity) return null;
+  if (named && ownLanguage && named !== ownLanguage) noteOtherLanguage(report, session, sentence, `Langage ${ownLanguage}`);
+  return langageReference(language, activity[1]);
+}
+
+function noteOtherLanguage(report, session, sentence, readAs) {
+  report.otherLanguage.push(
+    `Tome ${session.tome} p.${pagesOf(session.lines)[0]} (Semaine ${session.week}, ${session.title}): "${sentence.slice(0, 80)}…" — read as ${readAs}.`,
+  );
 }
 
 // "Langage L2 – Consolidation": a Langage lesson's activity, told in that lesson or,
@@ -1062,24 +1076,37 @@ function langageReference(language, activity) {
   };
 }
 
-function methodReferenceIn(sentence, session) {
-  const entry = ROUTINE_TABLE.find((routine) => routine.refers?.test(sentence));
+function methodReferenceIn(sentence, session, report) {
+  const method = ROUTINE_TABLE.find((routine) => routine.refers?.test(sentence));
+  const entry = method?.narrowedBy ? (narrowerMethodOf(session, method) ?? method) : method;
   if (!entry || !entry.byLanguage) return entry ?? null;
-  const language = sentence.match(/\b(L[12])\b/i)?.[1].toUpperCase() ?? session.discipline.match(/\bL[12]\b/)?.[0] ?? "L1";
-  return languageVariant(entry, language);
+  // The session's own language wins over the sentence's: an L2 listening session that
+  // says "la compréhension à l'audition L1" follows the L2 method.
+  const ownLanguage = session.discipline.match(/\b(L[12])\b(?!\s*\/)/)?.[1] ?? null;
+  const namedLanguage = sentence.match(/\b(L[12])\b/i)?.[1].toUpperCase() ?? null;
+  if (namedLanguage && ownLanguage && namedLanguage !== ownLanguage) noteOtherLanguage(report, session, sentence, `${entry.name} (${ownLanguage})`);
+  return languageVariant(entry, ownLanguage ?? namedLanguage ?? "L1");
 }
 
-// A method told once per language ("Compréhension à l'audition" in L1, then in L2).
+// The more precise method a session's own activity heading names, when its sentence
+// names only the broad one ("pour la production d'écrits" over an "Écriture interactive").
+function narrowerMethodOf(session, entry) {
+  const headings = [...session.activities.map((block) => block.title), normalizeText(session.lines.find((line) => line.text.trim())?.text ?? "")];
+  return ROUTINE_TABLE.find(
+    (candidate) =>
+      entry.narrowedBy.includes(candidate.name) &&
+      headings.some((heading) => new RegExp(candidate.toldIn.activity, "i").test(heading)),
+  );
+}
+
+// A method told once per language ("Compréhension à l'audition" in L1, then in L2): `{L}`
+// in its patterns is that language.
 function languageVariant(entry, language) {
-  const otherLanguage = language === "L1" ? "L2" : "L1";
+  const forLanguage = (pattern) => pattern?.replaceAll("{L}", language);
   return {
     ...entry,
     name: `${entry.name} (${language})`,
-    toldIn: {
-      ...entry.toldIn,
-      discipline: `${entry.toldIn.discipline}.*${language}|${entry.toldIn.discipline}`,
-      activity: `${entry.toldIn.activity}(?!.*${otherLanguage})`,
-    },
+    toldIn: { ...entry.toldIn, discipline: forLanguage(entry.toldIn.discipline), activity: forLanguage(entry.toldIn.activity) },
   };
 }
 
@@ -1138,7 +1165,7 @@ function periodReference(sessions, reference, week) {
 
 // A CP session's references, each narrowed to the period whose telling it follows.
 function periodReferencesIn(session, sessions, report) {
-  const found = pointedReferencesIn(session);
+  const found = pointedReferencesIn(session, report);
   const references = found.references.map((reference) => {
     const week = periodOfTelling(sessions, reference, session, report);
     return week === null ? reference : periodReference(sessions, reference, week);
@@ -1225,6 +1252,7 @@ function newReport() {
     sessionsReachingFullTelling: 0,
     sessionsWithoutRoutine: [],
     pointersWithoutTelling: [], // CP: a sentence naming a week that does not tell the method
+    otherLanguage: [], // CP: an L2 session pointing to the L1 lesson's method, or the reverse
     palierWordings: new Map(), // "strand|Palier N" → Set of wordings
     weeksQuotingAPalier: new Set(),
     alignmentKinds: new Map(), // session id → Set of "quoted" | "inferred" | "palier" | "carried forward"
@@ -1315,6 +1343,17 @@ function collectTome(pages, tomeNumber, report) {
 
 // Reading sessions never quote a Palier. One that does, and whose own text says
 // "E suit la démarche pour la leçon de Langage L1", has a misprinted title.
+// The headings a grade's rules list as misprinted for this edition (rules.MISPRINTED_TITLES).
+function correctListedTitle(session, report) {
+  const fix = (rules.MISPRINTED_TITLES?.[editionName] ?? []).find(
+    (entry) => entry.tome === session.tome && entry.page === pagesOf(session.lines)[0] && entry.printed === session.title,
+  );
+  if (!fix) return;
+  report.headerFixes.push(`Tome ${fix.tome} p.${fix.page}: session titled "${fix.printed}" retitled "${fix.title}": ${fix.why}.`);
+  session.title = fix.title;
+  session.discipline = disciplineOf(fix.title, report, `Tome ${fix.tome} p.${fix.page}`);
+}
+
 function correctMisprintedTitle(session, reference, report) {
   if (!reference || !session.discipline.startsWith("Lecture")) return;
   const namedLesson = routineReferencesIn(linesToContent(session.lines)).references.find((ref) => ref.lessonDiscipline);
@@ -1552,6 +1591,7 @@ function buildGraph(tomes, report, inferred) {
     const position = (orderInDay.get(dayKey) ?? 0) + 1;
     orderInDay.set(dayKey, position);
     correctMisprintedTitle(session, readCurriculumReference(session.lines), report);
+    correctListedTitle(session, report);
     session.activities = splitIntoActivities(session.lines);
     session.content = linesToContent(session.lines);
     const minutes = minutesOf(session.activities) || session.minutes;
@@ -1720,7 +1760,11 @@ function writeReport(envelope, tomes, report, routineCount, sessions, inferred) 
     list(report.routinesWithoutSource),
     "",
     ...(RETELLING_WEEKS
-      ? [`### Sentences naming a week that does not tell the method (${report.pointersWithoutTelling.length})`, "", list(report.pointersWithoutTelling), ""]
+      ? [
+          `### Sentences naming a week that does not tell the method (${report.pointersWithoutTelling.length})`, "", list(report.pointersWithoutTelling), "",
+          `### Sessions pointing to the other language's method (${report.otherLanguage.length})`, "", list(report.otherLanguage), "",
+          "Each follows its own language's method.", "",
+        ]
       : []),
     `### "E suit la démarche…" phrases no routine explains (${report.unexplainedReferences.size})`,
     "",
