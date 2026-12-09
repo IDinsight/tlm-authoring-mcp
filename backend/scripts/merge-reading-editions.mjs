@@ -40,6 +40,8 @@ export const EDITION_LANGUAGES = {
   saafi: { code: "sav", name: "Saafi-Saafi" },
 };
 
+const FIRST_LANGUAGE_FIELDS = ["firstLanguageText", "firstLanguageContents"];
+
 const STANDARD_LABELS = new Set(["StandardsFramework", "StandardsFrameworkItem"]);
 
 const isStandard = (node) => STANDARD_LABELS.has(node.labels[0]);
@@ -67,17 +69,22 @@ function keyStandards(graph) {
   }
   const keyOf = (id) => {
     const node = nodesById.get(id);
-    const own = `${node.labels[0]}:${node.properties.statementType ?? ""}:${squashSpaces(node.properties.description)}`;
+    // A converter may name the key itself (CI maths: "Palier 2", an objective without its
+    // accents or closing full stop), where the editions print the same standard slightly
+    // differently; the reading converters leave it to the wording.
+    const wording = node.properties.metadata?.mergeKey ?? squashSpaces(node.properties.description);
+    const own = `${node.labels[0]}:${node.properties.statementType ?? ""}:${wording}`;
     const parent = parentOf.get(id);
     return parent ? `${keyOf(parent)} > ${own}` : own;
   };
   return new Map(graph.nodes.filter(isStandard).map((node) => [node.id, keyOf(node.id)]));
 }
 
-// "© …, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Wolof, Tomes 1 et 2." (or CP)
+// "© …, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Wolof, Tomes 1 et 2." (or CP;
+// CI maths: "Source: Guide bilingue en Mathématiques CI – Pulaar, Wolof, MOHEBS.")
 function attributionFor(editionNames, template) {
   const names = editionNames.map((edition) => EDITION_LANGUAGES[edition].name).join(", ");
-  return template.replace(/(CI|CP) – [^,]+, Tomes/, `$1 – ${names}, Tomes`);
+  return template.replace(/(CI|CP) – [^,]+, (Tomes|MOHEBS)/, `$1 – ${names}, $2`);
 }
 
 /**
@@ -88,7 +95,7 @@ function attributionFor(editionNames, template) {
 function mergeStandard(newId, copies) {
   const [first] = copies;
   const editions = copies.map((copy) => copy.edition);
-  const { tome, pages, wordingsInGuide, ...restOfMetadata } = first.node.properties.metadata ?? {};
+  const { tome, pages, wordingsInGuide, mergeKey, ...restOfMetadata } = first.node.properties.metadata ?? {};
   const metadata = {
     ...restOfMetadata,
     editions,
@@ -100,6 +107,12 @@ function mergeStandard(newId, copies) {
   };
   const pooledWordings = [...new Set(copies.flatMap((copy) => copy.node.properties.metadata?.wordingsInGuide ?? []))];
   if (pooledWordings.length > 0) metadata.wordingsInGuide = pooledWordings;
+  // Each edition prints the standard in its own first language too (CI maths), keyed by
+  // language code: one node holds them all.
+  for (const field of FIRST_LANGUAGE_FIELDS) {
+    const pooled = Object.assign({}, ...copies.map((copy) => copy.node.properties.metadata?.[field] ?? {}));
+    if (Object.keys(pooled).length > 0) metadata[field] = pooled;
+  }
   return {
     id: newId,
     labels: first.node.labels,

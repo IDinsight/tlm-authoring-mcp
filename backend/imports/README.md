@@ -105,6 +105,31 @@ after reading the import's dry run: it lists what the live graph loses.
 
 See "CP reading" in `docs/design-notes/ci-reading-from-guide.md`.
 
+## CI maths, built from the teacher's guide (`senegal/ci/maths-<edition>/`)
+
+Built from the Ministry's bilingual CI maths guide (one PDF per edition, not in the repo) by
+`scripts/convert-maths-guide.mjs`, which reads each page with `scripts/read-maths-guide.py`
+(pdfplumber, keeping each word's colour: the guide prints the first language in colour and the
+French in black). Three editions, one folder each, kept as the merge's inputs: Pulaar
+(`maths-pulaar/`, 315 nodes / 532 edges), Wolof (`maths-wolof/`, 311 / 526) and Seereer
+(`maths-sereer/`, 317 / 532), each with its `CONVERSION_REPORT.md`. One edition:
+
+```bash
+node scripts/convert-maths-guide.mjs --edition wolof <guide.pdf> \
+  imports/senegal/ci/maths-wolof/knowledge_graph.json imports/senegal/ci/maths-wolof/CONVERSION_REPORT.md
+```
+
+**The merged graph (`maths/`, 742 nodes / 1,391 edges, three courses)** is the one imported,
+`senegal/ci/maths` (the name the PAEEM graph held before it moved to `maths-paeem`):
+
+```bash
+node scripts/merge-reading-editions.mjs --namespace senegal/ci/maths imports/senegal/ci/maths/knowledge_graph.json \
+  pulaar=imports/senegal/ci/maths-pulaar/knowledge_graph.json wolof=imports/senegal/ci/maths-wolof/knowledge_graph.json \
+  sereer=imports/senegal/ci/maths-sereer/knowledge_graph.json
+```
+
+See `docs/design-notes/ci-maths-from-guide.md`.
+
 ## Subject-graph backup (`senegal/ci/maths-paeem/`)
 
 `imports/senegal/ci/maths-paeem/knowledge_graph.json` is a **dated backup point, not a live mirror**:

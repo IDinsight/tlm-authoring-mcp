@@ -109,9 +109,12 @@ function relink(value, counter) {
 }
 
 // Mentions of the old name that are not links, reported so a person can decide.
+// The new name may START with the old one ("…/maths" → "…/maths-paeem"), so a
+// match must not run on into a longer name — otherwise every node's own new
+// namespace reads as a leftover mention.
 function countBareMentions(value) {
   const text = JSON.stringify(value).replace(new RegExp(`gs://[^/\\s"]+/${escapeRegExp(toNs)}/`, "g"), "");
-  return text.split(fromNs).length - 1;
+  return (text.match(new RegExp(`${escapeRegExp(fromNs)}(?![\\w-])`, "g")) ?? []).length;
 }
 
 // ── The bucket ───────────────────────────────────────────────────────────────
