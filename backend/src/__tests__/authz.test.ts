@@ -14,8 +14,8 @@ import { DEFAULT_WORKSPACE } from "../config.js";
 // Namespaces are `<workspace>/<grade>/<subject>`; the workspace is the first
 // segment. DEFAULT_WORKSPACE ("senegal") is where the legacy app_role bridge
 // applies; "kenya" is a second tenant nobody below is a member of by default.
-const SEN = `${DEFAULT_WORKSPACE}/ci/maths`;
-const KEN = "kenya/ci/maths";
+const SEN = `${DEFAULT_WORKSPACE}/ci/maths-paeem`;
+const KEN = "kenya/ci/maths-paeem";
 
 const curator: Actor = { id: "c-1", unknown: false, memberships: { [DEFAULT_WORKSPACE]: "curator" } };
 const approver: Actor = { id: "a-1", unknown: false, memberships: { [DEFAULT_WORKSPACE]: "approver" } };

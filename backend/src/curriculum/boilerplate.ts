@@ -1,7 +1,7 @@
 /*
  * The repeated sentences a document writes once and calls by reference.
  *
- * WHY THIS EXISTS. On the live ci/maths guide, one sentence about putting a
+ * WHY THIS EXISTS. On the live ci/maths-paeem guide, one sentence about putting a
  * finger on the right image existed in EIGHT different wordings across nine
  * sheets — one of them broken mid-sentence. They were not deliberate variants;
  * they were copies that drifted. The fix was to write each sentence once and
@@ -14,7 +14,7 @@
  * syntax is fair to encode. Everything else about these tables is one subject's
  * convention and is read from the data instead:
  *
- *   • The NAMESPACE is not enumerated. ci/maths uses `pt` for its sentences and
+ *   • The NAMESPACE is not enumerated. ci/maths-paeem uses `pt` for its sentences and
  *     `img` for its pictures; another document uses neither. Whatever keys the
  *     prose actually references are the keys this returns.
  *
@@ -23,7 +23,7 @@
  *     digits, which is what lets it find definitions nobody referenced. Encoding
  *     /^PT-\d+/ would have been one subject's rule in a generic module.
  *
- *   • The FIELDS of a definition are NOT parsed apart. ci/maths writes
+ *   • The FIELDS of a definition are NOT parsed apart. ci/maths-paeem writes
  *     "PT-01 · phase 2 · « … » · — · imprimée." and the brief asked for
  *     `applies-to` and `default-state` as named fields — but their order and
  *     their separator are that document's format, stated in that document's own

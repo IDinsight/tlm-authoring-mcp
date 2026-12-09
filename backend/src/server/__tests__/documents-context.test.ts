@@ -46,7 +46,7 @@ const NG_MATHS = "primary-1-3/maths";
 // and a stranger in nigeria.
 const SENEGAL_CURATOR: Actor = { id: "curator-uid", email: "curator@test", role: "curator", unknown: false };
 
-const senegal = seededContexts([CI_MATHS]).find((c) => c.grade === "ci" && c.subject === "maths")!;
+const senegal = seededContexts([CI_MATHS]).find((c) => c.grade === "ci" && c.subject === "maths-paeem")!;
 const NIGERIA = { workspace: "nigeria", grade: "primary-1-3", subject: "maths" };
 
 /*
@@ -73,7 +73,7 @@ function storageHolding(paths: string[]): StorageAdapter {
 let store: KgNodeStore;
 
 // One connected client per call, inside the actor's session on the senegal
-// context — every test here starts from "the session is on ci/maths".
+// context — every test here starts from "the session is on ci/maths-paeem".
 async function callAs(actor: Actor, name: string, args: Record<string, unknown> = {}): Promise<Record<string, unknown>> {
   return inContext(senegal, actor, async () => {
     const client = new Client({ name: "test-client", version: "0.0.0" });
@@ -100,7 +100,7 @@ describe("a path-based response says which namespace it resolved in", () => {
     const result = await callAs(SENEGAL_CURATOR, "create_download_url", { relPath: "chapitre_05/Manuel.docx" });
 
     expect(result.exists).toBe(true);
-    expect(result.namespace).toBe(kgNamespace("senegal", "ci", "maths"));
+    expect(result.namespace).toBe(kgNamespace("senegal", "ci", "maths-paeem"));
     // A hit needs no explanation, so none is offered.
     expect(result.note).toBeUndefined();
   });
@@ -150,7 +150,7 @@ describe("a document tool can name its own namespace", () => {
 
     expect(result.namespace).toBe(kgNamespace("senegal", "ce1", "reading"));
     // The key is the proof: a gate that ran outside the override would have
-    // authorized ci/maths and signed this same reading key anyway.
+    // authorized ci/maths-paeem and signed this same reading key anyway.
     expect(String(result.objectKey)).toContain("senegal/ce1/reading/documents/");
   });
 
@@ -176,7 +176,7 @@ describe("a document tool can name its own namespace", () => {
 
 describe("the membership gate is applied to the NAMED namespace", () => {
   it("refuses a write into a workspace the caller has no role in", async () => {
-    // The session is on senegal/ci/maths, where this actor IS a curator. The
+    // The session is on senegal/ci/maths-paeem, where this actor IS a curator. The
     // call names nigeria, where they are nobody. Authorizing against the session
     // would let this through and then write to nigeria.
     const result = await callAs(SENEGAL_CURATOR, "create_upload_url", {
@@ -227,11 +227,11 @@ describe("the membership gate is applied to the NAMED namespace", () => {
     const result = await callAs(SENEGAL_CURATOR, "create_upload_url", {
       relPath: "chapitre_05/Manuel.docx",
       confirm: true,
-      context: { workspace: "senegal", grade: "ci", subject: "maths" },
+      context: { workspace: "senegal", grade: "ci", subject: "maths-paeem" },
     });
 
     expect(refused(result)).toBe(false);
-    expect(String(result.objectKey)).toContain("senegal/ci/maths/documents/");
+    expect(String(result.objectKey)).toContain("senegal/ci/maths-paeem/documents/");
   });
 });
 
@@ -245,7 +245,7 @@ describe("several files in one call", () => {
     expect(files[1].exists).toBe(false);
     expect(String(files[1].note)).toContain("chapitre_05/Manuel.docx");
     expect(result.missing).toBe(1);
-    expect(result.namespace).toBe(kgNamespace("senegal", "ci", "maths"));
+    expect(result.namespace).toBe(kgNamespace("senegal", "ci", "maths-paeem"));
   });
 
   it("signs a batch of image uploads under ONE confirmation that counts them", async () => {

@@ -27,7 +27,7 @@ import type { Actor } from "../../actor.js";
 const CURATOR: Actor = { id: "curator-uid", email: "curator@test", role: "curator", unknown: false };
 const GUEST: Actor = { id: "guest-uid", email: "guest@test", unknown: false };
 
-const targetCtx = seededContexts([CI_MATHS]).find((c) => c.grade === "ci" && c.subject === "maths")!;
+const targetCtx = seededContexts([CI_MATHS]).find((c) => c.grade === "ci" && c.subject === "maths-paeem")!;
 const ns = kgNamespace(targetCtx.workspace, targetCtx.grade, targetCtx.subject);
 
 let store: KgNodeStore;
@@ -57,7 +57,7 @@ afterAll(() => { __setKgStoreForTest(null); });
 
 describe("the curriculum is open", () => {
   it("a signed-in non-member may enter a workspace they have no role in", async () => {
-    const result = await callAs(GUEST, "set_context", { workspace: targetCtx.workspace, grade: "ci", subject: "maths" });
+    const result = await callAs(GUEST, "set_context", { workspace: targetCtx.workspace, grade: "ci", subject: "maths-paeem" });
     expect(result.ok).toBe(true);
     expect(result.role).toBeNull();
     // Entering is allowed, but the response says plainly what a role would add.
@@ -65,7 +65,7 @@ describe("the curriculum is open", () => {
   });
 
   it("set_context tells a member their role instead of the notice", async () => {
-    const result = await callAs(CURATOR, "set_context", { workspace: targetCtx.workspace, grade: "ci", subject: "maths" });
+    const result = await callAs(CURATOR, "set_context", { workspace: targetCtx.workspace, grade: "ci", subject: "maths-paeem" });
     expect(result.ok).toBe(true);
     expect(result.role).toBe("curator");
     expect(result.note).toBeUndefined();

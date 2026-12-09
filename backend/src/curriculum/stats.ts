@@ -43,11 +43,11 @@ const CONTAINMENT_EDGES = new Set(["hasPart", "hasChild"]);
 // The other way a node gets a home: it attaches ITSELF outward, so nothing ever
 // contains it. Two real cases, both of which used to be counted as roots and read
 // as junk:
-//   • ci/maths illustrative Activities — hasEducationalAlignment to their
+//   • ci/maths-paeem illustrative Activities — hasEducationalAlignment to their
 //     component's SFI; buildSlice reaches them by reverse lookup from the
 //     standard, never by walking down from a Course.
 //   • standards-only graphs (Nigeria) — LearningComponents that `supports` an SFI.
-// On ci/maths this is ~100 of the 110 "roots".
+// On ci/maths-paeem this is ~100 of the 110 "roots".
 const OUTBOUND_ATTACHMENT_EDGES = new Set(["hasEducationalAlignment", "supports"]);
 
 // A routine root is attached by an INBOUND usesRoutine (Lesson → Routine), the

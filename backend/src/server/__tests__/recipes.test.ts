@@ -34,7 +34,7 @@ let store: KgNodeStore;
 // The fixture contexts this suite asserts against — seeding only these
 // keeps each beforeEach off the graphs it never reads.
 const SEED_CONTEXTS = [CI_MATHS];
-const targetCtx = seededContexts(SEED_CONTEXTS).find((c) => c.grade === "ci" && c.subject === "maths")!;
+const targetCtx = seededContexts(SEED_CONTEXTS).find((c) => c.grade === "ci" && c.subject === "maths-paeem")!;
 const ns = kgNamespace(targetCtx.grade, targetCtx.subject);
 
 const withActiveContext = <T>(actor: Actor | null, fn: () => Promise<T>): Promise<T> =>
@@ -54,7 +54,7 @@ async function draft(): Promise<{ nodes: StoredNode[]; edges: StoredEdge[] } | n
  * standard, plus a second Lesson to move it to. The alignment is the "other
  * axis" every assertion below watches — it must survive a move along hasPart.
  *
- * This comes from the SYNTHETIC graph, not the curriculum: ci/maths has no
+ * This comes from the SYNTHETIC graph, not the curriculum: ci/maths-paeem has no
  * Activity under a Lesson any more (its 104 illustrative tasks align outward
  * and are contained by nothing), so the shape this mechanic needs has to be
  * built. Being hand-built also makes the assertions deterministic.
@@ -78,7 +78,7 @@ async function movableActivity(): Promise<{ activityId: string; fromLessonId: st
 /*
  * A grouping with a grandchild, for the subtree-detaching case: moving the
  * grouping under something two levels inside it is the move that leaves a ring.
- * From the synthetic graph (chapter → lesson-a → activity), since ci/maths no
+ * From the synthetic graph (chapter → lesson-a → activity), since ci/maths-paeem no
  * longer nests content that deep under a grouping.
  */
 async function aSubtree(): Promise<{ chapterId: string; grandchildId: string }> {
@@ -312,7 +312,7 @@ describe("move_node — the axis comes from the graph, not the label alone", () 
      * component→SFI, so it is never an incoming parent edge. Resolving the axis
      * off the graph is what keeps a derived component movable at all.
      *
-     * On the SYNTHETIC graph: ci/maths carried ~80 hasChild-parented components
+     * On the SYNTHETIC graph: ci/maths-paeem carried ~80 hasChild-parented components
      * under its "Composants dérivés" frames until the V2 rebuild, which left
      * none, so the shape this mechanic exists for has to be built. The mechanic
      * is unchanged — a subject may still carry derived frames.

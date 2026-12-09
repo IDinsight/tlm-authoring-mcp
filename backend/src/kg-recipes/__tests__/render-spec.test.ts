@@ -14,7 +14,7 @@ import { renderSpecSchema, validateRenderSpec, validateRenderInBag } from "../re
 
 // ── The two live formatters, as the schema would hold them ───────────────────
 
-// senegal/ci/maths · "Guide de l'enseignant CI maths — mise en page et
+// senegal/ci/maths-paeem · "Guide de l'enseignant CI maths — mise en page et
 // production de la fiche" (c355281a). Two files per lesson, lines routed by
 // prefix; the geometry is fixed and the TEXT yields when a séance overflows.
 const CI_MATHS_TEACHER_SHEET = {

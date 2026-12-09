@@ -34,8 +34,8 @@ let store: KgNodeStore;
 // The fixture contexts this suite asserts against — seeding only these
 // keeps each beforeEach off the graphs it never reads.
 const SEED_CONTEXTS = [CI_MATHS];
-const ns = kgNamespace("ci", "maths");
-const adapter = () => resolveAdapter("senegal", "ci", "maths")!;
+const ns = kgNamespace("ci", "maths-paeem");
+const adapter = () => resolveAdapter("senegal", "ci", "maths-paeem")!;
 
 async function seedFreshStore(): Promise<KgNodeStore> {
   return seedStore({ only: SEED_CONTEXTS });
@@ -68,7 +68,7 @@ async function runRecipe<A>(mutation: GraphMutation<A>, args: A) {
 
 // A grouping + some lesson + some expectation, from the published seed.
 //
-// Nothing here names the grouping KIND. ci/maths has reorganised its groupings
+// Nothing here names the grouping KIND. ci/maths-paeem has reorganised its groupings
 // twice — chapters, then weeks, now units — and each time a test that spelled
 // the kind out broke on data that was perfectly valid. What these tests actually
 // need is "a LessonGrouping that has a Lesson under it", which is structural and
@@ -222,7 +222,7 @@ describe("typed-add core behaviors (boilerplate, supports direction, root node)"
 describe("move_node + reposition + set_content", () => {
   it("move_node rehomes an activity along hasPart, leaving its alignment (hasEducationalAlignment) axis intact", async () => {
     // Canonical nesting: chapter ▸ Lesson ▸ Activity. From the SYNTHETIC graph:
-    // ci/maths has no Activity under a Lesson any more (its illustrative tasks
+    // ci/maths-paeem has no Activity under a Lesson any more (its illustrative tasks
     // align outward and are contained by nothing), so the shape this mechanic
     // needs has to be built.
     await seedSyntheticChapters(store, ns);

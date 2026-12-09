@@ -216,7 +216,7 @@ const lineOverMaxChars: PageRule = {
  *
  * Worth having for a second reason beyond the obvious. A cap the prose has
  * abandoned goes on sitting in the render bag, where a code-driven renderer will
- * enforce it to the letter — the live ci/maths bag still carries the two-image
+ * enforce it to the letter — the live ci/maths-paeem bag still carries the two-image
  * ceiling its prose dropped. A rule that fires on the cap makes it visible; a
  * silent renderer just crops the page.
  */

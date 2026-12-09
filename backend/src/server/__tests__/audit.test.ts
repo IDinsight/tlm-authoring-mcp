@@ -42,11 +42,11 @@ let store: KgNodeStore;
 // keeps each beforeEach off the graphs it never reads.
 const SEED_CONTEXTS = [CI_MATHS, CE1_READING];
 const contexts = seededContexts(SEED_CONTEXTS);
-const targetCtx = contexts.find((c) => c.grade === "ci" && c.subject === "maths")!;
+const targetCtx = contexts.find((c) => c.grade === "ci" && c.subject === "maths-paeem")!;
 // The "other" namespace stays within senegal: the APPROVER actor holds a role
 // only there (legacy app_role bridge), so a second workspace (nigeria) can't be
 // the cross-context target this scope test reads audit from.
-const otherCtx = contexts.find((c) => c.workspace === "senegal" && !(c.grade === "ci" && c.subject === "maths"));
+const otherCtx = contexts.find((c) => c.workspace === "senegal" && !(c.grade === "ci" && c.subject === "maths-paeem"));
 const ns = kgNamespace(targetCtx.workspace, targetCtx.grade, targetCtx.subject);
 
 async function seedFreshStore(): Promise<KgNodeStore> {

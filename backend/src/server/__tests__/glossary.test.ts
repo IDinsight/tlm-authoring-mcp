@@ -32,7 +32,7 @@ let store: KgNodeStore;
 // keeps each beforeEach off the graphs it never reads.
 const SEED_CONTEXTS = [CI_MATHS];
 const contexts = seededContexts(SEED_CONTEXTS);
-const targetCtx = contexts.find((c) => c.grade === "ci" && c.subject === "maths")!;
+const targetCtx = contexts.find((c) => c.grade === "ci" && c.subject === "maths-paeem")!;
 const glossaryNs = glossaryNamespace("senegal");
 
 async function seedFreshStore(): Promise<KgNodeStore> {

@@ -20,7 +20,7 @@ import { walkDocumentSection } from "../graph.js";
 
 const APPROVER: Actor = { id: "appr-uid", email: "appr@test", role: "approver", unknown: false };
 const SEED_CONTEXTS = [CI_MATHS];
-const target = seededContexts(SEED_CONTEXTS).find((c) => c.grade === "ci" && c.subject === "maths")!;
+const target = seededContexts(SEED_CONTEXTS).find((c) => c.grade === "ci" && c.subject === "maths-paeem")!;
 
 const WRITE_THE_SIGN = {
   kind: "pattern" as const,
@@ -57,7 +57,7 @@ async function aWolofSection(): Promise<string> {
   for (const section of sections) {
     if (await patternsForComposing(model, section.id)) return section.id;
   }
-  throw new Error("no DocumentSection in the ci/maths fixture prints Wolof");
+  throw new Error("no DocumentSection in the ci/maths-paeem fixture prints Wolof");
 }
 
 beforeAll(() => { __setStorageForTest(fakeStorage); });

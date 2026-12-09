@@ -11,7 +11,7 @@
  *   • find_node took one query, so resolving 60 lesson names cost 60 round-trips
  *     and 60 graph loads. It now takes a batch against ONE load.
  *   • walk_graph returned every node in full, and one authored field —
- *     metadata.assemblyGuide — was 84% of a ci/maths page. A page of the live
+ *     metadata.assemblyGuide — was 84% of a ci/maths-paeem page. A page of the live
  *     document's DocumentSections held FOUR of 579, so enumerating one document's
  *     spine cost ~145 round-trips. detail:'skeleton' drops the prose.
  *   • walk_document budget-checked only its `curriculum`, so the TLM subtree —
@@ -223,7 +223,7 @@ describe("get_capabilities projects to a digest with every area reachable", () =
 // case here, and a batch must report it rather than pick.
 //
 // Both are READ OFF THE SEED rather than spelled out. The names that happen to
-// be unique or repeated in ci/maths are curriculum content, and the previous
+// be unique or repeated in ci/maths-paeem are curriculum content, and the previous
 // pair ("Guide de l'enseignant" / "Planification") stopped existing when the
 // curriculum was revised — which broke these tests without anything being wrong
 // with find_node. What is being tested is the one-vs-many behaviour, so the
@@ -241,7 +241,7 @@ const firstLine = (node: { properties?: Record<string, unknown> }): string =>
   String(node.properties?.description ?? "").split("\n")[0].trim();
 
 async function pickLandmarkNames(): Promise<void> {
-  const raw = JSON.parse(readFileSync(resolve(subjectDir("senegal", "ci", "maths"), KG_FIXTURE), "utf8"));
+  const raw = JSON.parse(readFileSync(resolve(subjectDir("senegal", "ci", "maths-paeem"), KG_FIXTURE), "utf8"));
   const counts = new Map<string, number>();
   for (const node of raw.nodes) {
     const name = firstLine(node);
@@ -316,7 +316,7 @@ describe("find_node resolves a batch of names against one graph load", () => {
 
 // ── walk_graph detail, against the REAL fixture ──────────────────────────────
 // The mechanics are unit-tested in graph.test.ts on a hand-built graph. What
-// matters here is the MEASUREMENT on real authored data: the ci/maths fixture
+// matters here is the MEASUREMENT on real authored data: the ci/maths-paeem fixture
 // carries the same multi-KB assemblyGuides live does, and it is the size of
 // those, not the node count, that bounds a page. Assertions are RELATIVE so a
 // fixture refresh cannot make them stale — only a regression in the projection
@@ -435,7 +435,7 @@ describe("walk_document answers on the fixture's largest document", () => {
 describe("find_node resolves a grouping by « <groupName> <ordinal> »", () => {
   // Composed from the fixture, not hardcoded: which groupings exist is content.
   const aGrouping = (): { id: string; groupName: string; ordinal: string } => {
-    const raw = JSON.parse(readFileSync(resolve(subjectDir("senegal", "ci", "maths"), KG_FIXTURE), "utf8"));
+    const raw = JSON.parse(readFileSync(resolve(subjectDir("senegal", "ci", "maths-paeem"), KG_FIXTURE), "utf8"));
     for (const node of raw.nodes as Array<{ id: string; labels?: string[]; properties?: Record<string, unknown> }>) {
       if (!(node.labels ?? []).includes("LessonGrouping")) continue;
       const groupName = node.properties?.groupName;
@@ -485,7 +485,7 @@ describe("find_node resolves a lesson by its ordinal name", () => {
   // `ordinalName` (« V2 — Leçon 25 »); « Leçon 25 » found nothing, « 25 »
   // found ten sections. Read off the fixture: which lessons exist is content.
   const aNumberedLesson = (): { id: string; ordinalName: string; title: string } => {
-    const raw = JSON.parse(readFileSync(resolve(subjectDir("senegal", "ci", "maths"), KG_FIXTURE), "utf8"));
+    const raw = JSON.parse(readFileSync(resolve(subjectDir("senegal", "ci", "maths-paeem"), KG_FIXTURE), "utf8"));
     for (const node of raw.nodes as Array<{ id: string; labels?: string[]; properties?: Record<string, unknown> }>) {
       if (!(node.labels ?? []).includes("Lesson")) continue;
       const ordinalName = node.properties?.ordinalName;
@@ -525,7 +525,7 @@ describe("find_node resolves a lesson by its ordinal name", () => {
 // every time.
 describe("get_standards resolves a batch against one graph load", () => {
   const lessonIds = (count: number): string[] => {
-    const raw = JSON.parse(readFileSync(resolve(subjectDir("senegal", "ci", "maths"), KG_FIXTURE), "utf8"));
+    const raw = JSON.parse(readFileSync(resolve(subjectDir("senegal", "ci", "maths-paeem"), KG_FIXTURE), "utf8"));
     return (raw.nodes as Array<{ id: string; labels?: string[] }>)
       .filter((node) => (node.labels ?? []).includes("Lesson"))
       .slice(0, count)
@@ -630,19 +630,19 @@ describe("walk_document_section fits the reading Guide's sections", () => {
   });
 });
 
-// ── walk_document_section against the REAL ci/maths lesson sheets ────────────
+// ── walk_document_section against the REAL ci/maths-paeem lesson sheets ────────────
 // The defect this pins: the budgets were bytes measured against a 100 KB cap that
 // was itself ABOVE what a client accepts, so a read could clear every check here
-// and still be refused on arrival. One ci/maths section asked for exactly the way
+// and still be refused on arrival. One ci/maths-paeem section asked for exactly the way
 // a generation session asks for it — include:['formatters'], detail:'skeleton' —
 // came to 72.8 KB, untruncated, and was thrown away by the client.
-describe("walk_document_section fits the ci/maths sections", () => {
+describe("walk_document_section fits the ci/maths-paeem sections", () => {
   const responseCap = maxResponseBytes;
 
   // Sampled, not exhaustive: this document has ~1,100 sections and they share one
   // formatter stack, so every 100th is the same read with different prose.
   const sampledSectionIds = (): string[] => {
-    const raw = JSON.parse(readFileSync(resolve(subjectDir("senegal", "ci", "maths"), KG_FIXTURE), "utf8"));
+    const raw = JSON.parse(readFileSync(resolve(subjectDir("senegal", "ci", "maths-paeem"), KG_FIXTURE), "utf8"));
     return raw.nodes
       .filter((node: { labels?: string[] }) => (node.labels ?? []).includes("DocumentSection"))
       .map((node: { id: string }) => node.id)

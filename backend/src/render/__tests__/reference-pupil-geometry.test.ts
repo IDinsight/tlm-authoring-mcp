@@ -10,7 +10,7 @@
  * fits two pages. Before this bag existed the formatter carried prose only,
  * and render_document refused every pupil page.
  *
- * Reads the ci/maths fixture graph, so it holds the formatter as published.
+ * Reads the ci/maths-paeem fixture graph, so it holds the formatter as published.
  */
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
@@ -18,7 +18,7 @@ import { join } from "node:path";
 
 const FIXTURES = join(process.cwd(), "test", "fixtures");
 const reference = JSON.parse(readFileSync(join(FIXTURES, "reference-pupil-1-20.json"), "utf8"));
-const graph = JSON.parse(readFileSync(join(FIXTURES, "senegal", "ci", "maths", "knowledge_graph.json"), "utf8"));
+const graph = JSON.parse(readFileSync(join(FIXTURES, "senegal", "ci", "maths-paeem", "knowledge_graph.json"), "utf8"));
 const titleOf = (n: any) => String(n?.properties?.description ?? "").split("\n")[0].trim();
 const formatter = graph.nodes.find((n: any) => (n.labels ?? []).includes("Formatter") && /^CI maths V2 — production et typographie de l'Outil de l'élève$/.test(titleOf(n)));
 const render = formatter?.properties?.render ?? {};

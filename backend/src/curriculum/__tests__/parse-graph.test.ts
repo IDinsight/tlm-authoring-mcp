@@ -29,7 +29,7 @@ const load = (rel: string) => JSON.parse(readFileSync(resolve(rel), "utf8"));
  * production had stopped using. Reading it from the profile is the point — the
  * parse being tested is the parse that ships.
  */
-const MATHS: GraphParseDescriptor = getRegisteredProfile("senegal", "ci", "maths")!.parse;
+const MATHS: GraphParseDescriptor = getRegisteredProfile("senegal", "ci", "maths-paeem")!.parse;
 
 // Reading parsed WITHOUT its prune here, to exercise the raw parser directly (the
 // prune is applied by the profile via resolvePrune; it only removes nodes, never
@@ -47,11 +47,11 @@ const leafStandards = (model: CurriculumModel): CurriculumUnit[] =>
   [...model.byId.values()].filter((u) => u.properties.normalizedStatementType === "Standard");
 
 describe("generic parseGraph — maths (new shape)", () => {
-  const model = parseGraph(load("test/fixtures/senegal/ci/maths/knowledge_graph.json"), MATHS);
+  const model = parseGraph(load("test/fixtures/senegal/ci/maths-paeem/knowledge_graph.json"), MATHS);
 
   it("classifies the maths spine by its own canonical fields", () => {
     // A grouping's kind is its `groupName`, a standard's is its `statementType`
-    // (Arithmétique/Mesure/…, and "Domaine" for the 4 strand groupings). ci/maths
+    // (Arithmétique/Mesure/…, and "Domaine" for the 4 strand groupings). ci/maths-paeem
     // groups by `Unité` since the V2 rebuild — by `Semaine` before that and by
     // `Chapitre` before that again — so what is asserted here is that the kind
     // comes from the field, not which value this term's curriculum happens to use.
@@ -84,7 +84,7 @@ describe("generic parseGraph — maths (new shape)", () => {
 });
 
 describe("generic parseGraph — chapter shapes (synthetic graph)", () => {
-  // ci/maths retired its chapters, but a subject may still group by
+  // ci/maths-paeem retired its chapters, but a subject may still group by
   // Chapitre/Unité/Module, so the parse of that shape needs a graph that has one.
   const model = parseGraph(chapterFixtureGraph(), MATHS);
 
@@ -103,7 +103,7 @@ describe("generic parseGraph — chapter shapes (synthetic graph)", () => {
   });
 
   /*
-   * The BILAN. ci/maths carried 28 Assessment nodes until the V2 rebuild
+   * The BILAN. ci/maths-paeem carried 28 Assessment nodes until the V2 rebuild
    * (2026-09) removed them; `isAssessment` is still canonical data any subject
    * may carry — `educationalUse: "Assessment"` set in parseGraph — so the parse
    * of that shape is covered here rather than against a graph that dropped it.

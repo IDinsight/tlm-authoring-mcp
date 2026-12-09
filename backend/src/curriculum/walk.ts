@@ -30,7 +30,7 @@ export type WalkDirection = "out" | "in" | "both";
 // and drops every authored-prose field; "full" is the whole projected node.
 // The split exists because the walk serves two different jobs at very different
 // prices: BROWSING structure (what is here, in what order) and READING content.
-// A ci/maths DocumentSection carries ~3.5 KB of authored assembly prose, so a
+// A ci/maths-paeem DocumentSection carries ~3.5 KB of authored assembly prose, so a
 // full page of them delivers 4 nodes out of 579 — the browse was paying the
 // generation price on every call.
 export type WalkDetail = "skeleton" | "full";

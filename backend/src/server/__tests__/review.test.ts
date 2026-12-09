@@ -46,7 +46,7 @@ let store: KgNodeStore;
 // keeps each beforeEach off the graphs it never reads.
 const SEED_CONTEXTS = [CI_MATHS];
 const contexts = seededContexts(SEED_CONTEXTS);
-const targetCtx = contexts.find((c) => c.grade === "ci" && c.subject === "maths")!;
+const targetCtx = contexts.find((c) => c.grade === "ci" && c.subject === "maths-paeem")!;
 const ns = kgNamespace(targetCtx.grade, targetCtx.subject);
 
 async function seedFreshStore(): Promise<KgNodeStore> {
@@ -57,7 +57,7 @@ async function seedFreshStore(): Promise<KgNodeStore> {
 const withActiveContext = <T>(actor: Actor | null, fn: () => Promise<T>): Promise<T> =>
   inContext(targetCtx, actor, fn);
 
-// A grouping to rename. ci/maths has weeks (it retired its chapters with the
+// A grouping to rename. ci/maths-paeem has weeks (it retired its chapters with the
 // Student's Book), so this must not name a subject's vocabulary.
 const aChapter = (): Promise<{ id: string; title: string }> => aContentGrouping(store, ns);
 

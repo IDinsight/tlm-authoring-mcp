@@ -66,7 +66,7 @@ describe("Firestore shape — documents nested past the depth limit", () => {
   const ficheLayout = JSON.parse(readFileSync(new URL("../../../test/fixtures/senegal-fiche-layout.json", import.meta.url), "utf8"));
   const formatter = { id: "fmt", labels: ["Formatter"], properties: { raw: { description: "Gabarit", layout: ficheLayout } } };
   const applyRecord = {
-    id: "a1", ts: "2026-09-14T14:55:00.000Z", actor: { id: "u" }, namespace: "senegal/ci/maths", eventType: "apply",
+    id: "a1", ts: "2026-09-14T14:55:00.000Z", actor: { id: "u" }, namespace: "senegal/ci/maths-paeem", eventType: "apply",
     diff: { nodes: { added: [], removed: [], changed: [{ id: "fmt", before: formatter, after: { ...formatter, properties: { raw: { ...formatter.properties.raw, lintRules: [{ id: "r", where: "guide", match: "x", message: "m" }] } } } }] }, edges: { added: [], removed: [], changed: [] } },
   };
 

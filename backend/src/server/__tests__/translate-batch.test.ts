@@ -22,7 +22,7 @@ import { buildServer } from "../index.js";
 import type { Actor } from "../../actor.js";
 
 const CURATOR: Actor = { id: "curator-uid", email: "curator@test", role: "curator", unknown: false };
-const ctx = seededContexts([CI_MATHS]).find((c) => c.grade === "ci" && c.subject === "maths")!;
+const ctx = seededContexts([CI_MATHS]).find((c) => c.grade === "ci" && c.subject === "maths-paeem")!;
 
 let store: KgNodeStore;
 

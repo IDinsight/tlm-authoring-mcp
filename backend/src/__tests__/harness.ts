@@ -11,7 +11,7 @@
  * Two things callers should know:
  *
  *   • `seedStore()` takes an `only` filter. Seeding all three fixtures costs
- *     ~55ms and most suites assert against ci/maths alone, so a suite that
+ *     ~55ms and most suites assert against ci/maths-paeem alone, so a suite that
  *     names what it needs pays a fraction of that on every `beforeEach`.
  *
  *   • Suites that need bespoke data (a catalog namespace, an extra rubric
@@ -75,7 +75,7 @@ export const SUPER_ADMIN: Actor = { id: "super-uid", email: "super@test", superA
 
 // ── Seeding ──────────────────────────────────────────────────────────────────
 
-/** Name one fixture context, e.g. `"ci/maths"`. */
+/** Name one fixture context, e.g. `"ci/maths-paeem"`. */
 export type ContextKey = string;
 
 export const contextKey = (c: { grade: string; subject: string }): ContextKey => `${c.grade}/${c.subject}`;
@@ -161,7 +161,7 @@ export function fixtureContext(key: ContextKey): ActiveContext {
   return found;
 }
 
-export const CI_MATHS: ContextKey = "ci/maths";
+export const CI_MATHS: ContextKey = "ci/maths-paeem";
 export const CE1_READING: ContextKey = "ce1/reading";
 
 // ── Picking a node out of a fixture ──────────────────────────────────────────
@@ -172,10 +172,10 @@ export type FixtureGrouping = { id: string; title: string; order: number; kind: 
 /**
  * The first content grouping in a namespace, whatever the subject calls it.
  *
- * Five suites used to hard-code `groupName === "Chapitre"`. ci/maths retired its
+ * Five suites used to hard-code `groupName === "Chapitre"`. ci/maths-paeem retired its
  * 25 chapters when the Student's Book became a TeachingLearningMaterial, so
  * those finders all returned undefined and ~137 tests failed on the refreshed
- * fixture. Keyed on the LC label instead, this works for a week (ci/maths today)
+ * fixture. Keyed on the LC label instead, this works for a week (ci/maths-paeem today)
  * or a chapter alike — a suite that only needs "a grouping to edit" should use
  * it and stay out of the subject's vocabulary. A suite that genuinely tests
  * CHAPTER semantics wants `chapterFixtureGraph()` below, not this.
@@ -209,7 +209,7 @@ export async function aContentGrouping(
  */
 export async function seedSyntheticChapters(store: KgNodeStore, namespace: string): Promise<void> {
   const { chapterFixtureGraph } = await import("./synthetic.js");
-  const [{ workspace, grade, subject }] = [parseNamespace(namespace) ?? { workspace: "senegal", grade: "ci", subject: "maths" }];
+  const [{ workspace, grade, subject }] = [parseNamespace(namespace) ?? { workspace: "senegal", grade: "ci", subject: "maths-paeem" }];
   const adapter = resolveAdapter(workspace, grade, subject);
   if (!adapter) throw new Error(`no adapter for '${namespace}'`);
 

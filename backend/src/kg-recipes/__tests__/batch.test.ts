@@ -27,7 +27,7 @@ let store: KgNodeStore;
 // The fixture contexts this suite asserts against — seeding only these
 // keeps each beforeEach off the graphs it never reads.
 const SEED_CONTEXTS = [CI_MATHS, CE1_READING];
-const ns = kgNamespace("ci", "maths");
+const ns = kgNamespace("ci", "maths-paeem");
 const readingNs = kgNamespace("ce1", "reading");
 
 async function seedFreshStore(): Promise<KgNodeStore> {
@@ -64,7 +64,7 @@ async function run<A>(mutation: GraphMutation<A>, args: A) {
 // The first chapter (a content LessonGrouping) — a stable parent to attach a
 // batch of new Lessons under.
 function firstChapterId(graph: MutationGraph): string {
-  // Whatever grouping this subject has (ci/maths retired its chapters).
+  // Whatever grouping this subject has (ci/maths-paeem retired its chapters).
   const chapter = graph.nodes.find((node) => (node.labels ?? []).includes("LessonGrouping"));
   return chapter!.id;
 }

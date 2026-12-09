@@ -2,7 +2,7 @@
  * A tiny hand-built Learning-Commons graph, for the shapes the live curriculum
  * no longer contains.
  *
- * ci/maths retired two things when its Student's Book became a
+ * ci/maths-paeem retired two things when its Student's Book became a
  * TeachingLearningMaterial: `Chapitre` groupings (it has weeks now), and any
  * Activity filed under a Lesson by `hasPart`. Both are still supported by the
  * code — a subject may group by Chapitre/Unité/Module, and move_node must keep a

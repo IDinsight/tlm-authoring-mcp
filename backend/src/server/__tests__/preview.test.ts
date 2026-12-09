@@ -64,7 +64,7 @@ let store: KgNodeStore;
 // keeps each beforeEach off the graphs it never reads.
 const SEED_CONTEXTS = [CI_MATHS];
 const contexts = seededContexts(SEED_CONTEXTS);
-const ctx = contexts.find((c) => c.grade === "ci" && c.subject === "maths")!;
+const ctx = contexts.find((c) => c.grade === "ci" && c.subject === "maths-paeem")!;
 const ns = kgNamespace(ctx.grade, ctx.subject);
 
 async function seedFreshStore(): Promise<KgNodeStore> {
@@ -94,7 +94,7 @@ async function rawSlot(kgStore: KgNodeStore, slot: Slot) {
   };
 }
 
-// A grouping node carrying a title + ordinal. ci/maths has weeks now, not
+// A grouping node carrying a title + ordinal. ci/maths-paeem has weeks now, not
 // chapters, so this is keyed on the LC label rather than a subject's word.
 async function pickChapter(): Promise<{ id: string; num: number; title: string }> {
   const grouping = await aContentGrouping(store, ns);
@@ -103,7 +103,7 @@ async function pickChapter(): Promise<{ id: string; num: number; title: string }
 
 // The content Course previews are scoped to. "Outil de l'élève" used to be a
 // second Course; the TLM migration made it a TeachingLearningMaterial, leaving
-// ci/maths with exactly one Course ("Planification").
+// ci/maths-paeem with exactly one Course ("Planification").
 async function pickCourse(): Promise<{ id: string }> {
   const nodes = await store.listNodes(ns, "a");
   const course = nodes.find((n) => (n.labels ?? []).includes("Course"));

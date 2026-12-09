@@ -30,8 +30,8 @@ import type { StorageAdapter, HistoryFile, CurriculumModel } from "../../types.j
 const CURATOR: Actor = { id: "curator-uid", email: "curator@test", role: "curator", unknown: false };
 
 let store: KgNodeStore;
-const ns = kgNamespace("ci", "maths");
-const adapter = () => resolveAdapter("senegal", "ci", "maths")!;
+const ns = kgNamespace("ci", "maths-paeem");
+const adapter = () => resolveAdapter("senegal", "ci", "maths-paeem")!;
 
 // A catalog fixture in store shape (non-spine: LC props under properties.raw):
 // root ─hasPart→ entry ─hasPart→ {s1 ─hasPart→ m1, s2 ─hasPart→ m2}.
@@ -121,12 +121,12 @@ async function addTlmToPublished(courseId: string, tlmId = "tlm-fixture"): Promi
   return tlmId;
 }
 
-// Activate the ci/maths context inside a fresh session as the curator — the setup
+// Activate the ci/maths-paeem context inside a fresh session as the curator — the setup
 // use_formatter's tool-layer resolution (getActiveAdapter / readActiveGraph) needs.
 async function inCtx(fn: () => Promise<void>): Promise<void> {
   await runInSession(newSessionState(), async () => {
     __setActorForTest(CURATOR);
-    const act = await activateContext("senegal", "ci", "maths");
+    const act = await activateContext("senegal", "ci", "maths-paeem");
     if (!act.ok) throw new Error(`activate: ${act.error}`);
     await fn();
   });
@@ -406,7 +406,7 @@ describe("use_formatter", () => {
   });
 
   it("errors when the target Course has no TLM to cover it yet", async () => {
-    // The live ci/maths Course IS covered by a TLM now, so the uncovered case
+    // The live ci/maths-paeem Course IS covered by a TLM now, so the uncovered case
     // needs the synthetic graph, whose Course has no document.
     await seedSyntheticChapters(store, ns);
     await inCtx(async () => {

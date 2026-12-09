@@ -2,7 +2,7 @@
  * compose_section — a page from the graph and the formatter's layout
  * templates, with no model (curriculum/compose.ts, kg-recipes/layout-spec.ts).
  *
- * Pinned on the ci/maths fixture with the pupil-book template kept beside it
+ * Pinned on the ci/maths-paeem fixture with the pupil-book template kept beside it
  * (test/fixtures/senegal-pupil-layout.json — subject data, which is why it is
  * a fixture and not a literal in code): a lesson section composes its nine
  * child sections in order, the directive is the activity's title verbatim,
@@ -30,7 +30,7 @@ import type { Actor } from "../../actor.js";
 let store: KgNodeStore;
 const SEED_CONTEXTS = [CI_MATHS];
 const contexts = seededContexts(SEED_CONTEXTS);
-const targetCtx = contexts.find((c) => c.grade === "ci" && c.subject === "maths")!;
+const targetCtx = contexts.find((c) => c.grade === "ci" && c.subject === "maths-paeem")!;
 const ns = kgNamespace(targetCtx.workspace, targetCtx.grade, targetCtx.subject);
 const withActiveContext = <T>(actor: Actor | null, fn: () => Promise<T>): Promise<T> => inContext(targetCtx, actor, fn);
 

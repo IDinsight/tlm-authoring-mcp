@@ -30,7 +30,7 @@ const BUCKET = "tlm-test-bucket";
 let store: KgNodeStore;
 const SEED_CONTEXTS = [CI_MATHS];
 const contexts = seededContexts(SEED_CONTEXTS);
-const targetCtx = contexts.find((c) => c.grade === "ci" && c.subject === "maths")!;
+const targetCtx = contexts.find((c) => c.grade === "ci" && c.subject === "maths-paeem")!;
 const ns = kgNamespace(targetCtx.workspace, targetCtx.grade, targetCtx.subject);
 
 const withActiveContext = <T>(actor: Actor | null, fn: () => Promise<T>): Promise<T> =>

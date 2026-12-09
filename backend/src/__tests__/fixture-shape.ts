@@ -4,7 +4,7 @@
  * The committed fixtures are the ground truth for ~27 suites, and they are a
  * snapshot of a live graph that keeps moving. When the snapshot goes unrefreshed
  * the suites keep passing while testing a curriculum that no longer exists:
- * ci/maths held 0 `DocumentSection`s here long after production had grown ~1,100
+ * ci/maths-paeem held 0 `DocumentSection`s here long after production had grown ~1,100
  * of them, so every section-based generation test was green against a shape the
  * server never sees. Nothing failed, because nothing was watching.
  *

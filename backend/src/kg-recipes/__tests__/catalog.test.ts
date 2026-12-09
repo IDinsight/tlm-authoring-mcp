@@ -221,7 +221,7 @@ describe("assembleCatalog", () => {
   });
 
   it("extracts the real CI-maths routines into browsable catalog entries (what the seed produces)", () => {
-    const bundle = JSON.parse(readFileSync(resolve(subjectDir("senegal", "ci", "maths"), KG_FIXTURE), "utf8"));
+    const bundle = JSON.parse(readFileSync(resolve(subjectDir("senegal", "ci", "maths-paeem"), KG_FIXTURE), "utf8"));
     const entries = listCatalogEntries(assembleCatalog([{ nodes: bundle.nodes, relationships: bundle.relationships }]), "shared");
 
     // HOW MANY routines the curriculum holds is the curriculum's business — it
@@ -293,25 +293,25 @@ describe("assembleCatalog", () => {
 describe("cloneRoutineSubtree", () => {
   it("mints fresh ids for the whole subtree, re-points hasPart, and localizes the namespace", () => {
     const mint = (oldId: string) => `copy-${oldId}`;
-    const clone = cloneRoutineSubtree(catalogFixture(), "entry", "ci/maths", mint)!;
+    const clone = cloneRoutineSubtree(catalogFixture(), "entry", "ci/maths-paeem", mint)!;
 
     expect(clone.newEntryId).toBe("copy-entry");
     expect(clone.nodes.map((n) => n.id).sort()).toEqual(["copy-entry", "copy-m1", "copy-m2", "copy-s1", "copy-s2"]);
-    expect(clone.nodes.every((n) => n.namespace === "ci/maths" && n.spine === false)).toBe(true);
+    expect(clone.nodes.every((n) => n.namespace === "ci/maths-paeem" && n.spine === false)).toBe(true);
     // hasPart edges rewired to the new ids; the original root→entry edge is not carried.
     expect(clone.edges.map((e) => e.id)).toContain(edgeId("hasPart", "copy-entry", "copy-s1"));
     expect(clone.edges.some((e) => e.from === "entry" || e.to === "root")).toBe(false);
   });
 
   it("returns null for an unknown entry id", () => {
-    expect(cloneRoutineSubtree(catalogFixture(), "nope", "ci/maths", (id) => id)).toBeNull();
+    expect(cloneRoutineSubtree(catalogFixture(), "nope", "ci/maths-paeem", (id) => id)).toBeNull();
   });
 });
 
 describe("useRoutine mutation", () => {
   const activeBase: MutationGraph = { nodes: [lesson("L1")], edges: [] };
-  const clone = cloneRoutineSubtree(catalogFixture(), "entry", "ci/maths", (id) => `copy-${id}`)!;
-  const args = { namespace: "ci/maths", targetId: "L1", clonedNodes: clone.nodes, clonedEdges: clone.edges, newEntryId: clone.newEntryId };
+  const clone = cloneRoutineSubtree(catalogFixture(), "entry", "ci/maths-paeem", (id) => `copy-${id}`)!;
+  const args = { namespace: "ci/maths-paeem", targetId: "L1", clonedNodes: clone.nodes, clonedEdges: clone.edges, newEntryId: clone.newEntryId };
 
   it("apply appends the copied subtree and a usesRoutine edge from the lesson to the clone", () => {
     const after = useRoutine.apply(activeBase, args);
@@ -325,7 +325,7 @@ describe("useRoutine mutation", () => {
   });
 
   it("validate rejects a target that is not a Lesson/Course/Activity", () => {
-    const grouping: MutationGraph = { nodes: [{ id: "G1", type: "chapter", namespace: "ci/maths", labels: ["LessonGrouping"], properties: {} }], edges: [] };
+    const grouping: MutationGraph = { nodes: [{ id: "G1", type: "chapter", namespace: "ci/maths-paeem", labels: ["LessonGrouping"], properties: {} }], edges: [] };
     const res = useRoutine.validate!(grouping, grouping, { ...args, targetId: "G1" });
     expect(res.errors.join(" ")).toMatch(/attaches to a Lesson, Course, or Activity/);
   });
@@ -354,7 +354,7 @@ describe("relabelClonedFormatter + useFormatter mutation", () => {
   }
   const tlm = (id: string): MutationNode =>
     ({ id, type: "TeachingLearningMaterial", namespace: NS, labels: ["TeachingLearningMaterial"], spine: false, properties: { raw: { description: "Manuel" } } });
-  const cloneFmt = () => relabelClonedFormatter(cloneRoutineSubtree(formatterCatalog(), "fmt", "ci/maths", (id) => `copy-${id}`)!);
+  const cloneFmt = () => relabelClonedFormatter(cloneRoutineSubtree(formatterCatalog(), "fmt", "ci/maths-paeem", (id) => `copy-${id}`)!);
 
   it("relabels the clone to Formatter/FormatterSpec and drops the kind tags (content kept)", () => {
     const clone = cloneFmt();
@@ -373,7 +373,7 @@ describe("relabelClonedFormatter + useFormatter mutation", () => {
 
   it("does not mutate the source catalog node (relabel copies, never touches the library)", () => {
     const src = formatterCatalog();
-    relabelClonedFormatter(cloneRoutineSubtree(src, "fmt", "ci/maths", (id) => `copy-${id}`)!);
+    relabelClonedFormatter(cloneRoutineSubtree(src, "fmt", "ci/maths-paeem", (id) => `copy-${id}`)!);
     const srcFmt = src.nodes.find((n) => n.id === "fmt")!;
     expect(srcFmt.labels).toEqual(["InstructionalRoutine"]);
     expect((srcFmt.properties!.raw as Record<string, any>).metadata.catalogKind).toBe("formatter");
@@ -382,7 +382,7 @@ describe("relabelClonedFormatter + useFormatter mutation", () => {
   it("apply hangs the Formatter under the TLM via hasPart", () => {
     const clone = cloneFmt();
     const base: MutationGraph = { nodes: [tlm("T1")], edges: [] };
-    const args = { namespace: "ci/maths", tlmId: "T1", clonedNodes: clone.nodes, clonedEdges: clone.edges, newFormatterId: clone.newEntryId };
+    const args = { namespace: "ci/maths-paeem", tlmId: "T1", clonedNodes: clone.nodes, clonedEdges: clone.edges, newFormatterId: clone.newEntryId };
     const after = useFormatter.apply(base, args);
     expect(after.nodes.map((n) => n.id)).toContain("copy-fmt");
     expect(after.edges.some((e) => e.id === edgeId("hasPart", "T1", "copy-fmt"))).toBe(true);
@@ -393,7 +393,7 @@ describe("relabelClonedFormatter + useFormatter mutation", () => {
   it("validate rejects a target that is not a TeachingLearningMaterial", () => {
     const clone = cloneFmt();
     const base: MutationGraph = { nodes: [lesson("L1")], edges: [] };
-    const args = { namespace: "ci/maths", tlmId: "L1", clonedNodes: clone.nodes, clonedEdges: clone.edges, newFormatterId: clone.newEntryId };
+    const args = { namespace: "ci/maths-paeem", tlmId: "L1", clonedNodes: clone.nodes, clonedEdges: clone.edges, newFormatterId: clone.newEntryId };
     const res = useFormatter.validate!(base, base, args);
     expect(res.errors.join(" ")).toMatch(/attaches under a TeachingLearningMaterial/);
   });
@@ -401,7 +401,7 @@ describe("relabelClonedFormatter + useFormatter mutation", () => {
   it("validate rejects id collisions with the draft", () => {
     const clone = cloneFmt();
     const base: MutationGraph = { nodes: [tlm("T1"), { ...clone.nodes[0] }], edges: [] };
-    const args = { namespace: "ci/maths", tlmId: "T1", clonedNodes: clone.nodes, clonedEdges: clone.edges, newFormatterId: clone.newEntryId };
+    const args = { namespace: "ci/maths-paeem", tlmId: "T1", clonedNodes: clone.nodes, clonedEdges: clone.edges, newFormatterId: clone.newEntryId };
     const res = useFormatter.validate!(base, base, args);
     expect(res.errors.join(" ")).toMatch(/already exists/);
   });

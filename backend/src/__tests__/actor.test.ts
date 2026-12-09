@@ -85,7 +85,7 @@ describe("spoofing — tool arguments cannot influence the actor", () => {
       params: {
         name: "set_context",
         arguments: {
-          grade: "ci", subject: "maths",
+          grade: "ci", subject: "maths-paeem",
           // Every plausible spoof vector a client might try:
           actor: { id: "admin", email: "admin@x", unknown: false },
           actor_id: "admin",

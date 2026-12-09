@@ -24,7 +24,7 @@ const edge = (type: string, start: string, end: string): E =>
 /*
  * A document shaped like the live ones: a spine of two sections, a formatter
  * carrying geometry, a spec carrying prose, and a routine hanging off the
- * COURSE rather than the document — which is where ci/maths' routine ended up
+ * COURSE rather than the document — which is where ci/maths-paeem' routine ended up
  * when its per-lesson edges were collapsed.
  */
 const NODES: N[] = [
@@ -105,7 +105,7 @@ describe("gathering a document's production rules", () => {
   /*
    * The routine hangs off the Course, not the document. Looking only at the
    * document answers "none" — which reads like a real answer and is wrong for
-   * every ci/maths document.
+   * every ci/maths-paeem document.
    */
   it("finds a routine the document inherits from the curriculum it covers", () => {
     expect(contractOf("tlm").routine).toEqual({ id: "routine", resolvedFrom: "crs", scope: "curriculum" });
@@ -176,7 +176,7 @@ describe("gathering a document's production rules", () => {
 });
 
 /*
- * The same call over the two committed subjects. They share no shape: ci/maths
+ * The same call over the two committed subjects. They share no shape: ci/maths-paeem
  * has two documents over 500-odd sections each; ce1/reading has one over 21,
  * organised by week and day, and uses no references at all.
  *
@@ -190,7 +190,7 @@ describe("over both committed subjects", () => {
     return { model, tlms };
   };
 
-  for (const path of ["senegal/ci/maths", "senegal/ce1/reading"]) {
+  for (const path of ["senegal/ci/maths-paeem", "senegal/ce1/reading"]) {
     it(`returns a usable contract for every document in ${path}`, () => {
       const { model, tlms } = documentsIn(path);
       expect(tlms.length).toBeGreaterThan(0);
@@ -209,7 +209,7 @@ describe("over both committed subjects", () => {
         expect(typeof contract.render.ok).toBe("boolean");
         // Control points are never in the data, so that refusal is unconditional.
         // Quotations are refused exactly when no formatter on the stack marks
-        // them (`render.overflow.neverShorten`) — ci/maths declares them now.
+        // them (`render.overflow.neverShorten`) — ci/maths-paeem declares them now.
         const unavailable = contract.unavailable.map((part) => part.part).sort();
         expect(unavailable).toEqual(contract.quotations === null ? ["controlPoints", "quotations"] : ["controlPoints"]);
       }

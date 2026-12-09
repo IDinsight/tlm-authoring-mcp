@@ -43,7 +43,7 @@ let store: KgNodeStore;
 // keeps each beforeEach off the graphs it never reads.
 const SEED_CONTEXTS = [CI_MATHS];
 const contexts = seededContexts(SEED_CONTEXTS);
-const ctx = contexts.find((c) => c.grade === "ci" && c.subject === "maths")!;
+const ctx = contexts.find((c) => c.grade === "ci" && c.subject === "maths-paeem")!;
 const ns = kgNamespace(ctx.workspace, ctx.grade, ctx.subject);
 
 // The baseline machine core, the { core, guide } record a real seed writes, and

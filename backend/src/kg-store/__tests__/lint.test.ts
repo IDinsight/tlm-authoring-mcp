@@ -95,7 +95,7 @@ describe("lintGraph — the curriculum rules", () => {
     expect(rules(graph)).not.toContain("routine-unused");
   });
 
-  // Regression, found against live ci/maths: a routine's STEPS are themselves
+  // Regression, found against live ci/maths-paeem: a routine's STEPS are themselves
   // InstructionalRoutine nodes hung under the entry by hasPart. Only the ENTRY is
   // ever attached to a lesson, so counting steps as unused fired eleven times on
   // a perfectly healthy graph.

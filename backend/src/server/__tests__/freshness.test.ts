@@ -35,7 +35,7 @@ import { freshnessFor } from "../freshness.js";
 import type { Actor } from "../../actor.js";
 import type { StorageAdapter, HistoryFile, HistoryEntry } from "../../types.js";
 
-const ctx = seededContexts([CI_MATHS]).find((c) => c.grade === "ci" && c.subject === "maths")!;
+const ctx = seededContexts([CI_MATHS]).find((c) => c.grade === "ci" && c.subject === "maths-paeem")!;
 const ns = kgNamespace(ctx.workspace, ctx.grade, ctx.subject);
 
 let store: KgNodeStore;

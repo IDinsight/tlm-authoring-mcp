@@ -38,7 +38,7 @@ let store: KgNodeStore;
 // keeps each beforeEach off the graphs it never reads.
 const SEED_CONTEXTS = [CI_MATHS];
 const contexts = seededContexts(SEED_CONTEXTS);
-const targetCtx = contexts.find((c) => c.grade === "ci" && c.subject === "maths")!;
+const targetCtx = contexts.find((c) => c.grade === "ci" && c.subject === "maths-paeem")!;
 const ns = kgNamespace(targetCtx.grade, targetCtx.subject);
 
 
@@ -183,7 +183,7 @@ describe("delete_nodes cascade", () => {
   });
 
   it("force cascade drops a hasDependency edge to a surviving neighbour but does NOT delete the neighbour", async () => {
-    // ci/maths carries no hasDependency edges any more; the synthetic graph has
+    // ci/maths-paeem carries no hasDependency edges any more; the synthetic graph has
     // one (chapter 1 builds towards chapter 2).
     await seedSyntheticChapters(store, ns);
     const graph = await readPublished(ns);

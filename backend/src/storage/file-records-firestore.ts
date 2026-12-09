@@ -76,7 +76,7 @@ const NAMESPACES = "file_record_namespaces";
 // to the namespace document, so stay well under it, like kg-store does.
 const BATCH_MAX = 450;
 
-// A document id cannot contain "/", and a namespace ("senegal/ci/maths") does.
+// A document id cannot contain "/", and a namespace ("senegal/ci/maths-paeem") does.
 const namespaceSlug = (namespace: string): string => namespace.replace(/\//g, "__");
 
 // A relPath holds slashes, spaces and accents ("lecon_23/Guide — Leçon 23.docx"),

@@ -26,7 +26,7 @@ import type { Actor } from "../../actor.js";
 import type { AuthAction } from "../../authz.js";
 import type { StorageAdapter } from "../../types.js";
 
-const maths = seededContexts([CI_MATHS]).find((context) => context.grade === "ci" && context.subject === "maths")!;
+const maths = seededContexts([CI_MATHS]).find((context) => context.grade === "ci" && context.subject === "maths-paeem")!;
 const MATHS_NAMESPACE = kgNamespace(maths.workspace, maths.grade, maths.subject);
 
 const STILL_THERE = "lecon_05/V2-Lecon-5-FR.docx";
@@ -63,7 +63,7 @@ const bucket: StorageAdapter = {
   readHistory: async () => null,
 };
 
-// One connected client per call, in the caller's session on ci/maths.
+// One connected client per call, in the caller's session on ci/maths-paeem.
 async function callAs(actor: Actor, name: string, args: Record<string, unknown> = {}): Promise<Record<string, any>> {
   return inContext(maths, actor, async () => {
     const client = new Client({ name: "test-client", version: "0.0.0" });

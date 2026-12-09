@@ -42,8 +42,8 @@ let store: KgNodeStore;
 // keeps each beforeEach off the graphs it never reads.
 const SEED_CONTEXTS = [CI_MATHS];
 const contexts = seededContexts(SEED_CONTEXTS);
-const targetCtx = contexts.find((c) => c.grade === "ci" && c.subject === "maths")!;
-const subjectNs = kgNamespace(targetCtx.grade, targetCtx.subject);   // senegal/ci/maths
+const targetCtx = contexts.find((c) => c.grade === "ci" && c.subject === "maths-paeem")!;
+const subjectNs = kgNamespace(targetCtx.grade, targetCtx.subject);   // senegal/ci/maths-paeem
 const wsCatalogNs = catalogNamespace("senegal");
 const SHARED_ENTRY = "shared-root-e1";
 

@@ -1,7 +1,7 @@
 /*
  * check_document — is a document ready to be produced? (curriculum/readiness.ts)
  *
- * Pinned on the ci/maths fixture's two documents, whose state the September
+ * Pinned on the ci/maths-paeem fixture's two documents, whose state the September
  * migrations left known: both cover curriculum through their sections, both
  * carry a formatter with layout settings, the teacher guide carries a grid
  * and the pupil book does not, and a routine reaches both through the course
@@ -22,7 +22,7 @@ import type { Actor } from "../../actor.js";
 let store: KgNodeStore;
 const SEED_CONTEXTS = [CI_MATHS];
 const contexts = seededContexts(SEED_CONTEXTS);
-const targetCtx = contexts.find((c) => c.grade === "ci" && c.subject === "maths")!;
+const targetCtx = contexts.find((c) => c.grade === "ci" && c.subject === "maths-paeem")!;
 const ns = kgNamespace(targetCtx.workspace, targetCtx.grade, targetCtx.subject);
 const withActiveContext = <T>(actor: Actor | null, fn: () => Promise<T>): Promise<T> => inContext(targetCtx, actor, fn);
 

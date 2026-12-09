@@ -37,14 +37,14 @@ let store: KgNodeStore;
 // keeps each beforeEach off the graphs it never reads.
 const SEED_CONTEXTS = [CI_MATHS];
 const contexts = seededContexts(SEED_CONTEXTS);
-const targetCtx = contexts.find((c) => c.grade === "ci" && c.subject === "maths")!;
+const targetCtx = contexts.find((c) => c.grade === "ci" && c.subject === "maths-paeem")!;
 const ns = kgNamespace(targetCtx.grade, targetCtx.subject);
 
 async function seedFreshStore(): Promise<KgNodeStore> {
   return seedStore({ only: SEED_CONTEXTS });
 }
 
-// Run `fn` inside an active ci/maths session as `actor` — the cores read the
+// Run `fn` inside an active ci/maths-paeem session as `actor` — the cores read the
 // active namespace from the session bag, so every core call needs one.
 // The harness session helper, with this suite's context bound in.
 const withActiveContextAs = <T>(actor: Actor, fn: () => Promise<T>): Promise<T> =>

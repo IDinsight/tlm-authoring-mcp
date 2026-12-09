@@ -146,7 +146,7 @@ function inNamespace<T>(context: { grade: string; subject: string }, fn: () => P
   state.active = { workspace: "senegal", ...context };
   return runInSession(state, fn);
 }
-const inMaths = <T>(fn: () => Promise<T>): Promise<T> => inNamespace({ grade: "ci", subject: "maths" }, fn);
+const inMaths = <T>(fn: () => Promise<T>): Promise<T> => inNamespace({ grade: "ci", subject: "maths-paeem" }, fn);
 const inReading = <T>(fn: () => Promise<T>): Promise<T> => inNamespace({ grade: "ce1", subject: "reading" }, fn);
 
 const pupilFrench = (relPath: string) => ({ nodeId: LESSON, relPath, content: { summary: "x" }, documentId: PUPIL_BOOK, variant: "FR" });
@@ -420,7 +420,7 @@ describe("reading the records", () => {
   it("files records under the same key the graph store uses for the namespace", async () => {
     const key = await inMaths(async () => activeNamespaceKey());
 
-    expect(key).toBe(kgNamespace("senegal", "ci", "maths"));
+    expect(key).toBe(kgNamespace("senegal", "ci", "maths-paeem"));
   });
 });
 

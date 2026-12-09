@@ -299,9 +299,9 @@ template** instead of laying it out in Word (`render/idml.ts`). The why and the 
 ```
 
 `styleGroup` reads the domain two ways: `standard.statementType` takes the name of the nearest
-standard of that type above the standard the covered node aligns to (ci/maths: lesson 1 aligns to an
+standard of that type above the standard the covered node aligns to (ci/maths-paeem: lesson 1 aligns to an
 objective under the « Domaine » « Arithmétique »); `from` takes a property path on the covered node.
-The ci/maths InDesign formatter, ready to stage, is `backend/scripts/indesign/formatter-livre-indesign.json`.
+The ci/maths-paeem InDesign formatter, ready to stage, is `backend/scripts/indesign/formatter-livre-indesign.json`.
 
 **One document, two outputs.** The pupil book is two pages a lesson in Word and one in InDesign. A
 formatter marked `metadata.onlyForFormat: "idml"` counts only when the page is composed and rendered
@@ -317,7 +317,7 @@ besides pictures, under `assets/` only.
 
 Paths are under the namespace's `documents/` area. The template is an `.idml` exported from
 InDesign with its styles, colours, master pages and **one model page alone on its spread**, which
-carries a text frame named `corps`. `backend/scripts/indesign/build-gabarit.jsx` produces the ci/maths
+carries a text frame named `corps`. `backend/scripts/indesign/build-gabarit.jsx` produces the ci/maths-paeem
 one (`gabarit-eleve-modele.idml`, 176 KB).
 
 **How a page is written.** The template's resources and masters are kept as they are; of its pages,

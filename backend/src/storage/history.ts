@@ -122,7 +122,7 @@ const recordCache = new WeakMap<FileRecordStore, Map<string, CachedRecords>>();
  * Every record of the active namespace.
  *
  * Costs one small read when nothing changed since the last call, and a full
- * read only when the namespace's revision moved — the ci/maths records weigh
+ * read only when the namespace's revision moved — the ci/maths-paeem records weigh
  * megabytes and the production reads ask on every section.
  *
  * The entries are FROZEN: they are shared between callers, so changing one in
