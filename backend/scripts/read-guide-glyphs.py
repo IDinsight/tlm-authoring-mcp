@@ -1,6 +1,6 @@
 """Print, as JSON, two printing habits of a teacher's guide that its plain-text layout gets wrong.
 
-convert-ci-guide.mjs reads the guide's text with pdftotext, which knows nothing of fonts
+convert-reading-guide.mjs reads the guide's text with pdftotext, which knows nothing of fonts
 or of text printed twice. Two things come out wrong, and only the PDF's characters can
 tell them apart from real text:
 

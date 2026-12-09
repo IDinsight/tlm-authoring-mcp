@@ -206,7 +206,7 @@ one row above the text they name. That table is quoted as printed.
 
 ## How we build it
 
-1. **A conversion script** (`backend/scripts/convert-ci-guide.mjs`, new) reads both
+1. **A conversion script** (`backend/scripts/convert-reading-guide.mjs`, new) reads both
    tomes' text and writes the canonical `{ nodes, relationships }` envelope: the
    course, weeks, lessons, days, sessions with their content, the routines, the
    assessments, and the Paliers the guide quotes. Anything it cannot place goes into a
@@ -224,7 +224,7 @@ one row above the text they name. That table is quoted as printed.
 ## The reconstructed standards
 
 They live as data in `backend/seeds/senegal/ci/reading-<edition>/inferred-standards.mjs`, applied by
-`convert-ci-guide.mjs --inferred`. Experts review that file, not code. The table below is the
+`convert-reading-guide.mjs --inferred`. Experts review that file, not code. The table below is the
 Pulaar edition's; the Wolof one has the same Paliers and objectives, worded from its own letters
 (see *The Wolof edition* below).
 
@@ -505,7 +505,7 @@ Two code changes, both small:
 The parser needs nothing: it reads containment by id, so three courses with weeks 1–25
 each do not collide. Checked 2026-12-09 by parsing the three current graphs together:
 2,700 curriculum units and 790 roots, exactly the sum of the three parsed alone, and
-75 weeks. A merge step (`scripts/merge-ci-editions.mjs`) reads the edition graphs and writes one
+75 weeks. A merge step (`scripts/merge-reading-editions.mjs`) reads the edition graphs and writes one
 envelope: shared standards kept once, alignments re-pointed, one course per edition. A
 standard's id comes from its wording and its parents' wording, so adding an edition later
 never changes an id already in the graph.
@@ -516,7 +516,7 @@ never changes an id already in the graph.
    labels, field labels).
 2. Run it for the new edition. Its standards that read the same as a shared one get that
    shared node's id; the rest are new.
-3. Rebuild the merged graph with every edition (`merge-ci-editions.mjs`). If nobody has
+3. Rebuild the merged graph with every edition (`merge-reading-editions.mjs`). If nobody has
    edited the live graph since its import (read its audit), replace it whole
    (`import:kg-store … --replace-published`): that also updates `metadata.editions` on the
    standards the new edition shares, which staging additions cannot. Otherwise stage what is

@@ -5,7 +5,7 @@
  *
  * The way a new edition of the CI reading guide joins senegal/ci/reading once
  * experts edit it: rebuild the merged graph with the new edition
- * (merge-ci-editions.mjs), then stage what is new. Every node and edge already
+ * (merge-reading-editions.mjs), then stage what is new. Every node and edge already
  * there is skipped by id, even when the prepared copy reads differently, so an
  * expert's edit is never overwritten. Review the draft (diff_draft, check_draft)
  * and publish it like any other edit. See docs/design-notes/ci-reading-from-guide.md.

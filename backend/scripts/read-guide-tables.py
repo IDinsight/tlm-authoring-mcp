@@ -3,7 +3,7 @@
 The teacher's guide lays a routine's steps out as a ruled table (step | teacher's
 role | pupils' role) whose step names wrap over several lines; the plain-text
 layout interleaves those lines with the other columns, so only the ruling lines
-say where one step ends. convert-ci-guide.mjs calls this to read them.
+say where one step ends. convert-reading-guide.mjs calls this to read them.
 
 Usage: python3 scripts/read-guide-tables.py <guide.pdf> <page> [<page> …]   (needs pdfplumber)
 Pages count from 1, as pdftotext's do. Prints {"<page>": [table, …], …}.
