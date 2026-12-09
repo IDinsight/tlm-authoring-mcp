@@ -148,7 +148,51 @@ The guide marks steps three ways, and the script reads all three: numbered lines
 and ruled tables whose first column names the step beside the teacher's and the
 pupils' roles. 352 of the 353 sessions that refer back reach a full script. The one
 that does not points to "la production individuelle (voir fiche)", a sheet that is not
-in the guide. `CONVERSION_REPORT.md` lists each routine, where it was told in full,
+in the guide.
+
+Some sessions write a routine's activity out again instead of referring back, 74
+of them, for two reasons. Each period opens with a full re-telling: weeks 9, 15
+and 20 follow the review-and-assessment weeks (8, 14, 19) and bring new letters, so
+the guide tells letter learning, dictation, short texts and remediation again with
+those letters. And the comptines are written out every week of weeks 2–7, because
+the week's comptine is the content. These sessions are linked to their routine by
+activity title (`metadata.matchedBy: "activity title"` on the edge). A generator
+reads every link the same way: the session's own words win, the routine fills in the
+steps they leave out. `writtenInFull` only estimates how much the session says (at
+least half the length of the first telling).
+
+Targeted remediation shows why the routine has to be the right telling. Weeks 2–7
+only list three alphabet steps; week 9 tells the five-phase démarche that weeks 16–23
+refer back to. The routine is therefore taken from week 9 on, as for systematic
+remediation.
+
+A third group never refers back and is never written out again: from week 2 to week
+7 the guide prints only an activity's step titles and that week's letters ("Présentation
+des nouvelles lettres: j – J, k – K; Étape 1 : Présentation et lecture…; Étape 2 :
+Consolidation…"), and from week 3 a Graphisme session is a title alone ("Tracer des
+courbes"). Each of these activities is told in full once, in week 1 (week 2 for the
+tracing, week 9 or 15 for the formative review and fluency), so that telling becomes a
+routine and the short sessions link to it the same way, by activity title. A session
+with no activity heading is matched by its own title, unless it opens on a later step
+("Étape 4 :"), which marks the rest of an activity cut off by a misprinted heading.
+
+An alphabet remediation in weeks 2–7 runs three week 1 activities as steps, and links
+to each (`matchedBy: "step title"`), with two cautions an independent review of this
+change surfaced. The alphabet song is told twice in week 1, once to learn it (Jour 1)
+and once to rework it (Jour 2); remediation and the Jour 2/4 sessions take the second.
+And step 3 keeps the title "Identification des composantes sonores" every week while
+teaching that week's skill: it links to the counting routine only when it counts
+syllables, to "Repérer…" or "Manipuler des syllabes" when it says so, and to nothing
+when it works on onset and rhyme or phonemes, which no routine tells.
+
+With that, 529 of the 546 lesson sessions (homework left aside) reach a full script
+through a routine, and 9 more are a full script on their own. The 8 left are short
+with no telling anywhere in the guide (five "Familiarisation avec le monde de l'écrit"
+mini-lessons of weeks 3–7 and "Copier son nom"), or pieces the conversion split off
+the session before them; the report lists them, with the few sessions the matching
+misses because of a misprinted or unnumbered heading.
+
+`CONVERSION_REPORT.md` lists each routine, where it was told in full,
 and two things for the experts: Langage L1 never tells Consolidation in full, so the
 Langage L2 telling is used; and on tome 1 p.7 the guide prints the Langage step names
 one row above the text they name. That table is quoted as printed.

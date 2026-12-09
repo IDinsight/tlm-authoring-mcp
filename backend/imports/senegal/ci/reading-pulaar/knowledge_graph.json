@@ -33912,10 +33912,10 @@
           "provenance": "quoted-from-guide",
           "tome": 1,
           "pages": [
-            45
+            144
           ],
-          "week": 2,
-          "steps": 3
+          "week": 9,
+          "steps": 5
         }
       }
     },
@@ -33932,13 +33932,13 @@
         "license": "All rights reserved (source PDF)",
         "provider": "IDinsight | Learning Commons",
         "inLanguage": "fr",
-        "description": "Chanson de l'alphabet\n\nf          g              h              i              j\n                                                                                p.10\nF          G              H              I              J",
+        "description": "Partage de l'objectif de la remédiation\n\nRôle de l'E :\n- Met les LVs en confiance.\n- Fait rappeler par les LVs ce qu’ils savent déjà faire en rapport avec l’objet de la remédiation.\n- Fait prendre conscience aux LVs de ce qu'on attend d'eux.\n- Dit aux LVs à quoi vont servir les nouveaux savoirs à acquérir.\n\nRôle des élèves :\n- Suivent et interagissent entre eux et avec l’E.",
         "position": 1,
         "metadata": {
           "provenance": "quoted-from-guide",
           "tome": 1,
           "pages": [
-            45
+            144
           ]
         }
       }
@@ -33956,13 +33956,13 @@
         "license": "All rights reserved (source PDF)",
         "provider": "IDinsight | Learning Commons",
         "inLanguage": "fr",
-        "description": "Identification de lettres avec des étiquettes",
+        "description": "Mise en situation\n\nRôle de l'E :\n- Propose un exercice approprié à l’objet de la remédiation. Partir d’un exemple concret, identifié dans les procédures d’apprentissage des LVs.\n- S’assure de la compréhension de la consigne.\n- Fait travailler les LVs individuellement après avoir déterminé le temps et les modalités de travail.\n\nRôle des élèves :\n- Suivent et interagissent avec l’E.\n- Travaillent individuellement selon les indications données dans les consignes.",
         "position": 2,
         "metadata": {
           "provenance": "quoted-from-guide",
           "tome": 1,
           "pages": [
-            45
+            144
           ]
         }
       }
@@ -33980,13 +33980,61 @@
         "license": "All rights reserved (source PDF)",
         "provider": "IDinsight | Learning Commons",
         "inLanguage": "fr",
-        "description": "Identification des composantes sonores\n\nE fait repérer les syllabes identiques ou différentes avec ces mots ou paires de mots : hono,\ngerte, faandu gerte, Fadiga, lirde, fottude, huttude, huɗo, galle, fir, tuufeere, kalaas, wudere,\nsuudu, deftere.",
+        "description": "Correction\n\nRôle de l'E :\n- Contrôle l’exécution individuelle de la tâche.\n- Confronte les points de vue et les productions des LVs.\n- Fait corriger au tableau.\n- Fait corriger individuellement.\n- Contrôle la correction.\n- Démontre et apporte des informations complémentaires si nécessaire.\n\nRôle des élèves :\n- Présentent leurs productions.\n- Donnent leurs points de vue.\n- Corrigent au tableau leurs erreurs.\n- Présentent leurs corrections.\n- Suivent et interagissent entre eux et avec l’E.",
         "position": 3,
         "metadata": {
           "provenance": "quoted-from-guide",
           "tome": 1,
           "pages": [
-            45
+            144
+          ]
+        }
+      }
+    },
+    {
+      "id": "9b5806ed-7bd5-554b-8c3b-235bb5a63cad",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "9b5806ed-7bd5-554b-8c3b-235bb5a63cad",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Entrainement / Renforcement\n\nRôle de l'E :\n- Propose un ou des exercices en congruence avec l’objectif de remédiation.\n- Fait corriger au tableau.\n- Fait corriger individuellement.\n- Contrôle la correction.\n- Évalue globalement la séance et négocie les décisions avec le groupe classe.\n\nRôle des élèves :\n- Exécutent la ou les activités proposées.",
+        "position": 4,
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            144
+          ]
+        }
+      }
+    },
+    {
+      "id": "7723edf2-a597-5e65-ba81-67198cc72d51",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "7723edf2-a597-5e65-ba81-67198cc72d51",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Évaluation de l'effet de la remédiation\n\nRôle de l'E :\n- Propose un ou des exercices en congruence avec l’objectif de remédiation.\n- Fait corriger au tableau.\n- Fait corriger individuellement.\n- Contrôle la correction.\n- Évalue globalement la séance et négocie les décisions avec le groupe classe.\n\nRôle des élèves :\n- Font les exercices.\n- Corrigent au tableau leurs erreurs.\n- Présentent leurs corrections.\n- Évaluent globalement la séance et négocient les décisions avec l’E.",
+        "position": 5,
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            144
           ]
         }
       }
@@ -34157,6 +34205,1030 @@
           "tome": 2,
           "pages": [
             15
+          ]
+        }
+      }
+    },
+    {
+      "id": "e2a40e49-8446-5ed5-b565-048b48864297",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "e2a40e49-8446-5ed5-b565-048b48864297",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Chanson de l'alphabet\n\na          b              ɓ            c              d              ɗ\n                                                                                     p. 10\nA          B              Ɓ            C              D              Ɗ",
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            8,
+            9
+          ],
+          "week": 1,
+          "steps": 5
+        }
+      }
+    },
+    {
+      "id": "002430c3-4a0d-5186-9420-a5ecd1497312",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "002430c3-4a0d-5186-9420-a5ecd1497312",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Mise en situation\n\nNous allons chanter la chanson de l'alphabet avec des lettres\n    minuscules / majuscules. Observez ce que j’ai écrit au tableau.\n    E appelle 3 LVs au tableau et leur demande d’essayer de chanter tour à tour la chanson de\n    l’alphabet.",
+        "position": 1,
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            8
+          ]
+        }
+      }
+    },
+    {
+      "id": "0a87e067-f218-50c4-8145-7a3ca18b970d",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "0a87e067-f218-50c4-8145-7a3ca18b970d",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Expérience d'apprentissage\n\nApprenons une chanson avec ces lettres.",
+        "position": 2,
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            9
+          ]
+        }
+      }
+    },
+    {
+      "id": "602db18f-f464-5165-863a-94e771e8a9bf",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "602db18f-f464-5165-863a-94e771e8a9bf",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Oralisation de toute la chanson\n\nJe fais                                              Nous faisons\nJe vais d’abord chanter toute la                      Ensemble, chantons la chanson.\nchanson. E chante toute la chanson.                   En chœur, E et LVs chantent la chanson. [RX3]",
+        "position": 3,
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            9
+          ]
+        }
+      }
+    },
+    {
+      "id": "d44529c8-f857-50cc-b5dd-65b5938ccc50",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "d44529c8-f857-50cc-b5dd-65b5938ccc50",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Lecture des lettres\n\nJe fais                                    Nous faisons                    Tu fais\nMaintenant, je lis la rangée             en     Tous ensemble. Lisons la [Nom de l’LV], au\npointant chaque lettre.                         rangée     pendant que je tableau. Pointe et lis la\n                                                pointe au tableau. [RX3]  rangée . [RX3-10 LVs]",
+        "position": 4,
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            9
+          ]
+        }
+      }
+    },
+    {
+      "id": "3780aff7-b78a-55ba-aae0-496deb57a617",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "3780aff7-b78a-55ba-aae0-496deb57a617",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Apprentissage de la chanson\n\nNous allons lire des phrases avec les lettres déjà apprises. Sous le mouton,\nmettez le doigt sur les symboles.\n\n              Je fais                                   Nous faisons                       Tu fais\nRegardez-moi : Je touche                  Tous, ensemble. Je touche       [Nom de l’LV], touche\nchaque lettre pendant que je              chaque lettre et nous chantons. chaque lettre et chante.\nchante.                                   Chantons !                      [RX : 3 LVs]\n\n                 Nous faisons                                                  Tu fais\nTous ensemble. Pointons le doigt et lisons Mettez-vous en groupes de 2 ou 3. À tour\nles lettres. E+LVs lisent ensemble les lettres. de rôle, pointez du doigt et lisez les lettres.\n                                                E circule et corrige les LVs au besoin.",
+        "position": 5,
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            9
+          ]
+        }
+      }
+    },
+    {
+      "id": "d17b3201-2b89-5ff9-aa84-d5bf71354c5a",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "d17b3201-2b89-5ff9-aa84-d5bf71354c5a",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Chanson de l'alphabet (remédiation)",
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            17
+          ],
+          "week": 1,
+          "steps": 1
+        }
+      }
+    },
+    {
+      "id": "b5ce264a-a2c5-5d41-bb9e-5eb4df4f6e3a",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "b5ce264a-a2c5-5d41-bb9e-5eb4df4f6e3a",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Chanson de l'alphabet (remédiation)\n\na         b              ɓ             c             d                ɗ\n                                                                                                   p. 10\n              A          B              Ɓ             C             D                Ɗ\n\n                Nous faisons                                            Tu fais\nNous allons retravailler les lettres que Allez à la page 10. [Nom de l'LV], chante la\nnous avons déjà vues. Tous ensemble, rangée en pointant les lettres dans ton\nchantons la rangée pendant que je manuel. [RX5-15 LVs] E corrige au besoin.\npointe au tableau. [RX3]",
+        "position": 1,
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            17
+          ]
+        }
+      }
+    },
+    {
+      "id": "9f55f5fb-29b6-5b48-9fd2-ad3f0c3da5ad",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "9f55f5fb-29b6-5b48-9fd2-ad3f0c3da5ad",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Révision des lettres\n\na        -        A                                                            p. 16",
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            20
+          ],
+          "week": 1,
+          "steps": 2
+        }
+      }
+    },
+    {
+      "id": "895ec0d1-be5b-500c-9eb0-ef73ec40d358",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "895ec0d1-be5b-500c-9eb0-ef73ec40d358",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Mise en situation\n\nE demande à 3 LVs d’essayer de dire le son écrit au tableau.",
+        "position": 1,
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            20
+          ]
+        }
+      }
+    },
+    {
+      "id": "3443ecd2-308d-5088-83c4-21896162f29d",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "3443ecd2-308d-5088-83c4-21896162f29d",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Expérience d'apprentissage\n\nRévisons nos lettres.\n\n                      Nous faisons                                             Tu fais\n     Tous ensemble, pointons et nommons la lettre           [Nom de l’LV], pointe et nomme la lettre.\n     que nous connaissons : a - A.                          Puis donne le prénom d'un de tes camarades\n     Puis, soulignons en couleur et dans ses                contenant la lettre que nous avons apprise.\n     différentes graphies la lettre dans les noms           [RX 7-10 LVs]\n     écrits au tableau.",
+        "position": 2,
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            20
+          ]
+        }
+      }
+    },
+    {
+      "id": "7ef79b09-adf5-55d4-9921-20ac4f1029f5",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "7ef79b09-adf5-55d4-9921-20ac4f1029f5",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Identification de lettres dans son prénom\n\na         b        ɓ       c        d       ɗ        Abda Aba\n\nA         B        Ɓ       C        D       Ɗ        Daba Caba",
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            9
+          ],
+          "week": 1,
+          "steps": 2
+        }
+      }
+    },
+    {
+      "id": "3a3c1fe5-1402-53c6-a554-d5ec0f8af449",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "3a3c1fe5-1402-53c6-a554-d5ec0f8af449",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Mise en situation\n\nAlkule, inɗe e kelme goowaaɗe nani. Hol garoowo, holla to alkule ɗee\n ngoni e ɗee inɗe e kelme. / Voici des lettres, des prénoms et mots familiers. Qui peut me\n montrer ces lettres dans ces prénoms et mots familiers ?\n E demande à 3 LVs d’essayer.",
+        "position": 1,
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            9
+          ]
+        }
+      }
+    },
+    {
+      "id": "b1edaf56-bff5-531b-86ff-5676cc453982",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "b1edaf56-bff5-531b-86ff-5676cc453982",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Expérience d'apprentissage\n\nHannde eɗen kuutoroo alkule ngam heɓtinde inɗe walla\n kelme goowaaɗe. / Aujourd’hui nous allons utiliser des lettres pour identifier des\n prénoms et des mots familiers.\n             Je fais                                  Nous faisons                        Tu fais\n E pointe Bada. Voici un         Tous ensemble, pointons et          [Nom de l’LV], donne la\n prénom. Il contient b, a,       nommons les lettres que nous        lettre parmi celles que nous\n d et a. E souligne chaque       connaissons dans les prénoms connaissons et qui est dans\n lettre avec une couleur         suivants : Bada, Daba, Aba, Caba. ton prénom. [RX 5-7 LVs]\n différente.\n                  E demande aux LVs de donner d’autres prénoms ou mots familiers contenant\n                  les lettres apprises et de dire comment ils les reconnaissent. LVs peuvent par\n      Tu fais\n                  exemple utiliser les formules : Babbaa « B » fuɗɗorii ; Aba ko A fuɗɗorii, b\n                  lommbii, a joofiri… [RX 5-10 LVs] E apprécie et corrige au besoin.",
+        "position": 2,
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            9
+          ]
+        }
+      }
+    },
+    {
+      "id": "3373647f-e6aa-5f19-8844-00299ab7369e",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "3373647f-e6aa-5f19-8844-00299ab7369e",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Présentation des nouvelles lettres\n\na      -      A",
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            10,
+            11
+          ],
+          "week": 1,
+          "steps": 5
+        }
+      }
+    },
+    {
+      "id": "29fd2414-ab12-5481-b9bf-cd13cd046ce2",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "29fd2414-ab12-5481-b9bf-cd13cd046ce2",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Mise en situation\n\nNous allons apprendre de nouvelles lettres minuscules / majuscules.\n     Observez ce que j’ai écrit au tableau. E donne une minute aux LVs.\n     E appelle 5 LVs au tableau et leur demande d’essayer de lire.",
+        "position": 1,
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            10
+          ]
+        }
+      }
+    },
+    {
+      "id": "381c1d33-1d25-5adc-ab1f-a7f9cf10d308",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "381c1d33-1d25-5adc-ab1f-a7f9cf10d308",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Expérience d'apprentissage\n\nApprenons les nouvelles lettres.",
+        "position": 2,
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            10
+          ]
+        }
+      }
+    },
+    {
+      "id": "2f358815-626e-530d-b23a-daf1c7c40077",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "2f358815-626e-530d-b23a-daf1c7c40077",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Présentation et lecture des nouvelles lettres\n\nJe fais                         Nous faisons                         Tu fais\nVoici la lettre « a ».          Tous, ensemble. Je touche et        [Nom de l'LV], lis chaque\nE touche la lettre dans ses     nous lisons la lettre.              lettre. E touche la lettre\ndifférentes graphies et répète. E touche la lettre dans ses         dans ses différentes graphies\n                                différentes graphies plusieurs      plusieurs fois chacune et LV\n                                fois chacune.                       les lit. [RX 5 LVs]",
+        "position": 3,
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            10
+          ]
+        }
+      }
+    },
+    {
+      "id": "8d1e02d9-9113-50bd-98ee-dbe188b256b2",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "8d1e02d9-9113-50bd-98ee-dbe188b256b2",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Consolidation de la lecture des lettres\n\nNous         Allez à la page 14. Posons le doigt sur l’ .sous le chat. Touchons et lisons\nfaisons       la lettre de la rangée\n              Tout le monde, posez le doigt sur [choix au hasard]. Touchez la lettre\n Tu fais      pendant que votre camarade lit. [Nom de l'LV], touche et lis la lettre.\n              [RX : 9 LVs]",
+        "position": 4,
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            11
+          ]
+        }
+      }
+    },
+    {
+      "id": "0d32ec29-5d4c-5072-b299-e7a8cc66c742",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "0d32ec29-5d4c-5072-b299-e7a8cc66c742",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Objectivation\n\nQu’est-ce qu’on vient d’apprendre ? (Réponse attendue :\nla chanson de l’alphabet et les lettres minuscules / majuscules.)",
+        "position": 5,
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            11
+          ]
+        }
+      }
+    },
+    {
+      "id": "cbcfff8c-cb09-5442-9f18-10acb7b4dd2b",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "cbcfff8c-cb09-5442-9f18-10acb7b4dd2b",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Identification de lettres avec des étiquettes",
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            18
+          ],
+          "week": 1,
+          "steps": 1
+        }
+      }
+    },
+    {
+      "id": "25dd8af9-5e66-5b78-8b18-c8b6568245a4",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "25dd8af9-5e66-5b78-8b18-c8b6568245a4",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Identification de lettres avec des étiquettes\n\nE prépare des étiquettes contenant les lettres à travailler. Nous allons retravailler les\nlettres que nous avons déjà vues.\n            Je fais                                             Tu fais\nVoici les étiquettes avec les    [Nom de l'LV] voici une étiquette, lis la lettre qu’il y a\nlettres.                         dessus. [RX4-6 LVs] E corrige au besoin. E passe toutes les\nE présente les étiquettes        étiquettes, en faisant le tour de la classe. A chaque nouvelle\ncontenant les lettres a - A.     étiquette, il interroge un nouvel LV. Quand la pile de lettres\n                                 est finie, il les mélange et reprend.",
+        "position": 1,
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            18
+          ]
+        }
+      }
+    },
+    {
+      "id": "352e1b33-a7b4-5c18-b038-1b4e3f334e3b",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "352e1b33-a7b4-5c18-b038-1b4e3f334e3b",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Identification des composantes sonores",
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            18
+          ],
+          "week": 1,
+          "steps": 1
+        }
+      }
+    },
+    {
+      "id": "a9bdfab8-5607-5fc8-96bc-a7c8b32fc209",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "a9bdfab8-5607-5fc8-96bc-a7c8b32fc209",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Identification des composantes sonores\n\nNous allons réapprendre à identifier et compter les syllabes dans un mot.\n            Je fais                                             Tu fais\nJe vais dire des mots et         Je vais dire un mot. Tu le répètes et me dis le nombre de\ncompter le nombre de             syllabes, [Nom de l'LV], le mot est « wolis ». LV répète en\nsyllabes. E travaille avec       hochant la tête avec chaque syllabe, puis compte les syllabes.\nles mots suivants : tam, tati,   E corrige au besoin. [RX suudu, bawɗi, rawaandu, rew, tafngo,\ntalaata                          wudere, koyngal, mbaalu, sow, sotti]",
+        "position": 1,
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            18
+          ]
+        }
+      }
+    },
+    {
+      "id": "d717db4f-3485-5002-83b0-3aadb56f49f1",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "d717db4f-3485-5002-83b0-3aadb56f49f1",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "L'outil de classe\n\nPréparation : E met à la disposition des LVs les Outils de classe.",
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            26,
+            27
+          ],
+          "week": 1,
+          "steps": 3
+        }
+      }
+    },
+    {
+      "id": "2c57dd15-c552-5ffb-8675-5e3b2af041ee",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "2c57dd15-c552-5ffb-8675-5e3b2af041ee",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Découvrir la face de l'Outil de classe\n\nNous faisons                                           Tu fais\nOn va apprendre à ouvrir et fermer notre                  [Nom de l'LV], à toi. Lève ton outil\nmanuel. Tous ensemble. Prenons notre outil de             de classe et montre-nous la face.\nclasse. Montrons la face de notre outil de classe.        Répète : « Ceci est la face de mon outil\nRépétons : « Ceci est la couverture de notre outil        de classe. » [RX avec tous les LVs, si\nde classe. C’est la face de notre outil de classe. »      possible]",
+        "position": 1,
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            26
+          ]
+        }
+      }
+    },
+    {
+      "id": "9bf3dde1-8326-5bbe-912a-56335d444e8d",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "9bf3dde1-8326-5bbe-912a-56335d444e8d",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Découvrir le dos de l'outil de classe\n\nNous faisons                                            Tu fais\nTous ensemble. Montrons le dos de notre outil           [Nom de l'LV], à toi. Lève ton outil de\nde classe. Répétons : « Ceci est la couverture de       classe et montre-nous le dos. Répète :\nnotre outil de classe. C’est le dos de notre outil      « Ceci est le dos de mon outil de\nde classe. »                                            classe. » [Rx avec tous les LVs, si possible]",
+        "position": 2,
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            26
+          ]
+        }
+      }
+    },
+    {
+      "id": "a47f7105-af78-5971-adad-256b5655ae05",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "a47f7105-af78-5971-adad-256b5655ae05",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Ouvrir et fermer un Outil de classe\n\nNous faisons                                               Tu fais\nPuis ouvrons-le à la           [Nom de l'LV], à toi. Ouvre ton Outil de classe. Ferme ton Outil de\n1ère page comme ceci.          classe.\nFermons-le.                    Je passe entre les rangées et vous me montrez comment vous\n                               ouvrez et fermez votre outil de classe.",
+        "position": 3,
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            27
+          ]
+        }
+      }
+    },
+    {
+      "id": "c3970cad-2f51-5fcc-80a9-5099ea624528",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "c3970cad-2f51-5fcc-80a9-5099ea624528",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Révision avec évaluation formative",
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            145
+          ],
+          "week": 9,
+          "steps": 4
+        }
+      }
+    },
+    {
+      "id": "7904d0e6-2e49-57ab-a587-92b3c1b2f085",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "7904d0e6-2e49-57ab-a587-92b3c1b2f085",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Chanter des lettres minuscules\n\nE utilise la planche de l’alphabet. Nous allons chanter la chanson de l’alphabet avec des\nlettres minuscules. [Nom de l’LV], va au tableau et touche chaque lettre et chante la\nchanson de l’alphabet. Nous chanterons tous ensemble avec toi. [RX 2 LVs]",
+        "position": 1,
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            145
+          ]
+        }
+      }
+    },
+    {
+      "id": "bcb1293a-2066-5cce-b6b2-5eaac9dca022",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "bcb1293a-2066-5cce-b6b2-5eaac9dca022",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Lire des lettres minuscules et majuscules\n\nTu fais\nNous allons nous exercer avec quelques lettres minuscules et majuscules. Allez à la page\n60. Sous le mouton, posez le doigt sur [choix au hasard]. Touchez les lettres pendant que\nvotre camarade lit. [Nom de l’LV], lis les lettres de la rangée. [RX : 5-7 LVs] Si un LV lit mal\nou demande de l’aide, E l’aide à lire correctement puis lui demande de relire la rangée.",
+        "position": 2,
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            145
+          ]
+        }
+      }
+    },
+    {
+      "id": "b22f84fb-65d5-563d-b04e-c9a297a1f2e6",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "b22f84fb-65d5-563d-b04e-c9a297a1f2e6",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Lire des syllabes\n\nNous faisons                                              Tu fais\nMaintenant, nous allons lire             Tout le monde, posez le doigt sur [choix au hasard].\ndirectement les syllabes sans lire       Touchez chaque syllabe pendant que votre camarade\nles lettres. Tous ensemble. Posons       lit. [Nom de l'LV], touche et lis chaque syllabe.\nle doigt sur l’ sous le mouton.          [RX 10 - 15 LVs]\nTouchons et lisons chaque syllabe.",
+        "position": 3,
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            145
+          ]
+        }
+      }
+    },
+    {
+      "id": "b0acfbb6-be25-572d-9f36-bb77ebaab5fc",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "b0acfbb6-be25-572d-9f36-bb77ebaab5fc",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Lire des phrases\n\nTu fais\nMaintenant, nous allons lire des phrases. Tout le monde, posez le doigt sur [choix au\nhasard]. Touchez les mots pendant que votre camarade lit. [Nom de l'LV], lis les phrases.\nSi LV fait beaucoup d’erreurs, E les corrige puis lui demande de relire la phrase.\n\nÀ chaque étape, E note ceux qui ont des lacunes et à quel niveau.",
+        "position": 4,
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            145
+          ]
+        }
+      }
+    },
+    {
+      "id": "0fbcf799-cbf6-50c0-b12b-2f6c3410690c",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "0fbcf799-cbf6-50c0-b12b-2f6c3410690c",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Dictée avec évaluation formative",
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            145
+          ],
+          "week": 9,
+          "steps": 1
+        }
+      }
+    },
+    {
+      "id": "583adc23-7e6a-5613-a87e-28a1a43b309a",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "583adc23-7e6a-5613-a87e-28a1a43b309a",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Dictée avec évaluation formative\n\nTu fais\nNous allons vérifier votre apprentissage. Vous allez écrire des lettres, syllabes et mots que\nnous avons vus cette semaine. Prenez vos ardoises et craie. Écoutez et écrivez. E dicte les\néléments suivants : 1. a, 2. s, 3. se, 4. ese, 5. sas, 6. sasa, 7. seesa. LVs écrivent individuellement.\nPendant que E dicte, E circule dans la salle en contrôlant leurs essais et en notant ceux qui ont\ndes lacunes et à quel niveau.",
+        "position": 1,
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            145
+          ]
+        }
+      }
+    },
+    {
+      "id": "ca22f5b6-fc36-52f0-8ccd-6cf0cdfe5139",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "ca22f5b6-fc36-52f0-8ccd-6cf0cdfe5139",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Développement de la fluidité",
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 2,
+          "pages": [
+            34,
+            35
+          ],
+          "week": 15,
+          "steps": 2
+        }
+      }
+    },
+    {
+      "id": "574874a9-53aa-51be-b4cc-f7d41927f434",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "574874a9-53aa-51be-b4cc-f7d41927f434",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Donner un modèle de lecture\n\nNous allons nous entraîner à lire notre petit texte avec fluidité et expressivité, tout en\nprononçant correctement les mots. Je vais d’abord vous lire le texte. Allez à la page 18 et\nmettez le doigt sous l’éléphant.\nSuivez en silence et faites glisser le doigt sous les phrases pendant que vous m’écoutez.\nE lit le texte à haute voix avec le rythme, la gestuelle et l’expressivité requis, d’une manière\nfluide mais non pas trop précipitée.",
+        "position": 1,
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 2,
+          "pages": [
+            34
+          ]
+        }
+      }
+    },
+    {
+      "id": "9e1ec49f-da6b-56bd-90f1-dc933b77eadf",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "9e1ec49f-da6b-56bd-90f1-dc933b77eadf",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "S'entraîner sur les habiletés à travailler\n\nJe fais              Nous faisons                                  Tu fais\nE fait le repérage    Tous ensemble.            1. Lisez en silence en glissant le doigt sous\nde la virgule et du   Nous allons lire en       les phrases pendant que votre camarade lit\npoint. E explique     respectant le modèle      à haute voix. [Nom de l’LV], lis le texte avec\nson rôle dans la      que je vous ai donné.     fluidité et expressivité, tout en prononçant\nlecture à haute       Glissez le doigt sous les correctement les mots. E le fait apprécier par\nvoix.                 phrases et lisez avec     les autres et le remédie si nécessaire. [RX5 LVs]\nE reprend avec        fluidité et expressivité, 2. Mettez-vous en groupes de 2 ou 3. À\nune 2ème lecture      tout en prononçant        tour de rôle, lisez le texte avec fluidité\nmodèle de la          correctement les mots. et expressivité, tout en prononçant\nmême manière          E+LVs lisent et relisent  correctement les mots. Quand vous aurez fini,\nqu’à l’Étape 1.       plusieurs fois.           reprenez. E circule et corrige les LVs au besoin.",
+        "position": 2,
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 2,
+          "pages": [
+            35
+          ]
+        }
+      }
+    },
+    {
+      "id": "38e951cc-c4d3-576e-a13e-cef9f466638f",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "38e951cc-c4d3-576e-a13e-cef9f466638f",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Graphisme : tracer des formes",
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            35
+          ],
+          "week": 2,
+          "steps": 3
+        }
+      }
+    },
+    {
+      "id": "fdceefe4-5bd7-5b96-8696-0c65a4e301e3",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "fdceefe4-5bd7-5b96-8696-0c65a4e301e3",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Mise en situation\n\nJe vais appeler trois élèves au tableau pour qu'ils soient prêts à\n tracer les ronds tour à tour. E appelle trois élèves au tableau.\n Vous allez apprendre à tracer des formes de base dont vous aurez besoin pour bien écrire. Ce\n sont les ronds.",
+        "position": 1,
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            35
+          ]
+        }
+      }
+    },
+    {
+      "id": "ecddbf60-32ef-5345-8c46-4ee054623c60",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "ecddbf60-32ef-5345-8c46-4ee054623c60",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Expérience d'apprentissage\n\nNous allons apprendre à tracer des ronds.\n                 Je fais                            Nous faisons              Tu fais\n Regardez-moi. Voici les chemins dans Essayons tous                   [Nom de l'LV], efface\n lesquels nous allons apprendre à         ensemble. Traçons           ton ardoise et trace un\n tracer les ronds.                        les chemins. Moi au         chemin puis trace les\n Je trace les ronds et de tailles         tableau et vous sur vos     ronds dans les chemins.\n différentes.                             ardoises.                   [RX3 -5 LVs]\n E trace en verbalisant chaque geste et   Traçons les ronds.          Par le PLM, [Chacun\n en comparant chaque fois les formes                                  essaie sur son ardoise]\n tracées à des objets de la vie courante.                             E circule pour aider\n [E trace sur chaque chemin deux à trois                              et corriger les LVs, au\n modèles de ronds.]                                                   besoin.]",
+        "position": 2,
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            35
+          ]
+        }
+      }
+    },
+    {
+      "id": "d25d9715-f6d7-50e5-9712-f00e0ce99e50",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "d25d9715-f6d7-50e5-9712-f00e0ce99e50",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Pulaar, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Objectivation\n\nQu’est-ce qu’on a appris aujourd’hui ?\n (Réponse attendue : à tracer des ronds.)",
+        "position": 3,
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            35
           ]
         }
       }
@@ -57753,12 +58825,32 @@
       }
     },
     {
-      "id": "e492598f-fad5-5821-8b7b-a657cb383ec7",
+      "id": "5780aec1-aad1-502f-9d22-468e08d11867",
+      "type": "hasPart",
+      "start": "4083b73f-1bd8-5e89-908b-6a13cd6b36ac",
+      "end": "9b5806ed-7bd5-554b-8c3b-235bb5a63cad",
+      "properties": {
+        "identifier": "5780aec1-aad1-502f-9d22-468e08d11867",
+        "relationshipType": "hasPart"
+      }
+    },
+    {
+      "id": "26272059-9678-51e4-848f-1202165c5f2c",
+      "type": "hasPart",
+      "start": "4083b73f-1bd8-5e89-908b-6a13cd6b36ac",
+      "end": "7723edf2-a597-5e65-ba81-67198cc72d51",
+      "properties": {
+        "identifier": "26272059-9678-51e4-848f-1202165c5f2c",
+        "relationshipType": "hasPart"
+      }
+    },
+    {
+      "id": "8a639622-955e-5e36-89ab-442a123f9f90",
       "type": "usesRoutine",
-      "start": "44ea2a1a-3631-5a97-a2cd-6d68916b12ab",
+      "start": "71406846-e133-54af-a139-8172e61f966d",
       "end": "4083b73f-1bd8-5e89-908b-6a13cd6b36ac",
       "properties": {
-        "identifier": "e492598f-fad5-5821-8b7b-a657cb383ec7",
+        "identifier": "8a639622-955e-5e36-89ab-442a123f9f90",
         "relationshipType": "usesRoutine"
       }
     },
@@ -59340,6 +60432,3520 @@
       "properties": {
         "identifier": "bc864f15-b4dd-57ef-bd3c-051e0271d522",
         "relationshipType": "usesRoutine"
+      }
+    },
+    {
+      "id": "7af14438-b67e-5cea-b8e4-f8f852c3b299",
+      "type": "hasPart",
+      "start": "e2a40e49-8446-5ed5-b565-048b48864297",
+      "end": "002430c3-4a0d-5186-9420-a5ecd1497312",
+      "properties": {
+        "identifier": "7af14438-b67e-5cea-b8e4-f8f852c3b299",
+        "relationshipType": "hasPart"
+      }
+    },
+    {
+      "id": "7b4be151-d4fa-5ece-b858-3aa5d5702402",
+      "type": "hasPart",
+      "start": "e2a40e49-8446-5ed5-b565-048b48864297",
+      "end": "0a87e067-f218-50c4-8145-7a3ca18b970d",
+      "properties": {
+        "identifier": "7b4be151-d4fa-5ece-b858-3aa5d5702402",
+        "relationshipType": "hasPart"
+      }
+    },
+    {
+      "id": "32430210-ca09-5865-bc0e-307d574cf0b9",
+      "type": "hasPart",
+      "start": "e2a40e49-8446-5ed5-b565-048b48864297",
+      "end": "602db18f-f464-5165-863a-94e771e8a9bf",
+      "properties": {
+        "identifier": "32430210-ca09-5865-bc0e-307d574cf0b9",
+        "relationshipType": "hasPart"
+      }
+    },
+    {
+      "id": "a5d34639-04ce-55f9-a735-c84a8a46920b",
+      "type": "hasPart",
+      "start": "e2a40e49-8446-5ed5-b565-048b48864297",
+      "end": "d44529c8-f857-50cc-b5dd-65b5938ccc50",
+      "properties": {
+        "identifier": "a5d34639-04ce-55f9-a735-c84a8a46920b",
+        "relationshipType": "hasPart"
+      }
+    },
+    {
+      "id": "d9649ec9-1f3e-5d02-81c4-fa7a51b8951a",
+      "type": "hasPart",
+      "start": "e2a40e49-8446-5ed5-b565-048b48864297",
+      "end": "3780aff7-b78a-55ba-aae0-496deb57a617",
+      "properties": {
+        "identifier": "d9649ec9-1f3e-5d02-81c4-fa7a51b8951a",
+        "relationshipType": "hasPart"
+      }
+    },
+    {
+      "id": "2faa34e4-1d9b-560e-ba21-69528dcb3c63",
+      "type": "usesRoutine",
+      "start": "a2092b24-cf51-5235-ba31-4dc2874fb90f",
+      "end": "e2a40e49-8446-5ed5-b565-048b48864297",
+      "properties": {
+        "identifier": "2faa34e4-1d9b-560e-ba21-69528dcb3c63",
+        "relationshipType": "usesRoutine"
+      }
+    },
+    {
+      "id": "781e2ba6-0c99-5077-aafd-6a9c2acc97c4",
+      "type": "hasPart",
+      "start": "d17b3201-2b89-5ff9-aa84-d5bf71354c5a",
+      "end": "b5ce264a-a2c5-5d41-bb9e-5eb4df4f6e3a",
+      "properties": {
+        "identifier": "781e2ba6-0c99-5077-aafd-6a9c2acc97c4",
+        "relationshipType": "hasPart"
+      }
+    },
+    {
+      "id": "eca56f61-a46f-5dcf-8293-1a4c0eedfacb",
+      "type": "usesRoutine",
+      "start": "2421bbe6-94b5-586b-8fda-bca2b62a1d6f",
+      "end": "d17b3201-2b89-5ff9-aa84-d5bf71354c5a",
+      "properties": {
+        "identifier": "eca56f61-a46f-5dcf-8293-1a4c0eedfacb",
+        "relationshipType": "usesRoutine"
+      }
+    },
+    {
+      "id": "32d26c20-fd73-524e-b685-89f0317f1b40",
+      "type": "hasPart",
+      "start": "9f55f5fb-29b6-5b48-9fd2-ad3f0c3da5ad",
+      "end": "895ec0d1-be5b-500c-9eb0-ef73ec40d358",
+      "properties": {
+        "identifier": "32d26c20-fd73-524e-b685-89f0317f1b40",
+        "relationshipType": "hasPart"
+      }
+    },
+    {
+      "id": "debef827-73a8-56de-bd88-a2aa1d1bbb0e",
+      "type": "hasPart",
+      "start": "9f55f5fb-29b6-5b48-9fd2-ad3f0c3da5ad",
+      "end": "3443ecd2-308d-5088-83c4-21896162f29d",
+      "properties": {
+        "identifier": "debef827-73a8-56de-bd88-a2aa1d1bbb0e",
+        "relationshipType": "hasPart"
+      }
+    },
+    {
+      "id": "4d79585a-52cf-5e77-b817-4f9acfda0779",
+      "type": "usesRoutine",
+      "start": "68e6724a-e38e-5226-a2cc-82f27cc6ef25",
+      "end": "9f55f5fb-29b6-5b48-9fd2-ad3f0c3da5ad",
+      "properties": {
+        "identifier": "4d79585a-52cf-5e77-b817-4f9acfda0779",
+        "relationshipType": "usesRoutine"
+      }
+    },
+    {
+      "id": "2635807a-1c24-5229-9f2d-ded801c5e6a1",
+      "type": "hasPart",
+      "start": "7ef79b09-adf5-55d4-9921-20ac4f1029f5",
+      "end": "3a3c1fe5-1402-53c6-a554-d5ec0f8af449",
+      "properties": {
+        "identifier": "2635807a-1c24-5229-9f2d-ded801c5e6a1",
+        "relationshipType": "hasPart"
+      }
+    },
+    {
+      "id": "8d501d7e-82e3-5ba0-8440-f48f10e09ca4",
+      "type": "hasPart",
+      "start": "7ef79b09-adf5-55d4-9921-20ac4f1029f5",
+      "end": "b1edaf56-bff5-531b-86ff-5676cc453982",
+      "properties": {
+        "identifier": "8d501d7e-82e3-5ba0-8440-f48f10e09ca4",
+        "relationshipType": "hasPart"
+      }
+    },
+    {
+      "id": "27f18958-fd1d-5bb0-8f70-9f7a634b8912",
+      "type": "usesRoutine",
+      "start": "a2092b24-cf51-5235-ba31-4dc2874fb90f",
+      "end": "7ef79b09-adf5-55d4-9921-20ac4f1029f5",
+      "properties": {
+        "identifier": "27f18958-fd1d-5bb0-8f70-9f7a634b8912",
+        "relationshipType": "usesRoutine"
+      }
+    },
+    {
+      "id": "db51f61f-5578-5303-8e6e-b299acf97109",
+      "type": "hasPart",
+      "start": "3373647f-e6aa-5f19-8844-00299ab7369e",
+      "end": "29fd2414-ab12-5481-b9bf-cd13cd046ce2",
+      "properties": {
+        "identifier": "db51f61f-5578-5303-8e6e-b299acf97109",
+        "relationshipType": "hasPart"
+      }
+    },
+    {
+      "id": "58e4870b-ebd6-5df9-9562-f1208872c063",
+      "type": "hasPart",
+      "start": "3373647f-e6aa-5f19-8844-00299ab7369e",
+      "end": "381c1d33-1d25-5adc-ab1f-a7f9cf10d308",
+      "properties": {
+        "identifier": "58e4870b-ebd6-5df9-9562-f1208872c063",
+        "relationshipType": "hasPart"
+      }
+    },
+    {
+      "id": "1bfae79e-7c79-51ab-a7ac-47082d6f31e1",
+      "type": "hasPart",
+      "start": "3373647f-e6aa-5f19-8844-00299ab7369e",
+      "end": "2f358815-626e-530d-b23a-daf1c7c40077",
+      "properties": {
+        "identifier": "1bfae79e-7c79-51ab-a7ac-47082d6f31e1",
+        "relationshipType": "hasPart"
+      }
+    },
+    {
+      "id": "62cdd919-c636-5873-8cec-9ab0b781bd4b",
+      "type": "hasPart",
+      "start": "3373647f-e6aa-5f19-8844-00299ab7369e",
+      "end": "8d1e02d9-9113-50bd-98ee-dbe188b256b2",
+      "properties": {
+        "identifier": "62cdd919-c636-5873-8cec-9ab0b781bd4b",
+        "relationshipType": "hasPart"
+      }
+    },
+    {
+      "id": "90663950-ce83-54b6-a8f5-1a16fb41e9d4",
+      "type": "hasPart",
+      "start": "3373647f-e6aa-5f19-8844-00299ab7369e",
+      "end": "0d32ec29-5d4c-5072-b299-e7a8cc66c742",
+      "properties": {
+        "identifier": "90663950-ce83-54b6-a8f5-1a16fb41e9d4",
+        "relationshipType": "hasPart"
+      }
+    },
+    {
+      "id": "053efffb-4313-5957-95dc-ed3bc76bace8",
+      "type": "usesRoutine",
+      "start": "e8b28f78-7d8b-5e85-babe-3024c3102345",
+      "end": "3373647f-e6aa-5f19-8844-00299ab7369e",
+      "properties": {
+        "identifier": "053efffb-4313-5957-95dc-ed3bc76bace8",
+        "relationshipType": "usesRoutine"
+      }
+    },
+    {
+      "id": "2ee365a5-41e6-51fe-bacc-0c3d3f2644f5",
+      "type": "hasPart",
+      "start": "cbcfff8c-cb09-5442-9f18-10acb7b4dd2b",
+      "end": "25dd8af9-5e66-5b78-8b18-c8b6568245a4",
+      "properties": {
+        "identifier": "2ee365a5-41e6-51fe-bacc-0c3d3f2644f5",
+        "relationshipType": "hasPart"
+      }
+    },
+    {
+      "id": "936b053b-b232-5b21-a796-f2e50a5bf1d5",
+      "type": "usesRoutine",
+      "start": "2421bbe6-94b5-586b-8fda-bca2b62a1d6f",
+      "end": "cbcfff8c-cb09-5442-9f18-10acb7b4dd2b",
+      "properties": {
+        "identifier": "936b053b-b232-5b21-a796-f2e50a5bf1d5",
+        "relationshipType": "usesRoutine"
+      }
+    },
+    {
+      "id": "4a1c55fe-c579-55d2-a04f-0b3cb27165c5",
+      "type": "hasPart",
+      "start": "352e1b33-a7b4-5c18-b038-1b4e3f334e3b",
+      "end": "a9bdfab8-5607-5fc8-96bc-a7c8b32fc209",
+      "properties": {
+        "identifier": "4a1c55fe-c579-55d2-a04f-0b3cb27165c5",
+        "relationshipType": "hasPart"
+      }
+    },
+    {
+      "id": "4e12fd71-48d9-55d5-aaf5-03084bceef18",
+      "type": "usesRoutine",
+      "start": "2421bbe6-94b5-586b-8fda-bca2b62a1d6f",
+      "end": "352e1b33-a7b4-5c18-b038-1b4e3f334e3b",
+      "properties": {
+        "identifier": "4e12fd71-48d9-55d5-aaf5-03084bceef18",
+        "relationshipType": "usesRoutine"
+      }
+    },
+    {
+      "id": "27c35e0b-a077-50dd-a3ca-846bdfa43c52",
+      "type": "hasPart",
+      "start": "d717db4f-3485-5002-83b0-3aadb56f49f1",
+      "end": "2c57dd15-c552-5ffb-8675-5e3b2af041ee",
+      "properties": {
+        "identifier": "27c35e0b-a077-50dd-a3ca-846bdfa43c52",
+        "relationshipType": "hasPart"
+      }
+    },
+    {
+      "id": "7e710687-3123-5e8a-9474-eaa9d5306b02",
+      "type": "hasPart",
+      "start": "d717db4f-3485-5002-83b0-3aadb56f49f1",
+      "end": "9bf3dde1-8326-5bbe-912a-56335d444e8d",
+      "properties": {
+        "identifier": "7e710687-3123-5e8a-9474-eaa9d5306b02",
+        "relationshipType": "hasPart"
+      }
+    },
+    {
+      "id": "0f5f6603-eb3d-5fd6-b2ad-75ec1a79f59d",
+      "type": "hasPart",
+      "start": "d717db4f-3485-5002-83b0-3aadb56f49f1",
+      "end": "a47f7105-af78-5971-adad-256b5655ae05",
+      "properties": {
+        "identifier": "0f5f6603-eb3d-5fd6-b2ad-75ec1a79f59d",
+        "relationshipType": "hasPart"
+      }
+    },
+    {
+      "id": "92fcc16a-2bee-568e-8b76-7f70de599b0f",
+      "type": "usesRoutine",
+      "start": "d4f3eee3-b6ee-5787-aae2-14be8ffdaf69",
+      "end": "d717db4f-3485-5002-83b0-3aadb56f49f1",
+      "properties": {
+        "identifier": "92fcc16a-2bee-568e-8b76-7f70de599b0f",
+        "relationshipType": "usesRoutine"
+      }
+    },
+    {
+      "id": "b5a31dd7-fe29-540b-ac38-a42955fe8640",
+      "type": "hasPart",
+      "start": "c3970cad-2f51-5fcc-80a9-5099ea624528",
+      "end": "7904d0e6-2e49-57ab-a587-92b3c1b2f085",
+      "properties": {
+        "identifier": "b5a31dd7-fe29-540b-ac38-a42955fe8640",
+        "relationshipType": "hasPart"
+      }
+    },
+    {
+      "id": "e7bd4d3f-20fb-5c8b-91d9-4a7a61c6d3f4",
+      "type": "hasPart",
+      "start": "c3970cad-2f51-5fcc-80a9-5099ea624528",
+      "end": "bcb1293a-2066-5cce-b6b2-5eaac9dca022",
+      "properties": {
+        "identifier": "e7bd4d3f-20fb-5c8b-91d9-4a7a61c6d3f4",
+        "relationshipType": "hasPart"
+      }
+    },
+    {
+      "id": "2adadcc3-88f9-566a-8ee4-3fa8d988dc4a",
+      "type": "hasPart",
+      "start": "c3970cad-2f51-5fcc-80a9-5099ea624528",
+      "end": "b22f84fb-65d5-563d-b04e-c9a297a1f2e6",
+      "properties": {
+        "identifier": "2adadcc3-88f9-566a-8ee4-3fa8d988dc4a",
+        "relationshipType": "hasPart"
+      }
+    },
+    {
+      "id": "f9c7056a-21bb-500f-8a4a-c9546001a376",
+      "type": "hasPart",
+      "start": "c3970cad-2f51-5fcc-80a9-5099ea624528",
+      "end": "b0acfbb6-be25-572d-9f36-bb77ebaab5fc",
+      "properties": {
+        "identifier": "f9c7056a-21bb-500f-8a4a-c9546001a376",
+        "relationshipType": "hasPart"
+      }
+    },
+    {
+      "id": "ca8e3e49-cfbd-5f3e-aa2a-37563ce25318",
+      "type": "usesRoutine",
+      "start": "bbd99532-58fe-559b-b83f-eaf236fe3f13",
+      "end": "c3970cad-2f51-5fcc-80a9-5099ea624528",
+      "properties": {
+        "identifier": "ca8e3e49-cfbd-5f3e-aa2a-37563ce25318",
+        "relationshipType": "usesRoutine"
+      }
+    },
+    {
+      "id": "55859325-38cf-5f6a-ace5-3732b7b8c9e5",
+      "type": "hasPart",
+      "start": "0fbcf799-cbf6-50c0-b12b-2f6c3410690c",
+      "end": "583adc23-7e6a-5613-a87e-28a1a43b309a",
+      "properties": {
+        "identifier": "55859325-38cf-5f6a-ace5-3732b7b8c9e5",
+        "relationshipType": "hasPart"
+      }
+    },
+    {
+      "id": "65ff524e-d4b1-5ffe-90c0-8648b13c2b42",
+      "type": "usesRoutine",
+      "start": "bbd99532-58fe-559b-b83f-eaf236fe3f13",
+      "end": "0fbcf799-cbf6-50c0-b12b-2f6c3410690c",
+      "properties": {
+        "identifier": "65ff524e-d4b1-5ffe-90c0-8648b13c2b42",
+        "relationshipType": "usesRoutine"
+      }
+    },
+    {
+      "id": "dfbe100e-61aa-5c28-b804-eb06406f1833",
+      "type": "hasPart",
+      "start": "ca22f5b6-fc36-52f0-8ccd-6cf0cdfe5139",
+      "end": "574874a9-53aa-51be-b4cc-f7d41927f434",
+      "properties": {
+        "identifier": "dfbe100e-61aa-5c28-b804-eb06406f1833",
+        "relationshipType": "hasPart"
+      }
+    },
+    {
+      "id": "e6be5dd9-43e3-57f9-a356-0a00f80f2e19",
+      "type": "hasPart",
+      "start": "ca22f5b6-fc36-52f0-8ccd-6cf0cdfe5139",
+      "end": "9e1ec49f-da6b-56bd-90f1-dc933b77eadf",
+      "properties": {
+        "identifier": "e6be5dd9-43e3-57f9-a356-0a00f80f2e19",
+        "relationshipType": "hasPart"
+      }
+    },
+    {
+      "id": "2e789770-3c89-5016-9f71-63f72d82d99a",
+      "type": "usesRoutine",
+      "start": "5cd81ba5-99be-5886-99a6-f781cc4f81f5",
+      "end": "ca22f5b6-fc36-52f0-8ccd-6cf0cdfe5139",
+      "properties": {
+        "identifier": "2e789770-3c89-5016-9f71-63f72d82d99a",
+        "relationshipType": "usesRoutine"
+      }
+    },
+    {
+      "id": "2fb9da31-e2d4-547a-8dd1-9ad30944a0d5",
+      "type": "hasPart",
+      "start": "38e951cc-c4d3-576e-a13e-cef9f466638f",
+      "end": "fdceefe4-5bd7-5b96-8696-0c65a4e301e3",
+      "properties": {
+        "identifier": "2fb9da31-e2d4-547a-8dd1-9ad30944a0d5",
+        "relationshipType": "hasPart"
+      }
+    },
+    {
+      "id": "f435c4d5-d230-5630-90f8-3c15daeb5273",
+      "type": "hasPart",
+      "start": "38e951cc-c4d3-576e-a13e-cef9f466638f",
+      "end": "ecddbf60-32ef-5345-8c46-4ee054623c60",
+      "properties": {
+        "identifier": "f435c4d5-d230-5630-90f8-3c15daeb5273",
+        "relationshipType": "hasPart"
+      }
+    },
+    {
+      "id": "e0756c23-792a-5d69-b802-5688345080f0",
+      "type": "hasPart",
+      "start": "38e951cc-c4d3-576e-a13e-cef9f466638f",
+      "end": "d25d9715-f6d7-50e5-9712-f00e0ce99e50",
+      "properties": {
+        "identifier": "e0756c23-792a-5d69-b802-5688345080f0",
+        "relationshipType": "hasPart"
+      }
+    },
+    {
+      "id": "e4ccf5ae-2137-598a-9327-caa1262c5bfd",
+      "type": "usesRoutine",
+      "start": "8e91c286-6f45-52c3-978b-c9cc0b0e4018",
+      "end": "38e951cc-c4d3-576e-a13e-cef9f466638f",
+      "properties": {
+        "identifier": "e4ccf5ae-2137-598a-9327-caa1262c5bfd",
+        "relationshipType": "usesRoutine"
+      }
+    },
+    {
+      "id": "4a5faae2-e4e9-5835-9ce8-6646c326a2e5",
+      "type": "usesRoutine",
+      "start": "bf1cec6d-fff6-55bb-b536-d37a10607b00",
+      "end": "de53d3e2-5406-5ce6-9210-2911d69e4f7e",
+      "properties": {
+        "identifier": "4a5faae2-e4e9-5835-9ce8-6646c326a2e5",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "b2831ec8-b1a0-58ea-b556-be57d8c841f8",
+      "type": "usesRoutine",
+      "start": "3967ec87-3fdb-5dd1-be76-433f0ce758eb",
+      "end": "de53d3e2-5406-5ce6-9210-2911d69e4f7e",
+      "properties": {
+        "identifier": "b2831ec8-b1a0-58ea-b556-be57d8c841f8",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "14b9a639-30ae-57ed-967a-94d63a6cb414",
+      "type": "usesRoutine",
+      "start": "914d2c45-a5a9-547b-8b4b-c3f9b15f25e2",
+      "end": "de53d3e2-5406-5ce6-9210-2911d69e4f7e",
+      "properties": {
+        "identifier": "14b9a639-30ae-57ed-967a-94d63a6cb414",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "52b3b4d3-b52c-510c-8ca5-21a7ffcee269",
+      "type": "usesRoutine",
+      "start": "ea28d723-49f4-5fc7-b92d-2a178e6f3e4e",
+      "end": "f5a6e2c1-8712-5cbb-bab5-927375c71742",
+      "properties": {
+        "identifier": "52b3b4d3-b52c-510c-8ca5-21a7ffcee269",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "f25ce42e-7126-54a2-8d59-1aa66d8122e0",
+      "type": "usesRoutine",
+      "start": "a6359f61-c893-500c-a086-6091ef860ad4",
+      "end": "f5a6e2c1-8712-5cbb-bab5-927375c71742",
+      "properties": {
+        "identifier": "f25ce42e-7126-54a2-8d59-1aa66d8122e0",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "a8e7cab8-1481-54d1-9032-83c7e119af6d",
+      "type": "usesRoutine",
+      "start": "1e62c5ed-5403-5213-aeba-8610fe1d1b49",
+      "end": "f5a6e2c1-8712-5cbb-bab5-927375c71742",
+      "properties": {
+        "identifier": "a8e7cab8-1481-54d1-9032-83c7e119af6d",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "33d6ad22-2b18-5373-88c0-daf8fd7ce30e",
+      "type": "usesRoutine",
+      "start": "f9e52fd3-552d-5e09-8f7f-538fe5e75df3",
+      "end": "60ff1116-9843-5e5c-a77e-38dd66f22862",
+      "properties": {
+        "identifier": "33d6ad22-2b18-5373-88c0-daf8fd7ce30e",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "dd2640c1-491b-5e05-bbda-0010e3d8281a",
+      "type": "usesRoutine",
+      "start": "7436faa4-1a83-59ca-9f5e-ced30c78a06e",
+      "end": "60ff1116-9843-5e5c-a77e-38dd66f22862",
+      "properties": {
+        "identifier": "dd2640c1-491b-5e05-bbda-0010e3d8281a",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "023c7026-6bfb-5959-814a-b126e5e2e83f",
+      "type": "usesRoutine",
+      "start": "859cea8a-cbe2-5529-9f5f-16f13b2e16aa",
+      "end": "60ff1116-9843-5e5c-a77e-38dd66f22862",
+      "properties": {
+        "identifier": "023c7026-6bfb-5959-814a-b126e5e2e83f",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "c0a19418-4c6b-5360-88a5-5d5a73469558",
+      "type": "usesRoutine",
+      "start": "99a9a54a-65ab-552e-bcc7-15db428fa1d8",
+      "end": "60ff1116-9843-5e5c-a77e-38dd66f22862",
+      "properties": {
+        "identifier": "c0a19418-4c6b-5360-88a5-5d5a73469558",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "30deabfc-86f9-5031-ac83-7afaaab1dc85",
+      "type": "usesRoutine",
+      "start": "75b9208d-3ef3-5afb-b6db-55512fbc46fe",
+      "end": "60ff1116-9843-5e5c-a77e-38dd66f22862",
+      "properties": {
+        "identifier": "30deabfc-86f9-5031-ac83-7afaaab1dc85",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "541ae3e6-27ed-5dc4-bcb9-8fec9b178918",
+      "type": "usesRoutine",
+      "start": "dba35e12-995a-5162-be09-42f8fd3cd5b3",
+      "end": "60ff1116-9843-5e5c-a77e-38dd66f22862",
+      "properties": {
+        "identifier": "541ae3e6-27ed-5dc4-bcb9-8fec9b178918",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "ca370be4-8b98-5c9e-8f60-eaa0afc95354",
+      "type": "usesRoutine",
+      "start": "735408a8-c0e6-514c-adbc-55b5da934f38",
+      "end": "60ff1116-9843-5e5c-a77e-38dd66f22862",
+      "properties": {
+        "identifier": "ca370be4-8b98-5c9e-8f60-eaa0afc95354",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "76484a5e-b682-5018-b878-fd4edbbdc94b",
+      "type": "usesRoutine",
+      "start": "31ea1fc0-54f1-558b-9eb9-1a74a87ca451",
+      "end": "60ff1116-9843-5e5c-a77e-38dd66f22862",
+      "properties": {
+        "identifier": "76484a5e-b682-5018-b878-fd4edbbdc94b",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "571f300a-ea1c-55b8-a9c2-392b96b2396b",
+      "type": "usesRoutine",
+      "start": "a56e8a04-c226-531b-9846-6a10406be843",
+      "end": "60ff1116-9843-5e5c-a77e-38dd66f22862",
+      "properties": {
+        "identifier": "571f300a-ea1c-55b8-a9c2-392b96b2396b",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "0bdb3d99-8e6c-5846-90e5-0ab8b6ba8de4",
+      "type": "usesRoutine",
+      "start": "df3de53b-7079-510e-b2d7-72b06e1507e6",
+      "end": "60ff1116-9843-5e5c-a77e-38dd66f22862",
+      "properties": {
+        "identifier": "0bdb3d99-8e6c-5846-90e5-0ab8b6ba8de4",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "3fe721f2-22a4-5dbe-bba4-58c55c8654f8",
+      "type": "usesRoutine",
+      "start": "7eba1a8c-4e51-573c-8568-dad74d32f80c",
+      "end": "60ff1116-9843-5e5c-a77e-38dd66f22862",
+      "properties": {
+        "identifier": "3fe721f2-22a4-5dbe-bba4-58c55c8654f8",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "f0fb4413-a788-51c1-a689-3007331279a4",
+      "type": "usesRoutine",
+      "start": "cc64f01f-ca8b-599b-99ef-b65037f1ffcc",
+      "end": "24bec999-d9c5-5c40-849d-0bfe4219f07d",
+      "properties": {
+        "identifier": "f0fb4413-a788-51c1-a689-3007331279a4",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "c4f37b72-7f67-54ef-970a-e9668e2a4f7b",
+      "type": "usesRoutine",
+      "start": "cfd8d787-aea4-51a3-a42b-300c71e153f6",
+      "end": "24bec999-d9c5-5c40-849d-0bfe4219f07d",
+      "properties": {
+        "identifier": "c4f37b72-7f67-54ef-970a-e9668e2a4f7b",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "c0e0f8e8-76f1-5637-9cbc-f7d5396a8b39",
+      "type": "usesRoutine",
+      "start": "aeb4c776-48d8-5a6f-9768-b2902a09d918",
+      "end": "24bec999-d9c5-5c40-849d-0bfe4219f07d",
+      "properties": {
+        "identifier": "c0e0f8e8-76f1-5637-9cbc-f7d5396a8b39",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "6be0f443-6dca-51d6-89bd-c4449bf792b3",
+      "type": "usesRoutine",
+      "start": "c59435ae-7248-5fae-ad9b-750d2b40521a",
+      "end": "99e90aee-c9c6-5432-8919-4fd13af14266",
+      "properties": {
+        "identifier": "6be0f443-6dca-51d6-89bd-c4449bf792b3",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "ae5faed5-fe44-5b26-a4cc-21c2e3185d86",
+      "type": "usesRoutine",
+      "start": "af66df5e-c13a-54db-a9dd-cda5ec75bfd0",
+      "end": "99e90aee-c9c6-5432-8919-4fd13af14266",
+      "properties": {
+        "identifier": "ae5faed5-fe44-5b26-a4cc-21c2e3185d86",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "e3ca9775-5a38-5680-b4e9-818db9c9c9c3",
+      "type": "usesRoutine",
+      "start": "d3b52a8b-f476-5999-90eb-28d9dbda2291",
+      "end": "99e90aee-c9c6-5432-8919-4fd13af14266",
+      "properties": {
+        "identifier": "e3ca9775-5a38-5680-b4e9-818db9c9c9c3",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "4aab699b-f138-5a4f-8a44-b85d5f9f6aad",
+      "type": "usesRoutine",
+      "start": "68665217-f695-5a97-a335-3f430d59ec11",
+      "end": "99e90aee-c9c6-5432-8919-4fd13af14266",
+      "properties": {
+        "identifier": "4aab699b-f138-5a4f-8a44-b85d5f9f6aad",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "e8f0fcc4-aa4e-5b67-819f-3a42924594c8",
+      "type": "usesRoutine",
+      "start": "c59435ae-7248-5fae-ad9b-750d2b40521a",
+      "end": "9d25dc7c-20f6-50e2-9725-f99cc9457a68",
+      "properties": {
+        "identifier": "e8f0fcc4-aa4e-5b67-819f-3a42924594c8",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "30f93e5d-05d5-55b0-a58e-901f02c3dfb6",
+      "type": "usesRoutine",
+      "start": "af66df5e-c13a-54db-a9dd-cda5ec75bfd0",
+      "end": "9d25dc7c-20f6-50e2-9725-f99cc9457a68",
+      "properties": {
+        "identifier": "30f93e5d-05d5-55b0-a58e-901f02c3dfb6",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "12393fa4-5896-5b57-9b43-7e89aa15fafa",
+      "type": "usesRoutine",
+      "start": "d3b52a8b-f476-5999-90eb-28d9dbda2291",
+      "end": "9d25dc7c-20f6-50e2-9725-f99cc9457a68",
+      "properties": {
+        "identifier": "12393fa4-5896-5b57-9b43-7e89aa15fafa",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "aa5ae16e-316b-515c-bf72-cd5452e0ffb2",
+      "type": "usesRoutine",
+      "start": "3967ec87-3fdb-5dd1-be76-433f0ce758eb",
+      "end": "65ce58da-e567-5bde-889d-621f0a7c60fa",
+      "properties": {
+        "identifier": "aa5ae16e-316b-515c-bf72-cd5452e0ffb2",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "c6b3ece4-d084-5a63-a0c8-c95a70ec4b8a",
+      "type": "usesRoutine",
+      "start": "914d2c45-a5a9-547b-8b4b-c3f9b15f25e2",
+      "end": "65ce58da-e567-5bde-889d-621f0a7c60fa",
+      "properties": {
+        "identifier": "c6b3ece4-d084-5a63-a0c8-c95a70ec4b8a",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "7a7a6fcb-917f-5458-bf0e-0f6edfcdb0a4",
+      "type": "usesRoutine",
+      "start": "b27a000c-856a-5308-8fd7-1f26c10bde12",
+      "end": "b4d40bc2-b7f2-5112-84e6-5e89ceb8d24b",
+      "properties": {
+        "identifier": "7a7a6fcb-917f-5458-bf0e-0f6edfcdb0a4",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "9f9f615f-1a7d-56a4-bac0-95316ab01319",
+      "type": "usesRoutine",
+      "start": "8ad50ec6-54d6-5f79-9604-bfe457d8566a",
+      "end": "b4d40bc2-b7f2-5112-84e6-5e89ceb8d24b",
+      "properties": {
+        "identifier": "9f9f615f-1a7d-56a4-bac0-95316ab01319",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "e6220e24-be7f-57f0-97de-374e6a06f8d7",
+      "type": "usesRoutine",
+      "start": "5025e249-60c7-5271-9b79-17fb607d3ac4",
+      "end": "b4d40bc2-b7f2-5112-84e6-5e89ceb8d24b",
+      "properties": {
+        "identifier": "e6220e24-be7f-57f0-97de-374e6a06f8d7",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "3e8c22f0-9fc6-5c4c-b3c1-e8d64fec9781",
+      "type": "usesRoutine",
+      "start": "5c6beba2-797b-5bb6-9262-7c65b3aee080",
+      "end": "b4d40bc2-b7f2-5112-84e6-5e89ceb8d24b",
+      "properties": {
+        "identifier": "3e8c22f0-9fc6-5c4c-b3c1-e8d64fec9781",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "5739a04f-9ff0-5790-9aea-791851692d2a",
+      "type": "usesRoutine",
+      "start": "17f55876-50ff-5378-8647-e01913549e8d",
+      "end": "b4d40bc2-b7f2-5112-84e6-5e89ceb8d24b",
+      "properties": {
+        "identifier": "5739a04f-9ff0-5790-9aea-791851692d2a",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "8768a404-09ec-5ee3-90ff-0cb16f42d107",
+      "type": "usesRoutine",
+      "start": "b4859ea4-ad7f-58f1-bb82-66933252d34b",
+      "end": "b4d40bc2-b7f2-5112-84e6-5e89ceb8d24b",
+      "properties": {
+        "identifier": "8768a404-09ec-5ee3-90ff-0cb16f42d107",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "355e5429-95ea-563b-9874-32d8792b5bf0",
+      "type": "usesRoutine",
+      "start": "14e011e1-9da5-5a61-8936-fa75a79865ef",
+      "end": "b4d40bc2-b7f2-5112-84e6-5e89ceb8d24b",
+      "properties": {
+        "identifier": "355e5429-95ea-563b-9874-32d8792b5bf0",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "22fddfc5-5276-5f3a-8831-1549907d9931",
+      "type": "usesRoutine",
+      "start": "2a5e38bf-eb13-5ddd-939b-e3362e517ff5",
+      "end": "b4d40bc2-b7f2-5112-84e6-5e89ceb8d24b",
+      "properties": {
+        "identifier": "22fddfc5-5276-5f3a-8831-1549907d9931",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "628d55f6-93c0-530d-8116-634517a83100",
+      "type": "usesRoutine",
+      "start": "0a958d2a-4085-529c-b3eb-eb62e3b49872",
+      "end": "021d8c93-9173-56a8-81e2-9c78eb2f25c7",
+      "properties": {
+        "identifier": "628d55f6-93c0-530d-8116-634517a83100",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "e483ae20-cbaa-5505-a8e1-42c026543273",
+      "type": "usesRoutine",
+      "start": "d1dee4f7-34e4-54ca-9862-323ad1e8b9d1",
+      "end": "021d8c93-9173-56a8-81e2-9c78eb2f25c7",
+      "properties": {
+        "identifier": "e483ae20-cbaa-5505-a8e1-42c026543273",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "467d7e0e-af3e-5a9c-ae62-7645ece982e0",
+      "type": "usesRoutine",
+      "start": "e6ae62f4-5530-5cce-ac36-c012a0ca275d",
+      "end": "021d8c93-9173-56a8-81e2-9c78eb2f25c7",
+      "properties": {
+        "identifier": "467d7e0e-af3e-5a9c-ae62-7645ece982e0",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "b0846b8e-976c-5445-8f9b-3588c72afe4a",
+      "type": "usesRoutine",
+      "start": "6d4a0e78-def9-5ab6-a962-f6d6c00e5477",
+      "end": "a8cc966a-9f48-56a8-b564-9b569d9ecd95",
+      "properties": {
+        "identifier": "b0846b8e-976c-5445-8f9b-3588c72afe4a",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "6813d36d-f2a2-5491-9926-0365caacd585",
+      "type": "usesRoutine",
+      "start": "17324b67-163e-59a5-b8a4-111f37f94e23",
+      "end": "a8cc966a-9f48-56a8-b564-9b569d9ecd95",
+      "properties": {
+        "identifier": "6813d36d-f2a2-5491-9926-0365caacd585",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "a7ed3a7b-77ab-54bf-9fe2-552012bb1484",
+      "type": "usesRoutine",
+      "start": "17c99190-d01c-5ab4-bb51-4cb2ee76aee5",
+      "end": "a8cc966a-9f48-56a8-b564-9b569d9ecd95",
+      "properties": {
+        "identifier": "a7ed3a7b-77ab-54bf-9fe2-552012bb1484",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "4d4748dd-d0e6-586f-8ac0-104d832ca490",
+      "type": "usesRoutine",
+      "start": "be1b3b7b-94bf-58c4-8d23-84a03259c045",
+      "end": "a8cc966a-9f48-56a8-b564-9b569d9ecd95",
+      "properties": {
+        "identifier": "4d4748dd-d0e6-586f-8ac0-104d832ca490",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "dcd94931-0286-5893-8fdf-387dc69b9d38",
+      "type": "usesRoutine",
+      "start": "d6c64038-f03f-5140-b396-06927a46bddb",
+      "end": "a8cc966a-9f48-56a8-b564-9b569d9ecd95",
+      "properties": {
+        "identifier": "dcd94931-0286-5893-8fdf-387dc69b9d38",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "08daa789-ae5e-5584-8cb7-791290929216",
+      "type": "usesRoutine",
+      "start": "44ea2a1a-3631-5a97-a2cd-6d68916b12ab",
+      "end": "056fe0a0-425c-591d-a871-f00660b27f59",
+      "properties": {
+        "identifier": "08daa789-ae5e-5584-8cb7-791290929216",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "0d0dbe1d-1153-5e99-9200-c9dc807d5acc",
+      "type": "usesRoutine",
+      "start": "859cea8a-cbe2-5529-9f5f-16f13b2e16aa",
+      "end": "056fe0a0-425c-591d-a871-f00660b27f59",
+      "properties": {
+        "identifier": "0d0dbe1d-1153-5e99-9200-c9dc807d5acc",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "8024adfe-b8e1-51d6-bafb-6d4a4718c54e",
+      "type": "usesRoutine",
+      "start": "99a9a54a-65ab-552e-bcc7-15db428fa1d8",
+      "end": "056fe0a0-425c-591d-a871-f00660b27f59",
+      "properties": {
+        "identifier": "8024adfe-b8e1-51d6-bafb-6d4a4718c54e",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "c50e1bc1-21a3-52a0-9665-8bc8343e07d1",
+      "type": "usesRoutine",
+      "start": "82680ded-1e01-53ce-ae5c-f294a3cc3b3b",
+      "end": "056fe0a0-425c-591d-a871-f00660b27f59",
+      "properties": {
+        "identifier": "c50e1bc1-21a3-52a0-9665-8bc8343e07d1",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "b8b6beb9-1f5e-5533-85db-dcac2784c1a3",
+      "type": "usesRoutine",
+      "start": "859cea8a-cbe2-5529-9f5f-16f13b2e16aa",
+      "end": "9c040fcd-79d2-528b-bbf5-409adbf3dbbe",
+      "properties": {
+        "identifier": "b8b6beb9-1f5e-5533-85db-dcac2784c1a3",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "aa9e8032-38cd-5a2d-bbf4-c67b35e704e5",
+      "type": "usesRoutine",
+      "start": "dec9dcbe-6c30-5a88-95c8-b82958d89a35",
+      "end": "9c040fcd-79d2-528b-bbf5-409adbf3dbbe",
+      "properties": {
+        "identifier": "aa9e8032-38cd-5a2d-bbf4-c67b35e704e5",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "f265cad2-8056-56e7-a280-73ec95f10f1c",
+      "type": "usesRoutine",
+      "start": "466e3f5d-30a8-543c-925b-a21855a92147",
+      "end": "9c040fcd-79d2-528b-bbf5-409adbf3dbbe",
+      "properties": {
+        "identifier": "f265cad2-8056-56e7-a280-73ec95f10f1c",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "270accae-e09c-56f3-a4d5-9c8605a42cb4",
+      "type": "usesRoutine",
+      "start": "307a3791-e39d-57cd-83c7-a558b0c9c626",
+      "end": "9c040fcd-79d2-528b-bbf5-409adbf3dbbe",
+      "properties": {
+        "identifier": "270accae-e09c-56f3-a4d5-9c8605a42cb4",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "e14305f4-fb14-55cd-be11-bb925af82fbd",
+      "type": "usesRoutine",
+      "start": "6d318e16-665f-518d-9e7a-efec5b8fc9d6",
+      "end": "11d867ed-4c15-519d-8ee4-bc3aa0300275",
+      "properties": {
+        "identifier": "e14305f4-fb14-55cd-be11-bb925af82fbd",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "41ecfb36-a2b2-547c-a94b-cc28e24568f1",
+      "type": "usesRoutine",
+      "start": "bd917bfd-c388-594d-b731-52b9e2e02d97",
+      "end": "11d867ed-4c15-519d-8ee4-bc3aa0300275",
+      "properties": {
+        "identifier": "41ecfb36-a2b2-547c-a94b-cc28e24568f1",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "b2a3579a-49de-537d-8b03-fcfcb2e0fc8e",
+      "type": "usesRoutine",
+      "start": "602338f0-1bac-508d-8184-225221bdd45f",
+      "end": "da8a10cc-0290-5ec8-ae15-f9ad3557a2f6",
+      "properties": {
+        "identifier": "b2a3579a-49de-537d-8b03-fcfcb2e0fc8e",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "c4d68a60-4283-584a-b7c9-9a60fe0efa23",
+      "type": "usesRoutine",
+      "start": "3a11af30-cf44-5bd4-a305-ff583b1889ff",
+      "end": "da8a10cc-0290-5ec8-ae15-f9ad3557a2f6",
+      "properties": {
+        "identifier": "c4d68a60-4283-584a-b7c9-9a60fe0efa23",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "e6422469-362a-59cb-bff2-9680e2f0679b",
+      "type": "usesRoutine",
+      "start": "36bda4d5-0ede-5660-9b92-6f41f9c9a643",
+      "end": "da8a10cc-0290-5ec8-ae15-f9ad3557a2f6",
+      "properties": {
+        "identifier": "e6422469-362a-59cb-bff2-9680e2f0679b",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "8611be8d-d09c-5584-81bb-f20cab828fd8",
+      "type": "usesRoutine",
+      "start": "12508fc5-8822-58a3-8036-9cba54681bcc",
+      "end": "da8a10cc-0290-5ec8-ae15-f9ad3557a2f6",
+      "properties": {
+        "identifier": "8611be8d-d09c-5584-81bb-f20cab828fd8",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "be5368b9-9e0a-5997-b534-d154a0cb75e4",
+      "type": "usesRoutine",
+      "start": "6a5eaa85-c09e-5679-9c60-9daafd50fc5d",
+      "end": "52b679ee-8a31-5cf2-a916-19ece3ce909b",
+      "properties": {
+        "identifier": "be5368b9-9e0a-5997-b534-d154a0cb75e4",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "34d76e6a-e780-55f4-bb62-4e6fdb07020a",
+      "type": "usesRoutine",
+      "start": "6dacec97-7a37-55f7-a6b9-2120dab4bb70",
+      "end": "52b679ee-8a31-5cf2-a916-19ece3ce909b",
+      "properties": {
+        "identifier": "34d76e6a-e780-55f4-bb62-4e6fdb07020a",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "952ff6f2-ada0-51f5-9954-2f8a51e4262b",
+      "type": "usesRoutine",
+      "start": "2850dccf-7cbb-5784-a963-6cb9d27f8498",
+      "end": "52b679ee-8a31-5cf2-a916-19ece3ce909b",
+      "properties": {
+        "identifier": "952ff6f2-ada0-51f5-9954-2f8a51e4262b",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "10a50ab7-43ac-5628-bdae-7dcf184be2fc",
+      "type": "usesRoutine",
+      "start": "ca368c31-7786-5f56-aa6d-adffb2b03010",
+      "end": "52b679ee-8a31-5cf2-a916-19ece3ce909b",
+      "properties": {
+        "identifier": "10a50ab7-43ac-5628-bdae-7dcf184be2fc",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "58d7c4b1-96c3-5028-b795-cec1108147f4",
+      "type": "usesRoutine",
+      "start": "fcd1c487-3fd3-5ce1-a05e-8ada650a8432",
+      "end": "52b679ee-8a31-5cf2-a916-19ece3ce909b",
+      "properties": {
+        "identifier": "58d7c4b1-96c3-5028-b795-cec1108147f4",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "a37fb349-a61b-52c7-8afe-274dc838d336",
+      "type": "usesRoutine",
+      "start": "eb9269f1-8f57-554b-93d8-b5d510658e61",
+      "end": "52b679ee-8a31-5cf2-a916-19ece3ce909b",
+      "properties": {
+        "identifier": "a37fb349-a61b-52c7-8afe-274dc838d336",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "a03ede7a-9aa8-5503-91da-e5c79ec6fd12",
+      "type": "usesRoutine",
+      "start": "d3c90bbe-d2d7-554e-bd26-b88202175bda",
+      "end": "52b679ee-8a31-5cf2-a916-19ece3ce909b",
+      "properties": {
+        "identifier": "a03ede7a-9aa8-5503-91da-e5c79ec6fd12",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "e090d7f5-0b66-517d-a800-0ee6364efea5",
+      "type": "usesRoutine",
+      "start": "de0255b1-885e-53aa-9904-979c3223e351",
+      "end": "52b679ee-8a31-5cf2-a916-19ece3ce909b",
+      "properties": {
+        "identifier": "e090d7f5-0b66-517d-a800-0ee6364efea5",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "a4efba4f-74ee-55e0-91ce-6188afd55712",
+      "type": "usesRoutine",
+      "start": "3f01d1b8-5cff-5014-ba60-81a4299f4ac7",
+      "end": "a3c51ec1-83e4-5e59-b000-a6ba80a73d7c",
+      "properties": {
+        "identifier": "a4efba4f-74ee-55e0-91ce-6188afd55712",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "3f63d1ab-819d-5704-b6ac-23ea3872ab44",
+      "type": "usesRoutine",
+      "start": "ca368c31-7786-5f56-aa6d-adffb2b03010",
+      "end": "a3c51ec1-83e4-5e59-b000-a6ba80a73d7c",
+      "properties": {
+        "identifier": "3f63d1ab-819d-5704-b6ac-23ea3872ab44",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "cf2e373c-8d17-5882-b3fc-ac43db515168",
+      "type": "usesRoutine",
+      "start": "1c75c188-1099-5342-a9ae-b5fc9cd5fd2b",
+      "end": "a3c51ec1-83e4-5e59-b000-a6ba80a73d7c",
+      "properties": {
+        "identifier": "cf2e373c-8d17-5882-b3fc-ac43db515168",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "82beeb5b-a952-5de2-a65b-9eac8d0d3c61",
+      "type": "usesRoutine",
+      "start": "e5fc853d-89ba-5765-9e98-9e5976343231",
+      "end": "a3c51ec1-83e4-5e59-b000-a6ba80a73d7c",
+      "properties": {
+        "identifier": "82beeb5b-a952-5de2-a65b-9eac8d0d3c61",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "537d69f7-895e-5bf2-af9c-562fbec88509",
+      "type": "usesRoutine",
+      "start": "40003176-a484-5b2e-9d61-b141fd108490",
+      "end": "a3c51ec1-83e4-5e59-b000-a6ba80a73d7c",
+      "properties": {
+        "identifier": "537d69f7-895e-5bf2-af9c-562fbec88509",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "a792c5b7-a6bc-5f8d-9c73-6476295210de",
+      "type": "usesRoutine",
+      "start": "0fdfa7f1-0228-538f-9fa1-b20a90ca5b58",
+      "end": "eedda4fa-71f2-54c4-ad80-158b824bb69a",
+      "properties": {
+        "identifier": "a792c5b7-a6bc-5f8d-9c73-6476295210de",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "31cbd62e-d4b2-506d-82d7-7ff6cadb0c65",
+      "type": "usesRoutine",
+      "start": "a5e3f721-cc5a-5e18-9375-4e76927704b5",
+      "end": "eedda4fa-71f2-54c4-ad80-158b824bb69a",
+      "properties": {
+        "identifier": "31cbd62e-d4b2-506d-82d7-7ff6cadb0c65",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "f744ace6-b954-5da3-aaaa-7134918a595a",
+      "type": "usesRoutine",
+      "start": "030ec1de-46de-58fc-9aa7-d9ce2c3f55e6",
+      "end": "eedda4fa-71f2-54c4-ad80-158b824bb69a",
+      "properties": {
+        "identifier": "f744ace6-b954-5da3-aaaa-7134918a595a",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "b47243f4-769f-50f7-af84-f096137efbc4",
+      "type": "usesRoutine",
+      "start": "f13ad624-0dbf-5b91-96c4-f2acda9c7f1c",
+      "end": "eedda4fa-71f2-54c4-ad80-158b824bb69a",
+      "properties": {
+        "identifier": "b47243f4-769f-50f7-af84-f096137efbc4",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "4ec74de3-e679-50c8-9ef9-956848162a20",
+      "type": "usesRoutine",
+      "start": "1eadaa33-8147-567e-afb2-1766b0ef2161",
+      "end": "eedda4fa-71f2-54c4-ad80-158b824bb69a",
+      "properties": {
+        "identifier": "4ec74de3-e679-50c8-9ef9-956848162a20",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "b2e9ff16-011a-54b8-983c-3d92ffc25972",
+      "type": "usesRoutine",
+      "start": "91939343-7542-524e-ab35-690a5ff936a1",
+      "end": "333c67d2-1bb4-5a60-92f1-f59cb3df2220",
+      "properties": {
+        "identifier": "b2e9ff16-011a-54b8-983c-3d92ffc25972",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "1bc474e9-22bb-51ee-8ffa-9a7398772cce",
+      "type": "usesRoutine",
+      "start": "6172d68d-1ab6-52b6-b18d-1a03df91afd5",
+      "end": "333c67d2-1bb4-5a60-92f1-f59cb3df2220",
+      "properties": {
+        "identifier": "1bc474e9-22bb-51ee-8ffa-9a7398772cce",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "db7e6eb6-e60e-59ca-ab39-0fc00e8dde61",
+      "type": "usesRoutine",
+      "start": "22e9cb0a-c3ce-5ac0-a7c1-336737e6fc37",
+      "end": "2cfaf951-4a7c-5bf8-9967-ed402cd03a6f",
+      "properties": {
+        "identifier": "db7e6eb6-e60e-59ca-ab39-0fc00e8dde61",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "f6f72e1b-5a97-5ff3-a1ff-65d920f0727a",
+      "type": "usesRoutine",
+      "start": "90079cae-7f39-5d6f-a3df-141deb9d1c66",
+      "end": "2cfaf951-4a7c-5bf8-9967-ed402cd03a6f",
+      "properties": {
+        "identifier": "f6f72e1b-5a97-5ff3-a1ff-65d920f0727a",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "a0ed72ba-bb72-5d8a-988c-3819a2dea735",
+      "type": "usesRoutine",
+      "start": "8909325e-005d-561f-86ec-4caaa6eb74b5",
+      "end": "2cfaf951-4a7c-5bf8-9967-ed402cd03a6f",
+      "properties": {
+        "identifier": "a0ed72ba-bb72-5d8a-988c-3819a2dea735",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "681263f1-eda3-5183-8e92-487a7f6ee6a2",
+      "type": "usesRoutine",
+      "start": "4a601cc4-3cf2-5674-83ff-de2a631d5afd",
+      "end": "2cfaf951-4a7c-5bf8-9967-ed402cd03a6f",
+      "properties": {
+        "identifier": "681263f1-eda3-5183-8e92-487a7f6ee6a2",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "687d66bc-17b9-581b-8cee-7a1688ba57ca",
+      "type": "usesRoutine",
+      "start": "d4cd35bb-c4c1-5d14-8ebb-07fb2975c574",
+      "end": "2cfaf951-4a7c-5bf8-9967-ed402cd03a6f",
+      "properties": {
+        "identifier": "687d66bc-17b9-581b-8cee-7a1688ba57ca",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "a5ce75da-dd92-5c7b-ad0b-c9b44f249775",
+      "type": "usesRoutine",
+      "start": "37d530db-3ed2-5fbb-8c70-8e91716f7c5a",
+      "end": "2cfaf951-4a7c-5bf8-9967-ed402cd03a6f",
+      "properties": {
+        "identifier": "a5ce75da-dd92-5c7b-ad0b-c9b44f249775",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "59b79200-f2e8-5a41-95a1-51ac48656a74",
+      "type": "usesRoutine",
+      "start": "5e7df28d-21ec-5552-bd61-ab841caf2ed1",
+      "end": "2cfaf951-4a7c-5bf8-9967-ed402cd03a6f",
+      "properties": {
+        "identifier": "59b79200-f2e8-5a41-95a1-51ac48656a74",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "25bb0761-55f8-5482-ba7e-5d8a0716b720",
+      "type": "usesRoutine",
+      "start": "cd553fa9-06a1-5b78-b161-2b86703a317f",
+      "end": "2cfaf951-4a7c-5bf8-9967-ed402cd03a6f",
+      "properties": {
+        "identifier": "25bb0761-55f8-5482-ba7e-5d8a0716b720",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "e233d002-0d2c-57ff-a796-fd7d973cb762",
+      "type": "usesRoutine",
+      "start": "7c679b95-0128-586c-a6b7-fcf687efb64c",
+      "end": "2cfaf951-4a7c-5bf8-9967-ed402cd03a6f",
+      "properties": {
+        "identifier": "e233d002-0d2c-57ff-a796-fd7d973cb762",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "c90d3217-a34b-5c88-ade3-ceb32e8b3d3b",
+      "type": "usesRoutine",
+      "start": "4df03323-0cb9-5f0a-b3e6-fd34a6324b5d",
+      "end": "2cfaf951-4a7c-5bf8-9967-ed402cd03a6f",
+      "properties": {
+        "identifier": "c90d3217-a34b-5c88-ade3-ceb32e8b3d3b",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "a6e090c5-8756-5303-a1fb-c675341672ba",
+      "type": "usesRoutine",
+      "start": "20af76e9-8329-5153-aeca-1fd985f2717d",
+      "end": "4714150b-f5bc-5c17-9fea-549761bfa277",
+      "properties": {
+        "identifier": "a6e090c5-8756-5303-a1fb-c675341672ba",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "d4a56828-05dc-5219-b9ed-e65287cc4e92",
+      "type": "usesRoutine",
+      "start": "6df08ae2-6a2c-53a1-a993-75e3a77c1bef",
+      "end": "4714150b-f5bc-5c17-9fea-549761bfa277",
+      "properties": {
+        "identifier": "d4a56828-05dc-5219-b9ed-e65287cc4e92",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "df84b309-448f-542c-b4b1-1699c7c827bd",
+      "type": "usesRoutine",
+      "start": "3a19c060-6ae6-5bdf-a897-be121c00e3ab",
+      "end": "4083b73f-1bd8-5e89-908b-6a13cd6b36ac",
+      "properties": {
+        "identifier": "df84b309-448f-542c-b4b1-1699c7c827bd",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "64ff3aec-b520-5985-afd5-500085d7fc8d",
+      "type": "usesRoutine",
+      "start": "dcbe07d9-fce6-5d57-8aec-4d9cf5c3c63d",
+      "end": "4083b73f-1bd8-5e89-908b-6a13cd6b36ac",
+      "properties": {
+        "identifier": "64ff3aec-b520-5985-afd5-500085d7fc8d",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "45c8951f-d0b6-5ecc-aa7c-414c2009135c",
+      "type": "usesRoutine",
+      "start": "feca2979-ed8e-5c63-b435-3ef2bb64ba3f",
+      "end": "4083b73f-1bd8-5e89-908b-6a13cd6b36ac",
+      "properties": {
+        "identifier": "45c8951f-d0b6-5ecc-aa7c-414c2009135c",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "77ff3533-c217-5eb0-9eba-344ec74589cc",
+      "type": "usesRoutine",
+      "start": "a08b3f14-c8de-5c4d-ab74-c0b98344c262",
+      "end": "4083b73f-1bd8-5e89-908b-6a13cd6b36ac",
+      "properties": {
+        "identifier": "77ff3533-c217-5eb0-9eba-344ec74589cc",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "ddfbd9f4-0558-5547-a88b-5c3edcccc6d2",
+      "type": "usesRoutine",
+      "start": "d4a2de27-6950-57d3-851a-3bcb114e9bd3",
+      "end": "4083b73f-1bd8-5e89-908b-6a13cd6b36ac",
+      "properties": {
+        "identifier": "ddfbd9f4-0558-5547-a88b-5c3edcccc6d2",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "76ba976c-f065-5604-b60f-e93e58142d21",
+      "type": "usesRoutine",
+      "start": "4dc729cf-2a00-5835-bacd-f300ffc56d00",
+      "end": "4083b73f-1bd8-5e89-908b-6a13cd6b36ac",
+      "properties": {
+        "identifier": "76ba976c-f065-5604-b60f-e93e58142d21",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "a54c3558-76fc-5718-9861-52b5a50c6a90",
+      "type": "usesRoutine",
+      "start": "be1b3b7b-94bf-58c4-8d23-84a03259c045",
+      "end": "779372b7-64f7-5939-8e7d-5ace0e163acc",
+      "properties": {
+        "identifier": "a54c3558-76fc-5718-9861-52b5a50c6a90",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "741e3e18-7350-5d16-a75e-09997a707dea",
+      "type": "usesRoutine",
+      "start": "68e6724a-e38e-5226-a2cc-82f27cc6ef25",
+      "end": "e2a40e49-8446-5ed5-b565-048b48864297",
+      "properties": {
+        "identifier": "741e3e18-7350-5d16-a75e-09997a707dea",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "832fedf8-90d3-535b-9b28-f3a643697e52",
+      "type": "usesRoutine",
+      "start": "4d4e2356-ddf1-576f-a296-3142c474d976",
+      "end": "e2a40e49-8446-5ed5-b565-048b48864297",
+      "properties": {
+        "identifier": "832fedf8-90d3-535b-9b28-f3a643697e52",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "68c4259a-8ee8-5309-9924-6df6ce5896f6",
+      "type": "usesRoutine",
+      "start": "deab9252-286b-5380-ad10-6b45a0729eb2",
+      "end": "e2a40e49-8446-5ed5-b565-048b48864297",
+      "properties": {
+        "identifier": "68c4259a-8ee8-5309-9924-6df6ce5896f6",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "0047cd42-8b3a-5c52-bf52-6cb292831fc0",
+      "type": "usesRoutine",
+      "start": "414fdd2f-3e4e-5628-8c2f-650bf322e105",
+      "end": "e2a40e49-8446-5ed5-b565-048b48864297",
+      "properties": {
+        "identifier": "0047cd42-8b3a-5c52-bf52-6cb292831fc0",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "f8c23545-c533-54ae-88de-b247e6f81a3b",
+      "type": "usesRoutine",
+      "start": "49696dd5-9212-5726-8a52-a2e3e8c66a17",
+      "end": "e2a40e49-8446-5ed5-b565-048b48864297",
+      "properties": {
+        "identifier": "f8c23545-c533-54ae-88de-b247e6f81a3b",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "e19bd365-1d19-5068-ab1c-a1d5b22ad299",
+      "type": "usesRoutine",
+      "start": "f04a0d07-a88e-543f-8673-adb2b6a5b09c",
+      "end": "e2a40e49-8446-5ed5-b565-048b48864297",
+      "properties": {
+        "identifier": "e19bd365-1d19-5068-ab1c-a1d5b22ad299",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "59c0db5d-0f44-5349-a074-3fdfc6d785ea",
+      "type": "usesRoutine",
+      "start": "b92d13de-cda8-5a92-bfe7-65c9c75f0bb6",
+      "end": "e2a40e49-8446-5ed5-b565-048b48864297",
+      "properties": {
+        "identifier": "59c0db5d-0f44-5349-a074-3fdfc6d785ea",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "fba622f9-ffa9-58a4-95fb-f50ca228b910",
+      "type": "usesRoutine",
+      "start": "755b8c4d-39a2-565e-95c6-869beba54254",
+      "end": "e2a40e49-8446-5ed5-b565-048b48864297",
+      "properties": {
+        "identifier": "fba622f9-ffa9-58a4-95fb-f50ca228b910",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "780f0c52-df3e-55c8-a84c-5702122110eb",
+      "type": "usesRoutine",
+      "start": "0ae20f65-a971-5372-9895-95b1ce51bfec",
+      "end": "e2a40e49-8446-5ed5-b565-048b48864297",
+      "properties": {
+        "identifier": "780f0c52-df3e-55c8-a84c-5702122110eb",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "0565c64a-8c7a-5233-be74-82ac4e2ed08c",
+      "type": "usesRoutine",
+      "start": "ffd12a60-1e27-5ec8-b356-77eaaff9f694",
+      "end": "e2a40e49-8446-5ed5-b565-048b48864297",
+      "properties": {
+        "identifier": "0565c64a-8c7a-5233-be74-82ac4e2ed08c",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "ac065fcc-a0f3-5d7c-9642-8618f56de067",
+      "type": "usesRoutine",
+      "start": "a51cc318-c1ef-516b-a469-cbf9565af814",
+      "end": "e2a40e49-8446-5ed5-b565-048b48864297",
+      "properties": {
+        "identifier": "ac065fcc-a0f3-5d7c-9642-8618f56de067",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "07b2d40a-a403-583d-a489-6a4d12d35b2b",
+      "type": "usesRoutine",
+      "start": "0782c300-23f4-5cc4-a117-b3ab4bce8073",
+      "end": "d17b3201-2b89-5ff9-aa84-d5bf71354c5a",
+      "properties": {
+        "identifier": "07b2d40a-a403-583d-a489-6a4d12d35b2b",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "dc7fb8d8-e18a-5307-bedf-e8ce4a958f83",
+      "type": "usesRoutine",
+      "start": "aca748f2-5e6a-5d96-a13b-2360695ad734",
+      "end": "d17b3201-2b89-5ff9-aa84-d5bf71354c5a",
+      "properties": {
+        "identifier": "dc7fb8d8-e18a-5307-bedf-e8ce4a958f83",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "6c7794d2-b5a7-5447-9bcb-dd15697ebee8",
+      "type": "usesRoutine",
+      "start": "44ea2a1a-3631-5a97-a2cd-6d68916b12ab",
+      "end": "d17b3201-2b89-5ff9-aa84-d5bf71354c5a",
+      "properties": {
+        "identifier": "6c7794d2-b5a7-5447-9bcb-dd15697ebee8",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "c2ba75cc-38a0-5f4c-8bdf-308c15753a56",
+      "type": "usesRoutine",
+      "start": "dec9dcbe-6c30-5a88-95c8-b82958d89a35",
+      "end": "d17b3201-2b89-5ff9-aa84-d5bf71354c5a",
+      "properties": {
+        "identifier": "c2ba75cc-38a0-5f4c-8bdf-308c15753a56",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "6c81e059-51cd-52ab-a0e6-cdfc6118d445",
+      "type": "usesRoutine",
+      "start": "466e3f5d-30a8-543c-925b-a21855a92147",
+      "end": "d17b3201-2b89-5ff9-aa84-d5bf71354c5a",
+      "properties": {
+        "identifier": "6c81e059-51cd-52ab-a0e6-cdfc6118d445",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "6b2a2da2-1c3d-55ad-9215-a16e64458747",
+      "type": "usesRoutine",
+      "start": "a6bcc664-5c9f-52ba-95b4-404b9c9e56e3",
+      "end": "d17b3201-2b89-5ff9-aa84-d5bf71354c5a",
+      "properties": {
+        "identifier": "6b2a2da2-1c3d-55ad-9215-a16e64458747",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "5edc21e4-1a86-5643-9835-365885379d9b",
+      "type": "usesRoutine",
+      "start": "82680ded-1e01-53ce-ae5c-f294a3cc3b3b",
+      "end": "d17b3201-2b89-5ff9-aa84-d5bf71354c5a",
+      "properties": {
+        "identifier": "5edc21e4-1a86-5643-9835-365885379d9b",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "9f8b274a-2496-5322-82e7-0928c351f37f",
+      "type": "usesRoutine",
+      "start": "6a163f0e-86e8-5349-808f-a59d4d8d56e1",
+      "end": "d17b3201-2b89-5ff9-aa84-d5bf71354c5a",
+      "properties": {
+        "identifier": "9f8b274a-2496-5322-82e7-0928c351f37f",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "669994b0-d84f-55c4-bd2f-927f6cfb010d",
+      "type": "usesRoutine",
+      "start": "c30f4981-18cc-5b85-afb0-94f118f311e9",
+      "end": "d17b3201-2b89-5ff9-aa84-d5bf71354c5a",
+      "properties": {
+        "identifier": "669994b0-d84f-55c4-bd2f-927f6cfb010d",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "11f54910-0567-567a-baa1-ea2583aa04a9",
+      "type": "usesRoutine",
+      "start": "c811cdd7-b53d-5fa3-a844-7e4da1396c4c",
+      "end": "d17b3201-2b89-5ff9-aa84-d5bf71354c5a",
+      "properties": {
+        "identifier": "11f54910-0567-567a-baa1-ea2583aa04a9",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "e12aafbd-095c-590c-bd20-0c5bc10faa14",
+      "type": "usesRoutine",
+      "start": "33e33785-becd-5266-a326-184282c2f924",
+      "end": "d17b3201-2b89-5ff9-aa84-d5bf71354c5a",
+      "properties": {
+        "identifier": "e12aafbd-095c-590c-bd20-0c5bc10faa14",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "63d9f134-beb1-5477-88e4-0c4e26cfeea8",
+      "type": "usesRoutine",
+      "start": "307a3791-e39d-57cd-83c7-a558b0c9c626",
+      "end": "d17b3201-2b89-5ff9-aa84-d5bf71354c5a",
+      "properties": {
+        "identifier": "63d9f134-beb1-5477-88e4-0c4e26cfeea8",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "56f81417-7e93-5a1c-a7f1-7f5de3a8f5a6",
+      "type": "usesRoutine",
+      "start": "58bf4901-88b5-5c9a-b38a-c3040e6ccfef",
+      "end": "d17b3201-2b89-5ff9-aa84-d5bf71354c5a",
+      "properties": {
+        "identifier": "56f81417-7e93-5a1c-a7f1-7f5de3a8f5a6",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "bd3e56e6-35e5-53fb-9fd8-3673219861a3",
+      "type": "usesRoutine",
+      "start": "4d4e2356-ddf1-576f-a296-3142c474d976",
+      "end": "9f55f5fb-29b6-5b48-9fd2-ad3f0c3da5ad",
+      "properties": {
+        "identifier": "bd3e56e6-35e5-53fb-9fd8-3673219861a3",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "0937ab85-2377-52ba-a3fd-3c1e2c957b07",
+      "type": "usesRoutine",
+      "start": "deab9252-286b-5380-ad10-6b45a0729eb2",
+      "end": "9f55f5fb-29b6-5b48-9fd2-ad3f0c3da5ad",
+      "properties": {
+        "identifier": "0937ab85-2377-52ba-a3fd-3c1e2c957b07",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "903206fb-6973-5b49-a084-6259db00d7c5",
+      "type": "usesRoutine",
+      "start": "414fdd2f-3e4e-5628-8c2f-650bf322e105",
+      "end": "9f55f5fb-29b6-5b48-9fd2-ad3f0c3da5ad",
+      "properties": {
+        "identifier": "903206fb-6973-5b49-a084-6259db00d7c5",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "1c1b42cb-6271-5d66-af19-945f59b2ae92",
+      "type": "usesRoutine",
+      "start": "49696dd5-9212-5726-8a52-a2e3e8c66a17",
+      "end": "9f55f5fb-29b6-5b48-9fd2-ad3f0c3da5ad",
+      "properties": {
+        "identifier": "1c1b42cb-6271-5d66-af19-945f59b2ae92",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "f448ee9c-2f1c-57d8-ab9e-45a7c7e66174",
+      "type": "usesRoutine",
+      "start": "f04a0d07-a88e-543f-8673-adb2b6a5b09c",
+      "end": "9f55f5fb-29b6-5b48-9fd2-ad3f0c3da5ad",
+      "properties": {
+        "identifier": "f448ee9c-2f1c-57d8-ab9e-45a7c7e66174",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "79d0dc2d-e228-5aad-bedf-344ed868e673",
+      "type": "usesRoutine",
+      "start": "b92d13de-cda8-5a92-bfe7-65c9c75f0bb6",
+      "end": "9f55f5fb-29b6-5b48-9fd2-ad3f0c3da5ad",
+      "properties": {
+        "identifier": "79d0dc2d-e228-5aad-bedf-344ed868e673",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "016c06ce-4be5-5098-94ae-23195a62195b",
+      "type": "usesRoutine",
+      "start": "755b8c4d-39a2-565e-95c6-869beba54254",
+      "end": "9f55f5fb-29b6-5b48-9fd2-ad3f0c3da5ad",
+      "properties": {
+        "identifier": "016c06ce-4be5-5098-94ae-23195a62195b",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "6b72bca7-5c8f-5b0c-a3f6-02cb86a8b7ef",
+      "type": "usesRoutine",
+      "start": "0ae20f65-a971-5372-9895-95b1ce51bfec",
+      "end": "9f55f5fb-29b6-5b48-9fd2-ad3f0c3da5ad",
+      "properties": {
+        "identifier": "6b72bca7-5c8f-5b0c-a3f6-02cb86a8b7ef",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "8576b417-d585-5742-87a5-dda786afdcd6",
+      "type": "usesRoutine",
+      "start": "d5806cac-39ca-540b-84fa-acc0f5a24a93",
+      "end": "9f55f5fb-29b6-5b48-9fd2-ad3f0c3da5ad",
+      "properties": {
+        "identifier": "8576b417-d585-5742-87a5-dda786afdcd6",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "0a135d9e-f3fb-59f5-96f1-cc37d27c1207",
+      "type": "usesRoutine",
+      "start": "ffd12a60-1e27-5ec8-b356-77eaaff9f694",
+      "end": "9f55f5fb-29b6-5b48-9fd2-ad3f0c3da5ad",
+      "properties": {
+        "identifier": "0a135d9e-f3fb-59f5-96f1-cc37d27c1207",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "4eaac52b-e1b9-53bc-a1d8-d502589df4d2",
+      "type": "usesRoutine",
+      "start": "a51cc318-c1ef-516b-a469-cbf9565af814",
+      "end": "9f55f5fb-29b6-5b48-9fd2-ad3f0c3da5ad",
+      "properties": {
+        "identifier": "4eaac52b-e1b9-53bc-a1d8-d502589df4d2",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "d4bbbbf3-c1ef-583f-b6cd-a1bd6d50fbfc",
+      "type": "usesRoutine",
+      "start": "68e6724a-e38e-5226-a2cc-82f27cc6ef25",
+      "end": "7ef79b09-adf5-55d4-9921-20ac4f1029f5",
+      "properties": {
+        "identifier": "d4bbbbf3-c1ef-583f-b6cd-a1bd6d50fbfc",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "872e33fc-5da3-5011-a225-3bf6087d5294",
+      "type": "usesRoutine",
+      "start": "4d4e2356-ddf1-576f-a296-3142c474d976",
+      "end": "7ef79b09-adf5-55d4-9921-20ac4f1029f5",
+      "properties": {
+        "identifier": "872e33fc-5da3-5011-a225-3bf6087d5294",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "5e7311bf-160a-5ad2-8564-d8d23770a29e",
+      "type": "usesRoutine",
+      "start": "deab9252-286b-5380-ad10-6b45a0729eb2",
+      "end": "7ef79b09-adf5-55d4-9921-20ac4f1029f5",
+      "properties": {
+        "identifier": "5e7311bf-160a-5ad2-8564-d8d23770a29e",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "6ce48926-f4aa-57fa-89ea-584497b51549",
+      "type": "usesRoutine",
+      "start": "414fdd2f-3e4e-5628-8c2f-650bf322e105",
+      "end": "7ef79b09-adf5-55d4-9921-20ac4f1029f5",
+      "properties": {
+        "identifier": "6ce48926-f4aa-57fa-89ea-584497b51549",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "07ae3815-8508-51f0-b13b-2b44c49c6298",
+      "type": "usesRoutine",
+      "start": "49696dd5-9212-5726-8a52-a2e3e8c66a17",
+      "end": "7ef79b09-adf5-55d4-9921-20ac4f1029f5",
+      "properties": {
+        "identifier": "07ae3815-8508-51f0-b13b-2b44c49c6298",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "0b6410af-ce11-52fa-86db-c66019fc9f78",
+      "type": "usesRoutine",
+      "start": "f04a0d07-a88e-543f-8673-adb2b6a5b09c",
+      "end": "7ef79b09-adf5-55d4-9921-20ac4f1029f5",
+      "properties": {
+        "identifier": "0b6410af-ce11-52fa-86db-c66019fc9f78",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "cb17774f-ceed-5918-bdf4-50a032d82c4c",
+      "type": "usesRoutine",
+      "start": "b92d13de-cda8-5a92-bfe7-65c9c75f0bb6",
+      "end": "7ef79b09-adf5-55d4-9921-20ac4f1029f5",
+      "properties": {
+        "identifier": "cb17774f-ceed-5918-bdf4-50a032d82c4c",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "1ac0dae7-9eef-5b68-9ff3-f97ff7b01335",
+      "type": "usesRoutine",
+      "start": "755b8c4d-39a2-565e-95c6-869beba54254",
+      "end": "7ef79b09-adf5-55d4-9921-20ac4f1029f5",
+      "properties": {
+        "identifier": "1ac0dae7-9eef-5b68-9ff3-f97ff7b01335",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "db332d64-2c48-5094-8c86-ce5dc0088fcd",
+      "type": "usesRoutine",
+      "start": "0ae20f65-a971-5372-9895-95b1ce51bfec",
+      "end": "7ef79b09-adf5-55d4-9921-20ac4f1029f5",
+      "properties": {
+        "identifier": "db332d64-2c48-5094-8c86-ce5dc0088fcd",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "2bedb7af-36be-5d44-86e4-309b35e54813",
+      "type": "usesRoutine",
+      "start": "d5806cac-39ca-540b-84fa-acc0f5a24a93",
+      "end": "7ef79b09-adf5-55d4-9921-20ac4f1029f5",
+      "properties": {
+        "identifier": "2bedb7af-36be-5d44-86e4-309b35e54813",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "47313513-80b9-5853-a98a-db7107d8fb61",
+      "type": "usesRoutine",
+      "start": "ffd12a60-1e27-5ec8-b356-77eaaff9f694",
+      "end": "7ef79b09-adf5-55d4-9921-20ac4f1029f5",
+      "properties": {
+        "identifier": "47313513-80b9-5853-a98a-db7107d8fb61",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "2ab21293-605b-509b-9ad9-3cab17bcec7b",
+      "type": "usesRoutine",
+      "start": "a51cc318-c1ef-516b-a469-cbf9565af814",
+      "end": "7ef79b09-adf5-55d4-9921-20ac4f1029f5",
+      "properties": {
+        "identifier": "2ab21293-605b-509b-9ad9-3cab17bcec7b",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "e500c581-f3e7-5ca5-8d2a-f4ee14b583a2",
+      "type": "usesRoutine",
+      "start": "a2b7a3e4-cb43-53ca-aec8-f4a0b0a6afa5",
+      "end": "3373647f-e6aa-5f19-8844-00299ab7369e",
+      "properties": {
+        "identifier": "e500c581-f3e7-5ca5-8d2a-f4ee14b583a2",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "1fe8d254-0c84-55b4-bf60-b1e97566bcbf",
+      "type": "usesRoutine",
+      "start": "857bc302-5690-51c6-aa9f-4ff20bbbceec",
+      "end": "3373647f-e6aa-5f19-8844-00299ab7369e",
+      "properties": {
+        "identifier": "1fe8d254-0c84-55b4-bf60-b1e97566bcbf",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "a0ff78e6-daa5-5f30-970b-10bbff52ed3f",
+      "type": "usesRoutine",
+      "start": "72ad47b7-5b80-5299-a48a-933e11c2bd0f",
+      "end": "3373647f-e6aa-5f19-8844-00299ab7369e",
+      "properties": {
+        "identifier": "a0ff78e6-daa5-5f30-970b-10bbff52ed3f",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "411bf5cd-5d1b-5ed4-bcdb-ca80c3ab8176",
+      "type": "usesRoutine",
+      "start": "662702c5-49d6-5392-be21-dc505bcb7efe",
+      "end": "3373647f-e6aa-5f19-8844-00299ab7369e",
+      "properties": {
+        "identifier": "411bf5cd-5d1b-5ed4-bcdb-ca80c3ab8176",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "c0121424-4391-5fa0-b15a-713a4eaa91d8",
+      "type": "usesRoutine",
+      "start": "f6350db3-e67a-5fa2-81c1-028eb4fd539d",
+      "end": "3373647f-e6aa-5f19-8844-00299ab7369e",
+      "properties": {
+        "identifier": "c0121424-4391-5fa0-b15a-713a4eaa91d8",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "c342b6aa-4cc2-5a61-b418-a24bba44a981",
+      "type": "usesRoutine",
+      "start": "442df1fb-13bc-5550-b4ad-fa1ea190c271",
+      "end": "3373647f-e6aa-5f19-8844-00299ab7369e",
+      "properties": {
+        "identifier": "c342b6aa-4cc2-5a61-b418-a24bba44a981",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "f2d0cf31-d9ee-5fb0-8c6f-8917e745369d",
+      "type": "usesRoutine",
+      "start": "518addb0-68e9-5802-b553-d7dc1c948480",
+      "end": "3373647f-e6aa-5f19-8844-00299ab7369e",
+      "properties": {
+        "identifier": "f2d0cf31-d9ee-5fb0-8c6f-8917e745369d",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "847644e9-ba58-5965-b90a-0c358a5bd43f",
+      "type": "usesRoutine",
+      "start": "e5f2a608-a124-5de4-9071-516add1b3abd",
+      "end": "3373647f-e6aa-5f19-8844-00299ab7369e",
+      "properties": {
+        "identifier": "847644e9-ba58-5965-b90a-0c358a5bd43f",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "23cfbf5a-52af-5b6e-b497-b1ff80379fcf",
+      "type": "usesRoutine",
+      "start": "d6dcdf00-cd37-549f-b9f0-17cf672a7423",
+      "end": "3373647f-e6aa-5f19-8844-00299ab7369e",
+      "properties": {
+        "identifier": "23cfbf5a-52af-5b6e-b497-b1ff80379fcf",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "266203c7-9bc1-56c3-8f36-17abbfc39653",
+      "type": "usesRoutine",
+      "start": "5644e101-90f5-5e35-b817-e957972d8f70",
+      "end": "3373647f-e6aa-5f19-8844-00299ab7369e",
+      "properties": {
+        "identifier": "266203c7-9bc1-56c3-8f36-17abbfc39653",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "148076bf-f917-5d05-82ba-edf10defed14",
+      "type": "usesRoutine",
+      "start": "6f00229d-f532-5cee-832f-c4827a29384a",
+      "end": "3373647f-e6aa-5f19-8844-00299ab7369e",
+      "properties": {
+        "identifier": "148076bf-f917-5d05-82ba-edf10defed14",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "780dc8a8-db8d-59f2-9ef3-ea51e71ead38",
+      "type": "usesRoutine",
+      "start": "bda6f6da-f147-5e6f-bfb1-9887a435463d",
+      "end": "3373647f-e6aa-5f19-8844-00299ab7369e",
+      "properties": {
+        "identifier": "780dc8a8-db8d-59f2-9ef3-ea51e71ead38",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "9078159e-5e34-5f5c-beb9-8fbaec5f288d",
+      "type": "usesRoutine",
+      "start": "0782c300-23f4-5cc4-a117-b3ab4bce8073",
+      "end": "cbcfff8c-cb09-5442-9f18-10acb7b4dd2b",
+      "properties": {
+        "identifier": "9078159e-5e34-5f5c-beb9-8fbaec5f288d",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "fcf33ece-bb4c-5422-a9c0-40f4d0812e4c",
+      "type": "usesRoutine",
+      "start": "aca748f2-5e6a-5d96-a13b-2360695ad734",
+      "end": "cbcfff8c-cb09-5442-9f18-10acb7b4dd2b",
+      "properties": {
+        "identifier": "fcf33ece-bb4c-5422-a9c0-40f4d0812e4c",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "91e8dd70-b09e-56c8-a9c1-09f11406df39",
+      "type": "usesRoutine",
+      "start": "44ea2a1a-3631-5a97-a2cd-6d68916b12ab",
+      "end": "cbcfff8c-cb09-5442-9f18-10acb7b4dd2b",
+      "properties": {
+        "identifier": "91e8dd70-b09e-56c8-a9c1-09f11406df39",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "4da757ac-1354-59b6-9f99-5733506e9f32",
+      "type": "usesRoutine",
+      "start": "dec9dcbe-6c30-5a88-95c8-b82958d89a35",
+      "end": "cbcfff8c-cb09-5442-9f18-10acb7b4dd2b",
+      "properties": {
+        "identifier": "4da757ac-1354-59b6-9f99-5733506e9f32",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "6f827216-a998-5993-9422-1f018f4230ac",
+      "type": "usesRoutine",
+      "start": "466e3f5d-30a8-543c-925b-a21855a92147",
+      "end": "cbcfff8c-cb09-5442-9f18-10acb7b4dd2b",
+      "properties": {
+        "identifier": "6f827216-a998-5993-9422-1f018f4230ac",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "d882c0d0-7ceb-5b9f-b33e-1425efc9fae7",
+      "type": "usesRoutine",
+      "start": "a6bcc664-5c9f-52ba-95b4-404b9c9e56e3",
+      "end": "cbcfff8c-cb09-5442-9f18-10acb7b4dd2b",
+      "properties": {
+        "identifier": "d882c0d0-7ceb-5b9f-b33e-1425efc9fae7",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "66b41d43-fa44-5b6c-895b-78e1bf5ffd37",
+      "type": "usesRoutine",
+      "start": "82680ded-1e01-53ce-ae5c-f294a3cc3b3b",
+      "end": "cbcfff8c-cb09-5442-9f18-10acb7b4dd2b",
+      "properties": {
+        "identifier": "66b41d43-fa44-5b6c-895b-78e1bf5ffd37",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "bb0e18ed-076e-53a5-969f-1f6b57b90432",
+      "type": "usesRoutine",
+      "start": "6a163f0e-86e8-5349-808f-a59d4d8d56e1",
+      "end": "cbcfff8c-cb09-5442-9f18-10acb7b4dd2b",
+      "properties": {
+        "identifier": "bb0e18ed-076e-53a5-969f-1f6b57b90432",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "91790757-3ed8-52bd-a4dd-b2b929c99db2",
+      "type": "usesRoutine",
+      "start": "c30f4981-18cc-5b85-afb0-94f118f311e9",
+      "end": "cbcfff8c-cb09-5442-9f18-10acb7b4dd2b",
+      "properties": {
+        "identifier": "91790757-3ed8-52bd-a4dd-b2b929c99db2",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "17c7ce42-61ea-5f36-8fd4-5a225b52a324",
+      "type": "usesRoutine",
+      "start": "c811cdd7-b53d-5fa3-a844-7e4da1396c4c",
+      "end": "cbcfff8c-cb09-5442-9f18-10acb7b4dd2b",
+      "properties": {
+        "identifier": "17c7ce42-61ea-5f36-8fd4-5a225b52a324",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "16b5d6e3-0962-5e9c-af37-98e4f4f0e2c8",
+      "type": "usesRoutine",
+      "start": "33e33785-becd-5266-a326-184282c2f924",
+      "end": "cbcfff8c-cb09-5442-9f18-10acb7b4dd2b",
+      "properties": {
+        "identifier": "16b5d6e3-0962-5e9c-af37-98e4f4f0e2c8",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "fa62fe3f-b7d9-58b9-a9af-aaf17f9623cf",
+      "type": "usesRoutine",
+      "start": "307a3791-e39d-57cd-83c7-a558b0c9c626",
+      "end": "cbcfff8c-cb09-5442-9f18-10acb7b4dd2b",
+      "properties": {
+        "identifier": "fa62fe3f-b7d9-58b9-a9af-aaf17f9623cf",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "0044e906-eea1-5705-94c6-90ac9e82c0b8",
+      "type": "usesRoutine",
+      "start": "58bf4901-88b5-5c9a-b38a-c3040e6ccfef",
+      "end": "cbcfff8c-cb09-5442-9f18-10acb7b4dd2b",
+      "properties": {
+        "identifier": "0044e906-eea1-5705-94c6-90ac9e82c0b8",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "61e08b30-fae6-5d83-bead-52753f550b87",
+      "type": "usesRoutine",
+      "start": "0782c300-23f4-5cc4-a117-b3ab4bce8073",
+      "end": "352e1b33-a7b4-5c18-b038-1b4e3f334e3b",
+      "properties": {
+        "identifier": "61e08b30-fae6-5d83-bead-52753f550b87",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "26dcfe30-c119-56ad-958b-249553c14eaa",
+      "type": "usesRoutine",
+      "start": "aca748f2-5e6a-5d96-a13b-2360695ad734",
+      "end": "352e1b33-a7b4-5c18-b038-1b4e3f334e3b",
+      "properties": {
+        "identifier": "26dcfe30-c119-56ad-958b-249553c14eaa",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "61cbb84f-6795-5763-8489-849e315230c3",
+      "type": "usesRoutine",
+      "start": "a6bcc664-5c9f-52ba-95b4-404b9c9e56e3",
+      "end": "352e1b33-a7b4-5c18-b038-1b4e3f334e3b",
+      "properties": {
+        "identifier": "61cbb84f-6795-5763-8489-849e315230c3",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "step title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "f2864c2f-2c30-5037-b0e5-edbf50ea661d",
+      "type": "usesRoutine",
+      "start": "16219183-9e7c-563b-a21c-39fb3782628c",
+      "end": "d717db4f-3485-5002-83b0-3aadb56f49f1",
+      "properties": {
+        "identifier": "f2864c2f-2c30-5037-b0e5-edbf50ea661d",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "b2a7c799-9f1c-5d2e-8a41-3ae95bf1adf4",
+      "type": "usesRoutine",
+      "start": "9f4874db-09e2-5966-8317-41a713aadc04",
+      "end": "d717db4f-3485-5002-83b0-3aadb56f49f1",
+      "properties": {
+        "identifier": "b2a7c799-9f1c-5d2e-8a41-3ae95bf1adf4",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "25efe1ce-bd79-5028-9d65-ac793761261c",
+      "type": "usesRoutine",
+      "start": "a68ffe1e-fbb7-547c-99e8-91b6f728f0f8",
+      "end": "d717db4f-3485-5002-83b0-3aadb56f49f1",
+      "properties": {
+        "identifier": "25efe1ce-bd79-5028-9d65-ac793761261c",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "ae880136-2865-54a3-a5c8-3568c5e41379",
+      "type": "usesRoutine",
+      "start": "f6191858-9923-5214-ba9d-65e60bb9e123",
+      "end": "d717db4f-3485-5002-83b0-3aadb56f49f1",
+      "properties": {
+        "identifier": "ae880136-2865-54a3-a5c8-3568c5e41379",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "aaac50d9-f22d-56bc-975b-e3b2e2a30893",
+      "type": "usesRoutine",
+      "start": "b5b79056-a5e1-5f7a-ba61-b4d9f79100fb",
+      "end": "d717db4f-3485-5002-83b0-3aadb56f49f1",
+      "properties": {
+        "identifier": "aaac50d9-f22d-56bc-975b-e3b2e2a30893",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "b077fd26-a765-5ce1-a496-88be3fcf440b",
+      "type": "usesRoutine",
+      "start": "e95f0b76-9a3f-52ac-a064-825232432397",
+      "end": "c3970cad-2f51-5fcc-80a9-5099ea624528",
+      "properties": {
+        "identifier": "b077fd26-a765-5ce1-a496-88be3fcf440b",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "cb3cb045-e662-53a7-8e45-b851ffef6f47",
+      "type": "usesRoutine",
+      "start": "99132487-962b-5601-a1cb-c116384dca9c",
+      "end": "c3970cad-2f51-5fcc-80a9-5099ea624528",
+      "properties": {
+        "identifier": "cb3cb045-e662-53a7-8e45-b851ffef6f47",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "590d1f7a-35ca-5764-a222-eefba58f5f9c",
+      "type": "usesRoutine",
+      "start": "0099fc43-ed3d-58e4-a6dd-1e426d2aab1f",
+      "end": "c3970cad-2f51-5fcc-80a9-5099ea624528",
+      "properties": {
+        "identifier": "590d1f7a-35ca-5764-a222-eefba58f5f9c",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "abe24d8a-6e03-5df2-916a-5cb4bc63983f",
+      "type": "usesRoutine",
+      "start": "59640d85-28b6-59c8-a577-518b65a20593",
+      "end": "c3970cad-2f51-5fcc-80a9-5099ea624528",
+      "properties": {
+        "identifier": "abe24d8a-6e03-5df2-916a-5cb4bc63983f",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "fbeec923-75a9-5f54-a178-f8f1d267c04a",
+      "type": "usesRoutine",
+      "start": "1cf9e36c-d0ac-5c4c-8745-8cebbcef4dee",
+      "end": "c3970cad-2f51-5fcc-80a9-5099ea624528",
+      "properties": {
+        "identifier": "fbeec923-75a9-5f54-a178-f8f1d267c04a",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "f0401fc1-7d62-5a83-ac37-3d8b83580974",
+      "type": "usesRoutine",
+      "start": "8fb365aa-0a70-5203-a257-757690405f57",
+      "end": "c3970cad-2f51-5fcc-80a9-5099ea624528",
+      "properties": {
+        "identifier": "f0401fc1-7d62-5a83-ac37-3d8b83580974",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "d57ab52e-76b9-5908-a15d-43f5a3c973e6",
+      "type": "usesRoutine",
+      "start": "85720657-8639-5c88-801b-4e9fe5597ed2",
+      "end": "c3970cad-2f51-5fcc-80a9-5099ea624528",
+      "properties": {
+        "identifier": "d57ab52e-76b9-5908-a15d-43f5a3c973e6",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "26c4a702-2744-5baa-85c0-83a3672c6860",
+      "type": "usesRoutine",
+      "start": "9b92265e-7d91-58fc-81cd-5af3dc41e970",
+      "end": "c3970cad-2f51-5fcc-80a9-5099ea624528",
+      "properties": {
+        "identifier": "26c4a702-2744-5baa-85c0-83a3672c6860",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "53730308-c1e4-5e39-87fc-926f68331511",
+      "type": "usesRoutine",
+      "start": "4895108d-75db-58b9-88bf-4a59e683a7f5",
+      "end": "c3970cad-2f51-5fcc-80a9-5099ea624528",
+      "properties": {
+        "identifier": "53730308-c1e4-5e39-87fc-926f68331511",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "c3ccfea7-127c-53ff-96cd-98c06a88cdf7",
+      "type": "usesRoutine",
+      "start": "48555249-4eea-5576-8ba2-0c6365e3a093",
+      "end": "c3970cad-2f51-5fcc-80a9-5099ea624528",
+      "properties": {
+        "identifier": "c3ccfea7-127c-53ff-96cd-98c06a88cdf7",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "4478ea05-31c0-5866-b31d-37baee3fc123",
+      "type": "usesRoutine",
+      "start": "55a97412-dac6-583c-b18f-b4702f6a37aa",
+      "end": "c3970cad-2f51-5fcc-80a9-5099ea624528",
+      "properties": {
+        "identifier": "4478ea05-31c0-5866-b31d-37baee3fc123",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "23bb2280-123d-555e-bff6-9f5b92bb6cce",
+      "type": "usesRoutine",
+      "start": "d147f3c5-a18d-5796-8c83-9a3b8d52e528",
+      "end": "c3970cad-2f51-5fcc-80a9-5099ea624528",
+      "properties": {
+        "identifier": "23bb2280-123d-555e-bff6-9f5b92bb6cce",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "4526ae79-b697-5e1a-a2dc-eb11aae88f2c",
+      "type": "usesRoutine",
+      "start": "1cf9e36c-d0ac-5c4c-8745-8cebbcef4dee",
+      "end": "0fbcf799-cbf6-50c0-b12b-2f6c3410690c",
+      "properties": {
+        "identifier": "4526ae79-b697-5e1a-a2dc-eb11aae88f2c",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "9b8091b2-fbb1-555d-8b97-a5d9bd4ef38a",
+      "type": "usesRoutine",
+      "start": "85720657-8639-5c88-801b-4e9fe5597ed2",
+      "end": "0fbcf799-cbf6-50c0-b12b-2f6c3410690c",
+      "properties": {
+        "identifier": "9b8091b2-fbb1-555d-8b97-a5d9bd4ef38a",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "c56cb337-f597-5c9c-b477-68dcad7cd2aa",
+      "type": "usesRoutine",
+      "start": "4895108d-75db-58b9-88bf-4a59e683a7f5",
+      "end": "0fbcf799-cbf6-50c0-b12b-2f6c3410690c",
+      "properties": {
+        "identifier": "c56cb337-f597-5c9c-b477-68dcad7cd2aa",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "5782fc92-315e-54eb-9a96-bf5396868fcf",
+      "type": "usesRoutine",
+      "start": "91759063-b19f-5f2f-9d1d-5810aa4ce17d",
+      "end": "ca22f5b6-fc36-52f0-8ccd-6cf0cdfe5139",
+      "properties": {
+        "identifier": "5782fc92-315e-54eb-9a96-bf5396868fcf",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "c66ff933-1c3d-5b66-8a39-d19671bb3a35",
+      "type": "usesRoutine",
+      "start": "4fba1bdc-c942-5d1c-9961-3223b7b2faa4",
+      "end": "ca22f5b6-fc36-52f0-8ccd-6cf0cdfe5139",
+      "properties": {
+        "identifier": "c66ff933-1c3d-5b66-8a39-d19671bb3a35",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "292d99d0-4a69-5481-bd67-7eccbbdcca30",
+      "type": "usesRoutine",
+      "start": "d5f92ac7-1890-574d-bb9a-5083d08dc70b",
+      "end": "ca22f5b6-fc36-52f0-8ccd-6cf0cdfe5139",
+      "properties": {
+        "identifier": "292d99d0-4a69-5481-bd67-7eccbbdcca30",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "86296bdf-1901-54cf-8fa7-d76b76b8808e",
+      "type": "usesRoutine",
+      "start": "6802fdaf-52b5-51c8-a117-35ba980db19e",
+      "end": "ca22f5b6-fc36-52f0-8ccd-6cf0cdfe5139",
+      "properties": {
+        "identifier": "86296bdf-1901-54cf-8fa7-d76b76b8808e",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "09fc245b-7b5f-5102-879d-f2a83fc812d5",
+      "type": "usesRoutine",
+      "start": "fa12af94-5211-5c70-8302-eeac809df81c",
+      "end": "ca22f5b6-fc36-52f0-8ccd-6cf0cdfe5139",
+      "properties": {
+        "identifier": "09fc245b-7b5f-5102-879d-f2a83fc812d5",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "9fad6a31-6533-5914-a696-d248151e41da",
+      "type": "usesRoutine",
+      "start": "47610c36-02d7-53ae-a496-111d6f841ea1",
+      "end": "ca22f5b6-fc36-52f0-8ccd-6cf0cdfe5139",
+      "properties": {
+        "identifier": "9fad6a31-6533-5914-a696-d248151e41da",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "2135cbb8-4793-501b-9204-931716c06e03",
+      "type": "usesRoutine",
+      "start": "c949e4d5-c7af-504c-8fc7-fc311edc0c5a",
+      "end": "ca22f5b6-fc36-52f0-8ccd-6cf0cdfe5139",
+      "properties": {
+        "identifier": "2135cbb8-4793-501b-9204-931716c06e03",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "4d8c13f7-c849-5eb4-ac99-698f11b35ea1",
+      "type": "usesRoutine",
+      "start": "2850d1e6-3779-5fb7-8a56-d72692c45175",
+      "end": "ca22f5b6-fc36-52f0-8ccd-6cf0cdfe5139",
+      "properties": {
+        "identifier": "4d8c13f7-c849-5eb4-ac99-698f11b35ea1",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "5c99d06b-7157-5ef9-99c1-894a7133a446",
+      "type": "usesRoutine",
+      "start": "b4ae2eaf-87d7-5cb7-a3d1-287b7aeec183",
+      "end": "ca22f5b6-fc36-52f0-8ccd-6cf0cdfe5139",
+      "properties": {
+        "identifier": "5c99d06b-7157-5ef9-99c1-894a7133a446",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "5fc967da-30ec-52a3-a475-296add8d0a40",
+      "type": "usesRoutine",
+      "start": "5aed8708-c56d-5a24-b156-ab3fa822fd82",
+      "end": "ca22f5b6-fc36-52f0-8ccd-6cf0cdfe5139",
+      "properties": {
+        "identifier": "5fc967da-30ec-52a3-a475-296add8d0a40",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "4a99b58e-668e-5011-876a-fa077564216c",
+      "type": "usesRoutine",
+      "start": "00e43a58-ba72-5153-a2be-214aa576e252",
+      "end": "ca22f5b6-fc36-52f0-8ccd-6cf0cdfe5139",
+      "properties": {
+        "identifier": "4a99b58e-668e-5011-876a-fa077564216c",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "e0ef457d-2323-507e-ad13-d3fbb7dd327a",
+      "type": "usesRoutine",
+      "start": "c1036645-fd75-52dd-8702-13d0172d9628",
+      "end": "ca22f5b6-fc36-52f0-8ccd-6cf0cdfe5139",
+      "properties": {
+        "identifier": "e0ef457d-2323-507e-ad13-d3fbb7dd327a",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "c63bd488-7890-595a-acb5-c85f5cd9a224",
+      "type": "usesRoutine",
+      "start": "26118761-20b7-5a7b-95eb-29cd64372ecd",
+      "end": "38e951cc-c4d3-576e-a13e-cef9f466638f",
+      "properties": {
+        "identifier": "c63bd488-7890-595a-acb5-c85f5cd9a224",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "38d17d82-4601-5d9b-8018-48a1b24b5b44",
+      "type": "usesRoutine",
+      "start": "5273ca88-7193-562d-8eca-bf00dd4810dc",
+      "end": "38e951cc-c4d3-576e-a13e-cef9f466638f",
+      "properties": {
+        "identifier": "38d17d82-4601-5d9b-8018-48a1b24b5b44",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "5e36ea11-03bb-57ad-b2eb-823c22396f44",
+      "type": "usesRoutine",
+      "start": "c473286d-2659-597c-aae7-82c3d818bb1f",
+      "end": "38e951cc-c4d3-576e-a13e-cef9f466638f",
+      "properties": {
+        "identifier": "5e36ea11-03bb-57ad-b2eb-823c22396f44",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "dcdbaf76-43d6-58d1-bcf4-03d5dbf5313b",
+      "type": "usesRoutine",
+      "start": "bdf85366-a0c3-5504-8c01-b463dfe5d334",
+      "end": "38e951cc-c4d3-576e-a13e-cef9f466638f",
+      "properties": {
+        "identifier": "dcdbaf76-43d6-58d1-bcf4-03d5dbf5313b",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "294d5bd6-5e9d-53d6-ab43-6ae430f72977",
+      "type": "usesRoutine",
+      "start": "b9afb654-b223-5459-8165-9124cb09edd8",
+      "end": "38e951cc-c4d3-576e-a13e-cef9f466638f",
+      "properties": {
+        "identifier": "294d5bd6-5e9d-53d6-ab43-6ae430f72977",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "163970fb-5857-5562-9020-0872e7c55b43",
+      "type": "usesRoutine",
+      "start": "f2b381d0-08f8-560c-b8e7-5c84de78c857",
+      "end": "38e951cc-c4d3-576e-a13e-cef9f466638f",
+      "properties": {
+        "identifier": "163970fb-5857-5562-9020-0872e7c55b43",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "d118d0de-3a4c-58a2-8939-c81ccf8fa6da",
+      "type": "usesRoutine",
+      "start": "48c0c449-af1e-549b-801b-de97dec3595c",
+      "end": "38e951cc-c4d3-576e-a13e-cef9f466638f",
+      "properties": {
+        "identifier": "d118d0de-3a4c-58a2-8939-c81ccf8fa6da",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "34a30b01-5e92-52d8-b946-672d3ee861cf",
+      "type": "usesRoutine",
+      "start": "f60ed334-d951-5ab8-9bfe-ea0d5a489e92",
+      "end": "38e951cc-c4d3-576e-a13e-cef9f466638f",
+      "properties": {
+        "identifier": "34a30b01-5e92-52d8-b946-672d3ee861cf",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "4fe601a8-adbf-51b1-ad54-e69ec6854d08",
+      "type": "usesRoutine",
+      "start": "15c0f81d-fce5-51df-a9a7-4bcf142a3391",
+      "end": "38e951cc-c4d3-576e-a13e-cef9f466638f",
+      "properties": {
+        "identifier": "4fe601a8-adbf-51b1-ad54-e69ec6854d08",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "ef1fe99a-3e08-58d2-8b0e-4423fc3f11bc",
+      "type": "usesRoutine",
+      "start": "8c4c4948-8d96-5d31-9508-5e6dc3eab719",
+      "end": "38e951cc-c4d3-576e-a13e-cef9f466638f",
+      "properties": {
+        "identifier": "ef1fe99a-3e08-58d2-8b0e-4423fc3f11bc",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "ee73a17e-83da-5136-a7f9-8233a973cf31",
+      "type": "usesRoutine",
+      "start": "e3303d64-a72c-5ead-8323-1537a139e66c",
+      "end": "38e951cc-c4d3-576e-a13e-cef9f466638f",
+      "properties": {
+        "identifier": "ee73a17e-83da-5136-a7f9-8233a973cf31",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "5d3c6d63-9d8e-54ee-81d2-3eb3d95865d8",
+      "type": "usesRoutine",
+      "start": "cbd15918-a268-5d51-ad1f-7b871c0026e3",
+      "end": "38e951cc-c4d3-576e-a13e-cef9f466638f",
+      "properties": {
+        "identifier": "5d3c6d63-9d8e-54ee-81d2-3eb3d95865d8",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "991e9289-bf8b-5e71-b70c-c0295e1dde94",
+      "type": "usesRoutine",
+      "start": "fb319f12-9180-57a8-b719-58fd7879c564",
+      "end": "38e951cc-c4d3-576e-a13e-cef9f466638f",
+      "properties": {
+        "identifier": "991e9289-bf8b-5e71-b70c-c0295e1dde94",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "164d8886-a66b-5ce6-ae70-52e22d73d3e8",
+      "type": "usesRoutine",
+      "start": "8aceb8e7-2cf6-52ea-b4f1-7b5d8f94d82b",
+      "end": "38e951cc-c4d3-576e-a13e-cef9f466638f",
+      "properties": {
+        "identifier": "164d8886-a66b-5ce6-ae70-52e22d73d3e8",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "5aee292f-42d5-500b-bc76-696a8074c158",
+      "type": "usesRoutine",
+      "start": "077f9906-6d32-59dc-9106-a4d127cfd2ac",
+      "end": "38e951cc-c4d3-576e-a13e-cef9f466638f",
+      "properties": {
+        "identifier": "5aee292f-42d5-500b-bc76-696a8074c158",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "2eb0e5c0-29b1-51b1-9058-b28658d37ad3",
+      "type": "usesRoutine",
+      "start": "8aa2a57b-4242-5cc7-8dec-657739fa4ddc",
+      "end": "38e951cc-c4d3-576e-a13e-cef9f466638f",
+      "properties": {
+        "identifier": "2eb0e5c0-29b1-51b1-9058-b28658d37ad3",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
       }
     }
   ]

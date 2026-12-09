@@ -43,7 +43,14 @@ reconstructed (see *Where each node comes from*).
   activity in full once — every step, what the teacher says, what the pupils do — and
   afterwards writes only "E suit la démarche pour…" with the new content. Each full
   script is an `InstructionalRoutine` whose steps are child `InstructionalRoutine`s
-  (`hasPart`, in `position` order). Sessions point to it with `usesRoutine`.
+  (`hasPart`, in `position` order). Sessions point to it with `usesRoutine` — those
+  that refer back, and those that write the activity out again (at the start of each
+  period, weeks 9, 15 and 20, and the weekly comptines), and those that list only an
+  activity's step titles and that week's letters (the alphabet weeks 1–7, the
+  Graphisme tracings). Such a link carries `metadata.matchedBy` (`"activity title"`,
+  or `"step title"` for an alphabet remediation that runs a routine as one of its
+  steps) and `writtenInFull` (true when the session is at least half as long as the
+  first telling).
 - **Standards spine (what the sessions teach).** A `StandardsFramework` (CBEB, étape 1,
   niveau 1) —`hasChild`→ three domain SFIs (`statementType` `strand`: Communication
   orale; Communication écrite – Production d'écrits; Communication écrite –
@@ -89,7 +96,8 @@ A session `Activity` carries:
   numbered activity with its title and minutes).
 
 A session that says "E suit la démarche…" holds only its own content; its full script
-is the routine it `usesRoutine`.
+is the routine it `usesRoutine`. A session that writes the activity out keeps its own
+script too; the routine still gives its steps.
 
 ## Authoring conventions
 
@@ -132,8 +140,9 @@ draft:
 No document exists yet for this subject. When one is made, generate from the graph:
 walk week → lessons → days → sessions in `position` order, and produce exactly the
 sessions the graph returns. For a session that follows a routine, the full script is
-the routine's steps in order with the session's own content filled in — do not thin
-the steps out. Take standard wording verbatim from the tools; where an official
+the routine's steps in order: where the session says something for a step, its words
+win; where it says nothing, the routine's script fills in — do not thin the steps
+out. Take standard wording verbatim from the tools; where an official
 statement is missing, insert a visible placeholder
 (`[à compléter : libellé officiel]`) rather than inventing one. Write native-quality
 Pulaar, keeping every special letter (ɓ, ɗ, ŋ, ñ, ƴ) and the apostrophe of the glottal
