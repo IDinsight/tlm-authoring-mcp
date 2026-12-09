@@ -1,6 +1,7 @@
 /*
  * Subject profile: CI reading (data, not behavior), shared by every language
- * edition of the guide (ci/reading-pulaar, ci/reading-wolof, …): each edition is its own graph.
+ * edition of the guide (ci/reading-pulaar, ci/reading-wolof, ci/reading-sereer, …): each edition
+ * is its own graph.
  *
  * Built from the Ministry's teacher's guide, not from a curriculum file (see
  * docs/design-notes/ci-reading-from-guide.md). Same shape as CE1 reading with one
