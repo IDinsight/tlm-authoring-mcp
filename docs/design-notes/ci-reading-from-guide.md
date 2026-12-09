@@ -125,14 +125,18 @@ The guide tells each recurring activity in full the first time it comes up: ever
 step, what the teacher says and does, what the pupils do. After that it writes only
 what changes. The first word dictation, in week 9 (tome 1 p.129), gives its three
 phases with the teacher's and pupils' lines in full. Week 10's says only "E suit la
-démarche pour dicter les mots suivants : safe, saf, foso…". In all, 29 later sessions,
-up to week 23, refer back to that one telling.
+démarche pour dicter les mots suivants : safe, saf, foso…". Later sessions, up to
+week 23, refer back to that one telling. The exception is a session headed *Dictée avec
+évaluation formative*, which uses the same phrase: its heading names the routine, so it
+points to that one instead (see "Four fixes across all editions").
 
 So each full script is stored once, as an `InstructionalRoutine`, split into its
 steps the way CE1's routines are: the parent holds the routine's name and opening
 text, and each step is a child routine (`hasPart`, with a `position`) holding the
 step's name and script. A later session keeps only its own content and points to the
-routine with `usesRoutine`. The session that told the script in full points to it too.
+routine with `usesRoutine`. The session that told the script in full points to it too,
+unless the routine is borrowed from it (Langage L1 – Consolidation, told by a Langage L2
+session that already points to its own L2 routine).
 A full lesson plan for any session is then the routine's steps with that session's
 content filled in.
 
@@ -356,8 +360,8 @@ now notes in the conversion report, or converter behaviour the Pulaar and Wolof 
 (a Récitation routine keeps its lesson's objective in its intro; the day-5 *dictée avec
 évaluation formative* links to *Dictée de mots*; the Langage L2 session that tells the
 Consolidation also points to the borrowed L1 copy; the weeks 6–7 "Lecture L1 : Révision" has
-no Séance number and folds into the session above). Those four are left for a change made
-across all editions at once. One is
+no Séance number and folds into the session above). Those four were fixed afterwards across
+all editions at once (see below). One is
 worth knowing here: where the Wolof guide sends the L1 writing sessions of weeks 16–18 and
 21 to *écriture interactive*, the Seereer guide sends them to *dictée à l'adulte*, and the
 links follow the guide.
@@ -369,3 +373,40 @@ The reconstructed reading Paliers follow Seereer's own letter order:
 | 2 | 9–13 | u/uu, n, t, o/oo, f, m, a/aa, l, e/ee, i/ii, x, k, d, y, r |
 | 3 | 15–18 | s, w, g, p, j, b, nd, mb, ng, ñ, c, ƭ |
 | 4 | 20–23 | the glottal stop (ʹ), q, ƥ, ƈ, nj, nq, ɓ, ƴ, ŋ, ɗ, h |
+
+## Four fixes across all editions
+
+The Seereer review found four converter behaviours that the Pulaar and Wolof graphs share.
+They were fixed together, and all three graphs rebuilt:
+
+- **A Récitation routine's intro keeps only the method.** Récitation is told by a whole
+  session, which opens on that lesson's header: its Palier, its poem's objectif spécifique,
+  the poem itself ("Contenu"), the book page and an "Activité : … 30 min" banner. A generator
+  reading the routine would have carried one poem's objective into every other poem's
+  lesson. When a routine's intro quotes a Palier, only the teaching methods and the
+  materials are kept from it (*Moyens pédagogiques*, *Matériels*, and their Pulaar, Wolof
+  and Seereer labels).
+- **A heading wins over the phrase.** The day-5 sessions headed *Dictée avec évaluation
+  formative* (nine per edition, weeks 10–13 and later) say "E suit la démarche pour dicter
+  les mots suivants … E note ceux qui ont des lacunes". They now point to *Dictée avec
+  évaluation formative*, not to *Dictée de mots*.
+- **No self-link on a borrowed telling.** The Langage L2 session of week 1 Jour 2 tells
+  the Consolidation that *Langage L1 – Consolidation* borrows. It no longer points to that
+  L1 copy; it keeps its own *Langage L2 – Consolidation*.
+- **"Lecture L1 : Révision" opens a session.** Weeks 6 and 7 Jour 5 print the review
+  heading with a colon and no Séance number. It is now read as a session heading, so its
+  three activities (singing the letters, recognising them, manipulating syllables) are
+  their own Lecture L1 session instead of sitting inside the Production d'écrits L1 session
+  above.
+
+Per edition, the graph gains two sessions and their links, and loses one `usesRoutine`:
+
+| Edition | Nodes | Edges | `usesRoutine` |
+|---|---|---|---|
+| Pulaar | 1,087 → 1,089 | 2,544 → 2,549 | 675 → 674 |
+| Wolof | 1,088 → 1,090 | 2,527 → 2,532 | 656 → 655 |
+| Seereer | 1,089 → 1,091 | 2,551 → 2,556 | 674 → 673 |
+
+Session ids are derived from a session's place in its day, so on those two days the
+Production d'écrits L2 session and the homework move to new ids. The live graphs need
+`import-kg --replace-published` to take this in.
