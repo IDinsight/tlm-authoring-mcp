@@ -2,7 +2,7 @@
  * resolveBoilerplate — the repeated sentences a document calls by reference.
  *
  * The tests that matter here are the ones about what this module must NOT know.
- * ci/maths writes its sentence ids as "PT-01" and calls them with `{pt:…}`; a
+ * ci/maths-paeem writes its sentence ids as "PT-01" and calls them with `{pt:…}`; a
  * second subject writing "R7" and `{phrase:…}` has to work identically, and a
  * subject using none of this has to come back silent rather than complaining.
  * Each of those is a test below, because each is a way the abstraction could be
@@ -14,7 +14,7 @@ import { resolveBoilerplate, type ProseSource } from "../boilerplate.js";
 
 const prose = (nodeId: string, text: string): ProseSource => ({ nodeId, text });
 
-// A repertoire in the live ci/maths shape: id, the phases it applies to, the
+// A repertoire in the live ci/maths-paeem shape: id, the phases it applies to, the
 // wording in guillemets, then its default state.
 const MATHS_REPERTOIRE = prose("fmt-repertoire", [
   "Format : NUMÉRO · phase(s) · « rédaction unique » · emplacements · statut.",
@@ -141,7 +141,7 @@ describe("resolving a document's repeated sentences", () => {
 
 /*
  * The same code over the two committed subjects, which are shaped nothing alike:
- * ci/maths has 60 lessons under 12 groupings and uses references; ce1/reading has
+ * ci/maths-paeem has 60 lessons under 12 groupings and uses references; ce1/reading has
  * 105 lessons under weeks and days and uses none.
  *
  * The counts are NOT asserted. These fixtures are snapshots of graphs that keep
@@ -161,7 +161,7 @@ describe("over both committed subjects", () => {
   };
 
   const subjects = {
-    "senegal/ci/maths": load("senegal/ci/maths"),
+    "senegal/ci/maths-paeem": load("senegal/ci/maths-paeem"),
     "senegal/ce1/reading": load("senegal/ce1/reading"),
   };
 
@@ -192,7 +192,7 @@ describe("over both committed subjects", () => {
   }
 
   it("uses references in maths and none in reading — and stays quiet where there are none", () => {
-    const maths = resolveBoilerplate(subjects["senegal/ci/maths"], subjects["senegal/ci/maths"]);
+    const maths = resolveBoilerplate(subjects["senegal/ci/maths-paeem"], subjects["senegal/ci/maths-paeem"]);
     const reading = resolveBoilerplate(subjects["senegal/ce1/reading"], subjects["senegal/ce1/reading"]);
 
     expect(maths.keys.length).toBeGreaterThan(0);

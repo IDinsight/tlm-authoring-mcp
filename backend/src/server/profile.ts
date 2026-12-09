@@ -205,7 +205,7 @@ function computeStructuralFacts(nodes: FactNode[], edges: FactEdge[]) {
       if (k.edge === "hasPart" && c.properties?.isAssessment === true) assessmentChildren++;
     }
     // Omit the axes a container has nothing on, and a zero assessment count:
-    // on ci/maths, 91 of 129 containers carry an empty hasChildChildrenByType
+    // on ci/maths-paeem, 91 of 129 containers carry an empty hasChildChildrenByType
     // and 112 carry assessmentChildren:0, which is a third of this payload.
     // "Absent" and "empty" mean the same thing to the reviewing model.
     const container: Record<string, unknown> = { id: pid, type: p.type, title: labelOf(p) };

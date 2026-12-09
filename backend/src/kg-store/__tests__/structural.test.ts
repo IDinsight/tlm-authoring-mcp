@@ -53,7 +53,7 @@ let store: KgNodeStore;
 // keeps each beforeEach off the graphs it never reads.
 const SEED_CONTEXTS = [CI_MATHS, CE1_READING];
 const contexts = seededContexts(SEED_CONTEXTS);
-const targetCtx = contexts.find((c) => c.grade === "ci" && c.subject === "maths")!;
+const targetCtx = contexts.find((c) => c.grade === "ci" && c.subject === "maths-paeem")!;
 const ns = kgNamespace(targetCtx.grade, targetCtx.subject);
 
 async function seedFreshStore(): Promise<KgNodeStore> {
@@ -78,7 +78,7 @@ async function readPublishedGraph(namespace: string): Promise<MutationGraph> {
 /*
  * The kind these tests create and link nodes of, READ FROM THE SEED.
  *
- * Nothing here is about how ci/maths organises its curriculum — the tests need
+ * Nothing here is about how ci/maths-paeem organises its curriculum — the tests need
  * "some grouping kind this graph already knows", because `create_node` derives a
  * new node's LC identity by copying an existing node of the same kind and
  * rightly BLOCKS a kind the graph has never seen. Spelling the kind out made
@@ -234,7 +234,7 @@ describe("link_nodes", () => {
     // `covers` is our non-canonical document→curriculum edge — registered in
     // EXTENSION_EDGE_TYPES, so the gate lets a curator create the FIRST one even
     // though no namespace ships with it. See teaching-learning-materials.md.
-    // ci/maths now HAS covers edges (its TLMs cover the Course), so bootstrap
+    // ci/maths-paeem now HAS covers edges (its TLMs cover the Course), so bootstrap
     // from zero needs the synthetic graph, which carries none.
     await seedSyntheticChapters(store, ns);
     const graph = await readPublishedGraph(ns);

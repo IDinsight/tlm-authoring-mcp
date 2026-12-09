@@ -47,7 +47,7 @@ const SEED_CONTEXTS = [CI_MATHS];
 const contexts = seededContexts(SEED_CONTEXTS);
 // This loop test targets the CI maths adapter specifically — a graph with both
 // chapter and lesson content nodes, so the loop can edit two distinct nodes.
-const firstCtx = contexts.find((c) => c.grade === "ci" && c.subject === "maths")!;
+const firstCtx = contexts.find((c) => c.grade === "ci" && c.subject === "maths-paeem")!;
 const ns = kgNamespace(firstCtx.grade, firstCtx.subject);
 
 async function seedFreshStore(): Promise<KgNodeStore> {
@@ -58,7 +58,7 @@ async function seedFreshStore(): Promise<KgNodeStore> {
 // repositions both (two distinct node ids, two distinct ordinals).
 async function pickChapterAndLesson() {
   const nodes = await store.listNodes(ns, "a");
-  // A grouping, whatever this subject calls it (ci/maths has weeks now).
+  // A grouping, whatever this subject calls it (ci/maths-paeem has weeks now).
   const chapter = nodes.find((n) => (n.labels ?? []).includes("LessonGrouping"))!;
   const lesson = nodes.find((n) => n.type === "Lesson")!;
   expect(chapter).toBeTruthy();
@@ -380,7 +380,7 @@ describe("parity: published reads unaffected until publish, then reflect the cha
         const model = adapter.model();
         // node ids + the ordinal of each grouping — a reposition doesn't change
         // ids but does change the published grouping's order, which is what we
-        // assert. Keyed on the LC label: ci/maths groups by week, not chapter.
+        // assert. Keyed on the LC label: ci/maths-paeem groups by week, not chapter.
         const orders = Object.fromEntries([...model.byId.values()].filter((u) => (u.labels ?? []).includes("LessonGrouping")).map((u) => [u.id, u.order]));
         return { nodes: [...model.byId.keys()].sort(), orders };
       });

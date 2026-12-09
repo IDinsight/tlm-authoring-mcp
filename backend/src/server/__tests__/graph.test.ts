@@ -127,7 +127,7 @@ describe("walkGraph (pure BFS)", () => {
 });
 
 // ── detail: "skeleton" ────────────────────────────────────────────────────────
-// Shaped like the live ci/maths document that motivated the flag: a TLM holding
+// Shaped like the live ci/maths-paeem document that motivated the flag: a TLM holding
 // many DocumentSections, each carrying a ~3.5 KB authored `assemblyGuide`. At
 // that size a 40 KB page fits only a handful of full sections, which is what
 // made enumerating a 579-section spine cost ~145 round trips.
@@ -180,7 +180,7 @@ describe("walkGraph detail", () => {
     expect(properties.statementType).toBe("Objectif spécifique");
     expect(properties.groupName).toBe("Unité");
     expect(properties.educationalUse).toBe("Assessment");
-    // The prose — 84% of a live ci/maths page — does not.
+    // The prose — 84% of a live ci/maths-paeem page — does not.
     expect(properties.content).toBeUndefined();
     expect(properties.metadata).toBeUndefined();
   });
@@ -346,7 +346,7 @@ let store: KgNodeStore;
 // context suite — which needs two — lives in context-override.test.ts.)
 const SEED_CONTEXTS = [CI_MATHS];
 const contexts = seededContexts(SEED_CONTEXTS);
-const targetCtx = contexts.find((c) => c.grade === "ci" && c.subject === "maths")!;
+const targetCtx = contexts.find((c) => c.grade === "ci" && c.subject === "maths-paeem")!;
 const ns = kgNamespace(targetCtx.grade, targetCtx.subject);
 
 async function seedFreshStore(): Promise<KgNodeStore> {

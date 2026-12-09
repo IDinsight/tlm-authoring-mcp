@@ -41,11 +41,11 @@ describe("guarded — structured typed errors", () => {
   });
 
   it("does NOT treat a missing context as an error — it prompts for one", async () => {
-    const handler = guarded(async () => { throw new ContextNotSetError([{ workspace: "senegal", grade: "ci", subject: "maths" }]); });
+    const handler = guarded(async () => { throw new ContextNotSetError([{ workspace: "senegal", grade: "ci", subject: "maths-paeem" }]); });
     const res = await handler({});
     expect(res.isError).toBeFalsy();
     expect(body(res)).toMatchObject({ needsContext: true });
-    expect(body(res).available).toEqual([{ workspace: "senegal", grade: "ci", subject: "maths" }]);
+    expect(body(res).available).toEqual([{ workspace: "senegal", grade: "ci", subject: "maths-paeem" }]);
   });
 
   it("includes a stack only in debug mode", async () => {

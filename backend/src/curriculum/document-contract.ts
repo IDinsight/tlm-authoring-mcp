@@ -20,7 +20,7 @@
  * WHAT IT REFUSES TO GUESS. Two of the six parts the brief asked for cannot be
  * answered from the graph as it stands, and both would be easy to fake:
  *
- *   • CONTROL POINTS. ci/maths states its checks as a numbered list under a
+ *   • CONTROL POINTS. ci/maths-paeem states its checks as a numbered list under a
  *     heading — and it states its LEVERS, its phases and its page structure as
  *     numbered lists too, 16 and 15 and 9 items long. Nothing distinguishes
  *     them: no label, no property, no marker. Returning "every numbered item"
@@ -65,7 +65,7 @@ export type DocumentContract = {
    * The step sequence this document renders, and which node carried the edge.
    *
    * Nearest wins: the document's own edge, else one on the curriculum it covers.
-   * Looking only at the document would answer "none" for ci/maths, whose routine
+   * Looking only at the document would answer "none" for ci/maths-paeem, whose routine
    * edges were collapsed onto the Course — a wrong answer that reads like a real
    * one. null means no routine applies, which is normal.
    *
@@ -104,7 +104,7 @@ function proseOf(node: { id: string; properties?: Record<string, any> }): ProseS
  * The routine a document renders — its own, else the curriculum's.
  *
  * Two hops and no further. A document covers curriculum directly, and that is
- * where ci/maths' routine sits after the edges were collapsed onto the Course;
+ * where ci/maths-paeem' routine sits after the edges were collapsed onto the Course;
  * walking deeper would start finding routines a document does not render.
  */
 function resolveRoutine(
@@ -127,7 +127,7 @@ function resolveRoutine(
 
 const NO_CONTROL_POINTS: UnavailablePart = {
   part: "controlPoints",
-  why: "Nothing in the graph distinguishes a check from any other numbered list. On the live ci/maths formatters, numbered lists hold levers, phases and page structure as often as checks — 16 items in one spec, 15 in another — and no label, property or marker tells them apart.",
+  why: "Nothing in the graph distinguishes a check from any other numbered list. On the live ci/maths-paeem formatters, numbered lists hold levers, phases and page structure as often as checks — 16 items in one spec, 15 in another — and no label, property or marker tells them apart.",
   wouldNeed: "An evaluation grid attached to the document (use_rubric), which evaluate_document already reads. Until then read the formatter prose: `formatterStack` names every node whose text to read.",
 };
 
@@ -159,7 +159,7 @@ export function documentContract(
   /*
    * References are called from the document's OWN prose — its sections and their
    * assembly guidance. Definitions live in the formatter stack, PLUS the render
-   * settings' own names: ci/maths calls `{img:picto-materiel}`, and that picture
+   * settings' own names: ci/maths-paeem calls `{img:picto-materiel}`, and that picture
    * is named in `images.inlineHeightCm`, not in any sentence. Passing the
    * settings' keys as definitions is what stops a correctly-declared picture
    * being reported as a broken reference.

@@ -70,14 +70,14 @@ beforeEach(async () => { __setKgStoreForTest(await seedStore({ withProfiles: tru
 
 bench("payload composition", () => {
   it("breaks the big reads down by property key", async () => {
-    const maths = ctx("ci", "maths");
-    breakdown("walk_document — Guide de l'enseignant (ci/maths)", await callText(maths, "walk_document", { tlmId: "45a42c07-1263-5a69-bf1c-a0718d7fcd07" }));
-    breakdown("walk_graph 1 page (ci/maths Course)", await callText(maths, "walk_graph", { fromId: "6510819b-90fd-53d3-ada1-3c7d32a18ef0", direction: "out" }));
+    const maths = ctx("ci", "maths-paeem");
+    breakdown("walk_document — Guide de l'enseignant (ci/maths-paeem)", await callText(maths, "walk_document", { tlmId: "45a42c07-1263-5a69-bf1c-a0718d7fcd07" }));
+    breakdown("walk_graph 1 page (ci/maths-paeem Course)", await callText(maths, "walk_graph", { fromId: "6510819b-90fd-53d3-ada1-3c7d32a18ef0", direction: "out" }));
     const reading = ctx("ce1", "reading");
     const stats = await callText(reading, "namespace_stats");
     const rootId = (JSON.parse(stats) as { roots: Array<{ id: string }> }).roots[0].id;
     breakdown("walk_graph 1 page (ce1/reading)", await callText(reading, "walk_graph", { fromId: rootId, direction: "out" }));
-    breakdown("get_capabilities (ci/maths)", await callText(maths, "get_capabilities"));
+    breakdown("get_capabilities (ci/maths-paeem)", await callText(maths, "get_capabilities"));
   });
 });
 
@@ -85,7 +85,7 @@ bench("inside metadata", () => {
   it("splits the extension sidecar into extraction provenance vs authored fields", async () => {
     for (const [label, context, args] of [
       ["ce1/reading page", ctx("ce1", "reading"), null],
-      ["ci/maths Course page", ctx("ci", "maths"), { fromId: "6510819b-90fd-53d3-ada1-3c7d32a18ef0", direction: "out" }],
+      ["ci/maths-paeem Course page", ctx("ci", "maths-paeem"), { fromId: "6510819b-90fd-53d3-ada1-3c7d32a18ef0", direction: "out" }],
     ] as Array<[string, ActiveContext, Record<string, unknown> | null]>) {
       let walkArgs = args;
       if (!walkArgs) {

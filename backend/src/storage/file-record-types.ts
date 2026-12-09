@@ -16,7 +16,7 @@ export type LegacyImport = { importedAt: string; count: number };
  *
  * `revision` changes on every write, so a reader holding a copy of the records
  * can tell in one cheap read whether that copy is still good — the records of
- * ci/maths weigh megabytes, and most calls only need to know nothing moved.
+ * ci/maths-paeem weigh megabytes, and most calls only need to know nothing moved.
  */
 export type NamespaceState = {
   revision: string | null;            // null until the first record is written

@@ -36,7 +36,7 @@ import type { KgNodeStore } from "../../kg-store/index.js";
 const CURATOR: Actor = { id: "curator-1", email: "curator@idinsight.org", unknown: false, memberships: [{ workspace: "senegal", role: "curator" }] } as unknown as Actor;
 
 const SEED = [CI_MATHS, CE1_READING];
-const active = seededContexts(SEED).find((c) => c.grade === "ci" && c.subject === "maths")!;
+const active = seededContexts(SEED).find((c) => c.grade === "ci" && c.subject === "maths-paeem")!;
 const READING = { workspace: "senegal", grade: "ce1", subject: "reading" };
 
 let store: KgNodeStore;
@@ -60,7 +60,7 @@ describe("a read can name its own context", () => {
     // The override really read the other graph…
     expect(String(result.overridden.namespace)).toContain("ce1/reading");
     // …and the session sat still, before and after.
-    expect(String(result.before.namespace)).toContain("ci/maths");
+    expect(String(result.before.namespace)).toContain("ci/maths-paeem");
     expect(result.after.namespace).toBe(result.before.namespace);
   });
 
@@ -76,7 +76,7 @@ describe("a read can name its own context", () => {
       return { overridden, ambient };
     });
 
-    // A ci/maths Course id is genuinely absent from the reading graph, so the
+    // A ci/maths-paeem Course id is genuinely absent from the reading graph, so the
     // overridden call SHOULD fail to find it — that proves the switch happened.
     expect(String(outcome.overridden.error)).toMatch(/not found/);
     // And the ambient call that follows is unharmed, which is the whole point.
@@ -89,7 +89,7 @@ describe("a read can name its own context", () => {
       findActiveNodes({ query: "Guide de l'enseignant", context: READING, limit: 5 }),
     );
     const matches = found.matches as Array<{ title: string }> | undefined;
-    // That document is the reading Guide; ci/maths has no node by that name.
+    // That document is the reading Guide; ci/maths-paeem has no node by that name.
     expect(matches?.length ?? 0).toBeGreaterThan(0);
   });
 
@@ -105,7 +105,7 @@ describe("a read can name its own context", () => {
     const standards = await inActive(async () =>
       withContextOverride(READING, async () => readStandards({ nodeId: readingLesson })),
     );
-    // Read against ci/maths this id does not exist; against reading it resolves.
+    // Read against ci/maths-paeem this id does not exist; against reading it resolves.
     expect((standards as Record<string, unknown>).error).toBeUndefined();
   });
 
@@ -120,7 +120,7 @@ describe("a read can name its own context", () => {
   it("behaves exactly as before when no context is given", async () => {
     // Every existing caller omits it, so the default path must be untouched.
     const result = await inActive(() => namespaceStats());
-    expect(String(result.namespace)).toContain("ci/maths");
+    expect(String(result.namespace)).toContain("ci/maths-paeem");
     expect(result.error).toBeUndefined();
   });
 });

@@ -127,17 +127,17 @@ bench("token cost", () => {
   });
 
   it("orientation reads — what a session pays before touching the graph", async () => {
-    const maths = ctx("ci", "maths");
+    const maths = ctx("ci", "maths-paeem");
     const entries: Row[] = [];
     for (const name of ["get_context", "start_here", "namespace_stats", "list_catalog", "get_capabilities", "get_graph_guide"]) {
       entries.push({ label: name, bytes: (await callBytes(maths, name)).bytes });
     }
     entries.push({ label: "find_node 'addition'", bytes: (await callBytes(maths, "find_node", { query: "addition" })).bytes });
-    report("ORIENTATION (ci/maths)", entries);
+    report("ORIENTATION (ci/maths-paeem)", entries);
   });
 
   it("curriculum traversal — one page vs the whole Course subtree", async () => {
-    const maths = ctx("ci", "maths");
+    const maths = ctx("ci", "maths-paeem");
     const entries: Row[] = [];
 
     const firstPage = await callBytes(maths, "walk_graph", { fromId: MATHS_COURSE, direction: "out" });
@@ -160,11 +160,11 @@ bench("token cost", () => {
     } while (cursor && pages < 40);
     entries.push({ label: "walk_graph FULL Course subtree", bytes: subtreeBytes, note: `${pages} pages, ${nodesSeen} nodes` });
 
-    report("TRAVERSAL (ci/maths Course)", entries);
+    report("TRAVERSAL (ci/maths-paeem Course)", entries);
   });
 
   it("generation + review reads", async () => {
-    const maths = ctx("ci", "maths");
+    const maths = ctx("ci", "maths-paeem");
     const entries: Row[] = [
       { label: "walk_document — Guide de l'enseignant", bytes: (await callBytes(maths, "walk_document", { tlmId: MATHS_TEACHER_GUIDE })).bytes },
       { label: "walk_document — Outil de l'élève", bytes: (await callBytes(maths, "walk_document", { tlmId: MATHS_STUDENT_TOOL })).bytes },
@@ -173,7 +173,7 @@ bench("token cost", () => {
       { label: "review_draft (includeGuide:false)", bytes: (await callBytes(maths, "review_draft", { includeGuide: false })).bytes },
       { label: "check_draft", bytes: (await callBytes(maths, "check_draft")).bytes },
     ];
-    report("GENERATION / REVIEW (ci/maths)", entries);
+    report("GENERATION / REVIEW (ci/maths-paeem)", entries);
   });
 
   it("the biggest graph — ce1/reading", async () => {

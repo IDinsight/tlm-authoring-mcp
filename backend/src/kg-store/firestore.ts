@@ -98,7 +98,7 @@ export function stripUndefined<T>(value: T): T {
   return value;
 }
 
-// Firestore doc ids cannot contain "/", so the namespace ("<prefix>ci/maths")
+// Firestore doc ids cannot contain "/", so the namespace ("<prefix>ci/maths-paeem")
 // is flattened. Pointer docs use the flat form directly as their id.
 const nsSlug = (ns: string) => ns.replace(/\//g, "__");
 const docId = (ns: string, slot: Slot, id: string) => `${nsSlug(ns)}::${slot}::${id}`;

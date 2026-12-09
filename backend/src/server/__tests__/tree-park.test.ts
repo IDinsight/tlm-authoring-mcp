@@ -11,7 +11,7 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { createMemoryKgStore, __setKgStoreForTest } from "../../kg-store/index.js";
 import { parkTree, readParkedTree, applyTreePatch, resolveTreeInput, MAX_PARKED_BYTES } from "../tree-park.js";
 
-const NS = "senegal/ci/maths";
+const NS = "senegal/ci/maths-paeem";
 const line = (text: string) => ({ kind: "line", runs: [{ text }] });
 const TREE = {
   blocks: [

@@ -27,7 +27,7 @@ let store: KgNodeStore;
 // keeps each beforeEach off the graphs it never reads.
 const SEED_CONTEXTS = [CI_MATHS, CE1_READING];
 const contexts = seededContexts(SEED_CONTEXTS);
-const maths = contexts.find((c) => c.grade === "ci" && c.subject === "maths")!;
+const maths = contexts.find((c) => c.grade === "ci" && c.subject === "maths-paeem")!;
 const reading = contexts.find((c) => c.grade === "ce1" && c.subject === "reading")!;
 
 
@@ -55,7 +55,7 @@ async function inContext(ctx: { workspace: string; grade: string; subject: strin
 }
 
 describe("firestore mode", () => {
-  it("get_graph_guide returns the seeded guide for ci/maths", async () => {
+  it("get_graph_guide returns the seeded guide for ci/maths-paeem", async () => {
     await inContext(maths, CURATOR, async () => {
       const res = await readGraphGuide();
       expect(res.hasGuide).toBe(true);
@@ -89,7 +89,7 @@ describe("firestore mode", () => {
 
   it("edit_profile dry-run previews a change (curator)", async () => {
     await inContext(maths, CURATOR, async () => {
-      const rec = { core: getRegisteredProfile("senegal", "ci", "maths"), guide: "# edited" };
+      const rec = { core: getRegisteredProfile("senegal", "ci", "maths-paeem"), guide: "# edited" };
       const res = await runEditProfile(rec as Record<string, unknown>) as { phase: string };
       expect(res.phase).toBe("preview");
     });
@@ -113,7 +113,7 @@ describe("firestore mode", () => {
       const live = (await readProfile()) as { profile: { guide?: string } };
       expect(typeof live.profile.guide).toBe("string");
 
-      const coreOnly = { core: getRegisteredProfile("senegal", "ci", "maths") };
+      const coreOnly = { core: getRegisteredProfile("senegal", "ci", "maths-paeem") };
       const res = await runEditProfile(coreOnly as Record<string, unknown>) as { phase: string; diff: { after: { guide?: string } } };
 
       expect(res.phase).toBe("preview");
@@ -123,7 +123,7 @@ describe("firestore mode", () => {
 
   it("blanks the guide only when one is passed explicitly", async () => {
     await inContext(maths, CURATOR, async () => {
-      const rec = { core: getRegisteredProfile("senegal", "ci", "maths"), guide: "" };
+      const rec = { core: getRegisteredProfile("senegal", "ci", "maths-paeem"), guide: "" };
       const res = await runEditProfile(rec as Record<string, unknown>) as { phase: string; diff: { after: { guide?: string } } };
 
       expect(res.phase).toBe("preview");
@@ -137,7 +137,7 @@ describe("firestore mode", () => {
   it("the confirmed edit lands with the live guide intact", async () => {
     await inContext(maths, CURATOR, async () => {
       const live = (await readProfile()) as { profile: { guide?: string } };
-      const coreOnly = { core: getRegisteredProfile("senegal", "ci", "maths") } as Record<string, unknown>;
+      const coreOnly = { core: getRegisteredProfile("senegal", "ci", "maths-paeem") } as Record<string, unknown>;
 
       const preview = await runEditProfile(coreOnly) as { phase: string; confirmationToken: string; payloadStored?: boolean };
       expect(preview.phase).toBe("preview");

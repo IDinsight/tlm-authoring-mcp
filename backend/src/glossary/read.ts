@@ -24,7 +24,17 @@ export async function readGlossaryEntries(namespace: string): Promise<LexiconEnt
 // narrowing matches the active context (so narrower entries surface only in
 // their own subject/grade).
 export function entryApplies(entry: LexiconEntry, scope: { subject?: string; grade?: string }): boolean {
-  if (entry.subject && entry.subject !== scope.subject) return false;
+  if (entry.subject && !subjectMatches(entry.subject, scope.subject)) return false;
   if (entry.grade && entry.grade !== scope.grade) return false;
   return true;
+}
+
+// A subject named "<family>-<variant>" — the PAEEM maths graph ("maths-paeem"),
+// one edition of a reading guide ("reading-wolof") — is still its family for
+// the lexicon: a term narrowed to "maths" applies in both maths graphs. A term
+// narrowed to the full name still applies only there.
+function subjectMatches(entrySubject: string, activeSubject: string | undefined): boolean {
+  if (activeSubject === undefined) return false;
+  const family = activeSubject.split("-")[0];
+  return entrySubject === activeSubject || entrySubject === family;
 }

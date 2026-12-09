@@ -115,7 +115,7 @@ describe("more pictures than the geometry allows", () => {
   });
 
   it("tells the reader to check the cap before cutting the page", () => {
-    // The live ci/maths bag still carries a two-image ceiling its prose dropped,
+    // The live ci/maths-paeem bag still carries a two-image ceiling its prose dropped,
     // so cropping a good page to satisfy it would be the wrong repair.
     const findings = lintPage(page([picture("a.png"), picture("b.png"), picture("c.png")], capped, ["a.png", "b.png", "c.png"]));
     expect(findings[0].fix).toMatch(/CHECK WHICH before you cut/);

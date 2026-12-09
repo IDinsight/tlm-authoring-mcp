@@ -236,7 +236,7 @@ export function edgeOut(edge: RawEdge): EdgeOut {
  * needed to IDENTIFY a node, ORDER it among its siblings, and CLASSIFY it,
  * and nothing that carries authored prose.
  *
- * Measured on the live ci/maths graph, one field — `metadata.assemblyGuide`,
+ * Measured on the live ci/maths-paeem graph, one field — `metadata.assemblyGuide`,
  * a section's authored "how to build me" instructions — is 99% of all metadata
  * and 84% of a walk page. A `DocumentSection` averages 3.8 KB, so a page of the
  * TLM's 579 sections delivered FOUR of them: enumerating that one document's

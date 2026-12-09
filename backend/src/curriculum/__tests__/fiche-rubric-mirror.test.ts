@@ -8,13 +8,13 @@
  * unchecked on most of them. This pins the mirror: one criterion per point,
  * each quoting its point by number, each saying how it is answered.
  *
- * Reads the ci/maths fixture graph, so it holds the two as published.
+ * Reads the ci/maths-paeem fixture graph, so it holds the two as published.
  */
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-const graph = JSON.parse(readFileSync(join(process.cwd(), "test", "fixtures", "senegal", "ci", "maths", "knowledge_graph.json"), "utf8"));
+const graph = JSON.parse(readFileSync(join(process.cwd(), "test", "fixtures", "senegal", "ci", "maths-paeem", "knowledge_graph.json"), "utf8"));
 const titleOf = (n: any) => String(n?.properties?.description ?? "").split("\n")[0].trim();
 const labelsOf = (n: any): string[] => n?.labels ?? [];
 const byId = new Map<string, any>(graph.nodes.map((n: any) => [n.id, n]));

@@ -15,7 +15,7 @@ import { catalogNamespace, SHARED_CATALOG_NAMESPACE } from "../../kg-recipes/ind
 describe("store.listNamespaces", () => {
   it("returns only namespaces that have a pointer (seeded), not bare-read ones", async () => {
     const store = createMemoryKgStore();
-    const seeded = kgNamespace("senegal", "ci", "maths");
+    const seeded = kgNamespace("senegal", "ci", "maths-paeem");
     await store.ensurePointer(seeded, "a");
     // A bare read lazily creates an empty namespace entry — it must NOT count as
     // installed, since it was never seeded/imported.
@@ -27,8 +27,8 @@ describe("store.listNamespaces", () => {
 
 describe("parseNamespace", () => {
   it("recovers workspace/grade/subject from a curriculum namespace", () => {
-    const ns = kgNamespace("senegal", "ci", "maths");
-    expect(parseNamespace(ns)).toEqual({ workspace: "senegal", grade: "ci", subject: "maths" });
+    const ns = kgNamespace("senegal", "ci", "maths-paeem");
+    expect(parseNamespace(ns)).toEqual({ workspace: "senegal", grade: "ci", subject: "maths-paeem" });
   });
 
   it("rejects the reserved catalog partitions (workspace + shared)", () => {

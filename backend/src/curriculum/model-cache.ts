@@ -3,7 +3,7 @@
  *
  * activateContext parses the whole published graph into a CurriculumModel, and
  * the claude.ai client opens a fresh MCP session per tool call — so without a
- * cache every call re-read ~2,100 (ci/maths) to ~4,200 (ce1/reading) Firestore
+ * cache every call re-read ~2,100 (ci/maths-paeem) to ~4,200 (ce1/reading) Firestore
  * documents to rebuild a model identical to the last one.
  *
  * The cache is keyed by CONTENT, never by time: the caller passes the version

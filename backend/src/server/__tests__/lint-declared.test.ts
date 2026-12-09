@@ -119,7 +119,7 @@ describe("running the declared rules over what a formatter governs", () => {
 
 // ── through the tool, on the real fixture ────────────────────────────────────
 const contexts = seededContexts([CI_MATHS]);
-const ctx = contexts.find((c) => c.grade === "ci" && c.subject === "maths")!;
+const ctx = contexts.find((c) => c.grade === "ci" && c.subject === "maths-paeem")!;
 const ns = kgNamespace(ctx.workspace, ctx.grade, ctx.subject);
 const withCtx = <T>(actor: Actor | null, fn: () => Promise<T>): Promise<T> => inContext(ctx, actor, fn);
 let store: KgNodeStore;

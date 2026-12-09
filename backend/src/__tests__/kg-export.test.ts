@@ -127,7 +127,7 @@ async function seedGlossary(store: KgNodeStore, workspace: string): Promise<void
 beforeAll(async () => { __setKgStoreForTest(await seed()); });
 afterAll(() => { __setKgStoreForTest(null); });
 
-const mathsNs = kgNamespace("ci", "maths");
+const mathsNs = kgNamespace("ci", "maths-paeem");
 const readingNs = kgNamespace("ce1", "reading");
 const docNs = kgNamespace("doc", "test");
 const childrenOf = (graph: NonNullable<Awaited<ReturnType<typeof exportNamespace>>>, id: string) =>
@@ -165,7 +165,7 @@ describe("kg-export — LC ontology (maths)", () => {
     const graph = (await exportNamespace(mathsNs))!;
     // Maths has a standards spine, LearningComponents, the content tree
     // (Course/Lesson/Activity) and — since the TLM migration — a document layer.
-    // The progression lens is gone with the chapter prerequisites: ci/maths
+    // The progression lens is gone with the chapter prerequisites: ci/maths-paeem
     // carries no hasDependency edges any more.
     expect(graph.meta.viewConfig.views.map((v) => v.id)).toEqual(["standards", "components", "curriculum", "documents", "generic"]);
     // Standards is the full containment tree (former "Hierarchy") — components and
@@ -249,7 +249,7 @@ describe("kg-export — LC ontology (maths)", () => {
   /*
    * The illustrative-task fold, on the SYNTHETIC graph.
    *
-   * ci/maths carried 104 Activities with `metadata.illustratesComponent` until
+   * ci/maths-paeem carried 104 Activities with `metadata.illustratesComponent` until
    * the V2 rebuild (2026-09) left none. The fold is still in the explorer and
    * still correct for any subject that has them, so it is exercised against a
    * graph that does rather than deleted along with the data.
@@ -270,7 +270,7 @@ describe("kg-export — LC ontology (maths)", () => {
     expect(parents[0].s).toBe(componentId);     // and it's the component, not the SFI
     expect(parents[0].rel).toBe("illustrates");
 
-    // Re-seed, so the namespace-wide suites after this one still see ci/maths.
+    // Re-seed, so the namespace-wide suites after this one still see ci/maths-paeem.
     __setKgStoreForTest(await seed());
   });
 

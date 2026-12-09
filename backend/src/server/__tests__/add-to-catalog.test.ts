@@ -36,10 +36,10 @@ const CURATOR: Actor = { id: "cur-uid", email: "cur@test", role: "curator", unkn
 
 let store: KgNodeStore;
 const contexts = listAvailableContexts();
-const targetCtx = contexts.find((c) => c.grade === "ci" && c.subject === "maths")!;
-const ns = kgNamespace(targetCtx.grade, targetCtx.subject);        // senegal/ci/maths (2-arg → DEFAULT_WORKSPACE)
+const targetCtx = contexts.find((c) => c.grade === "ci" && c.subject === "maths-paeem")!;
+const ns = kgNamespace(targetCtx.grade, targetCtx.subject);        // senegal/ci/maths-paeem (2-arg → DEFAULT_WORKSPACE)
 const wsCatalogNs = catalogNamespace("senegal");                   // the senegal workspace library
-const adapter = () => resolveAdapter("senegal", "ci", "maths")!;
+const adapter = () => resolveAdapter("senegal", "ci", "maths-paeem")!;
 
 // Seed a minimal catalog (a root container + optionally one entry) into `namespace`.
 async function seedCatalog(s: KgNodeStore, namespace: string, rootId: string, withEntry: boolean) {

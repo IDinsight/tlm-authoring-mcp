@@ -34,7 +34,7 @@ export type ToolResult = { content: (TextBlock | ResourceBlock)[]; isError?: boo
 // English, but these payloads are accented French prose inside JSON, nearer 2.8.
 // 60 KB is ~21k tokens at that rate, leaving headroom under 25k for the envelope
 // and still well above the largest legitimate response (get_capabilities, 38.5 KB
-// measured on the ci/maths fixture). Tunable for ops via TLM_MAX_RESPONSE_BYTES.
+// measured on the ci/maths-paeem fixture). Tunable for ops via TLM_MAX_RESPONSE_BYTES.
 const DEFAULT_MAX_RESPONSE_BYTES = 60 * 1024; // ~60 KB ≈ ~21k tokens of French JSON
 
 // THE serialization every tool response uses. Compact, not pretty-printed:

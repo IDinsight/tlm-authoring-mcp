@@ -55,7 +55,7 @@ function statefulStorage(seed?: unknown): StorageAdapter {
 // File records are filed under the active namespace, so a session needs one.
 function inSession<T>(fn: () => Promise<T>): Promise<T> {
   const state = newSessionState();
-  state.active = { workspace: "senegal", grade: "ci", subject: "maths" };
+  state.active = { workspace: "senegal", grade: "ci", subject: "maths-paeem" };
   return runInSession(state, fn);
 }
 

@@ -84,7 +84,7 @@ const REQUIRED: Record<AuthAction, number> = {
 
 /**
  * The workspace a namespace belongs to: the first path segment after the
- * optional global bucket prefix. `senegal/ci/maths` → `senegal`. Kept in lock-
+ * optional global bucket prefix. `senegal/ci/maths-paeem` → `senegal`. Kept in lock-
  * step with kgNamespace() (kg-store/adapter.ts), which builds the inverse.
  */
 export function workspaceOf(namespace: string): string {

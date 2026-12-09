@@ -22,7 +22,7 @@ import { __setActorForTest, type Actor } from "../../actor.js";
 import type { StorageAdapter, HistoryFile } from "../../types.js";
 
 const CURATOR: Actor = { id: "curator-uid", email: "curator@test", role: "curator", unknown: false };
-const ns = kgNamespace("ci", "maths");
+const ns = kgNamespace("ci", "maths-paeem");
 
 const TLM_ID = "tlm-doc";
 const RUBRIC_ID = "rub-annexe8";
@@ -91,7 +91,7 @@ async function seedFreshStore(withRubric: boolean): Promise<KgNodeStore> {
 async function inCtx<T>(fn: () => Promise<T>): Promise<T> {
   return runInSession(newSessionState(), async () => {
     __setActorForTest(CURATOR);
-    const activation = await activateContext("senegal", "ci", "maths");
+    const activation = await activateContext("senegal", "ci", "maths-paeem");
     if (!activation.ok) throw new Error(`activate: ${activation.error}`);
     return fn();
   });

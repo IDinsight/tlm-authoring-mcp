@@ -26,7 +26,7 @@ describe("refreshAvailableContexts", () => {
   it("installs the store's curriculum namespaces as contexts, sorted, catalog excluded", async () => {
     const store = createMemoryKgStore();
     // Two curriculum namespaces (out of order) + both catalog partitions.
-    await store.ensurePointer(kgNamespace("senegal", "ci", "maths"), "a");
+    await store.ensurePointer(kgNamespace("senegal", "ci", "maths-paeem"), "a");
     await store.ensurePointer(kgNamespace("nigeria", "primary-1-3", "maths"), "a");
     await store.ensurePointer(catalogNamespace("senegal"), "a");
     await store.ensurePointer(SHARED_CATALOG_NAMESPACE, "a");
@@ -36,7 +36,7 @@ describe("refreshAvailableContexts", () => {
 
     expect(listAvailableContexts()).toEqual([
       { workspace: "nigeria", grade: "primary-1-3", subject: "maths" },
-      { workspace: "senegal", grade: "ci", subject: "maths" },
+      { workspace: "senegal", grade: "ci", subject: "maths-paeem" },
     ]);
   });
 
@@ -66,11 +66,11 @@ describe("activateContext re-lists the store on a miss", () => {
     __setKgStoreForTest(store);
     const listing = vi.spyOn(store, "listNamespaces");
 
-    const result = await runInSession(newSessionState(), () => activateContext("senegal", "ci", "maths"));
+    const result = await runInSession(newSessionState(), () => activateContext("senegal", "ci", "maths-paeem"));
 
     expect(result).toMatchObject({ ok: true });
     expect(listing).toHaveBeenCalledTimes(1);
-    expect(listAvailableContexts()).toEqual([{ workspace: "senegal", grade: "ci", subject: "maths" }]);
+    expect(listAvailableContexts()).toEqual([{ workspace: "senegal", grade: "ci", subject: "maths-paeem" }]);
   });
 
   it("still refuses a name the store does not hold, re-listing at most once a minute", async () => {
@@ -99,7 +99,7 @@ describe("activateContext re-lists the store on a miss", () => {
     const listing = vi.spyOn(store, "listNamespaces");
 
     const results = await Promise.all([
-      runInSession(newSessionState(), () => activateContext("senegal", "ci", "maths")),
+      runInSession(newSessionState(), () => activateContext("senegal", "ci", "maths-paeem")),
       runInSession(newSessionState(), () => activateContext("senegal", "ci", "nope")),
     ]);
 
@@ -116,8 +116,8 @@ describe("activateContext re-lists the store on a miss", () => {
     const listing = vi.spyOn(store, "listNamespaces");
 
     const results = await Promise.all([
-      runInSession(newSessionState(), () => activateContext("senegal", "ci", "maths")),
-      runInSession(newSessionState(), () => activateContext("senegal", "ci", "maths")),
+      runInSession(newSessionState(), () => activateContext("senegal", "ci", "maths-paeem")),
+      runInSession(newSessionState(), () => activateContext("senegal", "ci", "maths-paeem")),
     ]);
 
     expect(results.map((r) => r.ok)).toEqual([true, true]);
@@ -131,7 +131,7 @@ describe("activateContext re-lists the store on a miss", () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     __setKgStoreForTest(store);
 
-    const result = await runInSession(newSessionState(), () => activateContext("senegal", "ci", "maths"));
+    const result = await runInSession(newSessionState(), () => activateContext("senegal", "ci", "maths-paeem"));
 
     expect(result).toMatchObject({ ok: false, error: expect.stringContaining("Import it first.") });
   });

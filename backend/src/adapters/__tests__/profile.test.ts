@@ -38,7 +38,7 @@ describe("buildAdapterFromProfile — synthesized behavior", () => {
     // The last subject-CONDITIONAL surface (the capability-gated domain helpers)
     // was retired with the CI-maths tools, so two unrelated subjects must now
     // differ only in the data their profile supplies.
-    const maths = buildAdapterFromProfile(CI_MATHS_PROFILE, "ci", "maths");
+    const maths = buildAdapterFromProfile(CI_MATHS_PROFILE, "ci", "maths-paeem");
     const reading = buildAdapterFromProfile(CE1_READING_PROFILE, "ce1", "reading");
     expect(Object.keys(maths).sort()).toEqual(Object.keys(reading).sort());
     expect(maths.id).not.toBe(reading.id);

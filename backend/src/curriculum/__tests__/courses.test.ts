@@ -16,18 +16,18 @@ const modelFor = (grade: string, subject: string, workspace = "senegal") => {
 };
 
 describe("coursesOf / courseSubgraph — generic Course readers", () => {
-  // ci/maths had two Courses until the Student's Book became a
+  // ci/maths-paeem had two Courses until the Student's Book became a
   // TeachingLearningMaterial; "Outil de l'élève" and "Guide de l'enseignant" are
   // TLMs now, leaving one content Course.
   it("lists the maths Course nodes as raw LC nodes", () => {
-    const courses = coursesOf(modelFor("ci", "maths"));
+    const courses = coursesOf(modelFor("ci", "maths-paeem"));
     expect(courses).toHaveLength(1);
     expect(courses.every((course) => course.labels.includes("Course"))).toBe(true);
     expect(String(courses[0].properties.description)).toMatch(/^Planification/);
   });
 
   it("returns the containment subtree under a course, with edges among its nodes", () => {
-    const model = modelFor("ci", "maths");
+    const model = modelFor("ci", "maths-paeem");
     const student = coursesOf(model)[0];
     const subgraph = courseSubgraph(model, student.id)!;
     expect(subgraph).not.toBeNull();
@@ -48,7 +48,7 @@ describe("coursesOf / courseSubgraph — generic Course readers", () => {
   });
 
   it("does NOT follow usesRoutine — formatters/routines reach generation via the TLM, not the Course", () => {
-    const model = modelFor("ci", "maths");
+    const model = modelFor("ci", "maths-paeem");
     const student = coursesOf(model)[0];
 
     // Sanity: the fixture still has usesRoutine edges pointing OUT of this Course,
@@ -67,7 +67,7 @@ describe("coursesOf / courseSubgraph — generic Course readers", () => {
   });
 
   it("returns null for a non-Course id and an unknown id", () => {
-    const model = modelFor("ci", "maths");
+    const model = modelFor("ci", "maths-paeem");
     const someLesson = model.rawGraph!.nodes.find((node) => (node.labels ?? []).includes("Lesson"))!;
     expect(courseSubgraph(model, someLesson.id)).toBeNull();
     expect(courseSubgraph(model, "no-such-id")).toBeNull();
@@ -82,7 +82,7 @@ describe("coursesOf / courseSubgraph — generic Course readers", () => {
   });
 
   it("standardsFor reaches the spine from a lesson: the aligned SFI + its components + illustrative activities", () => {
-    const model = modelFor("ci", "maths");
+    const model = modelFor("ci", "maths-paeem");
     // a teacher-guide lesson that aligns to an OS (student-book lessons don't yet)
     const aligned = new Set(model.rawGraph!.relationships.filter((edge) => edge.type === "hasEducationalAlignment").map((edge) => edge.start));
     const lesson = model.rawGraph!.nodes.find((node) => (node.labels ?? []).includes("Lesson") && aligned.has(node.id))!;
@@ -95,7 +95,7 @@ describe("coursesOf / courseSubgraph — generic Course readers", () => {
   });
 
   it("standardsFor returns empty nodes for a node wired to no standard", () => {
-    const model = modelFor("ci", "maths");
+    const model = modelFor("ci", "maths-paeem");
     // The placeholder student-book lessons this used to pick went away with the
     // Student's Book Course; any unaligned content node exercises the same path.
     const aligned = new Set(model.rawGraph!.relationships.filter((edge) => edge.type === "hasEducationalAlignment").map((edge) => edge.start));

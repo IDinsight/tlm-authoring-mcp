@@ -213,7 +213,7 @@ function routineUnused(graph: MutationGraph, index: Index): LintFinding[] {
   // A routine's STEPS are themselves InstructionalRoutine nodes, hung under the
   // entry by hasPart (that is the catalog's nested-step shape). A step is never
   // the target of usesRoutine and never should be — only the ENTRY is attached
-  // to a lesson. Measured on live ci/maths: 13 routines, 11 of them steps, so
+  // to a lesson. Measured on live ci/maths-paeem: 13 routines, 11 of them steps, so
   // without this the rule fires eleven times on a healthy graph.
   const isStepOfAnotherRoutine = (routineId: string): boolean =>
     graph.edges.some((edge) =>

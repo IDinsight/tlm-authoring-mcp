@@ -18,7 +18,7 @@ import { buildServer } from "../index.js";
 import type { Actor } from "../../actor.js";
 import type { StorageAdapter } from "../../types.js";
 
-const maths = seededContexts([CI_MATHS]).find((context) => context.grade === "ci" && context.subject === "maths")!;
+const maths = seededContexts([CI_MATHS]).find((context) => context.grade === "ci" && context.subject === "maths-paeem")!;
 const MATHS_NAMESPACE = kgNamespace(maths.workspace, maths.grade, maths.subject);
 const READING = { workspace: "senegal", grade: "ce1", subject: "reading" };
 
@@ -45,7 +45,7 @@ let store: KgNodeStore;
 let lessonId: string;            // a real lesson of the fixture graph, which a file may cover
 let nodeWithWordingId: string;   // a node carrying `content`, which a file can be made from
 
-// One connected client per call, in the caller's session on ci/maths.
+// One connected client per call, in the caller's session on ci/maths-paeem.
 async function callAs(actor: Actor, name: string, args: Record<string, unknown> = {}): Promise<Record<string, any>> {
   return inContext(maths, actor, async () => {
     const client = new Client({ name: "test-client", version: "0.0.0" });

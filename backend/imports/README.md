@@ -105,10 +105,10 @@ after reading the import's dry run: it lists what the live graph loses.
 
 See "CP reading" in `docs/design-notes/ci-reading-from-guide.md`.
 
-## Subject-graph backup (`senegal/ci/maths/`)
+## Subject-graph backup (`senegal/ci/maths-paeem/`)
 
-`imports/senegal/ci/maths/knowledge_graph.json` is a **dated backup point, not a live mirror**:
-the ci/maths content layer (sections, assembly guides, activities, pictures) is authored live
+`imports/senegal/ci/maths-paeem/knowledge_graph.json` is a **dated backup point, not a live mirror**:
+the ci/maths-paeem content layer (sections, assembly guides, activities, pictures) is authored live
 through the curator loop and exists nowhere else in the repo — the fixture copy under
 `test/fixtures/` is ignored by git. Taken 2026-09-15 (2682 nodes / 4213 edges, published state after
 the group K guide rewrites). It goes stale with every publish; refresh it on purpose, and restore
@@ -116,7 +116,7 @@ it with a normal import (it is a curriculum graph, so no `--raw`, and pass `--pr
 live profile cell differs from the repo literal):
 
 ```bash
-npm run export:kg-store -- senegal ci maths imports/senegal/ci/maths/knowledge_graph.json
+npm run export:kg-store -- senegal ci maths-paeem imports/senegal/ci/maths-paeem/knowledge_graph.json
 ```
 
 ## Catalog backups (`<ws>/_catalog/routines/`)

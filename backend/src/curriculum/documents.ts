@@ -58,7 +58,7 @@ const CURRICULUM_EDGES = new Set(["hasPart", "hasChild"]);
 // survives is what only this tool can answer:
 //   1. `curriculum` — a whole-Course document's curriculum is essentially the
 //      entire graph. Reachable per-section via walk_document_section.
-//   2. `document` — the TLM subtree. Measured on live ci/maths, its 579
+//   2. `document` — the TLM subtree. Measured on live ci/maths-paeem, its 579
 //      DocumentSections are 2,276 KB of a 2,707 KB payload (~4 KB of authored
 //      assemblyGuide each) and its 9 FormatterSpecs another 55 KB. Every one of
 //      those nodes is returned by walk_document_section, which also carries the
@@ -72,7 +72,7 @@ const CURRICULUM_EDGES = new Set(["hasPart", "hasChild"]);
 // DERIVED from it (45 KB today) rather than written down again. It used to be a
 // fixed 80 KB, chosen against a 100 KB cap that was itself above what a client
 // accepts — see DEFAULT_MAX_RESPONSE_BYTES — so the self-bounding here never
-// fired on the payloads that actually failed. Measured on the ci/maths fixture,
+// fired on the payloads that actually failed. Measured on the ci/maths-paeem fixture,
 // one section read with include:['formatters'] came to 72.8 KB (14 formatter
 // specs, 1.4 to 10 KB each), cleared the 80 KB budget untruncated, and was then
 // refused by the client for size. At 45 KB that same stack pages in two, which is
@@ -121,13 +121,13 @@ function withoutMetadata(out: NodeOut, keys: string[]): NodeOut {
 // question came from, what changed after the expert's review). It is for a
 // person asking "why is this so", never for composing a page, so it stays off
 // every generation read and is fetched on the node with walk_graph. Measured
-// on ci/maths before the sections got one, that history was a third of every
+// on ci/maths-paeem before the sections got one, that history was a third of every
 // section's guide.
 const withoutJournal = (out: NodeOut): NodeOut => withoutMetadata(out, ["journal"]);
 
 // The owning document's node: minus its journal, and minus the assembly guide,
 // which rides beside it as its own named field — sent in both places it was
-// the same 13 KB twice on every ci/maths section read.
+// the same 13 KB twice on every ci/maths-paeem section read.
 function documentNodeWithoutGuide(tlm: RawNode, project: (n: RawNode) => NodeOut): NodeOut {
   return withoutMetadata(project(tlm), ["assemblyGuide", "journal"]);
 }
@@ -851,7 +851,7 @@ export type DocumentSectionScope = {
    * The owning document. When `include` leaves the document out, the IDENTITY
    * survives (`id`, and `assemblyGuideOmitted`) and only the weight goes — a
    * caller still needs to know which TLM this section belongs to, and on the
-   * live ci/maths spine the assembly guide alone is most of a page's bytes.
+   * live ci/maths-paeem spine the assembly guide alone is most of a page's bytes.
    */
   document: { id: string; assemblyGuide?: string | null; node?: NodeOut; assemblyGuideOmitted?: true } | null;
   covers: string[];                                    // [] ⇒ front-matter (cover, TOC, intro)

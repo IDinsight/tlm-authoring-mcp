@@ -41,7 +41,7 @@ const GOLDEN = GOLDEN_DIR
   : "";
 const haveGolden = GOLDEN !== "" && existsSync(GOLDEN);
 
-// senegal/ci/maths, formatter « Guide de l'enseignant — gabarit répété d'une
+// senegal/ci/maths-paeem, formatter « Guide de l'enseignant — gabarit répété d'une
 // fiche », as published on 8 September 2026.
 const SPEC = renderSpecSchema.parse({
   page: { size: "A4", orientation: "portrait", marginsCm: { top: 1.22, bottom: 1.07, left: 1.27, right: 1.27 } },

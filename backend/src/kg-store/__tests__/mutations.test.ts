@@ -556,7 +556,7 @@ describe("diff relies on copy-on-write recipes", () => {
 
     // Any content leaf will do — the point is the copy-on-write diff, not the label.
     // (It used to reach for a Material; routines carry their text inline now, so
-    // ci/maths has none.)
+    // ci/maths-paeem has none.)
     const target = nodes.find((n) => (n.labels ?? []).includes("Activity"));
     expect(target, "the CI-maths fixture should hold an Activity").toBeTruthy();
 

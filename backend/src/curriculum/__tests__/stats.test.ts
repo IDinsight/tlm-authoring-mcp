@@ -37,7 +37,7 @@ describe("computeGraphStats roots cap", () => {
     expect(stats.structuralFlags).toContain("no Course (content root) authored");
   });
 
-  it("does not count an illustrative Activity as a root (the ci/maths case)", () => {
+  it("does not count an illustrative Activity as a root (the ci/maths-paeem case)", () => {
     // An Activity that aligns OUT to its component's SFI: nothing points in to it,
     // but buildSlice reaches it by reverse lookup from the standard.
     const raw: RawGraphSnapshot = {

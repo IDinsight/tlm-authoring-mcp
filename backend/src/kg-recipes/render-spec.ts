@@ -266,7 +266,7 @@ const overflowSchema = z.object({
  * (`AN/repere` against `GEO/repere`), read off what the page covers, two ways:
  *   • `from` — a property path on the covered node;
  *   • `standard.statementType` — the name of the nearest standard of that type
- *     above the standard the covered node aligns to. On ci/maths the domain is
+ *     above the standard the covered node aligns to. On ci/maths-paeem the domain is
  *     not a lesson property: lesson 1 aligns to an objective under the « Domaine »
  *     standard « Arithmétique ».
  * `map` turns the value into a group name. Declared as data because the domain is

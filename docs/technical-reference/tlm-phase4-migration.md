@@ -4,7 +4,7 @@
 migration + deploy not yet executed** (needs creds). Phases 1–3 gave us the labels,
 explorer view, and `walk_document` reader. Phase 4's dev-box pieces are now done:
 - **Migration script** `backend/scripts/migrate-tlm-documents.mjs` (Steps A/B/D below),
-  verified with `--dry` against the ci/maths fixture and read back through
+  verified with `--dry` against the ci/maths-paeem fixture and read back through
   `documentSubgraph` (no formatter/routine leakage into the curriculum walk). It does
   **not** build the DocumentSection spine (Step C) — the coarse `TLM→covers→Course` is
   what `walk_document` reads until sections are authored.
@@ -23,7 +23,7 @@ What remains needs Firestore credentials and a Cloud Run redeploy, so it **canno
 from the dev box** — the rest of this file is the runbook for whoever runs it with creds.
 
 > **Reality note (from the live-shaped fixture).** The "BEFORE" picture below shows
-> `Lesson ─usesRoutine→ formatter`, but in the live ci/maths graph all three formatters
+> `Lesson ─usesRoutine→ formatter`, but in the live ci/maths-paeem graph all three formatters
 > hang off **one Course** (the Student's Book, `Outil de l'élève`) via `usesRoutine`, not
 > off Lessons. The other ~137 `usesRoutine` edges are real pedagogy routines on Lessons and
 > are left untouched. The migration script handles both (a Course source directly; a Lesson
@@ -80,7 +80,7 @@ AFTER (this migration)
    see [[project_deploy_code_vs_data]] in memory — periodic re-auth is expected).
 4. **Build:** `cd backend && npm run build` (the scripts import from `dist/`).
 5. **Freeze writes** on the target namespace during the migration window (no curator editing
-   ci/maths while the graph is being transformed) — the transform reads the published graph
+   ci/maths-paeem while the graph is being transformed) — the transform reads the published graph
    and re-imports it; a concurrent edit would be lost.
 
 ## Scope of this migration
@@ -243,7 +243,7 @@ run.
 
 ## Verification checklist (post-cutover)
 
-- [ ] `namespace_stats` on ci/maths lists the TLM(s) as document roots.
+- [ ] `namespace_stats` on ci/maths-paeem lists the TLM(s) as document roots.
 - [ ] `walk_document(<tlm id>)` returns `scope: "sections"` (Student's Book) / `"course"`
       (Teacher's Guide), the right `assemblyGuide`, the formatter stack, and a curriculum walk
       with **no** `Formatter`/`InstructionalRoutine` leakage.
