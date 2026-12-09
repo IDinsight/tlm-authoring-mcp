@@ -25,7 +25,7 @@ is a pre-existing test context whose data was replaced.
 ## CI reading, built from the teacher's guide (`senegal/ci/reading-<edition>/`)
 
 There is no curriculum file for CI reading, so each graph is built from the Ministry's
-teacher's guide (two PDFs per edition, not in the repo) by `scripts/convert-ci-guide.mjs`.
+teacher's guide (two PDFs per edition, not in the repo) by `scripts/convert-reading-guide.mjs`.
 The guide has one edition per first language, and each edition is its own graph, since the
 letters, texts and dialogues differ. Seven editions exist: Pulaar
 (`reading-pulaar/`, 1,089 nodes / 2,549 edges), Wolof (`reading-wolof/`, 1,090 nodes /
@@ -44,7 +44,7 @@ guessed, for the experts. Rebuilding needs `pdftotext` and python3 with `pdfplum
 (`scripts/read-guide-tables.py` reads the step tables):
 
 ```bash
-node scripts/convert-ci-guide.mjs --edition pulaar <tome1.pdf> <tome2.pdf> \
+node scripts/convert-reading-guide.mjs --edition pulaar <tome1.pdf> <tome2.pdf> \
   imports/senegal/ci/reading-pulaar/knowledge_graph.json imports/senegal/ci/reading-pulaar/CONVERSION_REPORT.md \
   --inferred seeds/senegal/ci/reading-pulaar/inferred-standards.mjs
 ```
@@ -60,7 +60,7 @@ other node keeps its edition graph's id. It is built from the edition graphs, no
 PDFs:
 
 ```bash
-node scripts/merge-ci-editions.mjs imports/senegal/ci/reading/knowledge_graph.json \
+node scripts/merge-reading-editions.mjs imports/senegal/ci/reading/knowledge_graph.json \
   pulaar=imports/senegal/ci/reading-pulaar/knowledge_graph.json \
   wolof=imports/senegal/ci/reading-wolof/knowledge_graph.json \
   sereer=imports/senegal/ci/reading-sereer/knowledge_graph.json \
@@ -74,6 +74,28 @@ Keep the first three in that order: a shared standard takes its wording from the
 edition that holds it, so the order decides what the live nodes say.
 
 See `docs/design-notes/ci-reading-from-guide.md`.
+
+## CP reading, built from the teacher's guide (`senegal/cp/reading-<edition>/`)
+
+Built like CI reading, by the same converter with `--grade cp` (its CP rules are in
+`scripts/reading-guide/cp.mjs`). Pulaar is the first edition (`reading-pulaar/`, 1,390 nodes / 2,996 edges); Wolof,
+Seereer, Sooninke and Mandinka follow. Its reading standards are reconstructed from
+`seeds/senegal/cp/reading-<edition>/inferred-standards.mjs`:
+
+```bash
+node scripts/convert-reading-guide.mjs --grade cp --edition pulaar <tome1.pdf> <tome2.pdf> \
+  imports/senegal/cp/reading-pulaar/knowledge_graph.json imports/senegal/cp/reading-pulaar/CONVERSION_REPORT.md \
+  --inferred seeds/senegal/cp/reading-pulaar/inferred-standards.mjs
+```
+
+**The merged graph (`reading/`, 1,390 nodes / 2,996 edges, one course)** is the one imported, `senegal/cp/reading`:
+
+```bash
+node scripts/merge-reading-editions.mjs --namespace senegal/cp/reading imports/senegal/cp/reading/knowledge_graph.json \
+  pulaar=imports/senegal/cp/reading-pulaar/knowledge_graph.json
+```
+
+See "CP reading" in `docs/design-notes/ci-reading-from-guide.md`.
 
 ## Subject-graph backup (`senegal/ci/maths/`)
 

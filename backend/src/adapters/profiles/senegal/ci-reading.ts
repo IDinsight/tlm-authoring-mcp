@@ -12,6 +12,10 @@
  * its own `groupName`, and the lessons sit under the weeks the prune starts from.
  *
  * The graph guide is data, at seeds/senegal/ci/reading/GRAPH_GUIDE.md.
+ *
+ * CP reading (cp/reading) is built by the same converter from the CP guide into the
+ * same shape, so it reads with this profile too; its guide is
+ * seeds/senegal/cp/reading/GRAPH_GUIDE.md.
  */
 import type { SubjectProfile } from "../../profile.js";
 

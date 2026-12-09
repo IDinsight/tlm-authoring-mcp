@@ -20,7 +20,7 @@
  * `sessions` says which sessions teach an objective: `discipline` is matched
  * against the session's title, `activity` against its activity titles. A session
  * may teach several objectives (a Lecture L1 session often has révision, dictée
- * and vocabulaire). Used by scripts/convert-ci-guide.mjs --inferred.
+ * and vocabulaire). Used by scripts/convert-reading-guide.mjs --inferred.
  * See docs/design-notes/ci-reading-from-guide.md.
  */
 
