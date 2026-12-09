@@ -302,6 +302,10 @@ function startsWithDiscipline(text) {
   return key in DISCIPLINE_ALIASES || DISCIPLINES.some((name) => key.startsWith(matchingKey(name)));
 }
 
+// Weeks 6 and 7 Jour 5 print their review heading as "Lecture L1 : Révision" (no gap, no
+// Séance number). Without this, its three activities fold into the session above it.
+const REVIEW_HEADING = /^\s*(Lecture L[12]) : Révision\s*$/;
+
 // A session opens with "<title>   Séance N", or, on review days, "<discipline>   Révision".
 function readSessionHeader(line, report, pageRef) {
   const found = line.match(SESSION_HEADER);
@@ -309,6 +313,8 @@ function readSessionHeader(line, report, pageRef) {
     const title = normalizeText(found[1].replace(/\(suite\)/i, ""));
     return { title, discipline: disciplineOf(title, report, pageRef), seance: Number(found[2]) };
   }
+  const review = line.match(REVIEW_HEADING);
+  if (review) return { title: normalizeText(line), discipline: review[1], seance: null };
   // Tome 1 of the Seereer guide writes "Poésie - Récitation L1" with a hyphen.
   const bareTitle = normalizeText(line).replace(/^(Poésie) - /, "$1 – ");
   if (bareTitle && DISCIPLINES.some((name) => matchingKey(name) === matchingKey(bareTitle))) {
@@ -474,7 +480,10 @@ const ROUTINE_TABLE = [
   { refers: null, name: "Identification des composantes sonores", toldIn: { discipline: "^Lecture L1", activity: "^identification des composantes sonores", week: 1 }, stepOf: SOUND_STEP(/compter (?:les|des) syllabes/) },
   { refers: null, name: "L'outil de classe", toldIn: { discipline: "^Lecture L1", activity: "^l'organisation d'un livre$|^l'outil de classe", week: 1, toWeek: 4 } },
   { refers: null, name: "Révision avec évaluation formative", toldIn: { discipline: "^Lecture L1", activity: "^révision avec évaluation formative", week: 9 } },
-  { refers: null, name: "Dictée avec évaluation formative", toldIn: { discipline: "^Lecture L1", activity: "^dictée avec évaluation formative", week: 9 } },
+  // Later sessions under this heading say "E suit la démarche pour dicter les mots suivants…
+  // E note ceux qui ont des lacunes": the evaluation dictation, not the plain one. The
+  // heading names the routine, so it wins over the phrase (`takesOverFrom`).
+  { refers: null, name: "Dictée avec évaluation formative", toldIn: { discipline: "^Lecture L1", activity: "^dictée avec évaluation formative", week: 9 }, takesOverFrom: "Dictée de mots" },
   { refers: null, name: "Développement de la fluidité", toldIn: { discipline: "^Lecture L1", activity: "^développement de la fluidité", week: 15 } },
   { refers: null, name: "Graphisme : tracer des formes", toldIn: { discipline: "^Graphisme", activity: "^tracer des ", week: 2 }, linkBy: { discipline: "^Graphisme", activity: "tracer" } },
 ];
@@ -549,9 +558,6 @@ const EDITION_ROUTINE_NOTES = {
       "In week 18, T2 p.75 refers back to \"remédiation systématique\" under a Remédiation ciblée heading; " +
       "the experts should say which is meant. T2 p.72 (Compréhension à l'audition L2) refers back to the " +
       "Langage L2 acquisition by mistake.",
-    "Dictée avec évaluation formative":
-      "The sessions of weeks 10–13, 16, 18 and 21–23 refer back to \"dicter les mots\" and are linked only " +
-      "to Dictée de mots.",
   },
   // From a review of every Seereer link made by title (2026-12-09): 205 right, 18 partly, 1 wrong.
   sereer: {
@@ -593,9 +599,6 @@ const EDITION_ROUTINE_NOTES = {
       "T1 p.86 and p.112 head a session \"Récitation L1\", with a Seereer poem, and refer back to the Récitation " +
       "L2 démarche. The other way round, six sessions headed and referred back as Récitation L1 hold a French " +
       "poem (T1 p.166, p.192; T2 p.40, p.66, p.114, p.140): the weeks alternate Seereer and French poems.",
-    "Dictée avec évaluation formative":
-      "The day-5 sessions headed \"Dictée avec évaluation formative\" (T1 p.160, 173, 186, 199; T2 p.47, 74, " +
-      "121, 134, 147) refer back to \"dicter les mots\" and are linked only to Dictée de mots.",
     // From a review of every Seereer routine against its pages (2026-12-09).
     "Chanson de l'alphabet":
       "Step 5 (\"Apprentissage de la chanson\") is printed wrong in this first telling (T1 p.9): the pupils " +
@@ -620,9 +623,6 @@ const EDITION_PAGE_NOTES = {
     "T1 p.39 (week 2 Jour 2) prints a \"Graphisme Séance 2\" heading with nothing under it; no session is made for it.",
     "T1 p.81–82 (week 5 Jour 3) is headed \"Lecture L1 : Remédiation systématique\" but is the day's " +
       "Compréhension à l'audition (L1); it is kept under its printed title.",
-    "T1 p.100 and p.113 (weeks 6 and 7 Jour 5): the \"Lecture L1 : Révision\" heading has no Séance number, " +
-      "so its three activities sit inside the Production d'écrits L1 session above it (the Pulaar and Wolof " +
-      "graphs have the same merge).",
     "T1 p.117: the objectif spécifique's example is Wolof (\"Fan la … nekk ? Ana … ?\"), kept as printed.",
     "T2 p.28 (week 15 Jour 4) and p.64 (week 18 Jour 2) are headed \"Langage L1\" but hold a Langage L2 " +
       "session (Phonétique préventive L2, Vocabulaire L2, the Langage L2 démarche).",
@@ -638,6 +638,15 @@ const ROUTINE_NOTES = {
     "The guide never tells it for Langage L1; the Langage L2 telling, which has the same steps, is used.",
   "Production individuelle":
     "The guide says \"(voir fiche)\": the script is on a separate sheet that is not in the guide.",
+  "Dictée avec évaluation formative":
+    "The later day-5 sessions under this heading say \"E suit la démarche pour dicter les mots suivants\" " +
+    "and then \"E note ceux qui ont des lacunes\". They are linked to this routine by their heading, not to " +
+    "Dictée de mots by the phrase.",
+  "Récitation L1 and L2":
+    "Each is told by a whole session, which opens on that lesson's header (Palier, objectives, the poem, the book " +
+    "page). The routine keeps only the teaching methods and materials from it; each poem's objective stays " +
+    "with its own session. Its steps still quote that first poem (its text, its picture, its questions) as " +
+    "the worked example, which a generator should replace with the session's own poem.",
 };
 
 // Which routines a session refers back to, and the phrases no routine explains.
@@ -810,6 +819,27 @@ function pagesReopeningTheTable(lines, firstPage) {
   return new Set([...firstLineOf].filter(([, text]) => TABLE_HEADER.test(text)).map(([page]) => page));
 }
 
+// The header fields that say how a lesson is run, rather than what this one lesson
+// teaches: the teaching methods and the materials (French, Pulaar, Wolof, Seereer labels).
+const METHOD_FIELD = /^\s*(Moyens pédagogiques|Mat[ée]riels?|Kuutorɗe jannginirɗe|Kaɓirɗe|Jumtukaay yi|Tamloor cangnir|Calir ke)\s*:/i;
+const ANY_FIELD = /^\s*[^\s:][^:]{0,45}:\s*\S/;
+
+// A routine told by a whole session (Récitation) opens on that lesson's header: its
+// Palier and objectives, its poem ("Contenu"), its book page, its activity banner. A
+// generator would carry one poem's objective into every other poem's lesson, so the
+// intro keeps only the method fields. Intros that quote no Palier are left as they are.
+function methodPartOf(introLines) {
+  if (!readCurriculumReference(introLines)) return introLines;
+  const kept = [];
+  let inMethodField = false;
+  for (const line of introLines) {
+    if (!line.text.trim()) inMethodField = false;
+    else if (ANY_FIELD.test(line.text)) inMethodField = METHOD_FIELD.test(line.text);
+    if (inMethodField) kept.push(line);
+  }
+  return kept;
+}
+
 function splitIntoSteps(lines, pdfPath, heading = null) {
   const headerAt = lines.findIndex((line) => TABLE_HEADER.test(line.text));
   if (headerAt >= 0) {
@@ -818,7 +848,7 @@ function splitIntoSteps(lines, pdfPath, heading = null) {
     const steps = tableSteps(pdfPath, pages, pagesReopeningTheTable(tableLines, pages[0]), heading);
     const columns = ["Rôle de l'E", "Rôle des élèves"];
     return {
-      intro: linesToContent(lines.slice(0, headerAt)),
+      intro: linesToContent(methodPartOf(lines.slice(0, headerAt))),
       steps: steps.map((step) => ({ title: step.title, text: tableStepText(step, columns), pages: [step.page] })),
     };
   }
@@ -833,7 +863,7 @@ function splitIntoSteps(lines, pdfPath, heading = null) {
     else introLines.push(line);
   }
   return {
-    intro: linesToContent(introLines),
+    intro: linesToContent(methodPartOf(introLines)),
     steps: steps.map((step) => ({ title: step.title, text: linesToContent(step.lines), pages: pagesOf(step.lines) })),
   };
 }
@@ -916,7 +946,9 @@ function addRoutine(graph, reference, sessions, report) {
     });
     graph.edge("hasPart", routineId, stepId);
   });
-  graph.edge("usesRoutine", telling.session.id, routineId);
+  // A borrowed telling (Langage L1 – Consolidation, told by a Langage L2 session) is not
+  // used by the session that tells it: that one already uses its own L2 routine.
+  if (!toldFor) graph.edge("usesRoutine", telling.session.id, routineId);
   report.routines.push({ name: reference.name, steps: steps.length, ...source, toldFor, writtenOut: { inFull: 0, contentOnly: 0 } });
   return { id: routineId, telling, reference };
 }
@@ -975,10 +1007,28 @@ function escapeRegExp(text) {
   return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+// The routine an activity heading names in place of the one its "E suit la démarche"
+// phrase names (see `takesOverFrom`), when every such phrase in the session sits under
+// that heading. Otherwise the phrase's own routine.
+function routineByHeading(session, reference) {
+  const heading = ROUTINE_TABLE.find((entry) => entry.takesOverFrom === reference.name);
+  if (!heading) return reference;
+  const headingPattern = new RegExp(heading.toldIn.activity, "i");
+  const headedLines = new Set(
+    session.activities.filter((block) => headingPattern.test(block.title)).flatMap((block) => block.lines),
+  );
+  const refersIn = (lines) => routineReferencesIn(linesToContent(lines)).references.includes(reference);
+  const underHeading = refersIn([...headedLines]);
+  const elsewhere = refersIn(session.lines.filter((line) => !headedLines.has(line)));
+  return underHeading && !elsewhere ? heading : reference;
+}
+
 function addRoutines(graph, sessions, report) {
   const routines = new Map(); // name → { id, telling }
   for (const session of sessions) {
-    const { references, unexplained } = routineReferencesIn(session.content);
+    const found = routineReferencesIn(session.content);
+    const references = found.references.map((reference) => routineByHeading(session, reference));
+    const { unexplained } = found;
     for (const phrase of unexplained) report.unexplainedReferences.set(phrase, (report.unexplainedReferences.get(phrase) ?? 0) + 1);
     if (references.length || unexplained.length) report.sessionsReferringBack += 1;
     for (const reference of references) {
@@ -990,8 +1040,8 @@ function addRoutines(graph, sessions, report) {
       references.every((reference) => !report.routinesWithoutSource.includes(reference.name));
     if (reachesFullTelling) report.sessionsReachingFullTelling += 1;
   }
-  // The routines no session refers back to.
-  for (const entry of ROUTINE_TABLE.filter((routine) => !routine.refers)) {
+  // The routines no session refers back to (unless a heading already reached one).
+  for (const entry of ROUTINE_TABLE.filter((routine) => !routine.refers && !routines.has(routine.name))) {
     routines.set(entry.name, addRoutine(graph, entry, sessions, report));
   }
   linkWrittenOutSessions(graph, sessions, routines, report);

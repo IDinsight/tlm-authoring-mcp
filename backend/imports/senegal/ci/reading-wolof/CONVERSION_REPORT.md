@@ -4,7 +4,7 @@
 
 | Node | Count |
 |---|---|
-| Activity | 649 |
+| Activity | 651 |
 | Assessment | 5 |
 | Course | 1 |
 | InstructionalRoutine | 171 |
@@ -20,13 +20,13 @@
 | Edge | Count |
 |---|---|
 | hasChild | 76 |
-| hasEducationalAlignment | 821 |
-| hasPart | 974 |
-| usesRoutine | 656 |
+| hasEducationalAlignment | 825 |
+| hasPart | 976 |
+| usesRoutine | 655 |
 
 ## Routines
 
-The guide tells an activity in full once, then refers back to it ("E suit la démarche pour…"). Each full telling is kept once, as a routine split into its steps. 355 of the 356 sessions that refer back reach a full telling.
+The guide tells an activity in full once, then refers back to it ("E suit la démarche pour…"). Each full telling is kept once, as a routine split into its steps. 357 of the 358 sessions that refer back reach a full telling.
 
 Some sessions write a routine's activity out again instead of referring back: at the start of each period (weeks 9, 15 and 20, with that period's letters), and lists the comptine steps every week of weeks 2–7. They are linked by their activity title. On every link the session's own words win and the routine fills in what they leave out; *written in full* marks a session at least half as long as the first telling, *content only* a shorter one.
 
@@ -51,6 +51,7 @@ Some sessions write a routine's activity out again instead of referring back: at
 | Dictée de mots | 3 | Semaine 9, Tome 1 p.129, 130 | 5 |  |
 | Remédiation systématique | 2 | Semaine 9, Tome 1 p.134 | 2 |  |
 | Lecture et compréhension de petits textes | 4 | Semaine 9, Tome 1 p.132 | 9 | 1 |
+| Dictée avec évaluation formative | 1 | Semaine 9, Tome 1 p.145 | 3 |  |
 | Langage L2 – Révision | 5 | Semaine 9, Tome 1 p.146 | 2 |  |
 | Langage L1 – Consolidation | 4 | Semaine 1, Tome 1 p.16 (told for Langage L2) | 1 |  |
 | Écriture interactive | 6 | Semaine 15, Tome 2 p.14, 15, 16 |  |  |
@@ -64,7 +65,6 @@ Some sessions write a routine's activity out again instead of referring back: at
 | Identification des composantes sonores | 1 | Semaine 1, Tome 1 p.19 | 1 | 2 |
 | L'outil de classe | 3 | Semaine 1, Tome 1 p.27, 28 |  | 5 |
 | Révision avec évaluation formative | 4 | Semaine 9, Tome 1 p.145 | 2 | 10 |
-| Dictée avec évaluation formative | 1 | Semaine 9, Tome 1 p.145 | 3 |  |
 | Développement de la fluidité | 2 | Semaine 15, Tome 2 p.35, 36 | 2 | 10 |
 | Graphisme : tracer des formes | 3 | Semaine 2, Tome 1 p.36 |  | 15 |
 
@@ -97,9 +97,10 @@ A long one is its own full script. A short one has no full script anywhere in th
 - **Graphisme : tracer des formes.** The name is ours: the guide tells the method once, as "Tracer des ronds" (week 2, T1 p.36). Week 7's two sessions (a path on the slate, T1 p.102; lines traced with a ruler, T1 p.105) fit it loosely. Week 4's "Tracer des ponts" (T1 p.67) is not linked: no heading separates it from the listening session after it, so its node holds both.
 - **Langage L2 – Consolidation.** Weeks 16, 22 and 23 (T2 p.41, 126, 139) print "E suit la démarche pour la lecture de petits textes" under a Langage L2 Consolidation and Exploitation heading: a misprint. They are linked to this routine by their heading, and wrongly to "Lecture et compréhension de petits textes" by the sentence.
 - **Remédiation ciblée.** In week 18, T2 p.75 refers back to "remédiation systématique" under a Remédiation ciblée heading; the experts should say which is meant. T2 p.72 (Compréhension à l'audition L2) refers back to the Langage L2 acquisition by mistake.
-- **Dictée avec évaluation formative.** The sessions of weeks 10–13, 16, 18 and 21–23 refer back to "dicter les mots" and are linked only to Dictée de mots.
 - **Langage L1 – Consolidation.** The guide never tells it for Langage L1; the Langage L2 telling, which has the same steps, is used.
 - **Production individuelle.** The guide says "(voir fiche)": the script is on a separate sheet that is not in the guide.
+- **Dictée avec évaluation formative.** The later day-5 sessions under this heading say "E suit la démarche pour dicter les mots suivants" and then "E note ceux qui ont des lacunes". They are linked to this routine by their heading, not to Dictée de mots by the phrase.
+- **Récitation L1 and L2.** Each is told by a whole session, which opens on that lesson's header (Palier, objectives, the poem, the book page). The routine keeps only the teaching methods and materials from it; each poem's objective stays with its own session. Its steps still quote that first poem (its text, its picture, its questions) as the worked example, which a generator should replace with the session's own poem.
 
 ## How the sessions are aligned
 
@@ -110,7 +111,7 @@ in more than one column.
 
 | Sessions | Count | Quoted | Reconstructed | Period Palier | Carried forward | Not aligned |
 |---|---|---|---|---|---|---|
-| Lecture L1 | 247 | 0 | 228 | 98 | 0 | 0 |
+| Lecture L1 | 249 | 0 | 230 | 98 | 0 | 0 |
 | Activités pour la maison | 100 | 0 | 0 | 100 | 0 | 0 |
 | Langage L2 | 91 | 0 | 0 | 0 | 91 | 0 |
 | Langage L1 | 81 | 8 | 0 | 0 | 73 | 0 |

@@ -59,20 +59,25 @@ reconstructed (see *Where each node comes from*).
 
 ## How the layers connect
 
-- Each session `Activity` `hasEducationalAlignment` → the `Objectif spécifique` it
-  teaches. A review, targeted remediation or homework session aligns to its period's
-  `Palier` instead.
+- Each session `Activity` `hasEducationalAlignment` → what it teaches: the `Objectif
+  spécifique` it quotes or that we reconstructed for it. A Langage, Récitation or
+  Production d'écrits session that quotes nothing aligns to the last *objectif
+  d'apprentissage* (`expectation`) the guide quoted for its kind in that period. A review,
+  targeted remediation or homework session aligns to its period's `Palier`.
 - Each teaching `Semaine` `hasEducationalAlignment` → the Paliers in force that week.
 - Weeks 8, 14, 19 and 24 (integration) and 25 (evaluation) hold one `Assessment` each
   instead of lessons.
 
 ## Where each node comes from
 
-Every node and alignment carries `metadata.provenance`:
+Every standard and routine carries `metadata.provenance`, and so does every alignment
+we reconstructed or carried forward. Sessions, days, lessons, weeks, the Assessments and
+the alignments a session quotes carry none: they are always copied from the guide, and a
+session or Assessment says where with `metadata.tome` and `metadata.pages`.
 
 - `quoted-from-guide` — copied from the guide, with `metadata.tome` and
-  `metadata.pages`. The Langage, Récitation and Production d'écrits standards, every
-  session and every routine.
+  `metadata.pages`. The Langage, Récitation and Production d'écrits standards, and every
+  routine.
 - `named-by-guide` — the guide names it but never writes it out (one routine: the
   *production individuelle*, "voir fiche").
 - `inferred-from-guide` — reconstructed. The guide quotes no standard for its reading
@@ -131,8 +136,9 @@ draft:
   `Leçon` has days, every day has sessions, and every day ends with its *Activités pour
   la maison*.
 - **One parent per session** — a session `Activity` has exactly one `hasPart` parent.
-- **Every session aligned** — to an `Objectif spécifique`, or to its period's `Palier`
-  for review, targeted remediation and homework.
+- **Every session aligned** — to an `Objectif spécifique`, to the last quoted *objectif
+  d'apprentissage* of its kind (Langage, Récitation, Production d'écrits), or to its
+  period's `Palier` for review, targeted remediation and homework.
 - **Every "E suit la démarche…" session reaches a routine** through `usesRoutine`.
 
 ## Generating documents from the graph

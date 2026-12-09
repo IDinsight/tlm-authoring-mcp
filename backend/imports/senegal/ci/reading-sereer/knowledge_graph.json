@@ -9119,8 +9119,8 @@
         "normalizedType": "Activity",
         "educationalUse": "Instruction",
         "position": 1,
-        "content": "Activité : Dictée à l’adulte L1                            30 min\n\nE suit la démarche pour la dictée à l’adulte avec la production attendue suivante :\n- Nuun we na jam ? / Nam nu mbi’u ?\n- In we meen soom/rek.\nAnd/dam xa ƭelem xa muum / Acquisition globale de mots\nXa ƭelem axe : njooko, kalaas, Menge, a siwo.\n\n                                   Lecture L1 : Révision\n\n        Activité 1 : Chanter des lettres minuscules / majuscules                          10 min\n\nPréparation : E met à la disposition des LVs les outils de classe.\n\n                    [Tout l’alphabet]                                                     p.10\n\n        Activité 2 : Acquisition globale des lettres de l’alphabet                        10 min\n\n                    p -    P      ƥ   -   Ƥ      q - Q\n                                                                                           p. 43\n                    r –    R      s   -   S      t - T\n\n         Activité 3 : Activités de manipulations phonologiques                            10 min\n\nEn suivant la démarche Je fais - Nous faisons - Tu fais, E fait manipuler les syllabes avec le\ncontenu suivant : Raki, oto, damit, nof, moto, ɗapit, njogoy, koy, Maki, geenin …",
-        "timeRequired": "PT60M",
+        "content": "Activité : Dictée à l’adulte L1                            30 min\n\nE suit la démarche pour la dictée à l’adulte avec la production attendue suivante :\n- Nuun we na jam ? / Nam nu mbi’u ?\n- In we meen soom/rek.\nAnd/dam xa ƭelem xa muum / Acquisition globale de mots\nXa ƭelem axe : njooko, kalaas, Menge, a siwo.",
+        "timeRequired": "PT30M",
         "metadata": {
           "tome": 1,
           "pages": [
@@ -9135,7 +9135,39 @@
               "number": null,
               "title": "Dictée à l'adulte L1",
               "minutes": 30
-            },
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "b48ce1d4-03dc-530a-87ee-1a47ffbeb521",
+      "labels": [
+        "Activity"
+      ],
+      "properties": {
+        "identifier": "b48ce1d4-03dc-530a-87ee-1a47ffbeb521",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Seereer, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Lecture L1 : Révision",
+        "normalizedType": "Activity",
+        "educationalUse": "Instruction",
+        "position": 2,
+        "content": "Activité 1 : Chanter des lettres minuscules / majuscules                          10 min\n\nPréparation : E met à la disposition des LVs les outils de classe.\n\n                    [Tout l’alphabet]                                                     p.10\n\n        Activité 2 : Acquisition globale des lettres de l’alphabet                        10 min\n\n                    p -    P      ƥ   -   Ƥ      q - Q\n                                                                                           p. 43\n                    r –    R      s   -   S      t - T\n\n         Activité 3 : Activités de manipulations phonologiques                            10 min\n\nEn suivant la démarche Je fais - Nous faisons - Tu fais, E fait manipuler les syllabes avec le\ncontenu suivant : Raki, oto, damit, nof, moto, ɗapit, njogoy, koy, Maki, geenin …",
+        "timeRequired": "PT30M",
+        "metadata": {
+          "tome": 1,
+          "pages": [
+            100
+          ],
+          "discipline": "Lecture L1",
+          "sessionKind": "lesson",
+          "language": "L1",
+          "activities": [
             {
               "number": 1,
               "title": "Chanter des lettres minuscules / majuscules",
@@ -9156,12 +9188,12 @@
       }
     },
     {
-      "id": "b48ce1d4-03dc-530a-87ee-1a47ffbeb521",
+      "id": "ea75e3b7-2e9e-52c0-aeb1-3c4b41eda321",
       "labels": [
         "Activity"
       ],
       "properties": {
-        "identifier": "b48ce1d4-03dc-530a-87ee-1a47ffbeb521",
+        "identifier": "ea75e3b7-2e9e-52c0-aeb1-3c4b41eda321",
         "academicSubject": "Langue et Communication",
         "author": "Ministère de l’Éducation nationale",
         "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Seereer, Tomes 1 et 2.",
@@ -9171,7 +9203,7 @@
         "description": "Production d'écrits L2",
         "normalizedType": "Activity",
         "educationalUse": "Instruction",
-        "position": 2,
+        "position": 3,
         "content": "Activité : Dictée à l’adulte L2\nE suit la démarche pour la dictée à l’adulte avec la production attendue suivante :\n- Comment allez-vous ?\n- Nous allons bien.",
         "metadata": {
           "tome": 1,
@@ -9193,12 +9225,12 @@
       }
     },
     {
-      "id": "ea75e3b7-2e9e-52c0-aeb1-3c4b41eda321",
+      "id": "f32a6fbd-6035-5f0c-ab7d-ca1ad0c01310",
       "labels": [
         "Activity"
       ],
       "properties": {
-        "identifier": "ea75e3b7-2e9e-52c0-aeb1-3c4b41eda321",
+        "identifier": "f32a6fbd-6035-5f0c-ab7d-ca1ad0c01310",
         "academicSubject": "Langue et Communication",
         "author": "Ministère de l’Éducation nationale",
         "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Seereer, Tomes 1 et 2.",
@@ -9208,7 +9240,7 @@
         "description": "Activités pour la maison",
         "normalizedType": "Activity",
         "educationalUse": "Instruction",
-        "position": 3,
+        "position": 4,
         "content": "Chante et pointe les lettres de l’alphabet.\n\nIdentifie les lettres apprises dans la grille.\nÉcoute attentivement ton parent / tuteur lire ces mots, puis donne-lui le nombre de\nsyllabes dans chaque mot.",
         "metadata": {
           "tome": 1,
@@ -10481,8 +10513,8 @@
         "normalizedType": "Activity",
         "educationalUse": "Instruction",
         "position": 1,
-        "content": "Activité : Dictée à l’adulte L1                             30 min\n\nE suit la démarche pour la dictée à l’adulte avec la production attendue suivante :\n- Me xe retaa Madam, boo taa paam.\n- Boo o yaar.\nAnd / dam xa ƭelem xa muum / Acquisition globale de mots\nXa ƭelem axe : A bik, mbind, kaye, boo o…\n\n                                   Lecture L1 : Révision\n\n        Activité 1 : Chanter des lettres minuscules / majuscules                         10 min\n\n                    [Tout l’alphabet]                                                     p.10\n\n        Activité 2 : Acquisition globale des lettres de l’alphabet                       10 min\n\n                    ƭ - Ƭ         u   - U         w -     W\n                                                                                          p. 48\n                    x - X         y    - Y        ƴ -     Ƴ         ’   -   Ɂ\n\n         Activité 3 : Activités de manipulations phonologiques                           10 min\n\nEn suivant la démarche Je fais - Nous faisons - Tu fais, E fait manipuler les syllabes avec le\ncontenu suivant : mami, fokatir, dimle, pis, welo, ɗaap, afnir, gim, mati, sukur, ati, taxar…",
-        "timeRequired": "PT60M",
+        "content": "Activité : Dictée à l’adulte L1                             30 min\n\nE suit la démarche pour la dictée à l’adulte avec la production attendue suivante :\n- Me xe retaa Madam, boo taa paam.\n- Boo o yaar.\nAnd / dam xa ƭelem xa muum / Acquisition globale de mots\nXa ƭelem axe : A bik, mbind, kaye, boo o…",
+        "timeRequired": "PT30M",
         "metadata": {
           "tome": 1,
           "pages": [
@@ -10497,7 +10529,39 @@
               "number": null,
               "title": "Dictée à l'adulte L1",
               "minutes": 30
-            },
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "43190f5b-aa11-5a31-8879-19af689969fa",
+      "labels": [
+        "Activity"
+      ],
+      "properties": {
+        "identifier": "43190f5b-aa11-5a31-8879-19af689969fa",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Seereer, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Lecture L1 : Révision",
+        "normalizedType": "Activity",
+        "educationalUse": "Instruction",
+        "position": 2,
+        "content": "Activité 1 : Chanter des lettres minuscules / majuscules                         10 min\n\n                    [Tout l’alphabet]                                                     p.10\n\n        Activité 2 : Acquisition globale des lettres de l’alphabet                       10 min\n\n                    ƭ - Ƭ         u   - U         w -     W\n                                                                                          p. 48\n                    x - X         y    - Y        ƴ -     Ƴ         ’   -   Ɂ\n\n         Activité 3 : Activités de manipulations phonologiques                           10 min\n\nEn suivant la démarche Je fais - Nous faisons - Tu fais, E fait manipuler les syllabes avec le\ncontenu suivant : mami, fokatir, dimle, pis, welo, ɗaap, afnir, gim, mati, sukur, ati, taxar…",
+        "timeRequired": "PT30M",
+        "metadata": {
+          "tome": 1,
+          "pages": [
+            113
+          ],
+          "discipline": "Lecture L1",
+          "sessionKind": "lesson",
+          "language": "L1",
+          "activities": [
             {
               "number": 1,
               "title": "Chanter des lettres minuscules / majuscules",
@@ -10518,12 +10582,12 @@
       }
     },
     {
-      "id": "43190f5b-aa11-5a31-8879-19af689969fa",
+      "id": "faeb4baa-5360-5648-a6e9-5bc87538719f",
       "labels": [
         "Activity"
       ],
       "properties": {
-        "identifier": "43190f5b-aa11-5a31-8879-19af689969fa",
+        "identifier": "faeb4baa-5360-5648-a6e9-5bc87538719f",
         "academicSubject": "Langue et Communication",
         "author": "Ministère de l’Éducation nationale",
         "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Seereer, Tomes 1 et 2.",
@@ -10533,7 +10597,7 @@
         "description": "Production d'écrits L2",
         "normalizedType": "Activity",
         "educationalUse": "Instruction",
-        "position": 2,
+        "position": 3,
         "content": "Activité : Dictée à l’adulte L2\nE suit la démarche pour la dictée à l’adulte avec la production attendue suivante :\n- À bientôt, mes amies.\n- Merci, Astou. À demain.",
         "metadata": {
           "tome": 1,
@@ -10555,12 +10619,12 @@
       }
     },
     {
-      "id": "faeb4baa-5360-5648-a6e9-5bc87538719f",
+      "id": "1d3fd149-b7ff-54fe-8431-199b5d6e5ccc",
       "labels": [
         "Activity"
       ],
       "properties": {
-        "identifier": "faeb4baa-5360-5648-a6e9-5bc87538719f",
+        "identifier": "1d3fd149-b7ff-54fe-8431-199b5d6e5ccc",
         "academicSubject": "Langue et Communication",
         "author": "Ministère de l’Éducation nationale",
         "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Seereer, Tomes 1 et 2.",
@@ -10570,7 +10634,7 @@
         "description": "Activités pour la maison",
         "normalizedType": "Activity",
         "educationalUse": "Instruction",
-        "position": 3,
+        "position": 4,
         "content": "Chante et pointe les lettres de l’alphabet.\n\nIdentifie les lettres apprises dans la grille.\n\nÉcoute attentivement ton parent / tuteur lire ces mots, puis donne-lui le nombre de\nsyllabes dans chaque mot.",
         "metadata": {
           "tome": 1,
@@ -30197,7 +30261,7 @@
             1,
             7
           ],
-          "sessions": 42,
+          "sessions": 44,
           "samplePages": [
             "Tome 1 p.9",
             "Tome 1 p.11",
@@ -30259,7 +30323,7 @@
             1,
             7
           ],
-          "sessions": 28,
+          "sessions": 30,
           "samplePages": [
             "Tome 1 p.14",
             "Tome 1 p.18",
@@ -32362,7 +32426,7 @@
         "license": "All rights reserved (source PDF)",
         "provider": "IDinsight | Learning Commons",
         "inLanguage": "fr",
-        "description": "Récitation L2\n\nPalier 2 : Intégrer le vocabulaire adéquat, les comportements non verbaux,\nle schéma intonatif et des règles syntaxiques simples dans des situations de production d’énoncés\noraux relatifs à la recherche d’informations en langue nationale (L1) et en français (L2).\n\nObjectif d’apprentissage : Restituer des comptines et des poèmes.\n\nObjectif spécifique : Au terme de la leçon, l’apprenant est capable de restituer correctement\nle texte « Le bon écolier » en veillant à une bonne diction et au respect de l’intonation.\n\nContenu : « Le bon écolier »\nMoyens pédagogiques : Audition, répétition, interrogation, mimes, gestes, etc.\nMatériels : Images, dessins, etc.\nDocumentation : Guide CBEB, étape 1, niveau 1\n\n                          Activité : Récitation L2                                         30 min",
+        "description": "Récitation L2\n\nMoyens pédagogiques : Audition, répétition, interrogation, mimes, gestes, etc.\nMatériels : Images, dessins, etc.",
         "metadata": {
           "provenance": "quoted-from-guide",
           "tome": 1,
@@ -32753,7 +32817,7 @@
         "license": "All rights reserved (source PDF)",
         "provider": "IDinsight | Learning Commons",
         "inLanguage": "fr",
-        "description": "Récitation L1\n\nA CANGTAX\nDigand 1 : Rokrand a tekit xa ƭelem ale, a pesoorooƭ ake fo falayooƭ fa qenu, caq yooɓu fo a\nƭat, no yuʹ layel kaa jofna no ndokoor fo na asax, kam wiin mbaat no jangand, na ƭelem saax\nfo na tuɓaaɓ.\nPalier 1 : Intégrer le vocabulaire, les comportements non verbaux et le schéma intonatif\nadéquats, des structures et des règles syntaxiques simples dans des situations de production\nd’énoncés oraux relatifs à la prise de contact et à la prise de congé dans un contexte social\net scolaire en Seereer (L1) et en français (L2).\nNjofnax cangel ke : Wetandoox a lim a kim, jangtoox\nObjectif d’apprentissage : Restituer des comptines et des poèmes.\nNjofnax njagande : A njangangaa boo a ƈut, o elew ole a naa waaga jangtoox a cangtax\nalene “Bugaam a cang” no falay fa nqolu too a jof.\nObjectif spécifique : Au terme de la leçon, l’apprenant est capable de restituer correctement\nle texte « Bugaam a cang » en veillant à une bonne diction et au respect de l’intonation.\nPofe : « Bugaam a cang »\nContenu : « Bugaam a cang »\nTamloor cangnir : nan-gilax, laamit, layatin, yoʹnax, a laal, nitaal fo lakas.\nMoyens pédagogiques : Audition, répétition, interrogation, mimes, gestes, etc.\nCalir ke : nitaal fo lakas\nMatériels : images, etc.\n\nNdamlooxand na cangin ale : A qaaj 1 o podel 1\nDocumentation : Guide du CBEB, étape 1, niveau 1\n\n                    A ñaaƈnooƭ a cang ale / Activité :                                        30 min",
+        "description": "Récitation L1\n\nTamloor cangnir : nan-gilax, laamit, layatin, yoʹnax, a laal, nitaal fo lakas.\nMoyens pédagogiques : Audition, répétition, interrogation, mimes, gestes, etc.\nCalir ke : nitaal fo lakas\nMatériels : images, etc.",
         "metadata": {
           "provenance": "quoted-from-guide",
           "tome": 1,
@@ -33839,6 +33903,55 @@
           "tome": 1,
           "pages": [
             133
+          ]
+        }
+      }
+    },
+    {
+      "id": "89fb41ca-c0de-58e6-ad0e-e62540a5f960",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "89fb41ca-c0de-58e6-ad0e-e62540a5f960",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Seereer, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Dictée avec évaluation formative",
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            146
+          ],
+          "week": 9,
+          "steps": 1
+        }
+      }
+    },
+    {
+      "id": "7717a423-1244-5539-816f-8bc39966e988",
+      "labels": [
+        "InstructionalRoutine"
+      ],
+      "properties": {
+        "identifier": "7717a423-1244-5539-816f-8bc39966e988",
+        "academicSubject": "Langue et Communication",
+        "author": "Ministère de l’Éducation nationale",
+        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Seereer, Tomes 1 et 2.",
+        "license": "All rights reserved (source PDF)",
+        "provider": "IDinsight | Learning Commons",
+        "inLanguage": "fr",
+        "description": "Dictée avec évaluation formative\n\nTu fais\nNous allons vérifier votre apprentissage. Vous allez écrire des lettres, syllabes et mots\nque nous avons vus cette semaine. Prenez vos ardoises et craie. Écoutez et écrivez. E\ndicte les éléments suivants : 1. u, 2. nu, 3. uut\nLVs écrivent individuellement. Pendant que E dicte, E circule dans la salle en contrôlant leurs\nessais et en notant ceux qui ont des lacunes et à quel niveau.",
+        "position": 1,
+        "metadata": {
+          "provenance": "quoted-from-guide",
+          "tome": 1,
+          "pages": [
+            146
           ]
         }
       }
@@ -35114,55 +35227,6 @@
         "inLanguage": "fr",
         "description": "Lire des phrases\n\nTu fais\nMaintenant, nous allons lire des phrases. Tout le monde, posez le doigt sur [choix au\nhasard]. Touchez les mots pendant que votre camarade lit. [Nom de l'LV], lis les phrases.\nSi LV fait beaucoup d’erreurs, E les corrige puis lui demande de relire la phrase.\n\nÀ chaque étape, E note ceux qui ont des lacunes et à quel niveau.",
         "position": 4,
-        "metadata": {
-          "provenance": "quoted-from-guide",
-          "tome": 1,
-          "pages": [
-            146
-          ]
-        }
-      }
-    },
-    {
-      "id": "89fb41ca-c0de-58e6-ad0e-e62540a5f960",
-      "labels": [
-        "InstructionalRoutine"
-      ],
-      "properties": {
-        "identifier": "89fb41ca-c0de-58e6-ad0e-e62540a5f960",
-        "academicSubject": "Langue et Communication",
-        "author": "Ministère de l’Éducation nationale",
-        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Seereer, Tomes 1 et 2.",
-        "license": "All rights reserved (source PDF)",
-        "provider": "IDinsight | Learning Commons",
-        "inLanguage": "fr",
-        "description": "Dictée avec évaluation formative",
-        "metadata": {
-          "provenance": "quoted-from-guide",
-          "tome": 1,
-          "pages": [
-            146
-          ],
-          "week": 9,
-          "steps": 1
-        }
-      }
-    },
-    {
-      "id": "7717a423-1244-5539-816f-8bc39966e988",
-      "labels": [
-        "InstructionalRoutine"
-      ],
-      "properties": {
-        "identifier": "7717a423-1244-5539-816f-8bc39966e988",
-        "academicSubject": "Langue et Communication",
-        "author": "Ministère de l’Éducation nationale",
-        "attributionStatement": "© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – Seereer, Tomes 1 et 2.",
-        "license": "All rights reserved (source PDF)",
-        "provider": "IDinsight | Learning Commons",
-        "inLanguage": "fr",
-        "description": "Dictée avec évaluation formative\n\nTu fais\nNous allons vérifier votre apprentissage. Vous allez écrire des lettres, syllabes et mots\nque nous avons vus cette semaine. Prenez vos ardoises et craie. Écoutez et écrivez. E\ndicte les éléments suivants : 1. u, 2. nu, 3. uut\nLVs écrivent individuellement. Pendant que E dicte, E circule dans la salle en contrôlant leurs\nessais et en notant ceux qui ont des lacunes et à quel niveau.",
-        "position": 1,
         "metadata": {
           "provenance": "quoted-from-guide",
           "tome": 1,
@@ -38136,6 +38200,16 @@
       }
     },
     {
+      "id": "7227c655-d82b-5d3b-a73f-482f0e44c5bd",
+      "type": "hasPart",
+      "start": "5312941b-7468-53e6-a83a-842cef3eefc6",
+      "end": "f32a6fbd-6035-5f0c-ab7d-ca1ad0c01310",
+      "properties": {
+        "identifier": "7227c655-d82b-5d3b-a73f-482f0e44c5bd",
+        "relationshipType": "hasPart"
+      }
+    },
+    {
       "id": "019e77ad-6a66-5462-998b-49790dc12009",
       "type": "hasPart",
       "start": "b802b1e1-83a0-52af-91b3-4799b9130afb",
@@ -38522,6 +38596,16 @@
       "end": "faeb4baa-5360-5648-a6e9-5bc87538719f",
       "properties": {
         "identifier": "dae67756-dcf3-5ebc-a4d7-bee56777e81f",
+        "relationshipType": "hasPart"
+      }
+    },
+    {
+      "id": "22cefc92-33e8-53f5-bc0f-86c0943574fa",
+      "type": "hasPart",
+      "start": "389f2813-de14-5eaf-8db7-49291f7dbe1b",
+      "end": "1d3fd149-b7ff-54fe-8431-199b5d6e5ccc",
+      "properties": {
+        "identifier": "22cefc92-33e8-53f5-bc0f-86c0943574fa",
         "relationshipType": "hasPart"
       }
     },
@@ -45038,6 +45122,19 @@
       }
     },
     {
+      "id": "5b01cb56-ec61-5f1d-b5d8-f694272028ef",
+      "type": "hasEducationalAlignment",
+      "start": "b48ce1d4-03dc-530a-87ee-1a47ffbeb521",
+      "end": "9db2aa18-9bd3-5e92-a960-ba1a89e3c47a",
+      "properties": {
+        "identifier": "5b01cb56-ec61-5f1d-b5d8-f694272028ef",
+        "relationshipType": "hasEducationalAlignment",
+        "metadata": {
+          "provenance": "inferred-from-guide"
+        }
+      }
+    },
+    {
       "id": "f0d0d2aa-7515-5bba-a0f4-7345a577df16",
       "type": "hasEducationalAlignment",
       "start": "f7840f33-8080-5f76-ab70-f93724c29cda",
@@ -45096,6 +45193,19 @@
       "end": "9db2aa18-9bd3-5e92-a960-ba1a89e3c47a",
       "properties": {
         "identifier": "2dfb1f15-05df-5125-bec1-c2382f17d25d",
+        "relationshipType": "hasEducationalAlignment",
+        "metadata": {
+          "provenance": "inferred-from-guide"
+        }
+      }
+    },
+    {
+      "id": "f00fe6f1-11a4-5bf1-b079-33eec572f8b1",
+      "type": "hasEducationalAlignment",
+      "start": "43190f5b-aa11-5a31-8879-19af689969fa",
+      "end": "9db2aa18-9bd3-5e92-a960-ba1a89e3c47a",
+      "properties": {
+        "identifier": "f00fe6f1-11a4-5bf1-b079-33eec572f8b1",
         "relationshipType": "hasEducationalAlignment",
         "metadata": {
           "provenance": "inferred-from-guide"
@@ -45656,6 +45766,19 @@
       }
     },
     {
+      "id": "b436ddec-2755-5785-a070-0960c764dfb6",
+      "type": "hasEducationalAlignment",
+      "start": "b48ce1d4-03dc-530a-87ee-1a47ffbeb521",
+      "end": "c60c2d29-3113-516d-8fc2-3c104bfb1d3e",
+      "properties": {
+        "identifier": "b436ddec-2755-5785-a070-0960c764dfb6",
+        "relationshipType": "hasEducationalAlignment",
+        "metadata": {
+          "provenance": "inferred-from-guide"
+        }
+      }
+    },
+    {
       "id": "b216474d-551b-546d-bf73-549774a999a8",
       "type": "hasEducationalAlignment",
       "start": "69885c7f-b69f-56b4-aa71-19e354d324aa",
@@ -45688,6 +45811,19 @@
       "end": "c60c2d29-3113-516d-8fc2-3c104bfb1d3e",
       "properties": {
         "identifier": "8a7e02f6-d86f-5cf8-8696-f6372d5ab56a",
+        "relationshipType": "hasEducationalAlignment",
+        "metadata": {
+          "provenance": "inferred-from-guide"
+        }
+      }
+    },
+    {
+      "id": "e31c8e71-0838-5ab1-923f-647056f865e8",
+      "type": "hasEducationalAlignment",
+      "start": "43190f5b-aa11-5a31-8879-19af689969fa",
+      "end": "c60c2d29-3113-516d-8fc2-3c104bfb1d3e",
+      "properties": {
+        "identifier": "e31c8e71-0838-5ab1-923f-647056f865e8",
         "relationshipType": "hasEducationalAlignment",
         "metadata": {
           "provenance": "inferred-from-guide"
@@ -46947,12 +47083,12 @@
       }
     },
     {
-      "id": "569cff53-9c5b-5afb-9546-6736476dbe04",
+      "id": "2b8c32dc-398b-5569-b42c-6d3d0cb63732",
       "type": "hasEducationalAlignment",
-      "start": "ea75e3b7-2e9e-52c0-aeb1-3c4b41eda321",
+      "start": "f32a6fbd-6035-5f0c-ab7d-ca1ad0c01310",
       "end": "74cd42dc-532b-5c28-8208-aad8ecbcc95e",
       "properties": {
-        "identifier": "569cff53-9c5b-5afb-9546-6736476dbe04",
+        "identifier": "2b8c32dc-398b-5569-b42c-6d3d0cb63732",
         "relationshipType": "hasEducationalAlignment",
         "metadata": {
           "provenance": "inferred-from-guide"
@@ -47051,12 +47187,12 @@
       }
     },
     {
-      "id": "4166e033-39ad-5f7e-b669-bbb4de5c99b9",
+      "id": "88cb47de-988f-52ee-b335-a4ed645db2a8",
       "type": "hasEducationalAlignment",
-      "start": "faeb4baa-5360-5648-a6e9-5bc87538719f",
+      "start": "1d3fd149-b7ff-54fe-8431-199b5d6e5ccc",
       "end": "74cd42dc-532b-5c28-8208-aad8ecbcc95e",
       "properties": {
-        "identifier": "4166e033-39ad-5f7e-b669-bbb4de5c99b9",
+        "identifier": "88cb47de-988f-52ee-b335-a4ed645db2a8",
         "relationshipType": "hasEducationalAlignment",
         "metadata": {
           "provenance": "inferred-from-guide"
@@ -53184,12 +53320,12 @@
       }
     },
     {
-      "id": "f977a313-e7ed-5717-9887-37b1d8477a1d",
+      "id": "4d30dd1b-3353-51f8-9ae6-d30f4843ba02",
       "type": "hasEducationalAlignment",
-      "start": "b48ce1d4-03dc-530a-87ee-1a47ffbeb521",
+      "start": "ea75e3b7-2e9e-52c0-aeb1-3c4b41eda321",
       "end": "199b7e04-49e0-577c-b999-a3bb9e7def9d",
       "properties": {
-        "identifier": "f977a313-e7ed-5717-9887-37b1d8477a1d",
+        "identifier": "4d30dd1b-3353-51f8-9ae6-d30f4843ba02",
         "relationshipType": "hasEducationalAlignment",
         "metadata": {
           "provenance": "carried-forward"
@@ -53327,12 +53463,12 @@
       }
     },
     {
-      "id": "9e42c88b-4773-5f85-9eec-008e9ffee0b5",
+      "id": "cf17ebed-b8d0-5d66-ba4a-e271f056c915",
       "type": "hasEducationalAlignment",
-      "start": "43190f5b-aa11-5a31-8879-19af689969fa",
+      "start": "faeb4baa-5360-5648-a6e9-5bc87538719f",
       "end": "199b7e04-49e0-577c-b999-a3bb9e7def9d",
       "properties": {
-        "identifier": "9e42c88b-4773-5f85-9eec-008e9ffee0b5",
+        "identifier": "cf17ebed-b8d0-5d66-ba4a-e271f056c915",
         "relationshipType": "hasEducationalAlignment",
         "metadata": {
           "provenance": "carried-forward"
@@ -56730,22 +56866,22 @@
       }
     },
     {
-      "id": "274b8fa7-91b5-5c5d-88d6-844c72dbbde5",
+      "id": "91c58ec6-993c-5400-8efd-00311bb19091",
       "type": "usesRoutine",
-      "start": "b8dd65df-e264-5956-abee-d987dabd5dff",
+      "start": "b48ce1d4-03dc-530a-87ee-1a47ffbeb521",
       "end": "6e99082f-75a6-5a2e-8eb3-27001179cc98",
       "properties": {
-        "identifier": "274b8fa7-91b5-5c5d-88d6-844c72dbbde5",
+        "identifier": "91c58ec6-993c-5400-8efd-00311bb19091",
         "relationshipType": "usesRoutine"
       }
     },
     {
-      "id": "fef12a54-dd45-5ae0-9e23-e129ed02acfe",
+      "id": "984b7f51-6bf1-5993-b4ff-405761083ff6",
       "type": "usesRoutine",
-      "start": "b48ce1d4-03dc-530a-87ee-1a47ffbeb521",
+      "start": "ea75e3b7-2e9e-52c0-aeb1-3c4b41eda321",
       "end": "79563f12-5764-5e6e-8455-415e157abfba",
       "properties": {
-        "identifier": "fef12a54-dd45-5ae0-9e23-e129ed02acfe",
+        "identifier": "984b7f51-6bf1-5993-b4ff-405761083ff6",
         "relationshipType": "usesRoutine"
       }
     },
@@ -56890,22 +57026,22 @@
       }
     },
     {
-      "id": "4a66faff-2028-5594-86e2-c84abb29d51a",
+      "id": "5b0c3025-9372-5f1d-ba94-2fead90fe646",
       "type": "usesRoutine",
-      "start": "9bf4ad11-eeb7-5ed5-b900-3a776d508048",
+      "start": "43190f5b-aa11-5a31-8879-19af689969fa",
       "end": "6e99082f-75a6-5a2e-8eb3-27001179cc98",
       "properties": {
-        "identifier": "4a66faff-2028-5594-86e2-c84abb29d51a",
+        "identifier": "5b0c3025-9372-5f1d-ba94-2fead90fe646",
         "relationshipType": "usesRoutine"
       }
     },
     {
-      "id": "82574da2-0615-57b2-83ab-efa0eb89e8c0",
+      "id": "f05c87a5-04e6-55cc-bb63-0bfa018c9bc0",
       "type": "usesRoutine",
-      "start": "43190f5b-aa11-5a31-8879-19af689969fa",
+      "start": "faeb4baa-5360-5648-a6e9-5bc87538719f",
       "end": "79563f12-5764-5e6e-8455-415e157abfba",
       "properties": {
-        "identifier": "82574da2-0615-57b2-83ab-efa0eb89e8c0",
+        "identifier": "f05c87a5-04e6-55cc-bb63-0bfa018c9bc0",
         "relationshipType": "usesRoutine"
       }
     },
@@ -56957,16 +57093,6 @@
       "properties": {
         "identifier": "6642b334-acc9-5c2c-9e80-f0d478df70ef",
         "relationshipType": "hasPart"
-      }
-    },
-    {
-      "id": "004b6613-7563-562a-a658-e3eb94e0342d",
-      "type": "usesRoutine",
-      "start": "431143d6-e37a-5d80-9609-7c280e38544c",
-      "end": "41fbd2fd-d504-5bae-8620-3ff87f86f08b",
-      "properties": {
-        "identifier": "004b6613-7563-562a-a658-e3eb94e0342d",
-        "relationshipType": "usesRoutine"
       }
     },
     {
@@ -57630,12 +57756,32 @@
       }
     },
     {
-      "id": "a14b2cc5-9c27-5f9a-a505-e3ddb4774f92",
+      "id": "68cbdf4f-8fc3-5347-b99e-62ea7729f0f2",
+      "type": "hasPart",
+      "start": "89fb41ca-c0de-58e6-ad0e-e62540a5f960",
+      "end": "7717a423-1244-5539-816f-8bc39966e988",
+      "properties": {
+        "identifier": "68cbdf4f-8fc3-5347-b99e-62ea7729f0f2",
+        "relationshipType": "hasPart"
+      }
+    },
+    {
+      "id": "1523b92c-5ddb-5916-9411-5a6ffce141df",
+      "type": "usesRoutine",
+      "start": "8e6435a4-671e-507f-84b5-bc9597940eae",
+      "end": "89fb41ca-c0de-58e6-ad0e-e62540a5f960",
+      "properties": {
+        "identifier": "1523b92c-5ddb-5916-9411-5a6ffce141df",
+        "relationshipType": "usesRoutine"
+      }
+    },
+    {
+      "id": "2faad09c-aaf7-5686-875e-602c372d56c4",
       "type": "usesRoutine",
       "start": "a1e5f71b-01ea-5797-8e56-21ed3da46ab8",
-      "end": "db8e1129-9aa7-5186-b9bf-cbdb22da3ae3",
+      "end": "89fb41ca-c0de-58e6-ad0e-e62540a5f960",
       "properties": {
-        "identifier": "a14b2cc5-9c27-5f9a-a505-e3ddb4774f92",
+        "identifier": "2faad09c-aaf7-5686-875e-602c372d56c4",
         "relationshipType": "usesRoutine"
       }
     },
@@ -57990,12 +58136,12 @@
       }
     },
     {
-      "id": "a431226b-4cf3-5d66-a76f-5dd4c0403645",
+      "id": "046569dc-f525-581f-98b5-cf2c75104c47",
       "type": "usesRoutine",
       "start": "c123b016-b1e1-5424-bee5-b16362b60489",
-      "end": "db8e1129-9aa7-5186-b9bf-cbdb22da3ae3",
+      "end": "89fb41ca-c0de-58e6-ad0e-e62540a5f960",
       "properties": {
-        "identifier": "a431226b-4cf3-5d66-a76f-5dd4c0403645",
+        "identifier": "046569dc-f525-581f-98b5-cf2c75104c47",
         "relationshipType": "usesRoutine"
       }
     },
@@ -58300,12 +58446,12 @@
       }
     },
     {
-      "id": "5cd60238-2925-514d-909d-91d2a0b7ea83",
+      "id": "817e6141-aa22-5f7f-9523-1351bf267e0c",
       "type": "usesRoutine",
       "start": "89375f8f-a3db-585d-99ec-ce39c037eae2",
-      "end": "db8e1129-9aa7-5186-b9bf-cbdb22da3ae3",
+      "end": "89fb41ca-c0de-58e6-ad0e-e62540a5f960",
       "properties": {
-        "identifier": "5cd60238-2925-514d-909d-91d2a0b7ea83",
+        "identifier": "817e6141-aa22-5f7f-9523-1351bf267e0c",
         "relationshipType": "usesRoutine"
       }
     },
@@ -58610,12 +58756,12 @@
       }
     },
     {
-      "id": "586669ca-94ec-5b23-8d73-b448e22b4ce5",
+      "id": "489c9f18-edba-5d4e-b8c5-d4a066f634f7",
       "type": "usesRoutine",
       "start": "e46a62a1-abf7-5451-93e0-5a6d8da920c9",
-      "end": "db8e1129-9aa7-5186-b9bf-cbdb22da3ae3",
+      "end": "89fb41ca-c0de-58e6-ad0e-e62540a5f960",
       "properties": {
-        "identifier": "586669ca-94ec-5b23-8d73-b448e22b4ce5",
+        "identifier": "489c9f18-edba-5d4e-b8c5-d4a066f634f7",
         "relationshipType": "usesRoutine"
       }
     },
@@ -59000,12 +59146,12 @@
       }
     },
     {
-      "id": "86945cf1-c442-5483-a9ed-9e35d0a0f797",
+      "id": "ce9567d5-200b-5a85-a69f-fab8f4090fa9",
       "type": "usesRoutine",
       "start": "f96ded95-573a-52ef-8b12-f5f1d49b07fa",
-      "end": "db8e1129-9aa7-5186-b9bf-cbdb22da3ae3",
+      "end": "89fb41ca-c0de-58e6-ad0e-e62540a5f960",
       "properties": {
-        "identifier": "86945cf1-c442-5483-a9ed-9e35d0a0f797",
+        "identifier": "ce9567d5-200b-5a85-a69f-fab8f4090fa9",
         "relationshipType": "usesRoutine"
       }
     },
@@ -59540,12 +59686,12 @@
       }
     },
     {
-      "id": "1661718c-8a5d-572a-9cb0-8ba2f8b8a4aa",
+      "id": "1b3955ad-4431-55dc-81ac-4c872c91f813",
       "type": "usesRoutine",
       "start": "ff35bf90-f579-5edc-a5d1-2580c68c04f7",
-      "end": "db8e1129-9aa7-5186-b9bf-cbdb22da3ae3",
+      "end": "89fb41ca-c0de-58e6-ad0e-e62540a5f960",
       "properties": {
-        "identifier": "1661718c-8a5d-572a-9cb0-8ba2f8b8a4aa",
+        "identifier": "1b3955ad-4431-55dc-81ac-4c872c91f813",
         "relationshipType": "usesRoutine"
       }
     },
@@ -59900,12 +60046,12 @@
       }
     },
     {
-      "id": "32756d10-8066-59b6-a12e-6c68b68f001f",
+      "id": "1cc63466-94c7-5259-b6d8-a9ac231d2d66",
       "type": "usesRoutine",
       "start": "f3e70efa-c657-5e54-ba79-5178a94b45f7",
-      "end": "db8e1129-9aa7-5186-b9bf-cbdb22da3ae3",
+      "end": "89fb41ca-c0de-58e6-ad0e-e62540a5f960",
       "properties": {
-        "identifier": "32756d10-8066-59b6-a12e-6c68b68f001f",
+        "identifier": "1cc63466-94c7-5259-b6d8-a9ac231d2d66",
         "relationshipType": "usesRoutine"
       }
     },
@@ -60270,12 +60416,12 @@
       }
     },
     {
-      "id": "113756d8-5efc-5ae1-9d80-45326de54c4b",
+      "id": "bba9ad10-5dae-5526-8d6c-19e8f1723faa",
       "type": "usesRoutine",
       "start": "596306ca-281e-5bdc-aab1-0514dd0bc82f",
-      "end": "db8e1129-9aa7-5186-b9bf-cbdb22da3ae3",
+      "end": "89fb41ca-c0de-58e6-ad0e-e62540a5f960",
       "properties": {
-        "identifier": "113756d8-5efc-5ae1-9d80-45326de54c4b",
+        "identifier": "bba9ad10-5dae-5526-8d6c-19e8f1723faa",
         "relationshipType": "usesRoutine"
       }
     },
@@ -60560,12 +60706,12 @@
       }
     },
     {
-      "id": "b74063be-e668-59cd-994f-f860eccef869",
+      "id": "4c0c5128-2a17-5138-99d3-a730d06209a2",
       "type": "usesRoutine",
       "start": "0e84ec50-9dd2-50d3-afaa-708924d170f0",
-      "end": "db8e1129-9aa7-5186-b9bf-cbdb22da3ae3",
+      "end": "89fb41ca-c0de-58e6-ad0e-e62540a5f960",
       "properties": {
-        "identifier": "b74063be-e668-59cd-994f-f860eccef869",
+        "identifier": "4c0c5128-2a17-5138-99d3-a730d06209a2",
         "relationshipType": "usesRoutine"
       }
     },
@@ -60906,26 +61052,6 @@
       "end": "3f3fd761-d712-51c4-8895-e026dcadea8e",
       "properties": {
         "identifier": "960cf162-3f31-5bab-8419-efbc5b50b70a",
-        "relationshipType": "usesRoutine"
-      }
-    },
-    {
-      "id": "68cbdf4f-8fc3-5347-b99e-62ea7729f0f2",
-      "type": "hasPart",
-      "start": "89fb41ca-c0de-58e6-ad0e-e62540a5f960",
-      "end": "7717a423-1244-5539-816f-8bc39966e988",
-      "properties": {
-        "identifier": "68cbdf4f-8fc3-5347-b99e-62ea7729f0f2",
-        "relationshipType": "hasPart"
-      }
-    },
-    {
-      "id": "1523b92c-5ddb-5916-9411-5a6ffce141df",
-      "type": "usesRoutine",
-      "start": "8e6435a4-671e-507f-84b5-bc9597940eae",
-      "end": "89fb41ca-c0de-58e6-ad0e-e62540a5f960",
-      "properties": {
-        "identifier": "1523b92c-5ddb-5916-9411-5a6ffce141df",
         "relationshipType": "usesRoutine"
       }
     },
@@ -62238,6 +62364,48 @@
       "end": "c0f556da-6d52-51d9-b485-df530b2718bb",
       "properties": {
         "identifier": "4bfda311-a1a7-526b-a885-8ea739ec60df",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "c5b42edd-22ba-5b46-b4ce-faae69f7c7a6",
+      "type": "usesRoutine",
+      "start": "59d8d0d6-6700-5022-a4a4-b2af4ec03d9f",
+      "end": "89fb41ca-c0de-58e6-ad0e-e62540a5f960",
+      "properties": {
+        "identifier": "c5b42edd-22ba-5b46-b4ce-faae69f7c7a6",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": true
+        }
+      }
+    },
+    {
+      "id": "f2aaa398-5ab2-595f-bd1e-05b870b69cd0",
+      "type": "usesRoutine",
+      "start": "f29be6ce-62be-56f9-8cff-6eb23772da72",
+      "end": "89fb41ca-c0de-58e6-ad0e-e62540a5f960",
+      "properties": {
+        "identifier": "f2aaa398-5ab2-595f-bd1e-05b870b69cd0",
+        "relationshipType": "usesRoutine",
+        "metadata": {
+          "matchedBy": "activity title",
+          "writtenInFull": false
+        }
+      }
+    },
+    {
+      "id": "745ad52a-1007-5b0b-9dde-55bc17916ba9",
+      "type": "usesRoutine",
+      "start": "a2007a1b-696a-54db-8e0c-f044d9747b34",
+      "end": "89fb41ca-c0de-58e6-ad0e-e62540a5f960",
+      "properties": {
+        "identifier": "745ad52a-1007-5b0b-9dde-55bc17916ba9",
         "relationshipType": "usesRoutine",
         "metadata": {
           "matchedBy": "activity title",
@@ -63726,48 +63894,6 @@
         "metadata": {
           "matchedBy": "activity title",
           "writtenInFull": false
-        }
-      }
-    },
-    {
-      "id": "c5b42edd-22ba-5b46-b4ce-faae69f7c7a6",
-      "type": "usesRoutine",
-      "start": "59d8d0d6-6700-5022-a4a4-b2af4ec03d9f",
-      "end": "89fb41ca-c0de-58e6-ad0e-e62540a5f960",
-      "properties": {
-        "identifier": "c5b42edd-22ba-5b46-b4ce-faae69f7c7a6",
-        "relationshipType": "usesRoutine",
-        "metadata": {
-          "matchedBy": "activity title",
-          "writtenInFull": true
-        }
-      }
-    },
-    {
-      "id": "f2aaa398-5ab2-595f-bd1e-05b870b69cd0",
-      "type": "usesRoutine",
-      "start": "f29be6ce-62be-56f9-8cff-6eb23772da72",
-      "end": "89fb41ca-c0de-58e6-ad0e-e62540a5f960",
-      "properties": {
-        "identifier": "f2aaa398-5ab2-595f-bd1e-05b870b69cd0",
-        "relationshipType": "usesRoutine",
-        "metadata": {
-          "matchedBy": "activity title",
-          "writtenInFull": false
-        }
-      }
-    },
-    {
-      "id": "745ad52a-1007-5b0b-9dde-55bc17916ba9",
-      "type": "usesRoutine",
-      "start": "a2007a1b-696a-54db-8e0c-f044d9747b34",
-      "end": "89fb41ca-c0de-58e6-ad0e-e62540a5f960",
-      "properties": {
-        "identifier": "745ad52a-1007-5b0b-9dde-55bc17916ba9",
-        "relationshipType": "usesRoutine",
-        "metadata": {
-          "matchedBy": "activity title",
-          "writtenInFull": true
         }
       }
     },

@@ -4,7 +4,7 @@
 
 | Node | Count |
 |---|---|
-| Activity | 646 |
+| Activity | 648 |
 | Assessment | 5 |
 | Course | 1 |
 | InstructionalRoutine | 172 |
@@ -20,13 +20,13 @@
 | Edge | Count |
 |---|---|
 | hasChild | 77 |
-| hasEducationalAlignment | 820 |
-| hasPart | 972 |
-| usesRoutine | 675 |
+| hasEducationalAlignment | 824 |
+| hasPart | 974 |
+| usesRoutine | 674 |
 
 ## Routines
 
-The guide tells an activity in full once, then refers back to it ("E suit la démarche pour…"). Each full telling is kept once, as a routine split into its steps. 352 of the 353 sessions that refer back reach a full telling.
+The guide tells an activity in full once, then refers back to it ("E suit la démarche pour…"). Each full telling is kept once, as a routine split into its steps. 354 of the 355 sessions that refer back reach a full telling.
 
 Some sessions write a routine's activity out again instead of referring back: at the start of each period (weeks 9, 15 and 20, with that period's letters), and lists the comptine steps every week of weeks 2–7. They are linked by their activity title. On every link the session's own words win and the routine fills in what they leave out; *written in full* marks a session at least half as long as the first telling, *content only* a shorter one.
 
@@ -52,6 +52,7 @@ Some sessions write a routine's activity out again instead of referring back: at
 | Dictée de mots | 3 | Semaine 9, Tome 1 p.129 | 5 |  |
 | Remédiation systématique | 2 | Semaine 9, Tome 1 p.133, 134 | 2 |  |
 | Lecture et compréhension de petits textes | 4 | Semaine 9, Tome 1 p.131, 132 | 9 | 1 |
+| Dictée avec évaluation formative | 1 | Semaine 9, Tome 1 p.145 | 2 | 1 |
 | Langage L2 – Révision | 5 | Semaine 9, Tome 1 p.146 | 2 |  |
 | Remédiation ciblée | 5 | Semaine 9, Tome 1 p.144 | 2 | 4 |
 | Écriture interactive | 6 | Semaine 15, Tome 2 p.14, 15 | 1 |  |
@@ -64,7 +65,6 @@ Some sessions write a routine's activity out again instead of referring back: at
 | Identification des composantes sonores | 1 | Semaine 1, Tome 1 p.18 | 1 | 2 |
 | L'outil de classe | 3 | Semaine 1, Tome 1 p.26, 27 |  | 5 |
 | Révision avec évaluation formative | 4 | Semaine 9, Tome 1 p.145 | 2 | 10 |
-| Dictée avec évaluation formative | 1 | Semaine 9, Tome 1 p.145 | 2 | 1 |
 | Développement de la fluidité | 2 | Semaine 15, Tome 2 p.34, 35 | 2 | 10 |
 | Graphisme : tracer des formes | 3 | Semaine 2, Tome 1 p.35 |  | 16 |
 
@@ -103,6 +103,8 @@ A long one is its own full script. A short one has no full script anywhere in th
 - **Langage L1 – Acquisition.** On p.7 the guide prints each step name one row above the text it names (the first row is headed "Daawe/ Étapes" and holds the phonétique préventive; "Explication des structures" holds the conjugation that the next row repeats). Quoted as printed, for the experts to realign.
 - **Langage L1 – Consolidation.** The guide never tells it for Langage L1; the Langage L2 telling, which has the same steps, is used.
 - **Production individuelle.** The guide says "(voir fiche)": the script is on a separate sheet that is not in the guide.
+- **Dictée avec évaluation formative.** The later day-5 sessions under this heading say "E suit la démarche pour dicter les mots suivants" and then "E note ceux qui ont des lacunes". They are linked to this routine by their heading, not to Dictée de mots by the phrase.
+- **Récitation L1 and L2.** Each is told by a whole session, which opens on that lesson's header (Palier, objectives, the poem, the book page). The routine keeps only the teaching methods and materials from it; each poem's objective stays with its own session. Its steps still quote that first poem (its text, its picture, its questions) as the worked example, which a generator should replace with the session's own poem.
 
 ## How the sessions are aligned
 
@@ -113,7 +115,7 @@ in more than one column.
 
 | Sessions | Count | Quoted | Reconstructed | Period Palier | Carried forward | Not aligned |
 |---|---|---|---|---|---|---|
-| Lecture L1 | 244 | 0 | 225 | 97 | 0 | 0 |
+| Lecture L1 | 246 | 0 | 227 | 97 | 0 | 0 |
 | Activités pour la maison | 100 | 0 | 0 | 100 | 0 | 0 |
 | Langage L2 | 88 | 0 | 0 | 0 | 88 | 0 |
 | Langage L1 | 82 | 8 | 2 | 0 | 74 | 0 |
