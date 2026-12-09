@@ -611,7 +611,8 @@ function readCurriculumReference(lines) {
 // full lesson plan is the routine's steps filled with that session's content.
 
 // A session that only refers back. "En suivant la démarche Je fais…" is one too.
-const REFERS_BACK = /(?:E suit|En suivant) (?:la|les) démarches? /;
+// The CP guide also writes "E utilise la démarche de révision hebdomadaire…".
+const REFERS_BACK = /(?:E suit|En suivant|E utilise) (?:la|les) démarches? /;
 
 // "E suit la démarche pour la leçon de Langage L1, Activité : Acquisition et Consolidation, …"
 // "E suit la démarche pour la leçon de Langage L2 : Révision avec le contenu suivant"
@@ -863,7 +864,9 @@ function writtenOutBlocks(session, toldIn, discipline = toldIn.discipline, { all
   // instead ("Production d'écrits L1" / "MIIRAKUU SAFEE : jamaa safeeroo", Mandinka).
   const firstLine = normalizeText(session.lines.find((line) => line.text.trim())?.text ?? "");
   const nameUnderTitle = firstLine.match(/^[^:]{2,40}:\s*(.{2,60})$/)?.[1];
-  const sessionName = session.title.includes(":") || !nameUnderTitle ? session.title.replace(/^[^:]*:\s*/, "") : nameUnderTitle;
+  const nameAfterColon = session.title.replace(/^[^:]*:\s*/, "");
+  const titleNamesIt = session.title.includes(":") && nameAfterColon !== "";
+  const sessionName = titleNamesIt || !nameUnderTitle ? nameAfterColon : nameUnderTitle;
   const openingStep = (session.lines.find((line) => line.text.trim())?.text ?? "").match(/^\s*(?:Étape|Etape)\s*(\d+)\s*:/i);
   const isContinuation = openingStep !== null && Number(openingStep[1]) > 1;
   const wholeSession =
@@ -1003,11 +1006,151 @@ function routineByHeading(session, reference) {
   return underHeading && !elsewhere ? heading : reference;
 }
 
+// ─── Routines told again each period (CP) ─────────────────────────────────────
+//
+// The CP guide tells every method in full again at the start of each period
+// (rules.RETELLING_WEEKS), and its sessions say which telling they follow: "E suit la
+// démarche de la semaine 10, jour 2 pour l'apprentissage de lettres". Each telling is
+// a routine of its own, named after its week when a method has more than one.
+
+const RETELLING_WEEKS = rules.RETELLING_WEEKS ?? null;
+
+// One referring sentence: from "E suit la démarche" to its full stop, or to the colon
+// of "avec le contenu suivant :" (a poem or a word list follows, often with no full
+// stop for a while), or else its first 200 characters.
+const REFERRING_SENTENCE =
+  /(?:E suit|En suivant|E utilise) (?:la|les) démarches?\s*(.{0,200}?(?:(?=\.(?:\s|$))|$|(?<=(?:suivants?|ci-dessous|ci-dessus)\s?:))|.{200})/g;
+// The week the sentence points to: "de la semaine 10, jour 2", "semaine1", "du jour 5 de la semaine 1".
+const POINTED_WEEK = /\bsem[ai]+ne\s*(\d{1,2})\b/i;
+const LANGAGE_LESSON = /\blangage\s*(L[12])\b/i;
+const LANGAGE_ACTIVITY = /\b(acquisition|consolidation|exploitation|révision)\b/i;
+
+// What a CP session refers back to: a Langage lesson's activity or a method of the
+// grade's ROUTINE_TABLE, each with the week the sentence points to, if any.
+function pointedReferencesIn(session) {
+  const text = normalizeText(session.content);
+  const references = [];
+  const unexplained = [];
+  for (const [, sentence] of text.matchAll(REFERRING_SENTENCE)) {
+    const pointedWeek = Number(sentence.match(POINTED_WEEK)?.[1]) || null;
+    const reference = langageReferenceIn(sentence, session) ?? methodReferenceIn(sentence, session);
+    if (reference) references.push({ ...reference, pointedWeek, sentence });
+    else unexplained.push(sentence.slice(0, 70));
+  }
+  return { references, unexplained };
+}
+
+// "E suit la démarche pour la leçon de Langage L2, Activité : Acquisition…"; when the
+// sentence names no activity, the session's own activity heading does.
+function langageReferenceIn(sentence, session) {
+  const lesson = sentence.match(LANGAGE_LESSON);
+  const activity =
+    sentence.match(LANGAGE_ACTIVITY) ?? session.activities.map((block) => block.title.match(LANGAGE_ACTIVITY)).find(Boolean);
+  if (!lesson || !activity) return null;
+  return langageReference(lesson[1].toUpperCase(), activity[1]);
+}
+
+// "Langage L2 – Consolidation": a Langage lesson's activity, told in that lesson or,
+// failing that, in its sibling (Langage L1 never tells Consolidation in full).
+function langageReference(language, activity) {
+  const discipline = `Langage ${language}`;
+  const activityName = activity[0].toUpperCase() + activity.slice(1).toLowerCase();
+  const sibling = language === "L1" ? "Langage L2" : "Langage L1";
+  return {
+    name: `${discipline} – ${activityName}`,
+    toldIn: { discipline: `^${discipline}`, activity: `\\b${activityName}\\b`, sibling: `^${sibling}` },
+  };
+}
+
+function methodReferenceIn(sentence, session) {
+  const entry = ROUTINE_TABLE.find((routine) => routine.refers?.test(sentence));
+  if (!entry || !entry.byLanguage) return entry ?? null;
+  const language = sentence.match(/\b(L[12])\b/i)?.[1].toUpperCase() ?? session.discipline.match(/\bL[12]\b/)?.[0] ?? "L1";
+  return languageVariant(entry, language);
+}
+
+// A method told once per language ("Compréhension à l'audition" in L1, then in L2).
+function languageVariant(entry, language) {
+  const otherLanguage = language === "L1" ? "L2" : "L1";
+  return {
+    ...entry,
+    name: `${entry.name} (${language})`,
+    toldIn: {
+      ...entry.toldIn,
+      discipline: `${entry.toldIn.discipline}.*${language}|${entry.toldIn.discipline}`,
+      activity: `${entry.toldIn.activity}(?!.*${otherLanguage})`,
+    },
+  };
+}
+
+// Every method a CP session can follow, so that each period's telling becomes a routine
+// even when no sentence of that period refers back to it: the sessions that write it
+// out again are then linked to it by their title.
+const LANGAGE_ACTIVITIES = ["Acquisition", "Consolidation", "Exploitation", "Révision"];
+function everyMethod() {
+  const methods = ROUTINE_TABLE.flatMap((entry) => (entry.byLanguage ? ["L1", "L2"].map((language) => languageVariant(entry, language)) : [entry]));
+  const langage = ["L1", "L2"].flatMap((language) => LANGAGE_ACTIVITIES.map((activity) => langageReference(language, activity)));
+  return [...langage, ...methods];
+}
+
+// The first telling of a reference in one week, its own or (Langage L1 consolidation) its sibling's.
+function tellingInWeek(sessions, reference, week) {
+  const toldIn = { ...reference.toldIn, week };
+  return findTelling(sessions, toldIn) ?? (toldIn.sibling ? findTelling(sessions, toldIn, toldIn.sibling) : null);
+}
+
+// Which period's telling a session follows: the week its sentence names, else the latest
+// period at or before the session that tells the method, else the first that does.
+function periodOfTelling(sessions, reference, session, report) {
+  const periods = tellingWeeksOf(sessions, reference);
+  if (reference.pointedWeek) {
+    if (tellingInWeek(sessions, reference, reference.pointedWeek)) return reference.pointedWeek;
+    report.pointersWithoutTelling.push(
+      `Tome ${session.tome} p.${pagesOf(session.lines)[0]} (Semaine ${session.week}): "${reference.sentence.slice(0, 90)}…" ` +
+        `— week ${reference.pointedWeek} tells no ${reference.name}; ${periods.length ? "the period's telling is used" : "not linked"}.`,
+    );
+  }
+  return periods.filter((week) => week <= session.week).at(-1) ?? periods[0] ?? null;
+}
+
+const tellingWeeksCache = new Map();
+function tellingWeeksOf(sessions, reference) {
+  if (!tellingWeeksCache.has(reference.name)) {
+    tellingWeeksCache.set(reference.name, RETELLING_WEEKS.filter((week) => tellingInWeek(sessions, reference, week)));
+  }
+  return tellingWeeksCache.get(reference.name);
+}
+
+// The reference narrowed to one period: its telling is in `week`, and the sessions that
+// write the method out again are linked to it up to the next period that tells it.
+function periodReference(sessions, reference, week) {
+  const periods = tellingWeeksOf(sessions, reference);
+  const nextPeriod = periods.find((period) => period > week);
+  const range = { fromWeek: week, ...(nextPeriod ? { toWeek: nextPeriod - 1 } : {}) };
+  const { week: _ignored, days: _alsoIgnored, ...linkBy } = reference.linkBy ?? reference.toldIn;
+  return {
+    ...reference,
+    name: periods.length > 1 ? `${reference.name} (semaine ${week})` : reference.name,
+    toldIn: { ...reference.toldIn, week },
+    linkBy: { ...linkBy, ...range },
+  };
+}
+
+// A CP session's references, each narrowed to the period whose telling it follows.
+function periodReferencesIn(session, sessions, report) {
+  const found = pointedReferencesIn(session);
+  const references = found.references.map((reference) => {
+    const week = periodOfTelling(sessions, reference, session, report);
+    return week === null ? reference : periodReference(sessions, reference, week);
+  });
+  return { references, unexplained: found.unexplained };
+}
+
 function addRoutines(graph, sessions, report) {
   const routines = new Map(); // name → { id, telling }
   for (const session of sessions) {
-    const found = routineReferencesIn(session.content);
-    const references = found.references.map((reference) => routineByHeading(session, reference));
+    const found = RETELLING_WEEKS ? periodReferencesIn(session, sessions, report) : routineReferencesIn(session.content);
+    const references = RETELLING_WEEKS ? found.references : found.references.map((reference) => routineByHeading(session, reference));
     const { unexplained } = found;
     for (const phrase of unexplained) report.unexplainedReferences.set(phrase, (report.unexplainedReferences.get(phrase) ?? 0) + 1);
     if (references.length || unexplained.length) report.sessionsReferringBack += 1;
@@ -1020,9 +1163,14 @@ function addRoutines(graph, sessions, report) {
       references.every((reference) => !report.routinesWithoutSource.includes(reference.name));
     if (reachesFullTelling) report.sessionsReachingFullTelling += 1;
   }
-  // The routines no session refers back to (unless a heading already reached one).
-  for (const entry of ROUTINE_TABLE.filter((routine) => !routine.refers && !routines.has(routine.name))) {
-    routines.set(entry.name, addRoutine(graph, entry, sessions, report));
+  // The routines no session refers back to (unless a heading already reached one); in CP,
+  // every method, once for each period that tells it.
+  const unreferenced = RETELLING_WEEKS ? everyMethod() : ROUTINE_TABLE.filter((routine) => !routine.refers);
+  for (const entry of unreferenced) {
+    const perPeriod = RETELLING_WEEKS ? tellingWeeksOf(sessions, entry).map((week) => periodReference(sessions, entry, week)) : [entry];
+    for (const reference of perPeriod.filter((ref) => !routines.has(ref.name))) {
+      routines.set(reference.name, addRoutine(graph, reference, sessions, report));
+    }
   }
   linkWrittenOutSessions(graph, sessions, routines, report);
   report.sessionsWithoutRoutine = sessions.filter(
@@ -1076,6 +1224,7 @@ function newReport() {
     sessionsReferringBack: 0,
     sessionsReachingFullTelling: 0,
     sessionsWithoutRoutine: [],
+    pointersWithoutTelling: [], // CP: a sentence naming a week that does not tell the method
     palierWordings: new Map(), // "strand|Palier N" → Set of wordings
     weeksQuotingAPalier: new Set(),
     alignmentKinds: new Map(), // session id → Set of "quoted" | "inferred" | "palier" | "carried forward"
@@ -1570,6 +1719,9 @@ function writeReport(envelope, tomes, report, routineCount, sessions, inferred) 
     "",
     list(report.routinesWithoutSource),
     "",
+    ...(RETELLING_WEEKS
+      ? [`### Sentences naming a week that does not tell the method (${report.pointersWithoutTelling.length})`, "", list(report.pointersWithoutTelling), ""]
+      : []),
     `### "E suit la démarche…" phrases no routine explains (${report.unexplainedReferences.size})`,
     "",
     list([...report.unexplainedReferences].map(([phrase, n]) => `${n}× "${phrase}…"`)),

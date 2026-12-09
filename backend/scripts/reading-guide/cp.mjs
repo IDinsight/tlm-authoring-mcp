@@ -33,9 +33,11 @@ export const PATTERNS = {
   // Groups: title, séance number, minutes.
   sessionHeader: /^\s*(\S.*?)\s*[:|]?\s*S[ée]ance\s*([1-9])(?:\s*\|?\s*(\d{2,3})\s*mi?n)?\s*$/,
   // "Activité 1 : Révision des lettres-sons vues au CI | 30 min", "Activité 2 | Consolidation | 30 min",
-  // "Gollal / Activité 1 Jaŋde hesere / Acquisition / 30 min". Groups: number, title, minutes.
+  // "Gollal / Activité 1 Jaŋde hesere / Acquisition / 30 min", and a bare "Compréhension à
+  // l’audition | 30 min" (no "Activité", so the minutes are what make it a heading).
+  // Groups: number, title, minutes.
   activityLine:
-    /^\s*(?:[^/:|]{1,40}\/\s*(?=Activit))?Activités?\s*(\d+)?\s*(?::|\||(?<=\d)\s{2,}|(?<=\/\s*Activité\s*\d+)\s+)\s*(.+?)(?:\s*[|/]\s*(\d+)\s*mi?n(?!\p{L}).*)?\s*$/iu,
+    /^\s*(?:(?:[^/:|]{1,40}\/\s*(?=Activit))?Activit[ée]s?\s*(\d+)?\s*(?::|\||(?<=\d)\s{2,}|(?<=\/\s*Activit[ée]\s*\d+)\s+)\s*|(?=[^|:]{3,70}\|\s*\d+\s*mi?n\s*$))(.+?)(?:\s*[|/]\s*(\d+)\s*mi?n(?!\p{L}).*)?\s*$/iu,
   // A session heading printed without its Séance number: "Lecture L1/L2 : Remédiation ciblée",
   // "Poésie – Récitation L2", "Production d’écrits L1 :". Groups: discipline, the rest of the title.
   unnumberedSessionHeading:
@@ -48,9 +50,44 @@ export const PATTERNS = {
 // misprint) finds coloured word lists on CP pages, which are printed once: no repair.
 export const REPAIRS_OVERPRINTED_LINES = false;
 
-// The routines the CP guide tells in full once and refers back to. Filled in from the
-// guide's pages (see the conversion report).
-export const ROUTINE_TABLE = [];
+// The guide tells every method in full again at the start of each period: weeks 1, 10, 15
+// and 21 write out what the weeks after them only refer back to ("E suit la démarche de la
+// semaine 10, jour 2 pour l'apprentissage de lettres…"). Each telling is its own routine, and
+// a session uses the telling its sentence names, or else the latest one before it.
+export const RETELLING_WEEKS = [1, 10, 15, 21];
+
+// The methods sessions refer back to. `refers` is matched anywhere in the referring sentence
+// (the guide words it many ways: "pour la leçon d'écriture de la semaine 15, jour 2", "de la
+// semaine 1, jour 2 pour la leçon d'écriture"); the first entry that matches wins, so
+// "réapprentissage" comes before "apprentissage". `toldIn` names the telling by its session
+// title (`discipline`) and activity title (`activity`, empty for the whole session), as in CI.
+// `byLanguage` takes L1 or L2 from the sentence, else from the session it is in.
+// The Langage lessons ("pour la leçon de Langage L2, Activité : Consolidation") are read apart.
+export const ROUTINE_TABLE = [
+  { refers: /dicter les mots/i, name: "Dictée de mots", toldIn: { discipline: "^Lecture L[12]", activity: "^dictée\\.?$" } },
+  { refers: /lecture de petits textes/i, name: "Lecture et compréhension de petits textes", toldIn: { discipline: "^Lecture L[12]", activity: "petit texte" } },
+  { refers: /acquisition glob/i, name: "Acquisition globale de mots", toldIn: { discipline: "^Lecture L[12]", activity: "acquisition globale" } },
+  { refers: /réapprentissage de lettre/i, name: "Réapprentissage de lettres", toldIn: { discipline: "^Lecture L1", activity: "réapprentissage|révision des lettres-sons" } },
+  { refers: /apprentissage de (?:nouvelles )?lettres/i, name: "Apprentissage de lettres", toldIn: { discipline: "^Lecture L[12]", activity: "apprentissage de (?:la )?nouvelles? lettres?" } },
+  { refers: /chanson de l'alphabe/i, name: "Chanson de l'alphabet", toldIn: { discipline: "^Lecture L[12]", activity: "chanson de l'alphabet" } },
+  { refers: /dictée à l'\s*adulte/i, name: "Dictée à l'adulte", toldIn: { discipline: "^Production", activity: "dictée à l.\\s*adulte" } },
+  { refers: /[ée]criture inter-?\s*active/i, name: "Écriture interactive", toldIn: { discipline: "^Production", activity: "[ée]criture inter-?\\s*active" } },
+  { refers: /production d'é?c?ri?ts?/i, name: "Production d'écrits", toldIn: { discipline: "^Production d'écrits L1", activity: "" } },
+  { refers: /révision hebdomadaire/i, name: "Révision hebdomadaire", toldIn: { discipline: "^Lecture L[12] : Révision hebdomadaire", activity: "" } },
+  { refers: /r[ée]vision/i, name: "Révision des lettres", toldIn: { discipline: "^Lecture L1", activity: "^révision\\.?$" } },
+  { refers: /[ée]c?ri?ture(?! inter-?\s*active)/i, name: "Écriture", toldIn: { discipline: "^[ÉE]criture", activity: "^[ée]criture" } },
+  { refers: /remédiation syst[eéè]matique/i, name: "Remédiation systématique", toldIn: { discipline: "^Lecture L", activity: "remédiation systématique" } },
+  { refers: /remédiation cibl[ée]e/i, name: "Remédiation ciblée", toldIn: { discipline: "^Lecture L", activity: "remédiation ciblée" } },
+  { refers: /compr[eé]hension [àa] l'audition/i, name: "Compréhension à l'audition", byLanguage: true, toldIn: { discipline: "^Lecture", activity: "compr[eé]hension [àa] l.audition" } },
+  { refers: /étude de texte/i, name: "Étude de texte", toldIn: { discipline: "^Lecture L1", activity: "[ée]tude de texte" } },
+  { refers: /récitation l1/i, name: "Récitation L1", toldIn: { discipline: "^Poésie\\s*[-–]\\s*Récitation L1", activity: "" } },
+  { refers: /récitation l2/i, name: "Récitation L2", toldIn: { discipline: "^Poésie\\s*[-–]\\s*Récitation L2", activity: "" } },
+
+  // Told in full each period but never referred back to: later sessions write them out
+  // again with their own content, and are linked by their activity title.
+  { refers: null, name: "Développement de la fluidité", toldIn: { discipline: "^Lecture L[12]", activity: "^développement de la fluidité" } },
+  { refers: null, name: "Vocabulaire", toldIn: { discipline: "^Lecture L[12]", activity: "^vocabulaire" } },
+];
 
 export const EDITION_ROUTINE_NOTES = {};
 export const EDITION_PAGE_NOTES = {};

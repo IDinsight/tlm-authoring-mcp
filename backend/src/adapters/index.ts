@@ -59,6 +59,8 @@ const PROFILES: Record<string, SubjectProfile> = Object.fromEntries(
     "senegal/ci/reading-pulaar": CI_READING_PROFILE,
     "senegal/ci/reading-wolof": CI_READING_PROFILE,
     "senegal/ci/reading-sereer": CI_READING_PROFILE,
+    // The CP guide is built by the same converter into the same shape.
+    "senegal/cp/reading": CI_READING_PROFILE,
     "nigeria/primary-1-3/maths": NIGERIA_MATHS_PROFILE,
     "cbse/class-9-10/science": CBSE_SCIENCE_PROFILE,
     "ghana/basic-1-3/english": GHANA_ENGLISH_PROFILE,
