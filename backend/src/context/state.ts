@@ -28,7 +28,8 @@ import { sessionState } from "./session.js";
 // WHICH graphs exist). This module is a dependency-light leaf that must not
 // import kg-store — so the app layer reads the store's namespaces and PUSHES the
 // parsed list here via setAvailableContexts (activate.ts::refreshAvailableContexts,
-// called at startup and after an import). Until it does, the list is empty.
+// called at startup, and again when activateContext is asked for a graph the
+// list lacks — one imported after boot). Until it does, the list is empty.
 let storeContexts: ActiveContext[] = [];
 
 // Install (or reset, with null) the store-derived context list.

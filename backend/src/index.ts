@@ -49,8 +49,8 @@ async function applyStartupContext() {
 }
 
 // Discover installed contexts from the store. Best-effort: on a store error we
-// log and leave the list empty (the first tool call re-prompts), so startup
-// never hard-fails on a transient store hiccup.
+// log and leave the list empty (the first set_context lists the store again),
+// so startup never hard-fails on a transient store hiccup.
 async function loadAvailableContexts() {
   try {
     await refreshAvailableContexts();

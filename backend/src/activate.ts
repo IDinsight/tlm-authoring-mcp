@@ -26,10 +26,10 @@ export type ActivateResult =
 
 // Populate the installed-context list from the KG store: every namespace with a
 // pointer, parsed back into a teaching context (catalog partitions filtered
-// out). The store is the source of truth for which graphs exist, so this
-// replaces the on-disk sources/ scan. Best-effort: on a store error we leave the
-// list unset so listAvailableContexts falls back to the disk scan. Called at
-// startup (firestore mode) and after an import adds a namespace.
+// out). The store is the source of truth for which graphs exist. Throws on a
+// store error, leaving the previous list in place. Called once at startup, and
+// again by findInstalledContext when a caller names a graph the list lacks —
+// an import runs on an operator's laptop and cannot tell the server.
 //
 // A retired namespace is left out, and remembered so that asking for it by name
 // says what replaced it instead of "no graph found" (scripts/retire-kg.mjs).
@@ -47,6 +47,56 @@ export async function refreshAvailableContexts(): Promise<void> {
   setAvailableContexts(contexts);
 }
 
+// How long a name that was not in the store stays "known missing" before a
+// miss on it re-reads the store's list again. A mistyped name retried in a loop
+// costs one Firestore listing a minute, not one per call.
+export const RELIST_ON_MISS_INTERVAL_MS = 60_000;
+
+// When each missed name last triggered a re-list, keyed by its namespace.
+const lastRelistByName = new Map<string, number>();
+// One re-list at a time: simultaneous misses wait on the same store read.
+let relistInFlight: Promise<void> | null = null;
+
+// Find an installed context by its slugged parts. On a miss, re-read the store's
+// namespace list once (throttled per name) and look again, so a graph imported
+// after the server booted is reachable on the first try without a redeploy.
+async function findInstalledContext(w: string, g: string, s: string): Promise<ActiveContext | undefined> {
+  const matches = (c: ActiveContext) => c.workspace === w && c.grade === g && c.subject === s;
+  const known = listAvailableContexts().find(matches);
+  if (known) return known;
+
+  const name = kgNamespace(w, g, s);
+  if (!claimRelist(name, Date.now())) return undefined;
+  try {
+    relistInFlight ??= refreshAvailableContexts().finally(() => { relistInFlight = null; });
+    await relistInFlight;
+  } catch (e) {
+    // A store error keeps the old list; the caller refuses as it would have.
+    console.error(`[activate] could not re-list namespaces after a miss on '${name}':`, (e as Error).message);
+  }
+  return listAvailableContexts().find(matches);
+}
+
+// May a miss on `name` re-read the store now? Records the attempt (a failed read
+// counts too, so a store outage is not hammered either) and drops stale entries
+// so a stream of distinct typos cannot grow the map without bound.
+function claimRelist(name: string, now: number): boolean {
+  const last = lastRelistByName.get(name);
+  if (last !== undefined && now - last < RELIST_ON_MISS_INTERVAL_MS) return false;
+  for (const [other, at] of lastRelistByName) {
+    if (now - at >= RELIST_ON_MISS_INTERVAL_MS) lastRelistByName.delete(other);
+  }
+  lastRelistByName.set(name, now);
+  return true;
+}
+
+// Tests only: forget every throttled name, so one suite's misses don't
+// suppress the next suite's re-list.
+export function __resetRelistThrottleForTest(): void {
+  lastRelistByName.clear();
+  relistInFlight = null;
+}
+
 function retiredMessage(retirement: StoredRetirement): string {
   const day = retirement.at.slice(0, 10);
   return `'${retirement.namespace}' was retired on ${day} and replaced by '${retirement.replacedBy}'. ` +
@@ -55,8 +105,8 @@ function retiredMessage(retirement: StoredRetirement): string {
 
 export async function activateContext(workspace: string, grade: string, subject: string): Promise<ActivateResult> {
   const w = slug(workspace), g = slug(grade), s = slug(subject);
+  const match = await findInstalledContext(w, g, s);
   const available = listAvailableContexts();
-  const match = available.find((c) => c.workspace === w && c.grade === g && c.subject === s);
   const retirement = retiredNamespaces.get(kgNamespace(w, g, s));
   if (!match && retirement) return { ok: false, error: retiredMessage(retirement), available };
   if (!match) return { ok: false, error: `No graph found in the store for workspace '${workspace}' / grade '${grade}' / subject '${subject}'. Import it first.`, available };

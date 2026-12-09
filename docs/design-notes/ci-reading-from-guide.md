@@ -550,9 +550,10 @@ with `--apply`. It refuses a namespace with an open draft (someone's work in pro
 replacement that does not exist, and records a `retire` audit event, read back by `read_audit`.
 `--undo` removes the record.
 
-**A running server learns of it at restart.** The list is built at startup (and, once
-PR 327 is deployed, rebuilt when a `set_context` misses), so the retirement reaches the
-connector after the next deploy or restart.
+**A running server learns of it at restart.** The list is built at startup, and rebuilt
+only when a `set_context` names a graph the list lacks (PR 327). A graph retired while the
+server runs is still in its list, so nothing triggers that rebuild for it: the retirement
+reaches the connector at the next deploy or restart.
 
 **Order.** Import `senegal/ci/reading`, check it (`namespace_stats`, `check_draft`, a
 walk of each course), retire the three, restart. The three profile registrations in
