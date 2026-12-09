@@ -31,8 +31,13 @@ export const PATTERNS = {
   // "Lecture L1 | Séance 1", "Lecture L1 : Révision hebdomadaireSéance 1 30 min" (the layout
   // glues the séance number to the minutes: "Séance 130 min"), "… Séance 1 | 30 mn",
   // "Lecture L2 : Révision | Séance 2 |", "Lecture L1 | Travail sur les CGP | séance 1".
+  // The layout can print the end of a paragraph on the heading's line: far to its left
+  // ("absent.                  Lecture L2  Séance 2"), where a wide gap ends what is not the
+  // title, or right before it ("…la fluidité et l’expression. Langage L1 : Séance 2"), where
+  // a full stop does, when a discipline's name follows.
   // Groups: title, séance number, minutes.
-  sessionHeader: /^\s*(\S.*?)\s*[:|]?\s*(?:S|(?<=\|\s*)s)[ée]ance\s*([1-9])(?:\s*\|?\s*(\d{2,3})\s*mi?n)?\s*\|?\s*$/,
+  sessionHeader:
+    /^\s*(?:.*\S\s{8,}|.*\.\s+(?=(?:Langage|Lecture|[ÉE]criture|Production|Poésie)\b))?(\S.*?)\s*[:|]?\s*(?:S|(?<=\|\s*)s)[ée]ance\s*([1-9])(?:\s*\|?\s*(\d{2,3})\s*mi?n)?\s*\|?\s*$/,
   // "Activité 1 : Révision des lettres-sons vues au CI | 30 min", "Activité 2 | Consolidation | 30 min",
   // "Gollal / Activité 1 Jaŋde hesere / Acquisition / 30 min", and a bare "Compréhension à
   // l’audition | 30 min" (no "Activité", so the minutes are what make it a heading), also
@@ -68,8 +73,10 @@ export const RETELLING_WEEKS = [1, 10, 15, 21];
 // has no telling of its own.
 // The Langage lessons ("pour la leçon de Langage L2, Activité : Consolidation") are read apart.
 export const ROUTINE_TABLE = [
-  { refers: /dicter les mots/i, name: "Dictée de mots", toldIn: { discipline: "^Lecture L[12]", activity: "^dictée\\.?$" } },
-  { refers: /lecture de petits textes/i, name: "Lecture et compréhension de petits textes", toldIn: { discipline: "^Lecture L[12]", activity: "petit texte" } },
+  // Not inside a weekly review: the review routine tells its own dictation step.
+  { refers: /dicter les mots/i, name: "Dictée de mots", toldIn: { discipline: "^Lecture L[12](?!.*Révision)", activity: "^dictée\\.?$" } },
+  // Told once in L1 and once in L2, a day apart, with each language's own text.
+  { refers: /lecture de petits textes/i, name: "Lecture et compréhension de petits textes", byLanguage: true, toldIn: { discipline: "^Lecture\\s*{L}", activity: "petit texte", sibling: "^Lecture" } },
   { refers: /acquisition glob/i, name: "Acquisition globale de mots", toldIn: { discipline: "^Lecture L[12]", activity: "acquisition globale" } },
   { refers: /réapprentissage de lettre/i, name: "Réapprentissage de lettres", toldIn: { discipline: "^Lecture L1", activity: "réapprentissage|révision des lettres-sons" } },
   { refers: /apprentissage de (?:nouvelles )?lettres/i, name: "Apprentissage de lettres", toldIn: { discipline: "^Lecture L[12]", activity: "apprentissage de (?:la )?nouvelles? lettres?" } },
@@ -85,7 +92,7 @@ export const ROUTINE_TABLE = [
   // The letters' warm-up of the first period; later "Révision" activities are reviews.
   { refers: /r[ée]vision/i, name: "Révision des lettres", toldIn: { discipline: "^Lecture L1", activity: "^révision\\.?$" }, linkBy: { discipline: "^Lecture L1", activity: "^révision\\.?$", toWeek: 8 } },
   { refers: /[ée]c?ri?ture(?! inter-?\s*active)/i, name: "Écriture", toldIn: { discipline: "^[ÉE]criture", activity: "^[ée]criture" } },
-  { refers: /remédiation syst[eéè]matique/i, name: "Remédiation systématique", toldIn: { discipline: "^Lecture L", activity: "remédiation systématique" } },
+  { refers: /remédiation syst[eéè]matique/i, name: "Remédiation systématique", toldIn: { discipline: "^Lecture L", activity: "remédiation syst[eéè]matique" } },
   { refers: /remédiation cibl[ée]e/i, name: "Remédiation ciblée", toldIn: { discipline: "^Lecture L", activity: "remédiation ciblée" } },
   { refers: /compr[eé]hension [àa] l'audition/i, name: "Compréhension à l'audition", byLanguage: true, toldIn: { discipline: "^Lecture\\s*{L}", activity: "compr[eé]hension [àa] l.audition", sibling: "^Lecture" } },
   { refers: /étude de texte/i, name: "Étude de texte", toldIn: { discipline: "^Lecture L1", activity: "[ée]tude de texte" } },
@@ -93,9 +100,12 @@ export const ROUTINE_TABLE = [
   { refers: /récitation l2/i, name: "Récitation L2", toldIn: { discipline: "^Poésie\\s*[-–]\\s*Récitation L2", activity: "" } },
 
   // Told in full each period but never referred back to: later sessions write them out
-  // again with their own content, and are linked by their activity title.
-  { refers: null, name: "Développement de la fluidité", toldIn: { discipline: "^Lecture L[12]", activity: "^développement de la fluidité" } },
-  { refers: null, name: "Vocabulaire", toldIn: { discipline: "^Lecture L[12]", activity: "^vocabulaire" } },
+  // again with their own content, and are linked by their activity title. Each is told
+  // in L1 and again in L2 (the L2 Vocabulaire teaches French suffixes, the L1 one the first
+  // language's): one routine per language. A weekly review opens on its own short
+  // « vocabulaire » step, which is not this lesson.
+  { refers: null, name: "Développement de la fluidité", byLanguage: true, toldIn: { discipline: "^Lecture\\s*{L}", activity: "^développement de la fluidité", sibling: "^Lecture" } },
+  { refers: null, name: "Vocabulaire", byLanguage: true, toldIn: { discipline: "^Lecture\\s*{L}(?!.*Révision)", activity: "^vocabulaire", sibling: "^Lecture(?!.*Révision)" } },
 ];
 
 export const EDITION_ROUTINE_NOTES = {};

@@ -29,6 +29,10 @@ const L2 = "^Lecture L2";
 const READING = "^Lecture L[12]";
 const WRITING = "^[ÉE]criture";
 
+// "Apprentissage de nouvelles lettres", as the editions also misprint it: "nouvellse
+// lettres", "nouvelle lettre", "Apprentissage de lettres ou groupes de lettres".
+const LEARNING_NEW_LETTERS = "nouvel\\w* lettres?|apprentissage de (lettres|groupes)";
+
 const listeningObjective = (period) => ({
   key: `cp-p${period}-listening`,
   statement:
@@ -77,7 +81,7 @@ const textStudyObjectives = (period, frenchLetters) => [
   {
     key: `cp-p${period}-l2-letters`,
     statement: `Identifier, lire et écrire les lettres et groupes de lettres du français ${frenchLetters}, associer chacun au son qu'il transcrit et construire avec eux des syllabes et des mots.`,
-    sessions: { discipline: L2, activity: "nouvelles lettres" },
+    sessions: { discipline: L2, activity: LEARNING_NEW_LETTERS },
   },
   {
     key: `cp-p${period}-l2-vocabulary`,
@@ -146,7 +150,7 @@ export default {
           key: "cp-p5-l2-letters",
           statement:
             "Transférer au français (L2) les lettres déjà apprises en langue nationale : les identifier, les nommer, associer chacune au son qu'elle transcrit en français et construire avec elles des syllabes et des mots.",
-          sessions: { discipline: L2, activity: "nouvelles lettres" },
+          sessions: { discipline: L2, activity: `${LEARNING_NEW_LETTERS}|^révision des lettres` },
         },
         {
           key: "cp-p5-l2-dictation",

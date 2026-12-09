@@ -208,6 +208,7 @@ function readPrintQuirks(pdfPath) {
 }
 
 function repairPage(page, quirks, pageNumber) {
+  page = separateTableHeaderFromActivity(page);
   if (!quirks) return page;
   let lines = page.split("\n");
   // Only the CI guide draws a heading over an older wording of itself; on CP pages the
@@ -216,6 +217,21 @@ function repairPage(page, quirks, pageNumber) {
   for (const visible of overprinted) lines = replaceOverprintedLine(lines, visible, pageNumber);
   for (const word of quirks.bulletsBefore ?? []) lines = restoreBullet(lines, word, pageNumber);
   return lines.join("\n");
+}
+
+// Some CP pages print an activity heading across the "Activités de l’E" header of the
+// table below it, and the layout interleaves the two, over two lines or on one:
+//     Activités deActivité
+//     l’E     1 | Acquisition | 30 min
+//     Activités de l’EActivité 1 | Acquisition | 30 min Activités des élèves
+// They become the heading the session reader knows, then the header.
+const HEADER_OVER_ACTIVITY_TWO_LINES = /^(\s*)Activités de\s*Activit[ée]\s*\n\s*l['’]E\s+(\d\s*\|.*)$/gm;
+const HEADER_OVER_ACTIVITY_ONE_LINE = /^(\s*)Activités de l['’]E\s*Activit[ée]\s*(\d\s*\|.*?\|\s*\d+\s*mi?n)\s*Activités des élèves\s*$/gm;
+
+function separateTableHeaderFromActivity(page) {
+  return page
+    .replace(HEADER_OVER_ACTIVITY_TWO_LINES, "$1Activité $2\n$1Activités de l’E")
+    .replace(HEADER_OVER_ACTIVITY_ONE_LINE, "$1Activité $2\n$1Activités de l’E   Activités des élèves");
 }
 
 // The layout spreads a line drawn twice over several staggered lines, from one holding
@@ -866,11 +882,14 @@ function writtenOutBlocks(session, toldIn, discipline = toldIn.discipline, { all
   const nameUnderTitle = firstLine.match(/^[^:]{2,40}:\s*(.{2,60})$/)?.[1];
   const nameAfterColon = session.title.replace(/^[^:]*:\s*/, "");
   const titleNamesIt = session.title.includes(":") && nameAfterColon !== "";
-  const sessionName = titleNamesIt || !nameUnderTitle ? nameAfterColon : nameUnderTitle;
+  // A title with no colon still names the session itself when the line under it is a
+  // form's label ("Langage L2 Révision" over "ÉTAPE : LANGAGE Date :", Mandinka CP).
+  const sessionNames = titleNamesIt ? [nameAfterColon] : [nameUnderTitle ?? nameAfterColon, session.title];
   const openingStep = (session.lines.find((line) => line.text.trim())?.text ?? "").match(/^\s*(?:Étape|Etape)\s*(\d+)\s*:/i);
   const isContinuation = openingStep !== null && Number(openingStep[1]) > 1;
   const wholeSession =
-    !toldIn.activity || (!session.activities.length && !isContinuation && activity.test(sessionName));
+    !toldIn.activity ||
+    (!session.activities.length && !isContinuation && sessionNames.some((name) => activity.test(name)));
   const blocks = wholeSession
     ? [{ title: session.title, lines: session.lines }]
     : session.activities.filter((block) => activity.test(block.title));
@@ -1077,7 +1096,7 @@ function langageReference(language, activity) {
 }
 
 function methodReferenceIn(sentence, session, report) {
-  const method = ROUTINE_TABLE.find((routine) => routine.refers?.test(sentence));
+  const method = ROUTINE_TABLE.find((routine) => routine.refers?.test(sentence)) ?? methodOfOwnHeading(sentence, session);
   const entry = method?.narrowedBy ? (narrowerMethodOf(session, method) ?? method) : method;
   if (!entry || !entry.byLanguage) return entry ?? null;
   // The session's own language wins over the sentence's: an L2 listening session that
@@ -1086,6 +1105,14 @@ function methodReferenceIn(sentence, session, report) {
   const namedLanguage = sentence.match(/\b(L[12])\b/i)?.[1].toUpperCase() ?? null;
   if (namedLanguage && ownLanguage && namedLanguage !== ownLanguage) noteOtherLanguage(report, session, sentence, `${entry.name} (${ownLanguage})`);
   return languageVariant(entry, ownLanguage ?? namedLanguage ?? "L1");
+}
+
+// "E suit la démarche pour la leçon de la semaine 15 jour 2": a sentence that points to a
+// week but names no method follows the one the session's own activity heading names.
+function methodOfOwnHeading(sentence, session) {
+  if (!POINTED_WEEK.test(sentence)) return null;
+  const headings = session.activities.map((block) => block.title);
+  return ROUTINE_TABLE.find((routine) => headings.some((heading) => routine.refers?.test(heading))) ?? null;
 }
 
 // The more precise method a session's own activity heading names, when its sentence
@@ -1200,6 +1227,16 @@ function addRoutines(graph, sessions, report) {
     }
   }
   linkWrittenOutSessions(graph, sessions, routines, report);
+  // In CP every method gets a routine in every period that tells it, but some are
+  // followed by no session (Langage L1 never runs its Consolidation the L2 way): drop
+  // those, so the graph holds no routine nothing uses.
+  if (RETELLING_WEEKS) {
+    for (const [name, routine] of routines) {
+      if (graph.isUsed("usesRoutine", routine.id)) continue;
+      graph.removeTree(routine.id);
+      routines.delete(name);
+    }
+  }
   report.sessionsWithoutRoutine = sessions.filter(
     (session) => session.discipline !== "Activités pour la maison" && ![...routines.values()].some((r) => graph.hasEdge("usesRoutine", session.id, r.id)),
   );
@@ -1224,6 +1261,21 @@ class GraphBuilder {
 
   hasEdge(type, start, end) {
     return this.relationships.has(stableId(`${type}|${start}|${end}`));
+  }
+
+  // Does any edge of this type point to `end`?
+  isUsed(type, end) {
+    return [...this.relationships.values()].some((edge) => edge.type === type && edge.end === end);
+  }
+
+  // A node, everything under it along hasPart, and every edge touching them.
+  removeTree(rootId) {
+    const doomed = new Set([rootId]);
+    for (const id of doomed) {
+      for (const edge of this.relationships.values()) if (edge.type === "hasPart" && edge.start === id) doomed.add(edge.end);
+    }
+    for (const id of doomed) this.nodes.delete(id);
+    for (const [key, edge] of this.relationships) if (doomed.has(edge.start) || doomed.has(edge.end)) this.relationships.delete(key);
   }
 
   edge(type, start, end, metadata = null) {
