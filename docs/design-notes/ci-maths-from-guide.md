@@ -1,6 +1,6 @@
 # CI maths, built from the teacher's guide
 
-> **Status: Built (2026-12-09), not yet imported.** One graph, `senegal/ci/maths`, one
+> **Status: Live (2026-12-10).** One graph, `senegal/ci/maths`, one
 > course per edition (Pulaar, Wolof, Seereer) over shared standards. The name was freed by
 > moving the PAEEM planning graph to `senegal/ci/maths-paeem` (PR 334). Go-live steps are
 > in the last section.
@@ -108,6 +108,13 @@ The PAEEM graph was copied to `maths-paeem` and `senegal/ci/maths` retired (audi
 
 1. Clear the old copy: `npm run rename:namespace -- senegal ci maths maths-paeem --clear-source --apply`.
 2. Undo the retirement of `senegal/ci/maths`: `npm run retire:kg -- senegal ci maths --undo --by <you> --apply`.
-3. Import: `npm run import:kg-store -- senegal ci maths imports/senegal/ci/maths/knowledge_graph.json --replace-published`
-   (the profile cell comes from the registry; the guide from `seeds/senegal/ci/maths/GRAPH_GUIDE.md`).
-4. Verify: `set_context senegal ci maths`, `namespace_stats` (742 nodes), `get_graph_guide`.
+3. Import with `--profile`: without it the import keeps the guide already on the live cell, which was the PAEEM
+   one. The file holds the registry's profile and the seed guide, built after `npm run build` with:
+   `node --input-type=module -e 'const a = await import("./dist/adapters/index.js"); (await import("node:fs")).writeFileSync("imports/senegal/ci/maths/profile.json", JSON.stringify({ core: a.getRegisteredProfile("senegal","ci","maths"), guide: a.getRegisteredGuide("senegal","ci","maths") }))'`
+   (`*.json` is ignored, so it is not in the repo). Then:
+   `npm run import:kg-store -- senegal ci maths imports/senegal/ci/maths/knowledge_graph.json --replace-published --profile imports/senegal/ci/maths/profile.json`.
+4. Restart the server (a redeploy), which the undo in step 2 needs, then verify: `set_context senegal ci maths`,
+   `namespace_stats` (742 nodes), `get_graph_guide`.
+
+Done on 2026-12-10. The clear-up in step 1 first refused 10 files that had been re-rendered under `maths-paeem`
+after the copy; PR 336 lets it accept a newer copy under the new name.
