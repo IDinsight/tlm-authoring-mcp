@@ -131,6 +131,13 @@ async function listNamespaceObjects(namespace) {
 const relativeName = (file, namespace) => file.name.slice(namespace.length + 1);
 const md5Of = (file) => file?.metadata?.md5Hash ?? null;
 
+// The new name holds the old file: the same bytes, or a later version of it.
+function isCarriedOver(oldFile, newFile) {
+  if (!newFile) return false;
+  if (md5Of(newFile) === md5Of(oldFile)) return true;
+  return Date.parse(newFile.metadata.updated) > Date.parse(oldFile.metadata.updated);
+}
+
 async function objectsByRelativeName(namespace) {
   const files = await listNamespaceObjects(namespace);
   return new Map(files.map((file) => [relativeName(file, namespace), file]));
@@ -239,7 +246,8 @@ async function verifyCopy({ nodes, edges, recordList, sourceObjects }) {
 
 // Deletes the old name's bucket files and file records, so a new graph imported
 // under that name starts with an empty file list. Refuses unless the new name
-// holds every one of them, byte for byte.
+// holds every one of them: the same bytes, or a version written after the old one
+// (work goes on under the new name once the copy is made, and rewrites its files).
 async function clearOldName() {
   if (!toPointer) fail(`'${toNs}' has no graph — the copy has not been made, so nothing may be cleared.`);
   const retired = (await store.listRetirements()).some((retirement) => retirement.namespace === fromNs);
@@ -253,12 +261,16 @@ async function clearOldName() {
   ]);
   const newRecordPaths = new Set(newRecords.map((record) => record.relPath));
   const recordsNotCopied = oldRecords.filter((record) => !newRecordPaths.has(record.relPath));
-  const objectsNotCopied = [...oldObjects].filter(([name, file]) => md5Of(newObjects.get(name)) !== md5Of(file));
+  const objectsNotCopied = [...oldObjects].filter(([name, file]) => !isCarriedOver(file, newObjects.get(name)));
+  const rewrittenSince = [...oldObjects].filter(([name, file]) => md5Of(newObjects.get(name)) !== md5Of(file) && isCarriedOver(file, newObjects.get(name)));
   if (recordsNotCopied.length > 0 || objectsNotCopied.length > 0) {
     fail(`'${toNs}' is missing ${recordsNotCopied.length} file record(s) and ${objectsNotCopied.length} object(s) of '${fromNs}' (e.g. ${recordsNotCopied[0]?.relPath ?? objectsNotCopied[0]?.[0]}). Nothing deleted.`);
   }
 
   console.log(`clear:   ${oldRecords.length} file record(s) and ${oldObjects.size} object(s) under '${fromNs}', every one also under '${toNs}'.`);
+  for (const [name, file] of rewrittenSince) {
+    console.log(`         ${name}: rewritten under '${toNs}' since (${file.metadata.updated} → ${newObjects.get(name).metadata.updated}); the older one is deleted.`);
+  }
   if (!apply) {
     console.error("rename-namespace: dry run — nothing deleted. Re-run with --apply.");
     return;
