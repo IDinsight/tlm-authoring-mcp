@@ -30,6 +30,7 @@ import { validateProfile, validateProfileRecord, type SubjectProfile } from "./p
 export { validateProfile, validateProfileRecord, MAX_GUIDE_CHARS } from "./profile.js";
 export type { SubjectProfile, ProfileRecord } from "./profile.js";
 import { CI_MATHS_PROFILE } from "./profiles/senegal/ci-maths.js";
+import { CI_MATHS_GUIDE_PROFILE } from "./profiles/senegal/ci-maths-guide.js";
 import { CE1_READING_PROFILE } from "./profiles/senegal/ce1-reading.js";
 import { CI_READING_PROFILE } from "./profiles/senegal/ci-reading.js";
 import { NIGERIA_MATHS_PROFILE } from "./profiles/nigeria/primary-1-3-maths.js";
@@ -51,10 +52,10 @@ import { RWANDA_MATHS_PROFILE } from "./profiles/rwanda/primary-1-3-maths.js";
 const PROFILES: Record<string, SubjectProfile> = Object.fromEntries(
   Object.entries({
     // The PAEEM planning graph, renamed from ci/maths to free that name for
-    // the graph built from the Ministry's CI maths teacher's guide. The old
-    // name stays registered while it is retired, so the retirement can be undone.
+    // the graph built from the Ministry's CI maths teacher's guide.
     "senegal/ci/maths-paeem": CI_MATHS_PROFILE,
-    "senegal/ci/maths": CI_MATHS_PROFILE,
+    // Every language edition of the CI maths guide, one course each over shared standards.
+    "senegal/ci/maths": CI_MATHS_GUIDE_PROFILE,
     "senegal/ce1/reading": CE1_READING_PROFILE,
     // Every language edition of the CI guide, one course each over shared
     // standards. The three edition graphs below it are the ones it was merged
