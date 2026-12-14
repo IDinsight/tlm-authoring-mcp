@@ -4,7 +4,7 @@
 
 | Node | Count |
 |---|---|
-| Activity | 648 |
+| Activity | 652 |
 | Assessment | 5 |
 | Course | 1 |
 | InstructionalRoutine | 172 |
@@ -20,13 +20,13 @@
 | Edge | Count |
 |---|---|
 | hasChild | 77 |
-| hasEducationalAlignment | 824 |
-| hasPart | 974 |
-| usesRoutine | 674 |
+| hasEducationalAlignment | 828 |
+| hasPart | 978 |
+| usesRoutine | 680 |
 
 ## Routines
 
-The guide tells an activity in full once, then refers back to it ("E suit la démarche pour…"). Each full telling is kept once, as a routine split into its steps. 354 of the 355 sessions that refer back reach a full telling.
+The guide tells an activity in full once, then refers back to it ("E suit la démarche pour…"). Each full telling is kept once, as a routine split into its steps. 356 of the 357 sessions that refer back reach a full telling.
 
 Some sessions write a routine's activity out again instead of referring back: at the start of each period (weeks 9, 15 and 20, with that period's letters), and lists the comptine steps every week of weeks 2–7. They are linked by their activity title. On every link the session's own words win and the routine fills in what they leave out; *written in full* marks a session at least half as long as the first telling, *content only* a shorter one.
 
@@ -56,11 +56,11 @@ Some sessions write a routine's activity out again instead of referring back: at
 | Langage L2 – Révision | 5 | Semaine 9, Tome 1 p.146 | 2 |  |
 | Remédiation ciblée | 5 | Semaine 9, Tome 1 p.144 | 2 | 4 |
 | Écriture interactive | 6 | Semaine 15, Tome 2 p.14, 15 | 1 |  |
-| Chanson de l'alphabet | 5 | Semaine 1, Tome 1 p.8, 9 | 1 | 10 |
+| Chanson de l'alphabet | 5 | Semaine 1, Tome 1 p.8, 9 | 1 | 11 |
 | Chanson de l'alphabet (remédiation) | 1 | Semaine 1, Tome 1 p.17 | 2 | 11 |
-| Révision des lettres | 2 | Semaine 1, Tome 1 p.20 |  | 11 |
-| Identification de lettres dans son prénom | 2 | Semaine 1, Tome 1 p.9 | 1 | 11 |
-| Présentation des nouvelles lettres | 5 | Semaine 1, Tome 1 p.10, 11 | 1 | 11 |
+| Révision des lettres | 2 | Semaine 1, Tome 1 p.20 |  | 12 |
+| Identification de lettres dans son prénom | 2 | Semaine 1, Tome 1 p.9 | 1 | 12 |
+| Présentation des nouvelles lettres | 5 | Semaine 1, Tome 1 p.10, 11 | 1 | 12 |
 | Identification de lettres avec des étiquettes | 1 | Semaine 1, Tome 1 p.18 | 1 | 12 |
 | Identification des composantes sonores | 1 | Semaine 1, Tome 1 p.18 | 1 | 2 |
 | L'outil de classe | 3 | Semaine 1, Tome 1 p.26, 27 |  | 5 |
@@ -115,10 +115,10 @@ in more than one column.
 
 | Sessions | Count | Quoted | Reconstructed | Period Palier | Carried forward | Not aligned |
 |---|---|---|---|---|---|---|
-| Lecture L1 | 246 | 0 | 227 | 97 | 0 | 0 |
+| Lecture L1 | 250 | 0 | 231 | 98 | 0 | 0 |
 | Activités pour la maison | 100 | 0 | 0 | 100 | 0 | 0 |
 | Langage L2 | 88 | 0 | 0 | 0 | 88 | 0 |
-| Langage L1 | 82 | 8 | 2 | 0 | 74 | 0 |
+| Langage L1 | 82 | 8 | 0 | 0 | 74 | 0 |
 | Écriture L1 | 26 | 0 | 26 | 0 | 0 | 0 |
 | Graphisme | 21 | 0 | 21 | 0 | 0 | 0 |
 | Production d'écrits L1 | 20 | 3 | 0 | 0 | 17 | 0 |

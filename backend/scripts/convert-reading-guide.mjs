@@ -355,8 +355,19 @@ function readPage(pageText) {
       lesson: number(/Leçon\s+(\d{1,2})\b/i),
       isSpecialWeek: /Tabitingol|Int[ée]gration|ƁETO|Boole mooñ|Natt|A tokrand|A liiƥ o podel|Yeregende|Xencende|Kafuñoomoo|Tenbesumaŋo|Ginhótir|NƁuuru ma nhotirre|Ginɓuurur|Gimbuurur|Ginliigi bjete|Ɓekɗoh|Ambsoh|Ɓees teembin|Évaluation de niveau/iu.test(headerText),
     },
-    bodyLines: firstBodyLine === -1 ? [] : lines.slice(firstBodyLine).filter((line) => !isFooterLine(line)),
+    bodyLines: firstBodyLine === -1 ? [] : bodyBeforeFooter(lines.slice(firstBodyLine)).filter((line) => !isFooterLine(line)),
   };
+}
+
+// A footer printed over an older one ("CI - Pulaar" over "CI - Seereer", Pulaar tome 1 p.198;
+// Sooninke tome 1; every even page of Balant tome 2) comes out as fragments, one per line,
+// glued in places ("Guidede", "del'enseignant(e)") so no fragment pattern can list them all.
+// They always open on the page number beside "Guide": the page ends there.
+const OVERPRINTED_FOOTER_START = /^\s*\d{1,3}\s+Guide\s*$/;
+
+function bodyBeforeFooter(lines) {
+  const footerStart = lines.findIndex((line) => OVERPRINTED_FOOTER_START.test(line));
+  return footerStart === -1 ? lines : lines.slice(0, footerStart);
 }
 
 // ─── Placing each page in the year ────────────────────────────────────────────
@@ -484,6 +495,21 @@ function startsWithDiscipline(text) {
 // Séance number). Without this, its three activities fold into the session above it.
 const REVIEW_HEADING = /^\s*(Lecture L[12]) : Révision\s*$/;
 
+// Tome 1 of the Pulaar guide prints four Lecture headings with their subtitle but no Séance
+// badge, between two Langage blocks (pp.79, 106, 147, 186): "Lecture L1 : Compréhension à
+// l'audition (L1)". Unread, the Lecture session's activities fold into the Langage session
+// above it, and the day loses a session. A heading is centred, so it is indented; a body
+// line that happens to start with "Lecture L1 :" is a sentence, ending in punctuation.
+const UNBADGED_LECTURE_HEADING = /^\s{6,}(Lecture L[12]) : ([^.;?!,|]+?)\s*$/;
+
+function readUnbadgedLectureHeading(line, report, pageRef) {
+  const found = line.match(UNBADGED_LECTURE_HEADING);
+  const holdsAnotherField = /\S\s{3,}\S|S[ée]ance|\bmin\b/.test(line);
+  if (!found || holdsAnotherField) return null;
+  const title = normalizeText(`${found[1]} : ${found[2]}`.replace(/\s*\(suite\)/i, ""));
+  return { title, discipline: disciplineOf(found[1], report, pageRef), seance: null };
+}
+
 // A session opens with "<title>   Séance N", or, on review days, "<discipline>   Révision".
 function readSessionHeader(line, report, pageRef) {
   const found = line.match(SESSION_HEADER);
@@ -505,6 +531,8 @@ function readSessionHeader(line, report, pageRef) {
   if (bareTitle && DISCIPLINES.some((name) => matchingKey(name) === matchingKey(bareTitle))) {
     return { title: bareTitle, discipline: disciplineOf(bareTitle, report, pageRef), seance: null };
   }
+  const unbadged = readUnbadgedLectureHeading(line, report, pageRef);
+  if (unbadged) return unbadged;
   const parts = line.trim().split(/\s{3,}/);
   const isLabelledDiscipline =
     parts.length === 2 && parts[1].length <= 30 && startsWithDiscipline(parts[0]) && !ACTIVITY_LINE.test(line);
@@ -541,20 +569,48 @@ function guessUntitledSession(line, day) {
 // the first full telling of an activity.
 function splitIntoActivities(lines) {
   const activities = [];
-  for (const line of lines) {
+  for (const [index, line] of lines.entries()) {
     const found = line.text.match(ACTIVITY_LINE);
     if (found) {
-      activities.push({
+      const activity = {
         number: found[1] ? Number(found[1]) : null,
         title: normalizeText(activityTitleOf(line.text, found[2])),
         minutes: found[3] ? Number(found[3]) : null,
         lines: [],
-      });
+      };
+      if (activity.minutes === null) readDisplacedMinutes(activity, lines.slice(index + 1));
+      activities.push(activity);
     } else if (activities.length) {
       activities.at(-1).lines.push(line);
     }
   }
   return activities;
+}
+
+// When an activity's title is long, the layout prints its duration a line or two lower:
+// alone ("Activité 3 : Manipuler des syllabes (ajouter, supprimer, ou remplacer une" /
+// "10 min" / "syllabe dans un mot donné)."), or at the end of the sentence below ("E suit
+// la démarche pour la leçon de Récitation L2 avec le continu suivant :   30 min"). The
+// duration is the first one before the next activity; a title cut inside a parenthesis
+// takes back the words that close it.
+const MINUTES_ALONE = /^\s*(\d+)\s*min\s*$/;
+const MINUTES_AT_LINE_END = /\s{3,}(\d+)\s*min\s*$/;
+
+function readDisplacedMinutes(activity, linesBelow) {
+  const nextLines = linesBelow.filter((line) => line.text.trim()).slice(0, 2);
+  for (const [position, line] of nextLines.entries()) {
+    // A step's or the next activity's own duration is not this activity's.
+    if (ACTIVITY_LINE.test(line.text) || NUMBERED_STEP.test(line.text)) return;
+    const found = line.text.match(MINUTES_ALONE) ?? line.text.match(MINUTES_AT_LINE_END);
+    if (!found) continue;
+    activity.minutes = Number(found[1]);
+    const titleLeftOpen = activity.title.split("(").length > activity.title.split(")").length;
+    const rest = nextLines[position + 1]?.text.trim();
+    if (titleLeftOpen && MINUTES_ALONE.test(line.text) && rest?.includes(")")) {
+      activity.title = normalizeText(`${activity.title} ${rest.replace(/\.$/, "")}`);
+    }
+    return;
+  }
 }
 
 // ─── Quoted standards ─────────────────────────────────────────────────────────
