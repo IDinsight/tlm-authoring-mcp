@@ -27,7 +27,7 @@ const VERDICTS = {
 
 // Where a step sits among the five phases says little about whether the lesson is right, and the
 // judge reads the phase grid loosely: it is shown, never counted towards the verdict.
-const MINOR_CHECKS = new Set(["R4"]);
+export const MINOR_CHECKS = new Set(["R4"]);
 
 const PHASE_NAMES = { 1: "mise en train", 2: "découverte", 3: "pratique guidée", 4: "pratique autonome", 5: "évaluation" };
 const IDENTITY_NAMES = { cb: "compétence de base", oa: "objectif d'apprentissage", os: "objectif spécifique", contenu: "contenu", materiel: "matériel" };
@@ -58,7 +58,7 @@ const labelsOf = (flag) => String(flag.repere ?? "").split(/[,;]\s*/).map((s) =>
 // one — the first sentence of its reasoning.
 const summaryOf = (flag) => flag.resume || String(flag.pourquoi ?? "").split(/(?<=[.!?])\s/)[0];
 
-function flagsOf(verdict) {
+export function flagsOf(verdict) {
   return Object.entries(verdict.aspects).flatMap(([aspect, result]) => (result.signalements ?? []).map((flag) => ({ ...flag, aspect })));
 }
 
