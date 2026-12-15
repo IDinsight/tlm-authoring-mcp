@@ -33,7 +33,8 @@ leçon, la pile de mises en forme de chaque document, ses grilles. La séquence,
    Puis, par document, la première section en entier (`walk_document_section`,
    `nextCursor` jusqu'à ce que la pile de mises en forme soit complète), les suivantes avec
    `include:[]` (les `pictures` sont celles de la leçon : lues une fois avec la première), plus
-   `'curriculum'` quand une section couvre autre chose. Noter au passage : les
+   `'curriculum'` quand une section couvre autre chose, et `'routine'` quand les `routines` de la
+   première venaient de la séance couverte (`resolvedFromScope:'covered'`). Noter au passage : les
    valeurs du `render` que la mesure demandera, et les langues que `language.variants` déclare —
    ce sont les fichiers dus par section.
    **Les arbitrages des productions passées se lisent dans le graphe, pas dans des notes.** Le

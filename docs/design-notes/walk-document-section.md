@@ -128,6 +128,25 @@ formatter stack is collected by walking `hasPart` from the TLM but **treating
 `DocumentSection`s as walls**, so a sibling section's per-section formatters never leak
 into this section's stack.
 
+**Several routines per section (2026-12).** The CI reading graphs rebuilt from the
+teacher's guide put `usesRoutine` on the séance `Activity` a fiche section covers, and a
+séance can follow two routines (« Activités : Consolidation et Exploitation »). The old
+reader returned one routine and never read the covered node's own edges, only its
+ancestors'. The field is now a list, `routines` (`[]` when none applies), and the
+covered node is a tier of its own between the section and its parent sections:
+
+1. the section's own `usesRoutine` (one; a deliberate per-section override);
+2. **every** routine the covered node itself links, ordered by its
+   `metadata.activities[].routines` (routine names, matched on the routine's
+   description), each entry carrying `activities` — the séance's activities that follow
+   it; a linked routine no activity names comes after the named ones;
+3. the parent sections, the TLM, the covered curriculum's ancestry (one each, as before).
+
+Only tier 2 yields more than one, and `resolvedFromScope` is `covered` there. ci/maths-paeem
+links its routine on the Course, so it still gets a list of one from the curriculum tier.
+The document-level contract (`document-contract.ts::resolveRoutine`) still names one
+routine: a document covers a Course, and per-séance routines belong to its sections.
+
 ## Relationship to `walk_lesson` (retired)
 
 `walk_lesson` was the interim reader that *worked* against lessons-under-a-Course with no

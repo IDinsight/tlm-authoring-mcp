@@ -324,7 +324,7 @@ describe("preview scopes: a section, a document, or a course", () => {
     expect((res.section as { id: string }).id).toBe(sectionId);
     // The formatters + routine a per-section generation needs ride along.
     expect(res.formatters).toBeDefined();
-    expect("routine" in res).toBe(true);
+    expect("routines" in res).toBe(true);
   });
 
   it("previews a whole document from its TLM id", async () => {

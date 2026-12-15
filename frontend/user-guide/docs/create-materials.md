@@ -17,7 +17,7 @@ La deuxième demande est la plus courante. Une leçon doit **un fichier par docu
 
 ## Ce qui se passe, étape par étape
 
-1. **L'assistant lit la section** : ce qu'elle couvre dans le programme, la routine qui s'applique, la mise en forme et ses réglages, les images rattachées. Il lit aussi les **dimensions fixes de la page** — largeur utile, lignes par page, taille que prendra chaque image — pour composer par le calcul plutôt qu'à tâtons.
+1. **L'assistant lit la section** : ce qu'elle couvre dans le programme, les routines qui s'appliquent, la mise en forme et ses réglages, les images rattachées. Il lit aussi les **dimensions fixes de la page** — largeur utile, lignes par page, taille que prendra chaque image — pour composer par le calcul plutôt qu'à tâtons.
 2. **La page se compose.** Si la mise en forme porte des **gabarits**, le serveur remplit directement ce qu'ils couvrent depuis le programme. L'assistant compose le reste, à partir de la consigne d'assemblage de la section.
 3. **La page est vérifiée contre le graphe, avant tout rendu.** Par exemple :
     - une consigne imprimée qui ne reprend pas **mot pour mot** celle de l'activité ;
