@@ -37,3 +37,8 @@ frontend/explorer/dist
 
 # Firebase CLI deploy cache
 /.firebase
+
+# The fiche audit's layout settings and pydelity's séance schema — by exact path, like the
+# negations above, so the blanket `*.json` keeps holding back everything else.
+!/backend/scripts/audit/fiche/fiche-render.json
+!/backend/scripts/audit/pydelity-seance-schema.json

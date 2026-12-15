@@ -1,0 +1,24 @@
+{
+  "page": { "size": "A4", "orientation": "portrait", "marginsCm": { "top": 1.4, "right": 1.4, "bottom": 1.4, "left": 1.4 } },
+  "type": { "family": "Arial", "sizePt": 9, "colour": "#1F2937" },
+  "blocks": {
+    "banner": { "fill": "#1E3A8A", "textColour": "#FFFFFF", "bold": true, "sizePt": 13, "cellMarginsCm": 0.12 },
+    "bannerSub": { "fill": "#1E3A8A", "textColour": "#FFFFFF", "bold": false, "sizePt": 8 },
+    "identity": { "border": "thin", "cellMarginsCm": 0.1 },
+    "label": { "textColour": "#1E3A8A", "bold": true },
+    "todo": { "textColour": "#C2410C" },
+    "section": { "textColour": "#1E3A8A", "bold": true, "sizePt": 11, "keepWithNext": true },
+    "phases": { "border": "thin", "cellMarginsCm": 0.1 },
+    "phaseHead": { "fill": "#1E3A8A", "textColour": "#FFFFFF", "bold": true, "sizePt": 8.5 },
+    "phaseCell": { "fill": "#EEF2FA" },
+    "phaseName": { "bold": true, "sizePt": 9.5 },
+    "phaseActivity": { "italic": true, "textColour": "#1E3A8A", "sizePt": 8 },
+    "phaseNote": { "textColour": "#6B7280", "sizePt": 8 },
+    "bullet": { "marker": "•" },
+    "observations": { "fill": "#F5F7FC" },
+    "footer": { "textColour": "#6B7280", "sizePt": 7.5 }
+  },
+  "pagination": { "pageBreakCarrier": "paragraph" },
+  "language": { "strategy": "monolingual", "variants": [{ "id": "fr", "lang": "fr" }] },
+  "overflow": { "policy": "allow" }
+}
