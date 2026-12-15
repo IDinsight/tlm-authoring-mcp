@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fiche review</title>
+<title>Relecture des fiches</title>
 <meta name="claude:search" content="A review workbench for checking teaching sheets against the teacher's guide they come from. A reviewer checks each routine once against the pages that print it, checks each school day's list of séances, then reviews each séance's fiche beside its guide page, aspect by aspect, with words the guide does not print highlighted. Mistakes go to a shared log and a batch summary. White page, deep teal band, page image on the left and a checking panel on the right. Also: quality audit, proofreading tool, error log.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -31,6 +31,7 @@ main{max-width:1400px;margin:0 auto;padding:20px}
 .strip button{min-width:44px;height:36px;padding:0 6px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:5px;font:500 12px Inter,sans-serif;cursor:pointer}
 .strip button.done{background:var(--tint);border-color:var(--teal);color:var(--teal)}
 .strip button.bad{background:var(--warnTint);border-color:var(--warn);color:var(--warn)}
+.strip button.started{border-style:dashed;border-color:var(--teal);color:var(--teal)}
 .strip button.here{outline:2px solid var(--teal);outline-offset:1px}
 .strip button{position:relative}
 .strip button.differs::after,.strip button.reordered::after{position:absolute;top:-6px;right:-6px;min-width:15px;height:15px;border-radius:99px;font:700 10px/15px Inter,sans-serif;color:var(--bg)}
@@ -115,6 +116,46 @@ ol.list{margin:6px 0;padding-left:22px}
 .figs div{background:var(--bg);padding:14px}
 .figs strong{display:block;font:700 34px/1.05 "Libre Caslon Text",serif;color:var(--teal)}
 .figs span{font-size:14px;color:var(--mute)}
+.dots{display:inline-flex;gap:3px;flex:none}
+.which{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 12px}
+.which .switch{margin:0}
+.which.py{border:2px solid #8a6bd1;border-radius:8px;padding:8px 12px;background:rgba(138,107,209,.12)}
+.which.py strong{color:#8a6bd1}
+.navsep{flex:none;align-self:center;color:#9fc9cb;font-size:13px;padding:0 6px 0 18px;white-space:nowrap}
+.strip button.pending{border-style:dashed;border-color:var(--teal);background:var(--tint);color:var(--teal)}
+.flist{border:1px solid var(--rule);border-radius:8px;margin:10px 0 16px}
+.flist summary{cursor:pointer;padding:10px 14px;font-weight:500}
+.flist .days{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:4px 18px;padding:0 14px 12px;max-height:50vh;overflow:auto}
+.flist h4{margin:10px 0 4px;font-size:13px;color:var(--mute);font-weight:500}
+.fi{display:flex;gap:8px;align-items:center;width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:6px 8px;color:var(--ink);font:14px Inter,sans-serif;cursor:pointer;min-height:36px}
+.fi:hover{background:var(--paper)}.fi.here{background:var(--tint);font-weight:500}
+.dot{flex:none;width:10px;height:10px;border-radius:99px;border:1.5px solid var(--mute)}
+.dot.done{background:var(--teal);border-color:var(--teal)}.dot.bad{background:var(--warn);border-color:var(--warn)}
+.dot.noted{background:var(--teal);border-color:var(--teal)}.dot.started{border-style:dashed;border-color:var(--teal)}
+.legendrow{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mute);padding:0 14px 10px}
+.legendrow span{display:inline-flex;gap:6px;align-items:center}
+.ficheWork{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(min-width:901px){.ficheWork>.sources{position:sticky;top:12px}}
+@media(max-width:900px){.ficheWork{grid-template-columns:minmax(0,1fr)}.ficheWork>.sources{order:2}}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.tabs button{border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:99px;padding:5px 12px;font:13px Inter,sans-serif;cursor:pointer;min-height:34px}
+.tabs button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--bg)}
+.checks{border:1px solid var(--rule);border-radius:8px;padding:10px 14px;margin:0 0 14px;font-size:14px}
+.checks h4{margin:0 0 6px;font-size:13px;color:var(--mute);font-weight:600}
+.checks li{margin:3px 0}.checks ul{margin:0;padding-left:20px}
+.checks .stop{color:var(--warn);font-weight:500}.checks .fine{color:var(--teal)}
+.fsec{border:1px solid var(--rule);border-radius:8px;margin:0 0 12px;overflow:hidden}
+.fsec>h4{margin:0;padding:8px 12px;background:var(--paper);font-size:14px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.fsec>h4 small{color:var(--mute);font-weight:400}
+.who{font-size:12px;color:var(--mute);padding:6px 12px 0;text-transform:uppercase;letter-spacing:.04em}
+.ln b{font-weight:600}
+.ln{border-left:3px solid transparent;padding:5px 12px;font:14px/1.5 Inter,sans-serif}
+.ln.add{border-left-color:#8a6bd1}
+.addmark{color:#8a6bd1;font-weight:700}
+.todo{color:var(--warn);background:var(--warnTint);border-radius:3px;padding:0 3px}
+.decide{border:2px solid var(--teal);border-radius:10px;padding:12px 14px;margin:16px 0}
+.decide .why{font-size:13px;color:var(--mute);margin:6px 0 0}
+.decide .row{margin-bottom:0}
 .bar{display:grid;grid-template-columns:11em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px;margin:4px 0}
 .bar i{display:block;height:14px;background:var(--teal);border-radius:2px}
 .bar.bad i{background:var(--warn)}
@@ -132,17 +173,19 @@ th{font-weight:600}
 <header>
   <div class="top">
     <div>
-      <h1>Fiche review</h1>
-      <p id="who">Every fiche of the weeks about to be released, checked against the guide's own pages.</p>
+      <h1>Relecture des fiches</h1>
+      <p id="who">Chaque fiche des semaines à publier, relue à côté des pages du guide.</p>
     </div>
-    <select id="batch" aria-label="Batch"><option>Loading batches…</option></select>
+    <select id="batch" aria-label="Lot à relire"><option>Chargement…</option></select>
   </div>
   <nav id="nav">
-    <a href="#routines">1 · Routines <small id="n-routines"></small></a>
-    <a href="#days">2 · Days <small id="n-days"></small></a>
-    <a href="#fiches">3 · Fiches <small id="n-fiches"></small></a>
-    <a href="#corrections">Corrections <small id="n-corrections"></small></a>
-    <a href="#summary">Summary</a>
+    <a href="#fiches">Fiches <small id="n-fiches"></small></a>
+    <a href="#summary">Bilan</a>
+    <span class="navsep">Équipe — le graphe :</span>
+    <a href="#routines">Routines <small id="n-routines"></small></a>
+    <a href="#days">Jours <small id="n-days"></small></a>
+    <a href="#seances">Séances <small id="n-seances"></small></a>
+    <a href="#corrections">Journal <small id="n-corrections"></small></a>
   </nav>
 </header>
 <main>
@@ -151,80 +194,120 @@ th{font-weight:600}
 </main>
 <script>
 {
-const VIEWS = ['routines', 'days', 'fiches', 'corrections', 'summary'];
+// Two audiences. Experts read FICHES — the files teachers receive — and decide on each one. Our team
+// checks the GRAPH the fiches are built from: routines, days, séances, and the second reading of the
+// guide. The expert screens come first; every screen speaks French, the experts' working language.
+const VIEWS = ['fiches', 'summary', 'routines', 'days', 'seances', 'corrections'];
 const LEVELS = ['blocker', 'major', 'minor'];
+const LEVEL_NAMES = { blocker: 'bloquant', major: 'majeur', minor: 'mineur' };
 
-// Four answers per aspect. "Partly" and "Wrong" are mistakes and go to the log with a level;
-// "Can't tell" is a question for someone else (a speaker, an expert), kept with its note.
+// Four answers per aspect of the graph. "En partie" and "Non" are mistakes and go to the log with a
+// level; "Je ne sais pas" is a question for someone else (a speaker, an expert), kept with its note.
 const CHOICES = [
-  { v: 'ok', label: 'Yes' },
-  { v: 'partly', label: 'Partly', defaultLevel: 'minor', placeholder: 'What is off, and what the page says' },
-  { v: 'wrong', label: 'No', defaultLevel: 'major', placeholder: 'What is wrong, and what the page says' },
-  { v: 'unsure', label: "Can't tell", placeholder: 'What you could not judge, and who could' },
+  { v: 'ok', label: 'Oui' },
+  { v: 'partly', label: 'En partie', mistake: true, placeholder: 'Ce qui ne va pas, et ce que dit la page' },
+  { v: 'wrong', label: 'Non', mistake: true, placeholder: 'Ce qui est faux, et ce que dit la page' },
+  { v: 'unsure', label: 'Je ne sais pas', placeholder: "Ce que vous n'avez pas pu juger, et qui le pourrait" },
 ];
 // Where the two readings of the guide disagree, the reviewer says which one the page agrees with.
 // Only "ours" leaves our graph right: the other two answers are mistakes in what the fiches use.
 const READING_CHOICES = [
-  { v: 'ours', label: 'our graph is right' },
-  { v: 'theirs', label: "pydelity's reading is right", defaultLevel: 'major', placeholder: 'What the page prints' },
-  { v: 'neither', label: 'neither', defaultLevel: 'major', placeholder: 'What the page prints' },
+  { v: 'ours', label: 'notre graphe a raison' },
+  { v: 'theirs', label: 'la lecture de pydelity a raison', mistake: true, placeholder: 'Ce que la page imprime' },
+  { v: 'neither', label: 'aucune des deux', mistake: true, placeholder: 'Ce que la page imprime' },
 ];
-const choiceOf = (value) => CHOICES.find((c) => c.v === value) || READING_CHOICES.find((c) => c.v === value);
-const isMistake = (value) => Boolean(choiceOf(value)?.defaultLevel);
-const SOURCES = ['the graph: guide misread', 'a routine script', 'translation: wrong term', 'the model made it up', "the guide's own mistake", 'not traced yet'];
+const choiceOf = (value) => [...CHOICES, ...READING_CHOICES].find((c) => c.v === value);
+const isMistake = (value) => Boolean(choiceOf(value)?.mistake);
+const isQuestion = (value) => value === 'unsure';
+// Stored in English (the log's history predates the French screens); shown in French.
+const SOURCES = ['the graph: guide misread', 'a routine script', 'translation: wrong term', 'the fiche: writing', 'the model made it up', "the guide's own mistake", 'not traced yet'];
+const SOURCE_NAMES = {
+  'the graph: guide misread': 'le graphe : guide mal lu', 'a routine script': 'le texte d’une routine',
+  'translation: wrong term': 'traduction : mauvais terme', 'the fiche: writing': 'la fiche : rédaction',
+  'the model made it up': 'le modèle l’a inventé', "the guide's own mistake": 'erreur du guide lui-même', 'not traced yet': 'pas encore retrouvée',
+};
+const sourceName = (source) => SOURCE_NAMES[source] || source || '';
 
-// The question the verdict rows answer, per screen: always about OUR graph, the one fiches use.
+// The question the verdict rows answer, per team screen: always about OUR graph, the one fiches use.
 const ASKING = {
-  routines: "Is our graph's routine right? Compare it with the page.",
-  days: "Is our graph's day right? Compare it with the page.",
-  fiches: "Is our graph's séance right? Compare it with the page.",
+  routines: 'Notre graphe a-t-il bien lu cette routine ? Comparez avec la page.',
+  days: 'Notre graphe a-t-il bien lu cette journée ? Comparez avec la page.',
+  seances: 'Notre graphe a-t-il bien lu cette séance ? Comparez avec la page.',
 };
 
-// What is checked on each kind of item. `source` is the likely origin of a mistake found there,
-// pre-filled in the log and corrected by whoever traces it.
+// What is checked on each kind of graph item. `source` is the likely origin of a mistake found there,
+// pre-filled in the log and corrected by whoever traces it. `level` is what a mistake there is by
+// the protocol's table (fiche-quality.md): wrong content — a letter, a number, the language, the
+// routine — is a blocker; a step missing or out of order is major. The reviewer lowers it for a
+// slip of punctuation, which is minor.
 const ASPECTS = {
   routines: [
-    { id: 'name', label: 'Name', hint: 'Is it the routine the page prints?', source: 'the graph: guide misread' },
-    { id: 'steps', label: 'Every step', hint: 'None missing, none added?', source: 'the graph: guide misread' },
-    { id: 'wording', label: 'Wording', hint: 'Each step word for word? Highlighted words first.', source: 'the graph: guide misread' },
-    { id: 'order', label: 'Order', hint: 'Steps in the printed order?', source: 'the graph: guide misread' },
+    { id: 'name', label: 'Nom', hint: 'Est-ce la routine que la page imprime ?', source: 'the graph: guide misread', level: 'blocker' },
+    { id: 'steps', label: 'Toutes les étapes', hint: 'Aucune ne manque, aucune en trop ?', source: 'the graph: guide misread', level: 'major' },
+    { id: 'wording', label: 'Texte', hint: 'Chaque étape mot pour mot ? Les mots surlignés d’abord.', source: 'the graph: guide misread', level: 'blocker' },
+    { id: 'order', label: 'Ordre', hint: 'Les étapes dans l’ordre imprimé ?', source: 'the graph: guide misread', level: 'major' },
   ],
   days: [
-    { id: 'seances', label: 'The day\'s séances', hint: 'Exactly these, in this order? None missing, none merged.', source: 'the graph: guide misread' },
+    { id: 'seances', label: 'Les séances du jour', hint: 'Exactement celles-ci, dans cet ordre ? Aucune manquante, aucune fusionnée.', source: 'the graph: guide misread', level: 'major' },
   ],
-  fiches: [
-    { id: 'heading', label: 'Heading and place', hint: 'Discipline, séance number and day as printed?', source: 'the graph: guide misread' },
-    { id: 'durations', label: 'Activities and durations', hint: 'Every activity, with its minutes?', source: 'the graph: guide misread' },
-    { id: 'text', label: 'Text', hint: 'Every step word for word? Highlighted words first.', source: 'the graph: guide misread' },
-    { id: 'language', label: 'Language', hint: 'First language and French where the guide puts them?', source: 'the graph: guide misread' },
-    { id: 'routine', label: 'Routine', hint: 'The one the guide names?', source: 'the graph: guide misread' },
+  seances: [
+    { id: 'heading', label: 'En-tête et place', hint: 'Discipline, numéro de séance et jour comme imprimés ?', source: 'the graph: guide misread', level: 'blocker' },
+    { id: 'durations', label: 'Activités et durées', hint: 'Chaque activité, avec ses minutes ?', source: 'the graph: guide misread', level: 'blocker' },
+    { id: 'text', label: 'Texte', hint: 'Chaque étape mot pour mot ?', source: 'the graph: guide misread', level: 'blocker' },
+    { id: 'language', label: 'Langue', hint: 'Première langue et français là où le guide les met ?', source: 'the graph: guide misread', level: 'blocker' },
+    { id: 'routine', label: 'Routine', hint: 'Celle que le guide nomme ?', source: 'the graph: guide misread', level: 'blocker' },
   ],
 };
+// Séance checks were filed as "fiches" before the expert screen took that name.
+ASPECTS.fiches = ASPECTS.seances;
 
 const state = {
   batches: [], batch: null, batchId: null,
   verdicts: new Map(), errors: [], loaded: false,
   db: null, user: null, me: null, names: {},
-  position: { routines: 0, days: 0, fiches: 0 }, drafts: {}, zoom: false,
-  reading: (() => { try { return localStorage.getItem('review.reading') || 'graph'; } catch { return 'graph'; } })(),
+  position: { fiches: 0, routines: 0, days: 0, seances: 0 }, drafts: {}, zoom: false,
+  ficheSets: { ours: [], pydelity: [] }, ficheSeances: [], ficheGraph: 'ours', sourceTab: 'page', listOpen: false,
+  // Which reading of the guide the team screens show. Not remembered between visits: a reviewer who
+  // left it on pydelity's would otherwise judge pydelity's text without noticing.
+  reading: 'graph',
   unsubscribe: [],
 };
 
 const $ = (selector) => document.querySelector(selector);
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const say = (text, isWarning) => { const el = $('#status'); el.textContent = text; el.className = 'status' + (isWarning ? ' warn' : ''); };
-const currentView = () => (VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'routines');
+const currentView = () => (VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'fiches');
 const safeSegment = (text) => String(text).replace(/[^A-Za-z0-9_\-.~:@+]/g, '_');
-const verdictId = (item, judge) => `${safeSegment(state.batchId)}~${item}~${safeSegment(judge)}`;
-const loggedErrorId = (item, aspect, judge) => `${safeSegment(state.batchId)}~${item}~${aspect}~${safeSegment(judge)}`;
-const myVerdict = (item) => (state.me ? state.verdicts.get(verdictId(item, state.me)) : null);
-const verdictsFor = (item) => [...state.verdicts.values()].filter((v) => v.item === item);
-const nameOf = (judge) => state.names[judge] || 'A reviewer';
-const itemsOf = (view) => ({ routines: state.batch.routines, days: state.batch.days, fiches: state.batch.seances }[view] || []);
+// An answer belongs to the graph node it judged (a day, which has no node, to its place in the
+// week), never to the item's position: a rebuilt batch that gains one séance renumbers every item
+// after it, and position-keyed answers would land on séances nobody has seen.
+const itemKey = (item) => safeSegment(item.node || item.where || item.id);
+const verdictId = (item, judge) => `${safeSegment(state.batchId)}~${itemKey(item)}~${safeSegment(judge)}`;
+const loggedErrorId = (item, aspect, judge) => `${safeSegment(state.batchId)}~${itemKey(item)}~${aspect}~${safeSegment(judge)}`;
+// Answers saved before keys existed carry only the position; they still show, as out of date.
+const answersItem = (verdict, item) => (verdict.key ? verdict.key === itemKey(item) : verdict.item === item.id);
+const verdictsFor = (item) => [...state.verdicts.values()].filter((v) => answersItem(v, item));
+const myVerdict = (item) => verdictsFor(item).find((v) => v.judge === state.me) || null;
+// An answer counts only for the content it judged: once the graph is corrected, the item asks again.
+const isCurrent = (verdict, item) => Boolean(verdict?.version) && verdict.version === item.version;
+const isOpen = (logged) => !['fixed', 'withdrawn'].includes(logged.status);
+const nameOf = (judge) => state.names[judge] || 'Un relecteur';
+const itemsOf = (view) => ({ fiches: state.ficheSeances, routines: state.batch.routines, days: state.batch.days, seances: state.batch.seances }[view] || []);
 const pageLabel = (key) => { const [tome, page] = key.slice(1).split('-'); return `Tome ${tome}, page ${Number(page)}`; };
 const segmentsHtml = (segments) => segments.map(([text, marked]) => (marked ? `<mark>${esc(text)}</mark>` : esc(text))).join('');
 
 // ---------- loading ----------
+
+// Where the reviewer stopped and what they had not saved yet survive a refresh, per batch.
+function remembered(name, fallback) {
+  try { return JSON.parse(localStorage.getItem(name)) ?? fallback; } catch { return fallback; }
+}
+function remember() {
+  try {
+    localStorage.setItem(`review.drafts.${state.batchId}`, JSON.stringify(state.drafts));
+    localStorage.setItem(`review.position.${state.batchId}`, JSON.stringify(state.position));
+  } catch {}
+}
 
 async function loadJson(path) {
   const response = await fetch(path);
@@ -236,7 +319,7 @@ async function start() {
   try {
     state.batches = (await loadJson('batches/index.json')).batches;
   } catch {
-    say('No batches found next to this page. A batch is built with scripts/audit/build-review-batch.py.', true);
+    say('Aucun lot à relire à côté de cette page. Un lot se construit avec scripts/audit/build-review-batch.py.', true);
     return;
   }
   const remembered = (() => { try { return localStorage.getItem('review.batch'); } catch { return null; } })();
@@ -247,13 +330,66 @@ async function start() {
   connect();
 }
 
+// What a reviewer judged, as a short fingerprint: everything shown about the item except its
+// position and pydelity's raw text (the differences that matter are already in `graphs`).
+async function contentVersion(item) {
+  const { id, pydelity, ...judged } = item;
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(judged)));
+  return [...new Uint8Array(digest)].slice(0, 8).map((byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
+const FICHE_GRAPHS = { ours: 'notre graphe', pydelity: 'la lecture de pydelity' };
+
+function ficheItems(graph) {
+  return state.batch.seances.filter((seance) => seance.fiches?.[graph]?.content).map((seance) => ({
+    // Our fiches keep the keys they were first saved under, so earlier decisions still find them.
+    id: graph === 'ours' ? `f-${seance.id}` : `fp-${seance.id}`,
+    node: graph === 'ours' ? `fiche-${seance.node}` : `fiche-pydelity-${seance.node}`,
+    where: seance.where, heading: seance.heading, logHeading: `${seance.heading} (fiche ${graph === 'ours' ? 'de notre graphe' : 'pydelity'})`,
+    graph, seance, fiche: seance.fiches[graph], version: seance.fiches[graph].md5,
+  }));
+}
+
+// The activities and minutes the fiche was written from: our graph's, or pydelity's reading
+// (which prints them as « Activité 6 : Dictée » and « 15 min »).
+function sourceActivities(item) {
+  if (item.graph === 'ours') return item.seance.activities;
+  return (item.seance.pydelity?.activities || []).map((activity) => {
+    const named = /^Activité\s*(\d+)?\s*:?\s*(.*)$/u.exec(activity.title || '') || [];
+    const minutes = /(\d+)\s*min/u.exec(activity.duration || '')?.[1];
+    return { number: named[1] ? Number(named[1]) : null, title: (named[2] || activity.title || '').trim(), minutes: minutes ? Number(minutes) : null };
+  });
+}
+
+// The fiche a séance shows: the one the reviewer switched to, else ours, else the only one there is.
+const shownFiche = (entry) => entry && (entry[state.ficheGraph] || entry.ours || entry.pydelity);
+const versionsOf = (entry) => ['ours', 'pydelity'].filter((graph) => entry[graph]).map((graph) => entry[graph]);
+
+function showFichesOf(graph) {
+  state.ficheGraph = graph;
+  state.sourceTab = 'page';
+}
+
 async function openBatch(id) {
   state.batchId = id;
   state.batch = await loadJson(`batches/${id}/batch.json`);
+  for (const item of [...state.batch.routines, ...state.batch.days, ...state.batch.seances]) item.version = await contentVersion(item);
+  // What experts review: each séance's fiche, as written from our graph and from pydelity's reading
+  // of the same pages. Each file is its own item with its own decisions: its version IS the file's
+  // md5, so an approval holds for that exact PDF and nothing regenerated since.
+  state.ficheSets = { ours: ficheItems('ours'), pydelity: ficheItems('pydelity') };
+  // The expert moves through séances; a séance shows its one fiche, or a switch when it has two.
+  state.ficheSeances = state.batch.seances.map((seance) => ({
+    seance,
+    ours: state.ficheSets.ours.find((item) => item.seance === seance),
+    pydelity: state.ficheSets.pydelity.find((item) => item.seance === seance),
+  })).filter((entry) => entry.ours || entry.pydelity);
+  state.ficheGraph = 'ours';
   state.verdicts = new Map();
   state.errors = [];
-  state.drafts = {};
-  state.position = { routines: 0, days: 0, fiches: 0 };
+  state.drafts = remembered(`review.drafts.${id}`, {});
+  state.position = { fiches: 0, routines: 0, days: 0, seances: 0, ...remembered(`review.position.${id}`, {}) };
+  state.sourceTab = 'page';
   try { localStorage.setItem('review.batch', id); } catch {}
   subscribe();
   render();
@@ -263,9 +399,9 @@ async function connect() {
   const [db, user] = await Promise.all([window.claude?.use('db'), window.claude?.use('user')]);
   state.db = db;
   state.user = user;
-  if (!db) { say('Checks cannot be saved in this view: sign in to claude.ai to review.', true); return; }
+  if (!db) { say('Vos réponses ne peuvent pas être enregistrées ici : connectez-vous à claude.ai pour relire.', true); return; }
   if (user) state.me = await user.id();
-  if (user && (await user.can('data.write')) === false) say('You can read this batch but not record checks: ask the owner for Contributor access.', true);
+  if (user && (await user.can('data.write')) === false) say('Vous pouvez lire ce lot mais pas enregistrer : demandez un accès « Contributor » à son responsable.', true);
   subscribe();
   refreshNames();
   render();
@@ -276,17 +412,17 @@ function subscribe() {
   state.unsubscribe = [];
   if (!state.db || !state.batchId) return;
   state.loaded = false;
-  const timer = setTimeout(() => { if (!state.loaded) say('Saved checks cannot be reached yet; what you see may be incomplete.', true); }, 10000);
+  const timer = setTimeout(() => { if (!state.loaded) say('Les réponses enregistrées ne sont pas encore arrivées : ce que vous voyez peut être incomplet.', true); }, 10000);
   state.unsubscribe.push(state.db.collection('verdicts').where('batch', '==', state.batchId).onSnapshot((snap) => {
     state.verdicts = new Map(snap.docs.map((doc) => [doc.id, doc.data()]));
     if (!snap.metadata.fromCache) { state.loaded = true; clearTimeout(timer); }
     refreshNames();
     renderQuietly();
-  }, (error) => { clearTimeout(timer); say(`Checks could not be read (${error.code}).`, true); }));
+  }, (error) => { clearTimeout(timer); say(`Les réponses n’ont pas pu être lues (${error.code}).`, true); }));
   state.unsubscribe.push(state.db.collection('errors').where('batch', '==', state.batchId).onSnapshot((snap) => {
     state.errors = snap.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
     renderQuietly();
-  }, (error) => say(`The log could not be read (${error.code}).`, true)));
+  }, (error) => say(`Le journal n’a pas pu être lu (${error.code}).`, true)));
 }
 
 async function refreshNames() {
@@ -294,7 +430,7 @@ async function refreshNames() {
   const ids = [...new Set([...state.verdicts.values()].map((v) => v.judge).concat(state.errors.map((e) => e.by), state.me ? [state.me] : []).filter(Boolean))];
   const profiles = await state.user.profiles(ids);
   for (const id of ids) state.names[id] = profiles[id]?.name || '';
-  if (state.me) $('#who').textContent = `Reviewing as ${state.names[state.me] || 'you'}. Highlighted words are not on the guide's page: look there first.`;
+  if (state.me) $('#who').textContent = `Vous relisez en tant que ${state.names[state.me] || 'vous-même'}.`;
 }
 
 // Re-render only when no field has focus, so a snapshot never wipes what someone is typing.
@@ -312,40 +448,59 @@ function pagesHtml(keys, srcOf = (key) => `batches/${state.batchId}/pages/${key}
     `<figure><img src="${esc(srcOf(key))}" alt="${esc(labelOf(key, index))}" loading="lazy"><figcaption>${esc(labelOf(key, index))}</figcaption></figure>`).join('')}</div>`;
 }
 
-// An item is green once anyone has checked it and found it right, red once anyone found it wrong.
-function itemStatus(item) {
-  const checks = verdictsFor(item.id);
-  if (!checks.length) return '';
-  return checks.some((v) => Object.values(v.aspects || {}).some(isMistake)) ? 'bad' : 'done';
+// Red once anyone found this version wrong; green only once someone answered every question about it
+// and none with "Can't tell". A comment alone, a "Can't tell", skipped questions or an answer about
+// an older version leave it "started" — never green.
+const answeredInFull = (view, item, answers) =>
+  aspectsFor(view, item).every((aspect) => answers.aspects?.[aspect.id] && answers.aspects[aspect.id] !== 'unsure');
+
+function itemStatus(view, item) {
+  if (view === 'fiches') return ficheStatus(item);
+  const all = verdictsFor(item);
+  const current = all.filter((v) => isCurrent(v, item));
+  if (current.some((v) => Object.values(v.aspects || {}).some(isMistake))) return 'bad';
+  if (current.some((v) => answeredInFull(view, item, v))) return 'done';
+  return all.length ? 'started' : '';
 }
+const STATUS_WORDS = { done: 'vérifié', bad: 'erreur trouvée', started: 'pas terminé', pending: 'juste, reste à compléter' };
+const checkedCount = (view) => itemsOf(view).filter((item) => ['done', 'bad', 'pending'].includes(itemStatus(view, item))).length;
 
 function stripHtml(items, view) {
-  return `<div class="strip" aria-label="Items">${items.map((item, index) => {
-    const status = itemStatus(item);
+  return `<div class="strip" aria-label="Éléments">${items.map((item, index) => {
+    const status = itemStatus(view, item);
     const here = index === state.position[view] ? ' here' : '';
     const graphs = graphsDisagree(item) ? ` ${item.graphs.status}` : '';
-    const graphsNote = graphs ? ', the two graphs differ' : '';
-    return `<button class="${status}${here}${graphs}" data-act="go" data-i="${index}" aria-label="Item ${index + 1}${status ? ', checked' : ''}${graphsNote}">${index + 1}</button>`;
+    const graphsNote = graphs ? ', les deux lectures diffèrent' : '';
+    return `<button class="${status}${here}${graphs}" data-act="go" data-i="${index}" aria-label="Élément ${index + 1}${status ? ', ' + STATUS_WORDS[status] : ''}${graphsNote}">${index + 1}</button>`;
   }).join('')}</div>`;
 }
 
+// What the screen shows for an item: the reviewer's unsaved changes if any, else their saved answer
+// for this version of the item. Only an edit stores a draft — storing one while saved answers were
+// still loading froze a blank set that the next save wrote over the real answer.
 function draftFor(item) {
-  if (!state.drafts[item.id]) {
-    const saved = myVerdict(item.id);
-    state.drafts[item.id] = saved
-      ? { aspects: { ...saved.aspects }, levels: { ...saved.levels }, notes: { ...saved.notes }, comment: saved.comment || '' }
-      : { aspects: {}, levels: {}, notes: {}, comment: '' };
-  }
-  return state.drafts[item.id];
+  const unsaved = state.drafts[itemKey(item)];
+  if (unsaved && unsaved.version === item.version) return unsaved;
+  const saved = myVerdict(item);
+  return isCurrent(saved, item)
+    ? { version: item.version, aspects: { ...saved.aspects }, levels: { ...saved.levels }, notes: { ...saved.notes }, comment: saved.comment || '' }
+    : { version: item.version, aspects: {}, levels: {}, notes: {}, comment: '' };
 }
 
-function detailHtml(id, label, draft) {
+function editDraft(item) {
+  state.drafts[itemKey(item)] = draftFor(item);
+  return state.drafts[itemKey(item)];
+}
+
+function detailHtml(aspect, draft) {
+  const { id, label } = aspect;
   const choice = choiceOf(draft.aspects[id]);
   if (!choice) return '';
-  const level = choice.defaultLevel
-    ? `<select class="f" data-level="${id}" aria-label="Level">${LEVELS.map((l) => `<option ${(draft.levels[id] || choice.defaultLevel) === l ? 'selected' : ''}>${l}</option>`).join('')}</select>`
+  const chosen = draft.levels[id] || aspect.level;
+  const level = choice.mistake
+    ? `<select class="f" data-level="${id}" aria-label="Gravité">${LEVELS.map((l) => `<option value="${l}" ${chosen === l ? 'selected' : ''}>${LEVEL_NAMES[l]}</option>`).join('')}</select>`
     : '';
-  return `<div class="detail${level ? '' : ' solo'}">${level}<textarea data-note="${id}" aria-label="Note on ${esc(label)}" placeholder="${esc(choice.placeholder || 'A note, if any')}">${esc(draft.notes[id] || '')}</textarea></div>`;
+  return `<div class="detail${level ? '' : ' solo'}">${level}<textarea data-note="${id}" aria-label="Note on ${esc(label)}" placeholder="${esc(choice.placeholder || 'Une note, si besoin')}">${esc(draft.notes[id] || '')}</textarea></div>`;
 }
 
 const choiceButton = (id, value, label, draft) =>
@@ -355,69 +510,117 @@ function aspectsHtml(view, draft) {
   return `<div class="asking">${esc(ASKING[view])}</div>` + ASPECTS[view].map((aspect) => `<div class="aspect">
       <div class="head"><span>${esc(aspect.label)}<small>${esc(aspect.hint)}</small></span>
         <div class="choice">${CHOICES.map((c) => choiceButton(aspect.id, c.v, c.label, draft)).join('')}</div></div>
-      ${detailHtml(aspect.id, aspect.label, draft)}
+      ${detailHtml(aspect, draft)}
     </div>`).join('');
 }
 
 // Every question an item asks: the verdict rows, then one per way the two readings disagree.
 const aspectsFor = (view, item) => ASPECTS[view].concat(readingQuestions(item));
 const aspectLabel = (kind, id) => ASPECTS[kind]?.find((a) => a.id === id)?.label || READING_LABELS[id] || id;
+const legacyView = (view) => (view === 'fiches' ? 'seances' : view);
 
 function othersHtml(item) {
-  const others = verdictsFor(item.id).filter((v) => v.judge !== state.me);
+  const others = verdictsFor(item).filter((v) => v.judge !== state.me);
   if (!others.length) return '';
-  return `<p class="meta">Also checked by ${others.map((v) => esc(nameOf(v.judge))).join(', ')}.</p>`;
+  return `<p class="meta">Aussi relu par ${others.map((v) => esc(nameOf(v.judge))).join(', ')}.</p>`;
 }
 
 function controlsHtml(view, draft, item) {
   const saidSomething = Object.keys(draft.aspects).length > 0 || draft.comment.trim() !== '';
   const unanswered = aspectsFor(view, item).filter((aspect) => !draft.aspects[aspect.id]).length;
-  return `<div class="comment"><label for="comment">Anything else — what you noticed, what you would change, questions</label>
-    <textarea id="comment" data-comment="1" placeholder="Free feedback on this item">${esc(draft.comment)}</textarea></div>
-    ${unanswered && saidSomething ? `<p class="meta">${unanswered} aspect${unanswered === 1 ? '' : 's'} not answered yet — you can save now and come back.</p>` : ''}
-  <div class="row"><button class="go" data-act="save" ${saidSomething ? '' : 'disabled'}>Save and next</button>
-    <button class="ghost" data-act="allRight">All right</button>
-    <button class="ghost" data-act="prev">Previous</button><button class="ghost" data-act="next">Skip</button></div>`;
+  const mine = myVerdict(item);
+  const outdated = mine && !isCurrent(mine, item)
+    ? `<p class="status warn">Vous avez relu une version antérieure (${esc(String(mine.at).slice(0, 10))}). Elle a changé depuis : relisez-la.</p>` : '';
+  const remaining = unanswered && saidSomething
+    ? `<p class="meta">${unanswered} question${unanswered === 1 ? '' : 's'} sans réponse. Vous pouvez enregistrer et revenir, mais l’élément ne compte comme vérifié qu’une fois toutes les questions répondues.</p>` : '';
+  return `${outdated}<div class="comment"><label for="comment">Autre chose — ce que vous avez remarqué, ce que vous changeriez, vos questions</label>
+    <textarea id="comment" data-comment="1" placeholder="Vos remarques sur cet élément">${esc(draft.comment)}</textarea></div>
+    ${remaining}
+  <div class="row"><button class="go" data-act="save" ${saidSomething ? '' : 'disabled'}>Enregistrer et passer au suivant</button>
+    <button class="ghost" data-act="allRight">Tout est juste</button>
+    <button class="ghost" data-act="prev">Précédent</button><button class="ghost" data-act="next">Passer</button></div>`;
 }
 
 // ---------- saving: one check per person per item, each wrong aspect also in the log ----------
 
 async function saveCheck(view, item) {
-  if (!state.db || !state.me) { say('Sign in to save checks.', true); return; }
-  const draft = state.drafts[item.id];
+  if (!state.db || !state.me) { say('Connectez-vous pour enregistrer.', true); return; }
+  const draft = draftFor(item);
   const where = item.where || item.name;
-  const body = { ...draft, batch: state.batchId, item: item.id, kind: view, where, fiche: item.fiche?.md5 || null, judge: state.me, at: new Date().toISOString() };
+  const body = {
+    ...draft, batch: state.batchId, item: item.id, key: itemKey(item), node: item.node || null, version: item.version,
+    kind: view, where, fiche: item.fiche?.md5 || null, judge: state.me, at: new Date().toISOString(),
+  };
   try {
-    await state.db.doc(`verdicts/${verdictId(item.id, state.me)}`).set(body);
+    await state.db.doc(`verdicts/${verdictId(item, state.me)}`).set(body);
     for (const aspect of aspectsFor(view, item)) await logAspect(view, item, aspect, draft);
-    delete state.drafts[item.id];
+    delete state.drafts[itemKey(item)];
     const items = itemsOf(view);
-    const next = items.findIndex((candidate, index) => index > state.position[view] && !myVerdict(candidate.id));
+    const next = items.findIndex((candidate, index) => index > state.position[view] && !isCurrent(myVerdict(candidate), candidate));
     state.position[view] = next >= 0 ? next : Math.min(state.position[view] + 1, items.length - 1);
-    say('Saved.');
+    remember();
+    say('Enregistré.');
     render();
   } catch (error) {
-    say(error.code === 'invalid_argument' ? 'This view may not record checks (Contributor access needed).' : `Not saved (${error.code || error.message}). Try again.`, true);
+    say(notSaved(error), true);
   }
 }
 
+// A logged mistake is never deleted: the Ministry's trend is read off this log. A change of mind
+// withdraws it; finding it again — after a fix, or with a new answer — reopens it; every change is
+// kept in its history, with who and when.
+const notSaved = (error) => (error.code === 'invalid_argument'
+  ? 'Cette vue ne peut pas enregistrer (accès « Contributor » nécessaire).'
+  : `Pas enregistré (${error.code || error.message}). Réessayez.`);
+
 async function logAspect(view, item, aspect, draft) {
-  const id = loggedErrorId(item.id, aspect.id, state.me);
+  const answer = draft.aspects[aspect.id];
+  if (!answer) return;
+  const id = loggedErrorId(item, aspect.id, state.me);
   const existing = state.errors.find((e) => e.id === id);
-  if (!isMistake(draft.aspects[aspect.id])) {
-    if (existing) await state.db.doc(`errors/${id}`).delete();
+  const now = new Date().toISOString();
+  const withEvent = (what) => [...(existing?.history || []), { at: now, by: state.me, what }];
+  if (!choiceOf(answer)) return;
+  const answerLabel = choiceOf(answer).label;
+  if (!isMistake(answer)) {
+    if (!existing || existing.status === 'withdrawn') return;
+    if (existing.status === 'fixed') {
+      if (existing.version !== item.version) await state.db.doc(`errors/${id}`).update({ history: withEvent('relu après correction : juste') });
+      return;
+    }
+    await state.db.doc(`errors/${id}`).update({ status: 'withdrawn', history: withEvent(`retiré : réponse changée en « ${answerLabel} »`) });
     return;
   }
+  const foundAgain = existing && (existing.status === 'withdrawn'
+    || (existing.status === 'fixed' && (existing.verdict !== answer || existing.version !== item.version)));
+  const history = !existing ? [{ at: now, by: state.me, what: `noté : « ${answerLabel} »` }]
+    : foundAgain ? withEvent(`trouvé à nouveau : « ${answerLabel} »`) : existing.history || [];
   await state.db.doc(`errors/${id}`).set({
-    batch: state.batchId, item: item.id, aspect: aspect.id, kind: view,
-    where: `${item.where || item.name}${item.heading ? ' · ' + item.heading : ''}`,
-    edition: state.batch.edition,
-    level: draft.levels[aspect.id] || choiceOf(draft.aspects[aspect.id]).defaultLevel,
-    verdict: draft.aspects[aspect.id],
+    batch: state.batchId, item: item.id, key: itemKey(item), node: item.node || null, version: item.version,
+    aspect: aspect.id, kind: view,
+    where: `${item.where || item.name}${item.heading ? ' · ' + (item.logHeading || item.heading) : ''}`,
+    edition: state.batch.edition, fiche: item.fiche?.md5 || null,
+    level: draft.levels[aspect.id] || aspect.level,
+    verdict: answer,
     source: existing?.source || aspect.source,
-    what: `${aspect.label} (${choiceOf(draft.aspects[aspect.id]).label.toLowerCase()}): ${draft.notes[aspect.id] || '(no note)'}`,
-    fix: existing?.fix || '', status: existing?.status || 'open',
-    by: state.me, at: new Date().toISOString(),
+    what: `${aspect.label} (${answerLabel.toLowerCase()}) : ${draft.notes[aspect.id] || '(sans note)'}`,
+    fix: existing?.fix || '',
+    status: !existing || foundAgain ? 'open' : existing.status,
+    fixedBy: foundAgain ? null : existing?.fixedBy || null, fixedAt: foundAgain ? null : existing?.fixedAt || null,
+    history, firstAt: existing?.firstAt || existing?.at || now,
+    by: state.me, at: now,
+  });
+}
+
+async function toggleFixed(id) {
+  const logged = state.errors.find((e) => e.id === id);
+  if (!logged || logged.status === 'withdrawn') return;
+  const fixing = logged.status !== 'fixed';
+  const now = new Date().toISOString();
+  await updateError(id, {
+    status: fixing ? 'fixed' : 'open',
+    fixedBy: fixing ? state.me : null, fixedAt: fixing ? now : null,
+    history: [...(logged.history || []), { at: now, by: state.me, what: fixing ? 'marqué corrigé' : 'rouvert à la main' }],
   });
 }
 
@@ -429,7 +632,7 @@ function readingSwitchHtml(available, item) {
   const withDifferences = graphsDisagree(item);
   if (!available && !withDifferences) return '';
   const button = (value, label) => `<button data-act="reading" data-v="${value}" aria-pressed="${state.reading === value}">${label}</button>`;
-  return `<div class="switch" role="group" aria-label="Which reading">${button('graph', 'Our graph')}${available ? button('pydelity', 'pydelity') : ''}${withDifferences ? button('diff', 'Differences') : ''}</div>`;
+  return `<div class="switch" role="group" aria-label="Quelle lecture">${button('graph', 'Notre graphe')}${available ? button('pydelity', 'pydelity') : ''}${withDifferences ? button('diff', 'Différences') : ''}</div>`;
 }
 
 const showingPydelity = (available) => available && state.reading === 'pydelity';
@@ -439,10 +642,10 @@ const showingPydelity = (available) => available && state.reading === 'pydelity'
 // reading: "differs" (a word or symbol one holds and the other does not), "reordered" (the same words
 // in another order — it matters where a table's columns were read across), "missing" (no match).
 
-const ASPECT_NAMES = { heading: 'heading', durations: 'durations', routines: 'routine', text: 'text', steps: 'number of steps' };
+const ASPECT_NAMES = { heading: 'en-tête', durations: 'durées', routines: 'routine', text: 'texte', steps: 'nombre d’étapes' };
 const disagreementCount = (items) => {
   const differing = items.filter(graphsDisagree).length;
-  return differing ? ` <strong>≠ ${differing}</strong> of them differ between our graph and pydelity's.` : '';
+  return differing ? ` <strong>≠ ${differing}</strong> diffèrent entre notre graphe et la lecture de pydelity.` : '';
 };
 const graphsDisagree = (item) => ['differs', 'reordered'].includes(item?.graphs?.status);
 const showingDifferences = (item) => graphsDisagree(item) && state.reading === 'diff';
@@ -454,10 +657,10 @@ const tokensHtml = (list) => (list.length ? list.map((word) => `<span class="tok
 // grouped by KIND of disagreement — what only pydelity has, what only our graph has, and words in
 // another order — each asked once, with at most two of its places shown in their sentence.
 const READING_LABELS = {
-  'reading-swap': 'Spelled differently',
-  'reading-theirs': "Only in pydelity's reading",
-  'reading-ours': 'Only in our graph',
-  'reading-order': 'Words in another order',
+  'reading-swap': 'Écrit autrement',
+  'reading-theirs': 'Seulement chez pydelity',
+  'reading-ours': 'Seulement dans notre graphe',
+  'reading-order': 'Mots dans un autre ordre',
 };
 const EXAMPLES_SHOWN = 2;
 const CONTEXT_SHOWN = 6;
@@ -502,15 +705,15 @@ function placeName(item, place) {
     for (const context of [place.before.slice(-3), place.after.slice(0, 3), place.before.slice(-2)]) {
       if (!context.length) continue;
       const found = steps.findIndex((words) => words.includes(` ${context.join(' ')} `));
-      if (found >= 0) return `Step ${found + 1}`;
+      if (found >= 0) return `Étape ${found + 1}`;
     }
-    return 'In the routine';
+    return 'Dans la routine';
   }
   const part = ASPECT_NAMES[place.aspect] || place.aspect;
   return part.charAt(0).toUpperCase() + part.slice(1);
 }
 
-const tokenChips = (list) => list.slice(0, 12).map((w) => `<span class="tok">${esc(w)}</span>`).join('') + (list.length > 12 ? ` <span class="meta">and ${list.length - 12} more</span>` : '');
+const tokenChips = (list) => list.slice(0, 12).map((w) => `<span class="tok">${esc(w)}</span>`).join('') + (list.length > 12 ? ` <span class="meta">et ${list.length - 12} autres</span>` : '');
 
 function readingQuestions(item) {
   if (!graphsDisagree(item)) return [];
@@ -519,29 +722,29 @@ function readingQuestions(item) {
   const questions = [];
   const swappedPlaces = places.filter((p) => p.swapped);
   if (swappedPlaces.length) questions.push({
-    id: 'reading-swap', label: READING_LABELS['reading-swap'], source: 'the graph: guide misread',
-    ask: `The two readings print different words here: our graph ${tokenChips(wordsIn('swapped', 'oursWords'))} pydelity's ${tokenChips(wordsIn('swapped', 'theirsWords'))} Which does the page print?`,
-    answers: [['ours', "Our graph's"], ['theirs', "pydelity's"], ['neither', 'Neither']],
+    id: 'reading-swap', label: READING_LABELS['reading-swap'], source: 'the graph: guide misread', level: 'blocker',
+    ask: `Les deux lectures n’écrivent pas les mêmes mots : notre graphe ${tokenChips(wordsIn('swapped', 'oursWords'))} pydelity ${tokenChips(wordsIn('swapped', 'theirsWords'))} Lesquels la page imprime-t-elle ?`,
+    answers: [['ours', 'Ceux de notre graphe'], ['theirs', 'Ceux de pydelity'], ['neither', 'Ni les uns ni les autres']],
     places: swappedPlaces,
   });
   const onlyTheirs = wordsIn('theirs', 'theirsWords'), onlyOurs = wordsIn('ours', 'oursWords');
   if (onlyTheirs.length) questions.push({
-    id: 'reading-theirs', label: READING_LABELS['reading-theirs'], source: 'the graph: guide misread',
-    ask: `Only pydelity's reading has ${tokenChips(onlyTheirs)} What does the page print?`,
-    answers: [['theirs', "The page has it — pydelity's reading is right"], ['ours', 'The page doesn\'t — our graph is right'], ['neither', 'Something else']],
+    id: 'reading-theirs', label: READING_LABELS['reading-theirs'], source: 'the graph: guide misread', level: 'blocker',
+    ask: `Seule la lecture de pydelity a ${tokenChips(onlyTheirs)} Que dit la page ?`,
+    answers: [['theirs', 'La page l’a — pydelity a raison'], ['ours', 'La page ne l’a pas — notre graphe a raison'], ['neither', 'Autre chose']],
     places: places.filter((p) => p.theirs),
   });
   if (onlyOurs.length) questions.push({
-    id: 'reading-ours', label: READING_LABELS['reading-ours'], source: 'the graph: guide misread',
-    ask: `Only our graph has ${tokenChips(onlyOurs)} What does the page print?`,
-    answers: [['ours', 'The page has it — our graph is right'], ['theirs', "The page doesn't — pydelity's reading is right"], ['neither', 'Something else']],
+    id: 'reading-ours', label: READING_LABELS['reading-ours'], source: 'the graph: guide misread', level: 'blocker',
+    ask: `Seul notre graphe a ${tokenChips(onlyOurs)} Que dit la page ?`,
+    answers: [['ours', 'La page l’a — notre graphe a raison'], ['theirs', 'La page ne l’a pas — pydelity a raison'], ['neither', 'Autre chose']],
     places: places.filter((p) => p.ours),
   });
   const reordered = places.filter((p) => p.order);
   if (reordered.length) questions.push({
-    id: 'reading-order', label: READING_LABELS['reading-order'], source: 'the graph: guide misread',
-    ask: 'The two readings put the same words in a different order — as when a table is read across instead of down. Which order does the page print?',
-    answers: [['ours', "Our graph's order"], ['theirs', "pydelity's order"], ['neither', 'Neither']],
+    id: 'reading-order', label: READING_LABELS['reading-order'], source: 'the graph: guide misread', level: 'major',
+    ask: 'Les deux lectures mettent les mêmes mots dans un autre ordre — comme un tableau lu ligne par ligne au lieu de colonne par colonne. Quel ordre la page imprime-t-elle ?',
+    answers: [['ours', 'L’ordre de notre graphe'], ['theirs', 'L’ordre de pydelity'], ['neither', 'Aucun des deux']],
     places: reordered,
   });
   return questions;
@@ -559,31 +762,31 @@ function graphsBannerHtml(item, kind, draft) {
   const graphs = item.graphs;
   if (!graphs || graphs.status === 'same') return '';
   if (graphs.status === 'missing') {
-    return `<div class="graphs soft"><strong>pydelity's graph has no ${kind} to match this one.</strong>It may have merged it into another, or read it from a tome it does not cover.</div>`;
+    return `<div class="graphs soft"><strong>pydelity n’a pas de ${kind} correspondant.</strong>Il l’a peut-être fusionné avec un autre, ou lu dans un tome qu’il ne couvre pas.</div>`;
   }
   const questions = readingQuestions(item);
-  const fiche = kind === 'séance' ? 'This séance has a fiche from each graph.' : 'Every fiche that uses this routine follows our graph.';
-  return `<div class="graphs"><strong>≠ The two readings of the guide disagree here — ${questions.length === 1 ? 'one question' : `${questions.length} questions`}.</strong>
-    Look at the page and say which reading matches it. ${fiche}
-    <p class="legend"><del>only in our graph here</del><ins>only in pydelity's here</ins><span class="mov">in both, moved</span></p>
+  const fiche = kind === 'séance' ? 'Cette séance a une fiche tirée de chaque lecture.' : 'Toutes les fiches qui utilisent cette routine suivent notre graphe.';
+  return `<div class="graphs"><strong>≠ Les deux lectures du guide ne sont pas d’accord ici — ${questions.length === 1 ? 'une question' : `${questions.length} questions`}.</strong>
+    Regardez la page et dites quelle lecture lui correspond. ${fiche}
+    <p class="legend"><del>seulement dans notre graphe</del><ins>seulement chez pydelity</ins><span class="mov">dans les deux, déplacé</span></p>
     ${questions.map((q) => {
-      const more = q.places.length > EXAMPLES_SHOWN ? `<div class="ex">and ${q.places.length - EXAMPLES_SHOWN} other place${q.places.length - EXAMPLES_SHOWN === 1 ? '' : 's'} — see Differences</div>` : '';
+      const more = q.places.length > EXAMPLES_SHOWN ? `<div class="ex">et ${q.places.length - EXAMPLES_SHOWN} autre${q.places.length - EXAMPLES_SHOWN === 1 ? '' : 's'} endroit${q.places.length - EXAMPLES_SHOWN === 1 ? '' : 's'} — voir Différences</div>` : '';
       return `<div class="dq"><div class="q">${q.ask}</div>
         ${q.places.slice(0, EXAMPLES_SHOWN).map((place) => placeHtml(item, place)).join('')}${more}
         <div class="choice">${q.answers.map(([value, label]) => choiceButton(q.id, value, label, draft)).join('')}</div>
-        ${detailHtml(q.id, q.label, draft)}</div>`;
+        ${detailHtml(q, draft)}</div>`;
     }).join('')}</div>`;
 }
 
 function differencesHtml(item) {
   const runHtml = ([op, text]) => ({
     eq: esc(text),
-    del: `<del title="only in our graph">${esc(text)}</del>`,
-    ins: `<ins title="only in pydelity's graph">${esc(text)}</ins>`,
-    mov: `<span class="mov" title="in both, in another place">${esc(text)}</span>`,
-    gap: `<span class="gap">[… ${esc(text)} words the same …]</span>`,
+    del: `<del title="seulement dans notre graphe">${esc(text)}</del>`,
+    ins: `<ins title="seulement chez pydelity">${esc(text)}</ins>`,
+    mov: `<span class="mov" title="dans les deux, ailleurs">${esc(text)}</span>`,
+    gap: `<span class="gap">[… ${esc(text)} mots identiques …]</span>`,
   }[op] ?? esc(text));
-  const legend = `<p class="legend"><del>only in our graph</del><ins>only in pydelity's graph</ins><span class="mov">in both, moved</span></p>`;
+  const legend = `<p class="legend"><del>seulement dans notre graphe</del><ins>seulement chez pydelity</ins><span class="mov">dans les deux, déplacé</span></p>`;
   return legend + Object.entries(item.graphs.diff).map(([aspect, runs]) =>
     `<div class="box"><h4>${esc(ASPECT_NAMES[aspect] || aspect)}</h4><div class="diff">${runs.map(runHtml).join(' ')}</div></div>`).join('');
 }
@@ -615,7 +818,7 @@ function pyBody(part) {
     out.push(`${list.heading ? `<h5>${esc(list.heading)}</h5>` : ''}${(list.items || []).map((item) => `<p style="padding-left:${(item.level || 0) * 16}px">${esc([item.marker, item.text].filter(Boolean).join(' '))}</p>`).join('')}`);
   }
   for (const item of part.items || []) out.push(pyText(typeof item === 'string' ? item : [item.marker, item.text].filter(Boolean).join(' ')));
-  for (const picture of part.illustrations || []) if (picture.printed_text) out.push(`<p class="meta">Picture: ${esc(picture.printed_text)}</p>`);
+  for (const picture of part.illustrations || []) if (picture.printed_text) out.push(`<p class="meta">Image : ${esc(picture.printed_text)}</p>`);
   for (const other of part.other_text || []) out.push(`<p class="meta">${esc(other.text ?? other)}</p>`);
   return out.join('');
 }
@@ -637,24 +840,24 @@ function pySessionHtml(session) {
   return `<div class="py">${out.join('')}</div>`;
 }
 
-// ---------- screen 1: routines ----------
+// ---------- team screen: routines ----------
 
 function routinesView() {
   const routines = state.batch.routines;
   const routine = routines[state.position.routines];
   const draft = draftFor(routine);
-  return `<h2>Is each routine what the guide prints?</h2>
-  <p class="meta">Checked once here, a routine is right in every fiche that uses it. ${routines.length} routines, most used first.${disagreementCount(routines)}</p>
+  return `<h2>Chaque routine est-elle celle que le guide imprime ?</h2>
+  <p class="meta">Vérifiée une fois ici, une routine est juste dans toutes les fiches qui l’utilisent. ${routines.length} routines, les plus utilisées d’abord.${disagreementCount(routines)}</p>
   ${stripHtml(routines, 'routines')}
   <div class="work">
     ${pagesHtml(routine.pages)}
     <div>
-      <div class="where">Used by ${routine.usedBy} séance${routine.usedBy === 1 ? '' : 's'} in these weeks</div>
+      <div class="where">Utilisée par ${routine.usedBy} séance${routine.usedBy === 1 ? '' : 's'} de ces semaines</div>
       <div class="title">${esc(routine.name)}</div>
       ${graphsBannerHtml(routine, 'routine', draft)}
       ${readingSwitchHtml(Array.isArray(routine.pydelity), routine)}
       ${showingDifferences(routine) ? differencesHtml(routine) : showingPydelity(Array.isArray(routine.pydelity)) ? routinePydelityHtml(routine)
-        : routine.steps.map((step, i) => `<div class="box"><h4>Step ${i + 1}${step.marked ? ` · ${step.marked} highlighted` : ''}</h4><div class="text">${segmentsHtml(step.segments)}</div></div>`).join('')}
+        : routine.steps.map((step, i) => `<div class="box"><h4>Étape ${i + 1}${step.marked ? ` · ${step.marked} mot${step.marked === 1 ? '' : 's'} surligné${step.marked === 1 ? '' : 's'}` : ''}</h4><div class="text">${segmentsHtml(step.segments)}</div></div>`).join('')}
       ${othersHtml(routine)}
       ${aspectsHtml('routines', draft)}
       ${controlsHtml('routines', draft, routine)}
@@ -664,31 +867,31 @@ function routinesView() {
 
 // pydelity has no routines: it reads the séances on the routine's pages, one of which tells it in full.
 function routinePydelityHtml(routine) {
-  if (!routine.pydelity.length) return '<div class="fiche-missing">pydelity read nothing on these pages.</div>';
-  return `<p class="meta">pydelity has no routines of its own: these are the activities it read on the routine's pages. The one that tells the routine in full is the one to compare.</p>
+  if (!routine.pydelity.length) return '<div class="fiche-missing">pydelity n’a rien lu sur ces pages.</div>';
+  return `<p class="meta">pydelity n’a pas de routines : voici les activités qu’il a lues sur les pages de la routine. Celle qui la raconte en entier est celle à comparer.</p>
   ${routine.pydelity.map(({ where, activity }) => `<div class="box"><h4>${esc(where)}</h4>${pySessionHtml({ activities: [activity] })}</div>`).join('')}`;
 }
 
-// ---------- screen 2: days ----------
+// ---------- team screen: days ----------
 
 function daysView() {
   const days = state.batch.days;
   const day = days[state.position.days];
   const draft = draftFor(day);
-  return `<h2>Does each day hold the séances the guide prints?</h2>
-  <p class="meta">A séance missing from the graph gets no fiche, so this is the only place it shows. One check per day.</p>
+  return `<h2>Chaque journée a-t-elle les séances que le guide imprime ?</h2>
+  <p class="meta">Une séance absente du graphe n’a pas de fiche : c’est le seul endroit où son absence se voit. Une vérification par jour.</p>
   ${stripHtml(days, 'days')}
   <div class="work">
     ${pagesHtml(day.pages)}
     <div>
       <div class="where">${esc(day.where)}</div>
       <div class="${day.pydelity ? 'two' : ''}">
-        <div class="box"><h4>${day.seances.length} séances in our graph, one fiche each</h4>
+        <div class="box"><h4>${day.seances.length} séances dans notre graphe, une fiche chacune</h4>
           <ol class="list">${day.seances.map((s) => `<li>${esc(s.heading)}</li>`).join('')}</ol></div>
-        ${day.pydelity ? `<div class="box"><h4>${day.pydelity.length} séances read by pydelity</h4>
+        ${day.pydelity ? `<div class="box"><h4>${day.pydelity.length} séances lues par pydelity</h4>
           <ol class="list">${day.pydelity.map((h) => `<li>${esc(h)}</li>`).join('')}</ol></div>` : ''}
       </div>
-      ${day.pydelity && day.pydelity.length !== day.seances.length ? '<p class="meta"><mark>The two readings disagree on how many séances this day holds.</mark> The page decides which is right.</p>' : ''}
+      ${day.pydelity && day.pydelity.length !== day.seances.length ? '<p class="meta"><mark>Les deux lectures ne comptent pas le même nombre de séances ce jour-là.</mark> La page décide.</p>' : ''}
       ${othersHtml(day)}
       ${aspectsHtml('days', draft)}
       ${controlsHtml('days', draft, day)}
@@ -696,119 +899,357 @@ function daysView() {
   </div>`;
 }
 
-// ---------- screen 3: fiches ----------
+// ---------- team screen: séances, as our graph read them ----------
 
-// A séance has a fiche from our graph and, where the two graphs disagree, one from pydelity's. The
-// reading switch picks which one is shown; where they agree there is only one, and it stands for both.
-function shownFiche(seance) {
-  const fiches = seance.fiches || (seance.fiche ? { ours: seance.fiche } : {});
-  if (state.reading === 'pydelity' && fiches.pydelity) return { fiche: fiches.pydelity, from: "pydelity's graph" };
-  if (!fiches.ours) return null;
-  const shared = seance.graphs?.status === 'same' ? ' (both graphs give the same input)' : '';
-  return { fiche: fiches.ours, from: `our graph${shared}` };
-}
-
-function ficheHtml(seance) {
-  const shown = shownFiche(seance);
-  if (!shown) {
-    return `<div class="fiche-missing">Fiche not generated yet. Until it is, check what it will be built from, below: a mistake there is a mistake in the fiche.</div>`;
-  }
-  return pagesHtml(shown.fiche.pages, (path) => `batches/${state.batchId}/${path}`, (_, index) => `Fiche from ${shown.from}, page ${index + 1}`);
-}
-
-function fichesView() {
+function seancesView() {
   const seances = state.batch.seances;
-  const seance = seances[state.position.fiches];
+  const seance = seances[state.position.seances];
   const draft = draftFor(seance);
-  const activities = seance.activities.map((a) => `<li>${esc(a.title || 'Activity')} — ${a.minutes == null ? '<mark>no duration</mark>' : esc(a.minutes) + ' min'}</li>`).join('');
-  const routines = seance.routines.length ? seance.routines.map((r) => esc(r.name)).join(' · ') : '<mark>none linked</mark>';
-  const named = seance.routineSentences.length ? `<div class="meta">The guide says: « …${seance.routineSentences.map(esc).join(' » · « …')} »</div>` : '';
-  const hasFiche = Boolean(shownFiche(seance));
-  const guideAndFiche = hasFiche ? `<div class="two">${pagesHtml(seance.pages)}${ficheHtml(seance)}</div>` : pagesHtml(seance.pages);
-  return `<h2>Is each fiche faithful to the guide?</h2>
-  <p class="meta">Every séance of these weeks.${disagreementCount(seances)} ${seance.marked ? `${seance.marked} word${seance.marked === 1 ? '' : 's'} here not found on the page, highlighted.` : 'Every word of this séance is on the page.'}</p>
-  ${stripHtml(seances, 'fiches')}
+  const activities = seance.activities.map((a) => `<li>${esc(a.title || 'Activité')} — ${a.minutes == null ? '<mark>sans durée</mark>' : esc(a.minutes) + ' min'}</li>`).join('');
+  const routines = seance.routines.length ? seance.routines.map((r) => esc(r.name)).join(' · ') : '<mark>aucune reliée</mark>';
+  const named = seance.routineSentences.length ? `<div class="meta">Le guide dit : « …${seance.routineSentences.map(esc).join(' » · « …')} »</div>` : '';
+  const marked = seance.marked ? `${seance.marked} mot${seance.marked === 1 ? '' : 's'} introuvable${seance.marked === 1 ? '' : 's'} sur la page, surligné${seance.marked === 1 ? '' : 's'}. Le surlignage ne voit ni un mot manquant, ni l’ordre, ni un nombre faux.` : '';
+  return `<h2>Notre graphe a-t-il bien lu chaque séance ?</h2>
+  <p class="meta">Ce que les fiches utilisent.${disagreementCount(seances)} ${marked}</p>
+  ${stripHtml(seances, 'seances')}
   <div class="work">
-    ${guideAndFiche}
+    ${pagesHtml(seance.pages)}
     <div>
       <div class="where">${esc(seance.where)}</div>
       <div class="title">${esc(seance.heading)}</div>
-      ${hasFiche ? '' : ficheHtml(seance)}
       ${graphsBannerHtml(seance, 'séance', draft)}
       ${readingSwitchHtml('pydelity' in seance, seance)}
       ${showingDifferences(seance) ? differencesHtml(seance) : showingPydelity('pydelity' in seance)
-        ? `<div class="box"><h4>pydelity's reading of this séance</h4>${seance.pydelity ? pySessionHtml(seance.pydelity)
-            : '<p class="meta">pydelity has no séance paired with this one: it may have merged it into another. Compare the day\'s two lists on screen 2.</p>'}</div>`
-        : `<div class="box"><h4>Built from — activities</h4><ol class="list">${activities || '<li class="meta">none recorded</li>'}</ol>
-        <h4>Language</h4><div>${esc(seance.language || '—')}</div>
+        ? `<div class="box"><h4>La lecture de pydelity</h4>${seance.pydelity ? pySessionHtml(seance.pydelity)
+            : '<p class="meta">pydelity n’a pas de séance correspondante : il l’a peut-être fusionnée avec une autre. Comparez les deux listes de la journée.</p>'}</div>`
+        : `<div class="box"><h4>Activités</h4><ol class="list">${activities || '<li class="meta">aucune notée</li>'}</ol>
+        <h4>Langue</h4><div>${esc(seance.language || '—')}</div>
         <h4 style="margin-top:8px">Routine</h4><div>${routines}</div>${named}</div>
-      <div class="box"><h4>Built from — text</h4><div class="text">${segmentsHtml(seance.segments)}</div></div>`}
+      <div class="box"><h4>Texte</h4><div class="text">${segmentsHtml(seance.segments)}</div></div>`}
       ${othersHtml(seance)}
-      ${aspectsHtml('fiches', draft)}
-      ${controlsHtml('fiches', draft, seance)}
+      ${aspectsHtml('seances', draft)}
+      ${controlsHtml('seances', draft, seance)}
     </div>
   </div>`;
 }
 
-// ---------- corrections: the log ----------
+// ---------- the experts' screen: one fiche at a time, beside its guide page ----------
+
+const PHASE_NAMES = { 1: 'Mise en train / Révision', 2: 'Présentation / Découverte', 3: 'Pratique guidée / Analyse', 4: 'Pratique autonome', 5: 'Évaluation / Contrôle' };
+const IDENTITY = [['cb', 'Compétence de base (CB)'], ['oa', 'Objectif d’apprentissage (OA)'], ['os', 'Objectif spécifique (OS)'], ['contenu', 'Contenu'], ['materiel', 'Matériel']];
+// What the fiche adds to the guide (◊) and what an expert must still complete or confirm.
+const FOR_EXPERTS = /(◊|\[à compléter[^\]]*\]|\(proposition à valider\))/u;
+
+// The fiche as lines an expert can point at: its objectives, then each phase's duration and lines.
+// A line's id is its place in the writer's content, so a flag finds its line again on the next visit.
+function ficheSections(content) {
+  const identity = {
+    title: 'Objectifs et matériel',
+    lines: IDENTITY.filter(([key]) => content[key]).map(([key, label]) => ({ id: key, label, text: content[key] })),
+  };
+  const phases = content.phases.map((phase, i) => ({
+    title: `${phase.phase}. ${PHASE_NAMES[phase.phase] || ''}`,
+    head: { id: `p${i}.t`, label: 'Durée', head: true, text: `${phase.minutes ?? '?'} min${phase.activite ? ` — ${phase.activite}` : ''}` },
+    lines: [
+      ...(phase.enseignant || []).map((text, j) => ({ id: `p${i}.e${j}`, who: 'Enseignant(e)', label: 'Enseignant(e)', text })),
+      ...(phase.eleves || []).map((text, j) => ({ id: `p${i}.l${j}`, who: 'Élèves', label: 'Élèves', text })),
+      ...(phase.modalites ? [{ id: `p${i}.m`, who: 'Modalités', label: 'Modalités', text: phase.modalites }] : []),
+    ],
+  }));
+  return [identity, ...phases];
+}
+
+const ficheLines = (content) => ficheSections(content).flatMap((section) =>
+  [section.head, ...section.lines].filter(Boolean).map((line) => ({ ...line, section: section.title })));
+
+function markedHtml(text) {
+  return String(text ?? '').split(FOR_EXPERTS).filter((piece) => piece !== '').map((piece) => {
+    if (piece === '◊') return '<span class="addmark" title="Ajout de la fiche : le guide ne le dit pas">◊</span>';
+    return FOR_EXPERTS.test(piece) ? `<span class="todo">${esc(piece)}</span>` : esc(piece);
+  }).join('');
+}
+
+// What a machine can check before a person reads a line. The minutes are counted per activity:
+// a phase names its activity, and when it names none, phase 1 belongs to the first activity and
+// phase 5 to the last (FICHE_FORMAT.md: phase 1 once, 2 to 4 per activity, 5 once at the end).
+// A total that adds up can still hide two activities whose minutes were traded (s024).
+function ficheChecks(item) {
+  const { content, borrowedFrom = [] } = item.fiche;
+  const activities = sourceActivities(item);
+  const minutes = activities.map(() => 0);
+  const strays = [];
+  for (const phase of content.phases) {
+    const named = /Activité (\d+)/.exec(phase.activite || '')?.[1];
+    const at = named ? activities.findIndex((a) => String(a.number) === named)
+      : activities.length === 1 || phase.phase === 1 ? 0 : phase.phase === 5 ? activities.length - 1 : -1;
+    if (at >= 0 && at < activities.length) minutes[at] += phase.minutes || 0;
+    else if (activities.length) strays.push(phase);
+  }
+  const durations = activities.flatMap((activity, i) => (activity.minutes != null && minutes[i] !== activity.minutes
+    ? [`${activity.number != null ? `Activité ${activity.number}` : 'L’activité'} (${activity.title}) : ${minutes[i]} min dans la fiche, ${activity.minutes} min dans ${FICHE_GRAPHS[item.graph]}.`]
+    : []));
+  for (const phase of strays) durations.push(`La phase ${phase.phase} (${phase.activite || 'sans activité'}) ne correspond à aucune activité du guide.`);
+  const lines = ficheLines(content);
+  return {
+    durations,
+    toComplete: lines.filter((line) => line.text.includes('[à compléter')),
+    proposals: lines.filter((line) => line.text.includes('(proposition à valider)')),
+    additions: lines.filter((line) => line.text.includes('◊')),
+    notes: borrowedFrom.filter((source) => source.note).map((source) => source.note),
+  };
+}
+
+const plural = (n, word, words = `${word}s`) => `${n} ${n === 1 ? word : words}`;
+
+// A fiche counts as read once someone has left a remark on this exact file. A remark on an
+// earlier version shows the fiche was read, then changed.
+const remarkOn = (verdict) => Boolean(verdict.comment?.trim());
+function ficheStatus(item) {
+  const remarks = verdictsFor(item).filter(remarkOn);
+  if (remarks.some((verdict) => isCurrent(verdict, item))) return 'noted';
+  return remarks.length ? 'started' : '';
+}
+
+const pageNumber = (key) => Number(key.split('-')[1]);
+const pageWords = (keys) => (keys.length > 1 ? `p. ${pageNumber(keys[0])}–${pageNumber(keys.at(-1))}` : `p. ${pageNumber(keys[0])}`);
+
+// Everything a fiche is built from, one tab each: its séance's page, a séance the guide sends the
+// teacher to, the routine it follows — and the fiche itself as the teacher will receive it.
+function sourceTabs(item) {
+  const seance = item.seance;
+  const tabs = [{ id: 'page', label: `Guide, ${pageWords(seance.pages)}`, keys: seance.pages }];
+  (item.fiche.borrowedFrom || []).forEach((source, i) => tabs.push({ id: `b${i}`, label: `${pageWords(source.pages)} — séance citée`, keys: source.pages, note: source.note }));
+  seance.routines.forEach((reference, i) => {
+    const routine = state.batch.routines.find((candidate) => candidate.node === reference.node);
+    if (routine?.pages?.length) tabs.push({ id: `r${i}`, label: `Routine : ${routine.name}`, keys: routine.pages });
+  });
+  tabs.push({ id: 'layout', label: 'La fiche mise en page', layout: true });
+  return tabs;
+}
+
+function sourcesHtml(item) {
+  const tabs = sourceTabs(item);
+  const tab = tabs.find((candidate) => candidate.id === state.sourceTab) || tabs[0];
+  const body = tab.layout
+    ? pagesHtml(item.fiche.pages, (path) => `batches/${state.batchId}/${path}`, (_, i) => `Fiche, page ${i + 1}`)
+      + `<p class="meta"><a href="batches/${esc(state.batchId)}/${esc(item.fiche.pdf)}" target="_blank" rel="noopener">Ouvrir le PDF que l’enseignant recevra</a></p>`
+    : pagesHtml(tab.keys);
+  const note = tab.note ? `<p class="status warn">Attention : ${esc(tab.note)}.</p>` : '';
+  return `<div class="sources"><div class="tabs" role="group" aria-label="Ce qui est affiché">${tabs.map((candidate) =>
+    `<button data-act="source" data-v="${candidate.id}" aria-pressed="${candidate.id === tab.id}">${esc(candidate.label)}</button>`).join('')}</div>${note}${body}</div>`;
+}
+
+function checksHtml(checks) {
+  const lines = checks.durations.length
+    ? checks.durations.map((text) => `<li class="stop">${esc(text)}</li>`)
+    : ['<li class="fine">Les minutes de chaque activité suivent la lecture du guide dont la fiche est tirée.</li>'];
+  if (checks.toComplete.length) {
+    lines.push(`<li class="stop">${plural(checks.toComplete.length, 'partie', 'parties')} à compléter avant l’envoi aux enseignants, <span class="todo">en orange</span> ci-dessous.</li>`);
+  }
+  if (checks.proposals.length) lines.push(`<li>${plural(checks.proposals.length, 'proposition', 'propositions')} à valider, en orange.</li>`);
+  if (checks.additions.length) lines.push(`<li>${plural(checks.additions.length, 'ligne ajoutée', 'lignes ajoutées')} par la fiche, marquée${checks.additions.length === 1 ? '' : 's'} <span class="addmark">◊</span> : le guide ne le dit pas.</li>`);
+  for (const note of checks.notes) lines.push(`<li class="stop">Renvoi du guide : ${esc(note)}.</li>`);
+  return `<div class="checks"><h4>Contrôles automatiques</h4><ul>${lines.join('')}</ul></div>`;
+}
+
+function lineHtml(line) {
+  const label = line.who ? '' : `<b>${esc(line.label)} :</b> `;
+  return `<div class="ln${line.text.includes('◊') ? ' add' : ''}">${label}${markedHtml(line.text)}</div>`;
+}
+
+function ficheBodyHtml(item) {
+  return ficheSections(item.fiche.content).map((section) => {
+    let lastWho = null;
+    const lines = section.lines.map((line) => {
+      const who = line.who && line.who !== lastWho ? `<div class="who">${esc(line.who)}</div>` : '';
+      lastWho = line.who;
+      return who + lineHtml(line);
+    }).join('');
+    const head = section.head ? lineHtml(section.head) : '';
+    return `<section class="fsec"><h4>${esc(section.title)}</h4>${head}${lines}</section>`;
+  }).join('');
+}
+
+function remarkHtml(item, draft) {
+  const saved = myVerdict(item);
+  const canSave = draft.comment.trim() !== '' || remarkOn(saved || {});
+  return `<div class="decide"><label for="comment" style="margin-top:0">Vos remarques sur cette fiche</label>
+    <textarea id="comment" data-comment="1" rows="8" placeholder="Ce qui est juste, ce qui manque, ce qui est faux, et ce que dit le guide. Citez la ligne ou l’étape dont vous parlez.">${esc(draft.comment)}</textarea>
+    <div class="row"><button class="go" data-act="remark" data-v="next" ${canSave ? '' : 'disabled'}>Enregistrer et passer à la suivante</button>
+      <button class="ghost" data-act="remark" ${canSave ? '' : 'disabled'}>Enregistrer</button></div></div>`;
+}
+
+const STATUS_LEGEND = [['noted', 'remarque enregistrée'], ['started', 'remarque sur une version antérieure'], ['', 'à relire']];
+
+function ficheListHtml() {
+  const entries = itemsOf('fiches');
+  const counts = {};
+  for (const item of entries.flatMap(versionsOf)) counts[ficheStatus(item)] = (counts[ficheStatus(item)] || 0) + 1;
+  const days = new Map();
+  entries.forEach((entry, index) => days.set(entry.seance.where, [...(days.get(entry.seance.where) || []), { entry, index }]));
+  const tally = STATUS_LEGEND.filter(([status]) => counts[status]).map(([status, word]) => `${counts[status]} ${word}`).join(' · ');
+  const statusWord = (item) => STATUS_LEGEND.find(([status]) => status === ficheStatus(item))[1];
+  const dots = (entry) => versionsOf(entry).map((item) =>
+    `<i class="dot ${ficheStatus(item)}" title="Fiche ${item.graph === 'ours' ? 'de notre graphe' : 'pydelity'} : ${statusWord(item)}"></i>`).join('');
+  return `<details class="flist" data-list="1" ${state.listOpen ? 'open' : ''}><summary>Toutes les séances (${entries.length}) — fiches : ${esc(tally)}</summary>
+    <div class="legendrow">${STATUS_LEGEND.map(([status, word]) => `<span><i class="dot ${status}"></i>${word}</span>`).join('')}
+      <span>Un point par fiche : notre graphe, puis pydelity quand il y en a une.</span></div>
+    <div class="days">${[...days].map(([where, list]) => `<div><h4>${esc(where)}</h4>${list.map(({ entry, index }) =>
+      `<button class="fi${index === state.position.fiches ? ' here' : ''}" data-act="go" data-i="${index}"><span class="dots">${dots(entry)}</span>${esc(entry.seance.heading)}</button>`).join('')}</div>`).join('')}</div></details>`;
+}
+
+function whichFicheHtml(entry, item) {
+  const pydelityNote = '<span><strong>Vous relisez la fiche tirée de la lecture de pydelity.</strong> Vos décisions ici ne valent que pour elle.</span>';
+  if (entry.ours && entry.pydelity) {
+    const button = (graph, label) => `<button data-act="ficheGraph" data-v="${graph}" aria-pressed="${item.graph === graph}"><i class="dot ${ficheStatus(entry[graph])}"></i> ${label}</button>`;
+    return `<div class="which${item.graph === 'pydelity' ? ' py' : ''}"><span class="meta">Deux fiches pour cette séance :</span>
+      <div class="switch" role="group" aria-label="Quelle fiche">${button('ours', 'Notre graphe')}${button('pydelity', 'pydelity')}</div>
+      ${item.graph === 'pydelity' ? pydelityNote : ''}</div>`;
+  }
+  if (item.graph === 'pydelity') return `<div class="which py"><span><strong>Seule la lecture de pydelity a une fiche pour cette séance.</strong> Notre graphe n’en a pas.</span></div>`;
+  return '';
+}
+
+function fichesView() {
+  const entries = itemsOf('fiches');
+  const heading = '<h2>La fiche est-elle fidèle au guide ?</h2>';
+  if (!entries.length) return `${heading}<p class="meta">Aucune fiche n’a encore été produite pour ce lot.</p>`;
+  state.position.fiches = Math.min(state.position.fiches, entries.length - 1);
+  const entry = entries[state.position.fiches];
+  const item = shownFiche(entry);
+  const draft = draftFor(item);
+  const mine = myVerdict(item);
+  const date = (verdict) => esc(String(verdict.at).slice(0, 10));
+  const outdated = mine && remarkOn(mine) && !isCurrent(mine, item)
+    ? `<p class="status warn">Vous avez relu une version antérieure de cette fiche (${date(mine)}). Elle a été refaite depuis : relisez-la.</p>` : '';
+  const decided = mine && isCurrent(mine, item) && remarkOn(mine)
+    ? `<p class="meta">Votre remarque du ${date(mine)} est enregistrée. Vous pouvez la modifier.</p>` : '';
+  const withoutFiche = state.batch.seances.filter((seance) => !entries.some((candidate) => candidate.seance === seance));
+  const without = withoutFiche.length
+    ? ` ${plural(withoutFiche.length, 'séance n’a', 'séances n’ont')} pas de fiche : ${esc([...new Set(withoutFiche.map((s) => s.heading))].join(', '))}.` : '';
+  return `${heading}
+  <p class="meta">Lisez la fiche à côté de la page du guide, puis écrivez ce que vous remarquez. <span class="addmark">◊</span> marque ce que la fiche ajoute au guide ; <span class="todo">en orange</span>, ce qui reste à compléter ou à valider.${without}</p>
+  ${ficheListHtml()}
+  <div class="row" style="align-items:flex-end;justify-content:space-between">
+    <div><div class="where">${esc(item.where)} · séance ${state.position.fiches + 1} sur ${entries.length}</div><div class="title" style="margin:0">${esc(item.heading)}</div></div>
+    <div class="row" style="margin:0"><button class="ghost" data-act="prev">← Précédente</button><button class="ghost" data-act="nextTodo">Suivante à relire →</button></div>
+  </div>
+  ${whichFicheHtml(entry, item)}${outdated}${decided}${othersHtml(item)}
+  <div class="ficheWork">
+    ${sourcesHtml(item)}
+    <div>${checksHtml(ficheChecks(item))}${ficheBodyHtml(item)}${remarkHtml(item, draft)}</div>
+  </div>`;
+}
+
+// One remark per reader and fiche, tied to the file's md5 so a regenerated fiche reads as unread.
+async function saveRemark(item, moveOn) {
+  if (!state.db || !state.me) { say('Connectez-vous pour enregistrer.', true); return; }
+  const draft = draftFor(item);
+  const body = {
+    comment: draft.comment, batch: state.batchId, item: item.id, key: itemKey(item), node: item.node,
+    version: item.version, kind: 'fiches', where: `${item.where} · ${item.logHeading}`,
+    fiche: item.fiche.md5, pdf: item.fiche.pdf, graph: item.graph, judge: state.me, at: new Date().toISOString(),
+  };
+  try {
+    await state.db.doc(`verdicts/${verdictId(item, state.me)}`).set(body);
+    delete state.drafts[itemKey(item)];
+    if (moveOn) moveToNextFiche();
+    remember();
+    say('Remarque enregistrée.');
+    render();
+  } catch (error) {
+    say(notSaved(error), true);
+  }
+}
+
+// The next fiche this reader has left no remark on, after the current one and then from the start.
+function moveToNextFiche() {
+  const entries = itemsOf('fiches');
+  const undecided = (item) => { const mine = myVerdict(item); return !(isCurrent(mine, item) && remarkOn(mine)); };
+  const here = state.position.fiches;
+  // "Next" never means the fiche already on screen.
+  const showing = shownFiche(entries[here]);
+  const firstUndecided = (entry) => versionsOf(entry).find((item) => item !== showing && undecided(item));
+  // The other fiche of this séance first, then the séances after it, then from the start.
+  const order = [here, ...entries.map((_, i) => i).filter((i) => i > here), ...entries.map((_, i) => i).filter((i) => i < here)];
+  for (const index of order) {
+    const item = firstUndecided(entries[index]);
+    if (!item) continue;
+    state.position.fiches = index;
+    state.ficheGraph = item.graph;
+    break;
+  }
+  state.sourceTab = 'page';
+}
+
+// ---------- the team's log of mistakes ----------
 
 function correctionsView() {
   const rows = [...state.errors].sort((a, b) => String(b.at).localeCompare(String(a.at)));
-  return `<h2>Mistakes found</h2>
-  <p class="meta">Every aspect marked partly right or wrong lands here by itself; an expert's correction is added by hand. Each is traced to its source and fixed there.</p>
-  ${rows.length ? `<div class="scroll"><table class="stack"><thead><tr><th>Where</th><th>Level</th><th>Mistake</th><th>Source</th><th>Fix</th><th>Status</th></tr></thead><tbody>
+  return `<h2>Erreurs trouvées</h2>
+  <p class="meta">Chaque ligne signalée dans une fiche et chaque réponse « En partie » ou « Non » arrive ici d’elle-même ; une correction d’expert s’ajoute à la main. Chacune est remontée à son origine et corrigée là. Rien n’est jamais effacé : une réponse changée retire l’erreur, une erreur retrouvée la rouvre.</p>
+  ${rows.length ? `<div class="scroll"><table class="stack"><thead><tr><th>Où</th><th>Gravité</th><th>Erreur</th><th>Origine</th><th>Correction</th><th>État</th></tr></thead><tbody>
   ${rows.map((r) => `<tr><td>${esc(r.where)}<div class="meta">${esc(r.edition)} · ${esc(nameOf(r.by))}</div></td>
-    <td><span class="pill ${r.level === 'blocker' ? 'blocker' : ''}">${esc(r.level)}</span></td><td>${esc(r.what)}</td>
-    <td><select class="f" data-src="${esc(r.id)}" aria-label="Source">${SOURCES.map((s) => `<option ${r.source === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></td>
-    <td><input type="text" data-fix="${esc(r.id)}" aria-label="Fix" value="${esc(r.fix)}" placeholder="Where it was fixed"></td>
-    <td><button class="ghost" data-act="toggleFixed" data-id="${esc(r.id)}">${r.status === 'fixed' ? 'Fixed' : 'Open'}</button></td></tr>`).join('')}
-  </tbody></table></div>` : '<p class="meta">Nothing logged yet.</p>'}
+    <td><span class="pill ${r.level === 'blocker' ? 'blocker' : ''}">${esc(LEVEL_NAMES[r.level] || r.level)}</span></td><td>${esc(r.what)}</td>
+    <td><select class="f" data-src="${esc(r.id)}" aria-label="Origine">${SOURCES.map((s) => `<option value="${esc(s)}" ${r.source === s ? 'selected' : ''}>${esc(sourceName(s))}</option>`).join('')}</select></td>
+    <td><input type="text" data-fix="${esc(r.id)}" aria-label="Correction" value="${esc(r.fix)}" placeholder="Où elle a été corrigée"></td>
+    <td>${statusCellHtml(r)}</td></tr>`).join('')}
+  </tbody></table></div>` : '<p class="meta">Rien de noté pour l’instant.</p>'}
   ${commentsHtml()}
-  <h3>Add an expert's correction</h3>
+  <h3>Ajouter la correction d’un expert</h3>
   <form id="errorForm" style="max-width:760px">
     <div class="two">
-      <div><label for="e-where">Where (séance or fiche)</label><input type="text" id="e-where" name="where" required></div>
-      <div><label for="e-level">Level</label><select class="f" id="e-level" name="level">${LEVELS.map((l) => `<option>${l}</option>`).join('')}</select></div>
+      <div><label for="e-where">Où (séance ou fiche)</label><input type="text" id="e-where" name="where" required></div>
+      <div><label for="e-level">Gravité</label><select class="f" id="e-level" name="level">${LEVELS.map((l) => `<option value="${l}">${LEVEL_NAMES[l]}</option>`).join('')}</select></div>
     </div>
-    <label for="e-what">The mistake, and the correction</label><textarea id="e-what" name="what" required></textarea>
-    <label for="e-source">Source</label><select class="f" id="e-source" name="source">${SOURCES.map((s) => `<option>${esc(s)}</option>`).join('')}</select>
-    <div class="row"><button class="go" type="submit">Add to the log</button></div>
+    <label for="e-what">L’erreur, et sa correction</label><textarea id="e-what" name="what" required></textarea>
+    <label for="e-source">Origine</label><select class="f" id="e-source" name="source">${SOURCES.map((s) => `<option value="${esc(s)}">${esc(sourceName(s))}</option>`).join('')}</select>
+    <div class="row"><button class="go" type="submit">Ajouter au journal</button></div>
   </form>`;
 }
 
-// Free comments and "can't tell" notes are not mistakes, but someone has to read them.
+function statusCellHtml(logged) {
+  if (logged.status === 'withdrawn') return '<span class="meta">Retirée — le relecteur a changé sa réponse</span>';
+  const button = `<button class="ghost" data-act="toggleFixed" data-id="${esc(logged.id)}">${logged.status === 'fixed' ? 'Corrigée' : 'Ouverte'}</button>`;
+  const who = logged.status === 'fixed' && logged.fixedBy ? `<div class="meta">par ${esc(nameOf(logged.fixedBy))}, ${esc(String(logged.fixedAt).slice(0, 10))}</div>` : '';
+  const again = (logged.history || []).some((h) => /^(trouvé à nouveau|found again)/.test(h.what)) ? '<div class="meta">trouvée à nouveau</div>' : '';
+  return button + who + again;
+}
+
+// Free comments and open questions are not mistakes, but someone has to read them.
 function commentsHtml() {
   const entries = [];
   for (const v of state.verdicts.values()) {
     if (v.comment) entries.push({ v, what: v.comment });
     for (const [aspect, value] of Object.entries(v.aspects || {})) {
-      if (value !== 'unsure') continue;
-      const label = aspectLabel(v.kind, aspect);
-      entries.push({ v, what: `Can't tell — ${label}: ${v.notes?.[aspect] || '(no note)'}` });
+      if (!isQuestion(value)) continue;
+      const label = v.fiche && String(v.key).startsWith('fiche-') ? 'Ligne de la fiche' : aspectLabel(legacyView(v.kind), aspect);
+      entries.push({ v, what: `Question — ${label} : ${v.notes?.[aspect] || '(sans note)'}` });
     }
   }
   if (!entries.length) return '';
   entries.sort((a, b) => String(b.v.at).localeCompare(String(a.v.at)));
-  return `<h3>Comments and open questions</h3>
-  <div class="scroll"><table class="stack"><thead><tr><th>Where</th><th>Who</th><th>Said</th></tr></thead><tbody>
+  return `<h3>Remarques et questions ouvertes</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Où</th><th>Qui</th><th>Dit</th></tr></thead><tbody>
   ${entries.map(({ v, what }) => `<tr><td>${esc(v.where)}</td><td>${esc(nameOf(v.judge))}</td><td style="white-space:pre-wrap">${esc(what)}</td></tr>`).join('')}
   </tbody></table></div>`;
 }
 
 async function addError(form) {
-  if (!state.db || !state.me) { say('Sign in to add to the log.', true); return; }
+  if (!state.db || !state.me) { say('Connectez-vous pour ajouter au journal.', true); return; }
   const data = Object.fromEntries(new FormData(form));
   try {
-    await state.db.collection('errors').add({ ...data, batch: state.batchId, edition: state.batch.edition, kind: 'expert', fix: '', status: 'open', by: state.me, at: new Date().toISOString() });
+    const now = new Date().toISOString();
+    await state.db.collection('errors').add({ ...data, batch: state.batchId, edition: state.batch.edition, kind: 'expert', fix: '', status: 'open', history: [{ at: now, by: state.me, what: 'ajoutée à la main' }], by: state.me, at: now });
     form.reset();
-    say('Added to the log.');
-  } catch (error) { say(`Not added (${error.code || error.message}).`, true); }
+    say('Ajouté au journal.');
+  } catch (error) { say(`Pas ajouté (${error.code || error.message}).`, true); }
 }
 
 async function updateError(id, fields) {
   if (!state.db) return;
   try { await state.db.doc(`errors/${id}`).update(fields); }
-  catch (error) { say(`Not changed (${error.code || error.message}).`, true); }
+  catch (error) { say(`Pas modifié (${error.code || error.message}).`, true); }
 }
 
 // ---------- summary ----------
@@ -818,57 +1259,76 @@ function bars(counts, total, bad) {
     `<div class="bar${bad ? ' bad' : ''}"><span>${esc(label)}</span><i style="width:${total ? (100 * n) / total : 0}%"></i><span>${n}</span></div>`).join('');
 }
 
+const isFicheVerdict = (verdict) => String(verdict.key || '').startsWith('fiche-');
+
+function ficheTally(fiches) {
+  const read = fiches.filter((item) => ficheStatus(item) === 'noted');
+  const earlier = fiches.filter((item) => ficheStatus(item) === 'started');
+  return { fiches, read, earlier, toRead: fiches.length - read.length - earlier.length };
+}
+
 function summaryView() {
-  const kinds = [['routines', 'routines'], ['days', 'days'], ['fiches', 'fiches']];
-  const figures = kinds.map(([view, word]) => {
-    const items = itemsOf(view);
-    const checked = items.filter((item) => verdictsFor(item.id).length).length;
-    return `<div><strong>${checked}/${items.length}</strong><span>${word} checked</span></div>`;
-  }).join('');
-  const wrongByAspect = {};
+  const tallies = Object.keys(FICHE_GRAPHS).map((graph) => ({ graph, ...ficheTally(state.ficheSets[graph]) }));
+  const ficheTable = `<div class="scroll"><table class="stack"><thead><tr><th>Fiches tirées de</th><th>Avec une remarque</th><th>Remarque sur une version antérieure</th><th>Pas encore relues</th></tr></thead><tbody>
+    ${tallies.map((t) => `<tr><td>${FICHE_GRAPHS[t.graph]} (${t.fiches.length})</td><td><strong>${t.read.length}</strong></td><td>${t.earlier.length}</td><td>${t.toRead}</td></tr>`).join('')}
+  </tbody></table></div>`;
+  const graphFigures = [['routines', 'routines'], ['days', 'jours'], ['seances', 'séances']].map(([view, word]) =>
+    `<div><strong>${checkedCount(view)}/${itemsOf(view).length}</strong><span>${word} vérifiés en entier</span></div>`).join('');
+  const found = {};
   for (const v of state.verdicts.values()) for (const [aspect, value] of Object.entries(v.aspects || {})) {
     if (!isMistake(value)) continue;
-    const label = `${v.kind}: ${aspectLabel(v.kind, aspect)}`;
-    wrongByAspect[label] = (wrongByAspect[label] || 0) + 1;
+    const label = isFicheVerdict(v) ? `fiche : ${choiceOf(value).label.toLowerCase()}` : `${legacyView(v.kind)} : ${aspectLabel(legacyView(v.kind), aspect).toLowerCase()}`;
+    found[label] = (found[label] || 0) + 1;
   }
+  const mistakes = state.errors.filter((e) => e.status !== 'withdrawn');
   const levelCounts = {}, sourceCounts = {};
-  for (const e of state.errors) { levelCounts[e.level] = (levelCounts[e.level] || 0) + 1; sourceCounts[e.source] = (sourceCounts[e.source] || 0) + 1; }
-  const open = state.errors.filter((e) => e.status !== 'fixed');
+  for (const e of mistakes) {
+    levelCounts[LEVEL_NAMES[e.level] || e.level] = (levelCounts[LEVEL_NAMES[e.level] || e.level] || 0) + 1;
+    sourceCounts[sourceName(e.source)] = (sourceCounts[sourceName(e.source)] || 0) + 1;
+  }
+  const open = state.errors.filter(isOpen);
   const blockers = open.filter((e) => e.level === 'blocker').length;
-  const fiches = state.batch.seances;
-  const generated = fiches.filter((s) => s.fiche).length;
+  const majors = open.filter((e) => e.level === 'major').length;
   return `<h2>${esc(state.batch.title)}</h2>
-  <p class="meta">Built ${esc(state.batch.built)} from ${esc(state.batch.graph)}. ${generated}/${fiches.length} fiches generated so far.</p>
-  <div class="figs">${figures}
-    <div><strong>${open.length}</strong><span>mistakes still open</span></div>
-    <div><strong>${blockers}</strong><span>open blockers — none may remain at release</span></div>
+  <p class="meta">Construit le ${esc(state.batch.built)} depuis ${esc(state.batch.graph)}, pour ${state.batch.seances.length} séances.</p>
+  <h3>Les fiches</h3>
+  ${ficheTable}
+  <p class="meta">Pour l’instant, les relecteurs écrivent leurs remarques : aucune fiche n’est encore approuvée pour le chatbot. Les remarques se lisent dans le Journal.</p>
+  <h3>Le graphe et les erreurs</h3>
+  <div class="figs">${graphFigures}
+    <div><strong>${blockers}</strong><span>erreurs bloquantes ouvertes — elles arrêtent le lot</span></div>
+    <div><strong>${majors}</strong><span>erreurs majeures ouvertes — corrigées avant publication</span></div>
   </div>
   <div class="two">
-    <section><h3>Partly right or wrong, by what was checked</h3>${Object.keys(wrongByAspect).length ? bars(wrongByAspect, Math.max(...Object.values(wrongByAspect)), true) : '<p class="meta">Nothing found wrong yet.</p>'}</section>
-    <section><h3>Mistakes by level</h3>${state.errors.length ? bars(levelCounts, state.errors.length, true) : '<p class="meta">None logged.</p>'}
-      <h3>Mistakes by source</h3>${state.errors.length ? bars(sourceCounts, state.errors.length) : '<p class="meta">None logged.</p>'}</section>
+    <section><h3>Ce qui a été trouvé faux</h3>${Object.keys(found).length ? bars(found, Math.max(...Object.values(found)), true) : '<p class="meta">Rien de faux pour l’instant.</p>'}</section>
+    <section><h3>Erreurs par gravité</h3>${mistakes.length ? bars(levelCounts, mistakes.length, true) : '<p class="meta">Aucune.</p>'}
+      <h3>Erreurs par origine</h3>${mistakes.length ? bars(sourceCounts, mistakes.length) : '<p class="meta">Aucune.</p>'}</section>
   </div>
-  <h3>Every check and every mistake</h3>
-  <div class="row"><button class="go" data-act="export">Download as CSV</button><button class="ghost" data-act="copy">Copy CSV</button></div>
-  <p class="meta">For the batch's error log: the record outlives this page.</p>`;
+  <h3>Toutes les réponses et toutes les erreurs</h3>
+  <div class="row"><button class="go" data-act="export">Télécharger en CSV</button><button class="ghost" data-act="copy">Copier le CSV</button></div>
+  <p class="meta">Pour le registre du lot : il survit à cette page.</p>`;
 }
 
 function exportCsv() {
   const quote = (value) => `"${String(value ?? '').replace(/"/g, '""')}"`;
-  const lines = [['record', 'kind', 'item', 'where', 'who', 'aspect', 'verdict', 'level', 'note', 'source', 'status', 'at'].join(',')];
-  for (const v of state.verdicts.values()) for (const [aspect, value] of Object.entries(v.aspects || {})) {
-    lines.push(['check', v.kind, v.item, v.where, nameOf(v.judge), aspect, value, v.levels?.[aspect] || '', v.notes?.[aspect] || '', '', '', v.at].map(quote).join(','));
+  const lines = [['record', 'kind', 'item', 'where', 'who', 'aspect', 'verdict', 'level', 'note', 'source', 'status', 'at', 'history', 'fiche_md5'].join(',')];
+  for (const v of state.verdicts.values()) {
+    if (isFicheVerdict(v)) lines.push(['fiche', 'fiches', v.item, v.where, nameOf(v.judge), '', 'remark', '', v.comment || '', '', '', v.at, '', v.fiche].map(quote).join(','));
+    for (const [aspect, value] of Object.entries(v.aspects || {})) {
+      lines.push(['check', v.kind, v.item, v.where, nameOf(v.judge), aspect, value, v.levels?.[aspect] || '', v.notes?.[aspect] || '', '', '', v.at, '', v.fiche || ''].map(quote).join(','));
+    }
+    if (v.comment && !isFicheVerdict(v)) lines.push(['comment', v.kind, v.item, v.where, nameOf(v.judge), '', '', '', v.comment, '', '', v.at, '', ''].map(quote).join(','));
   }
-  for (const v of state.verdicts.values()) if (v.comment) lines.push(['comment', v.kind, v.item, v.where, nameOf(v.judge), '', '', '', v.comment, '', '', v.at].map(quote).join(','));
-  for (const e of state.errors) lines.push(['mistake', e.kind, e.item, e.where, nameOf(e.by), e.aspect, e.verdict || 'wrong', e.level, e.what, e.source, e.status, e.at].map(quote).join(','));
+  const historyText = (e) => (e.history || []).map((h) => `${h.at.slice(0, 16)} ${nameOf(h.by)}: ${h.what}`).join(' | ');
+  for (const e of state.errors) lines.push(['mistake', e.kind, e.item, e.where, nameOf(e.by), e.aspect, e.verdict || 'wrong', e.level, e.what, e.source, e.status, e.at, historyText(e), e.fiche || ''].map(quote).join(','));
   return lines.join('\n');
 }
 
 async function download() {
   const downloads = await window.claude?.use('downloads');
-  if (!downloads) { say('Download is not available here; use Copy CSV.', true); return; }
-  try { await downloads.save({ filename: `${state.batchId}-review.csv`, data: exportCsv() }); }
-  catch { say('Download declined or refused; Copy CSV still works.', true); }
+  if (!downloads) { say('Le téléchargement n’est pas disponible ici : utilisez « Copier le CSV ».', true); return; }
+  try { await downloads.save({ filename: `${state.batchId}-relecture.csv`, data: exportCsv() }); }
+  catch { say('Téléchargement refusé ; « Copier le CSV » fonctionne toujours.', true); }
 }
 
 // ---------- rendering and events ----------
@@ -879,19 +1339,28 @@ function render() {
   for (const link of document.querySelectorAll('#nav a')) {
     if (link.getAttribute('href') === '#' + view) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
   }
-  for (const kind of ['routines', 'days', 'fiches']) {
-    const items = itemsOf(kind);
-    $(`#n-${kind}`).textContent = `${items.filter((item) => verdictsFor(item.id).length).length}/${items.length}`;
+  for (const kind of ['routines', 'days', 'seances']) {
+    $(`#n-${kind}`).textContent = `${checkedCount(kind)}/${itemsOf(kind).length}`;
   }
-  $('#n-corrections').textContent = state.errors.length ? String(state.errors.filter((e) => e.status !== 'fixed').length) : '';
-  const screens = { routines: routinesView, days: daysView, fiches: fichesView, corrections: correctionsView, summary: summaryView };
+  const allFiches = Object.values(state.ficheSets).flat();
+  $('#n-fiches').textContent = `${allFiches.filter((item) => ficheStatus(item) === 'noted').length}/${allFiches.length}`;
+  $('#n-corrections').textContent = state.errors.length ? String(state.errors.filter(isOpen).length) : '';
+  const screens = { fiches: fichesView, summary: summaryView, routines: routinesView, days: daysView, seances: seancesView, corrections: correctionsView };
   $('#view').innerHTML = screens[view]();
 }
 
 function currentItem() {
   const view = currentView();
+  if (view === 'fiches') return { view, item: shownFiche(itemsOf('fiches')[state.position.fiches]) };
   if (!ASPECTS[view]) return null;
   return { view, item: itemsOf(view)[state.position[view]] };
+}
+
+// Moving to another item closes any open line and shows its own guide page first.
+function moveTo(view, index) {
+  state.position[view] = Math.max(0, Math.min(itemsOf(view).length - 1, index));
+  state.ficheGraph = 'ours';
+  state.sourceTab = 'page';
 }
 
 $('#view').addEventListener('click', (event) => {
@@ -899,38 +1368,40 @@ $('#view').addEventListener('click', (event) => {
   if (!target) return;
   const act = target.dataset.act;
   if (act === 'zoom') { if (event.target.tagName === 'IMG') { state.zoom = !state.zoom; target.classList.toggle('zoom', state.zoom); } return; }
-  if (act === 'toggleFixed') { const e = state.errors.find((x) => x.id === target.dataset.id); return updateError(target.dataset.id, { status: e?.status === 'fixed' ? 'open' : 'fixed' }); }
+  if (act === 'toggleFixed') return toggleFixed(target.dataset.id);
   if (act === 'export') return download();
-  if (act === 'reading') {
-    state.reading = target.dataset.v;
-    try { localStorage.setItem('review.reading', state.reading); } catch {}
-    return render();
-  }
-  if (act === 'copy') { navigator.clipboard.writeText(exportCsv()).then(() => say('Copied.'), () => say('Copy was refused.', true)); return; }
+  if (act === 'reading') { state.reading = target.dataset.v; return render(); }
+  if (act === 'copy') { navigator.clipboard.writeText(exportCsv()).then(() => say('Copié.'), () => say('La copie a été refusée.', true)); return; }
+  if (act === 'source') { state.sourceTab = target.dataset.v; return render(); }
+  if (act === 'ficheGraph') { showFichesOf(target.dataset.v); remember(); return render(); }
   const here = currentItem();
-  if (!here) return;
+  if (!here?.item) return;
   const { view, item } = here;
-  const draft = draftFor(item);
-  const items = itemsOf(view);
-  if (act === 'go') state.position[view] = Number(target.dataset.i);
-  if (act === 'prev') state.position[view] = Math.max(0, state.position[view] - 1);
-  if (act === 'next') state.position[view] = Math.min(items.length - 1, state.position[view] + 1);
-  if (act === 'aspect') draft.aspects[target.dataset.a] = target.dataset.v;
-  if (act === 'allRight') for (const aspect of ASPECTS[view]) draft.aspects[aspect.id] = 'ok';
+  if (act === 'go') moveTo(view, Number(target.dataset.i));
+  if (act === 'prev') moveTo(view, state.position[view] - 1);
+  if (act === 'next') moveTo(view, state.position[view] + 1);
+  if (act === 'nextTodo') moveToNextFiche();
+  if (act === 'aspect') editDraft(item).aspects[target.dataset.a] = target.dataset.v;
+  if (act === 'allRight') for (const aspect of ASPECTS[view]) editDraft(item).aspects[aspect.id] = 'ok';
   if (act === 'save') return saveCheck(view, item);
+  if (act === 'remark') return saveRemark(item, target.dataset.v === 'next');
+  remember();
   render();
 });
 
 $('#view').addEventListener('input', (event) => {
   const here = currentItem();
+  if (!here?.item) return;
   const { note, level } = event.target.dataset;
-  if (here && note) draftFor(here.item).notes[note] = event.target.value;
-  if (here && level) draftFor(here.item).levels[level] = event.target.value;
-  if (here && event.target.dataset.comment) {
-    draftFor(here.item).comment = event.target.value;
-    const save = $('#view [data-act="save"]');
-    if (save) save.disabled = false;
+  if (note) editDraft(here.item).notes[note] = event.target.value;
+  if (level) editDraft(here.item).levels[level] = event.target.value;
+  if (event.target.dataset.comment) {
+    const draft = editDraft(here.item);
+    draft.comment = event.target.value;
+    // Enabled in place: re-rendering would take the cursor out of the box being typed in.
+    for (const save of document.querySelectorAll('#view [data-act="save"], #view [data-act="remark"]')) save.disabled = false;
   }
+  remember();
 });
 
 $('#view').addEventListener('change', (event) => {
@@ -938,6 +1409,11 @@ $('#view').addEventListener('change', (event) => {
   if (src) updateError(src, { source: event.target.value });
   if (fix) updateError(fix, { fix: event.target.value });
 });
+
+// The fiche list's open/closed state survives re-renders; "toggle" does not bubble, hence capture.
+$('#view').addEventListener('toggle', (event) => {
+  if (event.target.dataset?.list) state.listOpen = event.target.open;
+}, true);
 
 $('#view').addEventListener('submit', (event) => {
   event.preventDefault();

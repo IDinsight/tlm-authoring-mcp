@@ -9,16 +9,21 @@
  * fiche here comes out the way the server would produce it.
  *
  * Then LibreOffice turns each .docx into a PDF and pdftoppm each PDF page into a JPEG, and the
- * batch's séances get their fiche pages, one set per graph.
+ * batch's séances get their fiche, one per graph: its page images, the PDF itself and its md5 —
+ * an approval is of that exact file — the writer's content, which the review tool shows as text,
+ * and the other pages it borrows from (a séance the guide refers to by page).
  *
  * Usage (from backend/, after `npm run build`):
- *   node scripts/audit/fiche/render-fiches.mjs --work <dir> --batch-dir <review-tool/batches/<id>>
+ *   node scripts/audit/fiche/render-fiches.mjs --work <dir> --batch-dir <review-tool/batches/<id>> [--no-layout]
+ * --no-layout stamps the batch from the PDFs already in <dir>/pdf without laying them out again: a
+ * new layout is a new file (LibreOffice dates every PDF), so it would void approvals of the old one.
  * <dir> holds fiches.json, inputs/<fiche>.json and content/<fiche>.json (prepare-fiche-inputs.py and
  * the writers). Writes <dir>/docx, <dir>/pdf, the page images under <batch-dir>/fiches/, and updates
  * <batch-dir>/batch.json.
  */
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { documentSchema, renderDocx } from "../../../dist/render/index.js";
@@ -144,8 +149,22 @@ export function ficheTree(input, content) {
   };
 }
 
+const pageKey = (tome, page) => `t${tome}-${String(page).padStart(3, "0")}`;
+
+// The pages a fiche borrows from beyond its own séance's: the séance the guide sends the teacher to
+// (« en se référant au contenu de la Semaine 12 Jour 1 page 173 »), with prepare-fiche-inputs'
+// note when the guide's week or day misnames that page.
+function borrowedFrom(input) {
+  return (input.referenced ?? []).map((ref) => ({
+    title: ref.title, week: ref.week, day: ref.day,
+    pages: ref.pages.map((page) => pageKey(input.header.tome, page)),
+    ...(ref.note ? { note: ref.note } : {}),
+  }));
+}
+
 function main() {
   const args = process.argv.slice(2);
+  const layOut = !args.includes("--no-layout");
   const work = resolve(option(args, "--work"));
   const batchDir = resolve(option(args, "--batch-dir"));
   for (const folder of ["docx", "pdf"]) mkdirSync(join(work, folder), { recursive: true });
@@ -153,28 +172,39 @@ function main() {
 
   const fiches = JSON.parse(readFileSync(join(work, "fiches.json"), "utf8"));
   const written = fiches.filter((f) => existsSync(join(work, "content", `${f.fiche}.json`)));
-  for (const fiche of written) {
-    const input = JSON.parse(readFileSync(join(work, "inputs", `${fiche.fiche}.json`), "utf8"));
-    const content = JSON.parse(readFileSync(join(work, "content", `${fiche.fiche}.json`), "utf8"));
-    const tree = documentSchema.parse(ficheTree(input, content));
-    writeFileSync(join(work, "docx", `${fiche.fiche}.docx`), renderDocx(tree, spec));
+  const readJson = (folder, fiche) => JSON.parse(readFileSync(join(work, folder, `${fiche.fiche}.json`), "utf8"));
+  if (layOut) {
+    for (const fiche of written) {
+      const tree = documentSchema.parse(ficheTree(readJson("inputs", fiche), readJson("content", fiche)));
+      writeFileSync(join(work, "docx", `${fiche.fiche}.docx`), renderDocx(tree, spec));
+    }
+    // One LibreOffice start for every file: it takes seconds to start and milliseconds per page.
+    const docxFiles = written.map((f) => join(work, "docx", `${f.fiche}.docx`));
+    if (docxFiles.length) execFileSync("soffice", ["--headless", "--convert-to", "pdf", "--outdir", join(work, "pdf"), ...docxFiles], { stdio: "ignore" });
   }
-  // One LibreOffice start for every file: it takes seconds to start and milliseconds per page.
-  const docxFiles = written.map((f) => join(work, "docx", `${f.fiche}.docx`));
-  if (docxFiles.length) execFileSync("soffice", ["--headless", "--convert-to", "pdf", "--outdir", join(work, "pdf"), ...docxFiles], { stdio: "ignore" });
 
   const batchPath = join(batchDir, "batch.json");
   const batch = JSON.parse(readFileSync(batchPath, "utf8"));
   const seances = new Map(batch.seances.map((s) => [s.id, s]));
   for (const fiche of written) {
-    const prefix = join(batchDir, "fiches", fiche.fiche);
-    execFileSync("pdftoppm", ["-r", "110", "-jpeg", "-jpegopt", "quality=75", join(work, "pdf", `${fiche.fiche}.pdf`), prefix]);
+    const pdf = join(work, "pdf", `${fiche.fiche}.pdf`);
+    if (layOut) execFileSync("pdftoppm", ["-r", "110", "-jpeg", "-jpegopt", "quality=75", pdf, join(batchDir, "fiches", fiche.fiche)]);
+    copyFileSync(pdf, join(batchDir, "fiches", `${fiche.fiche}.pdf`));
     const pages = readdirSync(join(batchDir, "fiches")).filter((name) => name.startsWith(`${fiche.fiche}-`) && name.endsWith(".jpg")).sort();
     const seance = seances.get(fiche.seance);
-    seance.fiches = { ...(seance.fiches ?? {}), [fiche.graph]: { pages: pages.map((name) => `fiches/${name}`) } };
+    seance.fiches = {
+      ...(seance.fiches ?? {}),
+      [fiche.graph]: {
+        pages: pages.map((name) => `fiches/${name}`),
+        pdf: `fiches/${fiche.fiche}.pdf`,
+        md5: createHash("md5").update(readFileSync(pdf)).digest("hex"),
+        content: readJson("content", fiche),
+        borrowedFrom: borrowedFrom(readJson("inputs", fiche)),
+      },
+    };
   }
   writeFileSync(batchPath, JSON.stringify(batch, null, 1));
-  console.log(`${written.length} of ${fiches.length} fiches laid out`);
+  console.log(`${written.length} of ${fiches.length} fiches ${layOut ? "laid out" : "stamped from their PDFs"}`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) main();
