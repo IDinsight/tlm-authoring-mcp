@@ -33,8 +33,16 @@
  * alignments carry `provenance: "inferred-from-guide"` so experts can tell them
  * from quotes.
  *
+ * With `--pydelity <domain.json>` it reads the guide from pydelity's reading of tome 1 (a
+ * domain.json on the lesson_day → session schema) instead of from the PDF, and builds the
+ * same graph with every rule below unchanged: a second, independent reading of the guide
+ * whose fiches can be compared with ours. pydelity keeps a table's columns apart and reads
+ * the symbols the guide draws as shapes (★ ▲), which pdftotext loses. Ids get their own
+ * salt, so the two graphs never share a node id.
+ *
  * Usage:
  *   node scripts/convert-reading-guide.mjs [--grade ci|cp] --edition <name> <tome1.pdf> <tome2.pdf> <out.json> [report.md] [--inferred <file>]
+ *   node scripts/convert-reading-guide.mjs [--grade ci|cp] --edition <name> --pydelity <domain.json> <out.json> [report.md] [--inferred <file>]
  *
  * Needs `pdftotext` (poppler) on PATH, and python3 with pdfplumber for the routines'
  * step tables (scripts/read-guide-tables.py) and for two printing habits the text layout
@@ -43,7 +51,7 @@
  */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -58,6 +66,7 @@ const GRADE_RULES = { ci: "./reading-guide/ci.mjs", cp: "./reading-guide/cp.mjs"
 
 const args = process.argv.slice(2);
 const inferredPath = takeOption(args, "--inferred");
+const pydelityPath = takeOption(args, "--pydelity");
 const editionName = takeOption(args, "--edition");
 const gradeName = takeOption(args, "--grade") ?? "ci";
 if (!GRADE_RULES[gradeName]) {
@@ -67,14 +76,15 @@ if (!GRADE_RULES[gradeName]) {
 const rules = await import(GRADE_RULES[gradeName]);
 const { GRADE, EDITIONS, ROUTINE_TABLE } = rules;
 const edition = EDITIONS[editionName];
-if (args.length < 3 || inferredPath === null || !edition) {
+if (args.length < (pydelityPath ? 1 : 3) || inferredPath === null || pydelityPath === null || !edition) {
   console.error(
     "convert-reading-guide: expected `[--grade ci|cp] --edition <" + Object.keys(EDITIONS).join("|") + "> " +
-      "<tome1.pdf> <tome2.pdf> <out.json> [report.md] [--inferred <file>]`.",
+      "<tome1.pdf> <tome2.pdf> <out.json> [report.md] [--inferred <file>]`, or `--pydelity <domain.json>` " +
+      "in place of the two PDFs.",
   );
   process.exit(1);
 }
-const [tome1Path, tome2Path, outPath, reportPath] = args;
+const [tome1Path, tome2Path, outPath, reportPath] = pydelityPath ? [null, null, ...args] : args;
 const pdfPaths = [tome1Path, tome2Path];
 
 // ─── Shared properties ────────────────────────────────────────────────────────
@@ -139,7 +149,8 @@ function strandOfDiscipline(discipline) {
 
 // A UUID derived from a stable key (UUIDv5-shaped), so re-runs keep ids.
 function stableId(key) {
-  const bytes = createHash("sha1").update(`${edition.namespace}|${key}`).digest().subarray(0, 16);
+  const salt = pydelityPath ? `${edition.namespace}|pydelity` : edition.namespace;
+  const bytes = createHash("sha1").update(`${salt}|${key}`).digest().subarray(0, 16);
   bytes[6] = (bytes[6] & 0x0f) | 0x50;
   bytes[8] = (bytes[8] & 0x3f) | 0x80;
   const hex = bytes.toString("hex");
@@ -741,8 +752,11 @@ const PHASE_LABEL = /^\s*(Mise en situation|Expérience d['’]apprentissage|Obj
 const TABLE_HEADER = /Rôle de l['’]E|Golle jannginoowo|Yëngute [Mm]use|Strat[ée]gies de l['’]E|Activités de l['’]E|Wii yaan Múse ma/;
 const TABLE_READER = new URL("./read-guide-tables.py", import.meta.url).pathname;
 
-function readTables(pdfPath, pages) {
-  const json = execFileSync("python3", [TABLE_READER, pdfPath, ...pages.map(String)], {
+// A tome's drawn tables on some pages: from the PDF's ruling lines, or, when the guide is read
+// from pydelity, from the tables pydelity read (see pydelityTablesOn).
+function readTables(tome, pages) {
+  if (pydelityPath) return pydelityTablesOn(pages);
+  const json = execFileSync("python3", [TABLE_READER, pdfPaths[tome - 1], ...pages.map(String)], {
     encoding: "utf8",
     maxBuffer: 64 * 1024 * 1024,
   });
@@ -800,8 +814,8 @@ function frenchNameOf(title) {
 // a header of its own (Wolof T1 p.14: Langage L2, then the comptine). pdfplumber
 // reports each activity heading as a one-cell "table", so when the telling's
 // `heading` is among them, only a header below it can start the table.
-function tableSteps(pdfPath, pages, continuedPages = new Set(), heading = null) {
-  const tablesByPage = readTables(pdfPath, pages);
+function tableSteps(tome, pages, continuedPages = new Set(), heading = null) {
+  const tablesByPage = readTables(tome, pages);
   const steps = [];
   let started = false;
   let startedOnPage = null;
@@ -890,12 +904,12 @@ function methodPartOf(introLines) {
   return kept;
 }
 
-function splitIntoSteps(lines, pdfPath, heading = null) {
+function splitIntoSteps(lines, tome, heading = null) {
   const headerAt = lines.findIndex((line) => TABLE_HEADER.test(line.text));
   if (headerAt >= 0) {
     const tableLines = lines.slice(headerAt);
     const pages = pagesOf(tableLines);
-    const steps = tableSteps(pdfPath, pages, pagesReopeningTheTable(tableLines, pages[0]), heading);
+    const steps = tableSteps(tome, pages, pagesReopeningTheTable(tableLines, pages[0]), heading);
     const columns = ["Rôle de l'E", "Rôle des élèves"];
     return {
       intro: linesToContent(methodPartOf(lines.slice(0, headerAt))),
@@ -984,7 +998,7 @@ function addRoutine(graph, reference, sessions, report) {
     });
     return { id, telling: null, reference };
   }
-  const split = splitIntoSteps(telling.lines, pdfPaths[telling.session.tome - 1], telling.title);
+  const split = splitIntoSteps(telling.lines, telling.session.tome, telling.title);
   // A telling with no marked steps is one step, so every routine is read the same way.
   const { intro, steps } = split.steps.length
     ? split
@@ -1276,7 +1290,14 @@ function addRoutines(graph, sessions, report) {
   // The routines no session refers back to (unless a heading already reached one); in CP,
   // every method, once for each period that tells it.
   const unreferenced = RETELLING_WEEKS ? everyMethod() : ROUTINE_TABLE.filter((routine) => !routine.refers);
-  for (const entry of unreferenced) {
+  // A reading of part of the year (pydelity's tome 1) misses the references the rest of the year
+  // makes: it also builds every routine it holds a telling of, so the sessions written out under
+  // that routine's heading are still linked to it (Remédiation ciblée is told in week 9 and only
+  // referred back to from tome 2).
+  const toldHere = pydelityPath && !RETELLING_WEEKS
+    ? ROUTINE_TABLE.filter((routine) => routine.refers && !routines.has(routine.name) && findTelling(sessions, routine.toldIn))
+    : [];
+  for (const entry of [...unreferenced, ...toldHere]) {
     const perPeriod = RETELLING_WEEKS ? tellingWeeksOf(sessions, entry).map((week) => periodReference(sessions, entry, week)) : [entry];
     for (const reference of perPeriod.filter((ref) => !routines.has(ref.name))) {
       routines.set(reference.name, addRoutine(graph, reference, sessions, report));
@@ -1297,6 +1318,248 @@ function addRoutines(graph, sessions, report) {
     (session) => session.discipline !== "Activités pour la maison" && ![...routines.values()].some((r) => graph.hasEdge("usesRoutine", session.id, r.id)),
   );
   return routines.size;
+}
+
+// ─── Reading the guide from pydelity instead of the PDF ───────────────────────
+//
+// pydelity reads each page from its image and keeps what it read as structure: a day holds
+// sessions, a session its planning box, contents table and activities, an activity its
+// paragraphs, steps, tables, lists and texts — every string citing the pages it came from.
+// Each session is written back out as the lines the PDF reader would have produced, so every
+// rule after this point (activities, standards, routines, alignment) runs unchanged. Two
+// things are written differently, because pydelity reads them better than the text layout:
+//   - a table comes out column by column ("Je fais :" then its text, "Nous faisons :" …)
+//     instead of as interleaved lines;
+//   - a routine's step table is read from pydelity's cells, not from the PDF's ruling lines
+//     (pydelityTablesOn below).
+
+// Every pydelity table, by the first page it cites, for the routine reader.
+const pydelityTables = new Map();
+
+function pydelityTablesOn(pages) {
+  // A pydelity table is whole, never cut at a page break: only the table's own first page holds it.
+  return { [pages[0]]: pydelityTables.get(pages[0]) ?? [] };
+}
+
+// Where each part of pydelity's reading sits in the guide, by JSON pointer, counting what is below
+// it: the pages it cites (from 1, like pdftotext's) and its earliest place stamp. A stamp
+// ("u-p0120-011") names the page and the position on it, so sorting by stamp is reading order.
+function pydelitySources(domain) {
+  const pages = new Map();
+  const firstPlace = new Map();
+  for (const entry of [...domain.strings, ...domain.objects]) {
+    const cited = (entry.citations ?? []).flatMap((citation) => citation.pages.map((page) => page + 1));
+    const places = (entry.citations ?? []).map((citation) => citation.place).filter(Boolean).sort();
+    let pointer = entry.pointer ?? "";
+    while (pointer) {
+      if (!pages.has(pointer)) pages.set(pointer, new Set());
+      for (const page of cited) pages.get(pointer).add(page);
+      if (places.length && !(firstPlace.get(pointer) <= places[0])) firstPlace.set(pointer, places[0]);
+      pointer = pointer.slice(0, pointer.lastIndexOf("/"));
+    }
+  }
+  return { pages, firstPlace };
+}
+
+function numberIn(text) {
+  const found = (text ?? "").match(/\d+/);
+  return found ? Number(found[0]) : null;
+}
+
+// Writes one session's structure out as page-tagged lines.
+class PydelityLines {
+  constructor(sources) {
+    this.pagesByPointer = sources.pages;
+    this.firstPlace = sources.firstPlace;
+    this.lines = [];
+    this.page = null;
+  }
+
+  at(pointer) {
+    const cited = this.pagesByPointer.get(pointer);
+    if (cited?.size) this.page = Math.min(...cited);
+    return this;
+  }
+
+  // Multi-line text becomes one line per printed line, as the PDF reader gives it.
+  add(text = "") {
+    for (const line of String(text).split("\n")) this.lines.push({ text: line, page: this.page });
+    return this;
+  }
+
+  blank() {
+    if (this.lines.length && this.lines.at(-1).text !== "") this.add("");
+    return this;
+  }
+
+  // A table, column by column. A step table ("Étapes | Rôle de l'E | …") also keeps its header
+  // line, which is how the routine reader finds it; its rows go to pydelityTables.
+  table(table, pointer) {
+    this.at(pointer);
+    const headers = table.column_headers ?? [];
+    const rows = (table.rows ?? []).map((row) => row.cells.map((cell) => cell ?? ""));
+    if (table.heading) this.add(table.heading);
+    if (headers.length && TABLE_HEADER.test(headers.join("   "))) {
+      this.add(headers.join("   "));
+      // pydelity repeats a step's name on every row the step spans; the step reader reads an
+      // empty first cell as "the step above goes on".
+      const stepRows = rows.map((cells, index) => (index && cells[0] && cells[0] === rows[index - 1][0] ? ["", ...cells.slice(1)] : cells));
+      const onPage = pydelityTables.get(this.page) ?? [];
+      onPage.push([headers, ...stepRows]);
+      pydelityTables.set(this.page, onPage);
+    }
+    for (const cells of rows) {
+      // A header-less box whose first cell is its label ("Tu fais | Mettez-vous en groupes…").
+      const labelled = !headers.length && cells.length === 2 && cells[0].length <= 30;
+      const columns = labelled ? [[cells[0], cells[1]]] : cells.map((cell, index) => [headers[index], cell]);
+      for (const [header, cell] of columns) {
+        if (!cell.trim()) continue;
+        if (header) this.add(`${header} :`);
+        this.add(cell).blank();
+      }
+    }
+    return this.blank();
+  }
+
+  // An activity's or a step's contents. pydelity files them by kind (every paragraph, then every
+  // table…); they are written back in the order the page prints them, by their place stamps, so a
+  // phase label ("Objectivation") or a step's table stays where it was.
+  body(part, pointer) {
+    const parts = [];
+    const each = (kind, write) => (part[kind] ?? []).forEach((item, n) => parts.push({ pointer: `${pointer}/${kind}/${n}`, write: () => write(item, `${pointer}/${kind}/${n}`) }));
+    each("paragraphs", (paragraph) => {
+      // "Objectivation" → "Objectivation :", the way the guide prints a phase label.
+      const label = paragraph.label && !/:\s*$/.test(paragraph.label) ? `${paragraph.label} :` : paragraph.label;
+      this.add([label, paragraph.text].filter(Boolean).join(" "));
+      if (paragraph.french_translation) this.add(paragraph.french_translation);
+    });
+    each("board_displays", (board) => {
+      for (const row of board.rows ?? []) this.add(row.cells.filter(Boolean).join("   "));
+      if (board.text) this.add(board.text);
+      if (board.page_reference) this.add(board.page_reference);
+    });
+    each("tables", (table, at) => this.table(table, at));
+    each("reading_texts", (reading) => this.add([reading.portion_label, reading.title].filter(Boolean).join(" ")).add(reading.text).blank());
+    each("lists", (list) => {
+      if (list.heading) this.add(list.heading);
+      for (const item of list.items ?? []) this.add(`${"  ".repeat(item.level ?? 0)}${[item.marker, item.text].filter(Boolean).join(" ")}`);
+      this.blank();
+    });
+    each("illustrations", (picture) => picture.printed_text && this.add(picture.printed_text));
+    each("other_text", (other) => this.add(other.text ?? other));
+    each("steps", (step, at) => {
+      // A duration set apart by a wide gap, as the guide prints it beside a heading.
+      this.blank().add([step.title, step.duration].filter(Boolean).join("      "));
+      this.body(step, at);
+    });
+    if (part.page_reference) parts.push({ pointer: `${pointer}/page_reference`, write: () => this.add(part.page_reference) });
+    // A part with no stamp keeps its place among its own kind, after the stamped ones.
+    const placeOf = (entry) => this.firstPlace.get(entry.pointer) ?? "~";
+    parts
+      .map((entry, index) => ({ ...entry, index }))
+      .sort((a, b) => (placeOf(a) < placeOf(b) ? -1 : placeOf(a) > placeOf(b) ? 1 : a.index - b.index))
+      .forEach((entry) => {
+        this.at(entry.pointer);
+        entry.write();
+      });
+    return this;
+  }
+
+  session(session, pointer) {
+    (session.planning ?? []).forEach((row, n) => {
+      this.at(`${pointer}/planning/${n}`);
+      if (row.pulaar_label || row.pulaar_text) this.add(`${row.pulaar_label ?? ""} : ${row.pulaar_text ?? ""}`).blank();
+      if (row.french_label || row.french_text) this.add(`${row.french_label ?? ""} : ${row.french_text ?? ""}`).blank();
+    });
+    if (session.contents_heading) this.at(`${pointer}/contents`).add(session.contents_heading);
+    (session.contents ?? []).forEach((row, n) => {
+      const label = [row.pulaar_label, row.french_label].filter(Boolean).join(" / ");
+      this.at(`${pointer}/contents/${n}`).add(`${label} : ${row.content_pulaar ?? ""}`);
+      if (row.content_french) this.add(row.content_french);
+    });
+    if (session.contents_note) this.add(session.contents_note);
+    this.blank();
+    (session.activities ?? []).forEach((activity, n) => {
+      const activityPointer = `${pointer}/activities/${n}`;
+      this.blank().at(activityPointer).add([activity.title ?? "Activité", activity.duration].filter(Boolean).join("      "));
+      this.body(activity, activityPointer);
+    });
+    this.body({ other_text: session.other_text, illustrations: session.illustrations }, pointer);
+    this.body({ lists: session.items ? [{ items: session.items.map((item) => (typeof item === "string" ? { text: item } : item)) }] : [] }, pointer);
+    return this.lines;
+  }
+}
+
+// A session's title, discipline and séance number from pydelity's subject and badge, written
+// the way the PDF reader writes them (readSessionHeader).
+function pydelitySessionHeading(session, firstLine, day, report, pageRef) {
+  const subject = normalizeText((session.subject ?? "").replace(/\(suite\)/i, ""));
+  const badge = normalizeText(session.session_badge ?? "");
+  if (!subject) {
+    const guess = guessUntitledSession(firstLine, day);
+    report.untitledSessions.push(`${pageRef}: pydelity read no title; titled "${guess.title}".`);
+    return { ...guess, seance: numberIn(badge) };
+  }
+  const seance = /^S[ée]ance\s*\d+$/i.test(badge) ? numberIn(badge) : null;
+  // "Lecture L1 – Révision", as readSessionHeader writes a heading and its badge. (Weeks 6 and 7
+  // print "Lecture L1 : Révision", which pydelity's badge cannot tell apart.)
+  const title = badge && seance === null ? `${subject} – ${badge}` : subject;
+  return { title, discipline: disciplineOf(subject, report, pageRef), seance };
+}
+
+// The same { weeksOfTome, sessions, specialWeeks } that collectTome reads off the PDF.
+function collectTomeFromPydelity(domain, tomeNumber, report) {
+  const sources = pydelitySources(domain);
+  const sessions = [];
+  const weeks = new Map();
+  const specialWeeks = new Map();
+
+  domain.value.lesson_days.forEach((lessonDay, index) => {
+    const pointer = `/lesson_days/${index}`;
+    const week = numberIn(lessonDay.week);
+    const day = numberIn(lessonDay.day);
+    const lesson = numberIn(lessonDay.lesson);
+    // Only a teaching day carries a day number; the rest is an integration or evaluation week.
+    if (day === null) {
+      const label = normalizeText([lessonDay.day, lessonDay.lesson].filter(Boolean).join(" "));
+      const kind = /valuation|Ɓeto|Natt|liiƥ o podel|Xencende|Tenbesumaŋo|Ginliigi|Ɓees teembin/iu.test(label) ? "evaluation" : "integration";
+      weeks.set(week, { number: week, label, kind, firstLesson: null });
+      const entry = specialWeeks.get(week) ?? { number: week, label, kind, tome: tomeNumber, lines: [] };
+      lessonDay.sessions.forEach((session, n) => {
+        entry.lines.push(...new PydelityLines(sources).session(session, `${pointer}/sessions/${n}`));
+      });
+      specialWeeks.set(week, entry);
+      return;
+    }
+    const known = weeks.get(week);
+    weeks.set(week, { number: week, label: "", kind: "teaching", firstLesson: Math.min(known?.firstLesson ?? lesson, lesson) });
+    const place = { week, day, lesson };
+
+    lessonDay.sessions.forEach((session, n) => {
+      const lines = new PydelityLines(sources).session(session, `${pointer}/sessions/${n}`);
+      const pageRef = `Tome ${tomeNumber} p.${lines.find((line) => line.page)?.page ?? "?"}`;
+      const firstLine = lines.find((line) => line.text.trim())?.text ?? "";
+      const heading = pydelitySessionHeading(session, firstLine, day, report, pageRef);
+      if (lines.some((line) => line.text.trim())) sessions.push({ tome: tomeNumber, ...place, ...heading, kind: "lesson", minutes: null, lines });
+    });
+    const home = lessonDay.home_activities;
+    if (home) {
+      const lines = new PydelityLines(sources).session(
+        { activities: [], items: home.items, illustrations: home.illustrations },
+        `${pointer}/home_activities`,
+      );
+      sessions.push({
+        tome: tomeNumber, ...place, title: "Activités pour la maison", discipline: "Activités pour la maison",
+        seance: null, kind: "homework", minutes: null, lines,
+      });
+    }
+  });
+
+  const weeksOfTome = [...weeks.values()].sort((a, b) => a.number - b.number);
+  for (const week of weeksOfTome) {
+    if (week.kind === "teaching") week.label = `Leçons ${week.firstLesson} - ${week.firstLesson + 2}`;
+  }
+  return { weeksOfTome, sessions, specialWeeks: [...specialWeeks.values()] };
 }
 
 // ─── Building the graph ───────────────────────────────────────────────────────
@@ -1651,7 +1914,12 @@ function buildGraph(tomes, report, inferred) {
     normalizedType: "Course",
     position: 1,
     audience: "teacher",
-    metadata: { gradeLevel: GRADE.label, firstLanguage: edition.language, tomes: 2 },
+    metadata: {
+      gradeLevel: GRADE.label,
+      firstLanguage: edition.language,
+      tomes: tomes.length,
+      ...(pydelityPath ? { readBy: "pydelity", source: "pydelity domain.json, tome 1" } : {}),
+    },
   });
   const frameworkId = graph.node("framework", "StandardsFramework", {
     ...SOURCE_PROPS,
@@ -1897,10 +2165,12 @@ function writeReport(envelope, tomes, report, routineCount, sessions, inferred) 
 // ─── Main ─────────────────────────────────────────────────────────────────────
 
 const report = newReport();
-const tomes = [tome1Path, tome2Path].map((path, index) => ({
-  number: index + 1,
-  ...collectTome(readPages(path), index + 1, report),
-}));
+const tomes = pydelityPath
+  ? [{ number: 1, ...collectTomeFromPydelity(JSON.parse(readFileSync(pydelityPath, "utf8")), 1, report) }]
+  : [tome1Path, tome2Path].map((path, index) => ({
+      number: index + 1,
+      ...collectTome(readPages(path), index + 1, report),
+    }));
 const inferred = inferredPath ? (await import(pathToFileURL(resolve(inferredPath)).href)).default : null;
 const { graph, routineCount, sessions } = buildGraph(tomes, report, inferred);
 const envelope = graph.envelope();

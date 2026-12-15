@@ -64,6 +64,9 @@ const PROFILES: Record<string, SubjectProfile> = Object.fromEntries(
     "senegal/ci/reading-pulaar": CI_READING_PROFILE,
     "senegal/ci/reading-wolof": CI_READING_PROFILE,
     "senegal/ci/reading-sereer": CI_READING_PROFILE,
+    // Tome 1 of the Pulaar guide read by pydelity instead of the PDF's text layer, built by
+    // the same converter: kept beside ci/reading-pulaar to compare the fiches both produce.
+    "senegal/ci/reading-pydelity": CI_READING_PROFILE,
     // The CP guide is built by the same converter into the same shape.
     "senegal/cp/reading": CI_READING_PROFILE,
     "nigeria/primary-1-3/maths": NIGERIA_MATHS_PROFILE,
