@@ -22,8 +22,14 @@ sans rédacteur. Le rédacteur écrit le reste, dans la forme JSON décrite à l
   situations sont `[à compléter …]` : l'exemple de la démarche, qui appartient à une autre leçon,
   n'est jamais utilisé à sa place.
 - **Aucune phrase en langue nationale n'est composée ni traduite.** Si la séance demande une parole en
-  langue nationale que le guide ne donne pas, la fiche dit en français ce qu'il faut dire, suivi de
-  `[à compléter en <langue>]` : les experts écriront la formulation.
+  langue nationale que le guide ne donne pas, la fiche **décrit** cette parole, en français, comme
+  une consigne de E, suivie de `[à compléter en <langue>]` : « Pose une question sur le lieu de la
+  scène [à compléter en pulaar]. » Les experts écriront la formulation.
+  Cette description est une note pour qui complète la fiche, **pas une parole à dire en classe** :
+  dans une séance de L1, E ne dit rien en français aux élèves et ne leur fait jamais traduire du
+  français vers la L1 (« Dit en français…, puis l'amène à le dire en pulaar » est interdit). Le
+  passage d'une langue à l'autre n'a lieu qu'en séance de L2, de la L1 vers le français, là où la
+  démarche le prévoit.
 - **Ce que le guide ne donne pas est marqué ◊.** Pour que la fiche soit entièrement scriptée, on peut
   ajouter, en français : un modelage « Je fais » absent du guide, une situation d'exploitation, un
   exercice, un critère d'atteinte. Chaque ajout commence par `◊ ` ; les experts les valideront.
