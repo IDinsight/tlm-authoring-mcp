@@ -20,7 +20,9 @@ règle n'est recopiée ici, parce qu'une copie vieillit sans que rien ne le sign
 
 1. **Lire les entrées** — `walk_document_section`, la première section d'un document en entier,
    chaque suivante avec `include:[]` (les images attachées sont celles de la leçon, les mêmes pour
-   chaque section : `pictures` se lit une fois, puis se laisse). Les règles sont la pile de mises en
+   chaque section : `pictures` se lit une fois, puis se laisse), plus `'routine'` quand les `routines`
+   de la première venaient de la séance couverte (`resolvedFromScope:'covered'`) : chaque séance a
+   alors les siennes. Les règles sont la pile de mises en
    forme que la lecture renvoie, et rien d'autre. Notez au passage les valeurs du `render` que la
    mesure demandera.
 2. **Composer l'arbre de blocs** — `compose_section` d'abord : ce que les gabarits de la mise en forme
@@ -57,12 +59,14 @@ Ce qui varie d'une matière à l'autre — la mise en forme, la grille, la routi
 
 - **`walk_document_section`** for one slot of a document. This is the unit a sheet is produced from,
   and it is the one to prefer. It hands you the section's own text, the curriculum it covers, the
-  routine that applies, and every formatter on its path.
-- **Read the shared parts once.** The formatters, the document's assembly guide and the routine are
-  identical for every section of a document, and together they are about fifteen times the section's
+  routines that apply (`routines`, a list: a reading séance can follow two, each listed with the
+  activities that follow it), and every formatter on its path.
+- **Read the shared parts once.** The formatters, the document's assembly guide and (usually) the
+  routines are identical for every section of a document, and together they are about fifteen times the section's
   own text. Read the **first** section of a document in full (follow `nextCursor` until the formatter
   stack is complete); read **every later** section with `include:[]`, adding `'curriculum'` only when
-  it covers something you have not read yet. A ten-section lesson read the default way is roughly
+  it covers something you have not read yet, and `'routine'` when the first section's `routines` came
+  from the covered séance (`resolvedFromScope:'covered'`), since each séance then names its own. A ten-section lesson read the default way is roughly
   400k tokens of input; read this way it is roughly 40k, with nothing lost — and the formatter rules
   you read first are still in memory when you compose the tenth section.
 - **`walk_graph`** when what the section covers is a grouping rather than a single lesson: the

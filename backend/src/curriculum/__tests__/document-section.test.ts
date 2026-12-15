@@ -120,11 +120,11 @@ describe("documentSectionSubgraph — a lesson section inheriting the Course rou
   });
 
   it("falls through to the covered Course's routine (curriculum tier) when neither the section nor the TLM carries one", () => {
-    expect(scope.routine).not.toBeNull();
-    expect(scope.routine!.entryId).toBe("crs-routine");
-    expect(scope.routine!.resolvedFrom).toBe("crs");
-    expect(scope.routine!.resolvedFromScope).toBe("curriculum");
-    expect(ids(scope.routine!.nodes)).toEqual(new Set(["crs-routine", "crs-step"]));
+    expect(scope.routines).toHaveLength(1);
+    expect(scope.routines![0].entryId).toBe("crs-routine");
+    expect(scope.routines![0].resolvedFrom).toBe("crs");
+    expect(scope.routines![0].resolvedFromScope).toBe("curriculum");
+    expect(ids(scope.routines![0].nodes)).toEqual(new Set(["crs-routine", "crs-step"]));
   });
 
   it("unions the TLM's doc-wide stack with the section's own formatters, excluding sibling sections", () => {
@@ -136,9 +136,9 @@ describe("documentSectionSubgraph — a section with its own routine (section ti
   const scope = scopeOf(documentSectionSubgraph(modelA, "sec-2"));
 
   it("uses the section's own routine over the Course default", () => {
-    expect(scope.routine!.entryId).toBe("sec-routine");
-    expect(scope.routine!.resolvedFrom).toBe("sec-2");
-    expect(scope.routine!.resolvedFromScope).toBe("section");
+    expect(scope.routines![0].entryId).toBe("sec-routine");
+    expect(scope.routines![0].resolvedFrom).toBe("sec-2");
+    expect(scope.routines![0].resolvedFromScope).toBe("section");
   });
 });
 
@@ -150,7 +150,7 @@ describe("documentSectionSubgraph — a front-matter section (empty covers)", ()
     expect(scope.curriculum!.nodes).toEqual([]);
     expect(scope.document!.id).toBe("tlm");
     // no covers ⇒ no curriculum ancestry, and neither section nor TLM has a routine
-    expect(scope.routine).toBeNull();
+    expect(scope.routines).toEqual([]);
     // the doc-wide stack still applies; this section's own sibling formatter joins it
     expect(ids(scope.formatters!.nodes)).toEqual(new Set(["fmt-doc", "spec-doc", "fmt-sib"]));
   });
@@ -168,9 +168,9 @@ describe("documentSectionSubgraph — the document tier wins over the Course def
 
   it("resolves sec-1's routine from the owning TLM, not the covered Course", () => {
     const scope = scopeOf(documentSectionSubgraph(modelB, "sec-1"));
-    expect(scope.routine!.entryId).toBe("tlm-routine");
-    expect(scope.routine!.resolvedFrom).toBe("tlm");
-    expect(scope.routine!.resolvedFromScope).toBe("document");
+    expect(scope.routines![0].entryId).toBe("tlm-routine");
+    expect(scope.routines![0].resolvedFrom).toBe("tlm");
+    expect(scope.routines![0].resolvedFromScope).toBe("document");
   });
 });
 
@@ -207,9 +207,9 @@ describe("documentSectionSubgraph — a section nested inside another section", 
   });
 
   it("takes the parent section's routine over the document's", () => {
-    expect(scope.routine!.entryId).toBe("part-routine");
-    expect(scope.routine!.resolvedFrom).toBe("part-1");
-    expect(scope.routine!.resolvedFromScope).toBe("section");
+    expect(scope.routines![0].entryId).toBe("part-routine");
+    expect(scope.routines![0].resolvedFrom).toBe("part-1");
+    expect(scope.routines![0].resolvedFromScope).toBe("section");
   });
 
   it("unions the stacks on its own path — its own, the part's, the document's — and no sibling's", () => {
@@ -238,7 +238,7 @@ describe("documentSectionSubgraph — edge cases", () => {
     } as CurriculumModel;
     const scope = scopeOf(documentSectionSubgraph(orphan, "lone-sec"));
     expect(scope.document).toBeNull();
-    expect(scope.routine).toBeNull();
+    expect(scope.routines).toEqual([]);
     expect(scope.formatters!.nodes).toEqual([]);
   });
 });
@@ -326,7 +326,7 @@ describe("documentSectionSubgraph — bounded without ever refusing", () => {
       expect(page.continued).toBe(true);
       expect(page.omitted).toEqual(expect.arrayContaining(["document", "curriculum", "routine"]));
       expect((page.document as { assemblyGuide?: string }).assemblyGuide).toBeUndefined();
-      expect(page.routine).toBeUndefined();
+      expect(page.routines).toBeUndefined();
       expect(page.curriculum).toBeUndefined();
     }
   });
@@ -396,8 +396,8 @@ describe("documentSectionSubgraph — include", () => {
 
     expect(lean.curriculum).toBeUndefined();
     expect(lean.formatters).toBeUndefined();
-    expect(lean.routine).toBeUndefined();
-    // This is the part that matters: `routine: null` means "no routine applies to
+    expect(lean.routines).toBeUndefined();
+    // This is the part that matters: `routines: []` means "no routine applies to
     // this section", and a caller that read a MISSING routine as that would
     // compose the section with no routine at all. So the omission is stated.
     expect(lean.omitted).toEqual(["document", "curriculum", "routine", "formatters", "pictures"]);

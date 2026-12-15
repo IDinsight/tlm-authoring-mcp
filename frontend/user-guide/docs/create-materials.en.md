@@ -17,7 +17,7 @@ The second request is the most common. A lesson owes **one file for each documen
 
 ## What happens, step by step
 
-1. **The assistant reads the section**: what it covers in the curriculum, the routine that applies, the formatter and its settings, the attached pictures. It also reads the **page's fixed numbers** — usable width, lines per page, the size each picture will take — so that it composes by arithmetic rather than by trial and error.
+1. **The assistant reads the section**: what it covers in the curriculum, the routines that apply, the formatter and its settings, the attached pictures. It also reads the **page's fixed numbers** — usable width, lines per page, the size each picture will take — so that it composes by arithmetic rather than by trial and error.
 2. **The page is composed.** If the formatter carries **templates**, the server fills in what they cover straight from the curriculum. The assistant composes the rest, working from the section's assembly guide.
 3. **The page is checked against the graph, before anything is rendered.** For example:
     - a printed instruction that does not repeat the activity's instruction **word for word**;

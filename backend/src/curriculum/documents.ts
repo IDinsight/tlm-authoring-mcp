@@ -742,47 +742,130 @@ function formatterStackIds(
   return stack;
 }
 
-// The routine that applies to a section, resolved NEAREST-WINS along a
-// document-first chain: the section's own usesRoutine, else the sections it is
-// nested in (nearest first), else the owning TLM's, else (compat with a spine-less
-// Course) the nearest routine up the covered curriculum's ancestry.
-// `resolvedFromScope` records which tier won — a parent section is still the
-// "section" tier, and `resolvedFrom` names which node actually carried the edge.
-// null when nothing in the chain uses a routine.
+/*
+ * The routines a section is written from, resolved NEAREST-WINS along a
+ * document-first chain. The first tier that links any routine wins:
+ *
+ *   1. the section's own usesRoutine — a routine put on one section is a
+ *      deliberate override;
+ *   2. EVERY routine the covered node itself links — a reading séance can follow
+ *      two (« Activités : Consolidation et Exploitation »), and a fiche needs both;
+ *   3. the sections it is nested in (nearest first), then the owning TLM, then
+ *      (compat with a spine-less Course) up the covered curriculum's ancestry.
+ *
+ * Tiers 1 and 3 yield one routine, as they always have; only tier 2 yields
+ * several, because only a séance says which of its activities follows which.
+ * `resolvedFromScope` records the tier — a parent section is still "section" —
+ * and `resolvedFrom` the node that carried the edge. [] when nothing links one.
+ */
 export type SectionRoutine = {
   entryId: string;                                     // the InstructionalRoutine the edge points at
   resolvedFrom: string;                                // the node that carried the usesRoutine edge
-  resolvedFromScope: "section" | "document" | "curriculum";
+  resolvedFromScope: "section" | "covered" | "document" | "curriculum";
+  /*
+   * Which of the covered séance's activities follow this routine, read from its
+   * `metadata.activities[].routines`. Only on a "covered" routine, and only when
+   * the séance lists its activities: it is what tells a fiche writer whose steps
+   * go under which activity.
+   */
+  activities?: { number: unknown; title: unknown }[];
   nodes: NodeOut[];                                    // the routine subtree (entry + its hasPart steps, text inline)
   edges: EdgeOut[];
 };
 
-function resolveSectionRoutine(
+type ActivityEntry = { number?: unknown; title?: unknown; routines?: unknown };
+
+const routineTargetsOf = (raw: RawGraphSnapshot, nodeId: string): string[] =>
+  raw.relationships.filter((e) => e.type === ROUTINE_EDGE && e.start === nodeId).map((e) => e.end);
+
+// A routine is named, in a séance's activity list, by its description's first line.
+const normalizedName = (text: unknown): string =>
+  String(text ?? "").split("\n")[0].normalize("NFC").replace(/\s+/g, " ").trim();
+
+function activitiesOf(node: RawNode | undefined): ActivityEntry[] {
+  if (!node) return [];
+  const p = props(node);
+  const list = p.metadata?.activities ?? p.raw?.metadata?.activities;
+  return Array.isArray(list) ? list.filter((a): a is ActivityEntry => a !== null && typeof a === "object") : [];
+}
+
+function routineSubtree(raw: RawGraphSnapshot, entryId: string): { nodes: NodeOut[]; edges: EdgeOut[] } {
+  const routineIds = descendants(raw, [entryId], new Set([ROUTINE_EDGE_CONTENT]));
+  return inducedSubgraph(raw, routineIds, new Set([ROUTINE_EDGE_CONTENT]));
+}
+
+/*
+ * Every routine one covered node links, in the order its activities name them.
+ *
+ * The séance's `metadata.activities[].routines` lists routine NAMES in printed
+ * order; the usesRoutine edges carry no order of their own. A linked routine no
+ * activity names still comes back, after the named ones, so an edge the names
+ * forgot is never dropped; a name with no edge is ignored, since an edge is what
+ * makes a routine apply.
+ */
+function routinesLinkedOn(raw: RawGraphSnapshot, coveredId: string): SectionRoutine[] {
+  const linked = [...new Set(routineTargetsOf(raw, coveredId))];
+  if (linked.length === 0) return [];
+
+  const byId = new Map(raw.nodes.map((n) => [n.id, n]));
+  const nameOf = (id: string): string => normalizedName(byId.get(id)?.properties?.description);
+  const linkedByName = new Map(linked.map((id) => [nameOf(id), id]));
+
+  const order: string[] = [];
+  const activitiesByRoutine = new Map<string, { number: unknown; title: unknown }[]>();
+  const activities = activitiesOf(byId.get(coveredId));
+  for (const activity of activities) {
+    const names = Array.isArray(activity.routines) ? activity.routines : [];
+    for (const name of names) {
+      const id = linkedByName.get(normalizedName(name));
+      if (!id) continue;
+      if (!order.includes(id)) order.push(id);
+      const list = activitiesByRoutine.get(id) ?? activitiesByRoutine.set(id, []).get(id)!;
+      list.push({ number: activity.number ?? null, title: activity.title ?? null });
+    }
+  }
+  for (const id of linked) if (!order.includes(id)) order.push(id);
+
+  return order.map((entryId) => ({
+    entryId,
+    resolvedFrom: coveredId,
+    resolvedFromScope: "covered" as const,
+    ...(activities.length > 0 ? { activities: activitiesByRoutine.get(entryId) ?? [] } : {}),
+    ...routineSubtree(raw, entryId),
+  }));
+}
+
+function resolveSectionRoutines(
   raw: RawGraphSnapshot,
   sectionId: string,
   ancestry: DocumentAncestry,
   coversTargets: string[],
-): SectionRoutine | null {
-  const routineTargetOf = (nodeId: string): string | null =>
-    raw.relationships.find((e) => e.type === ROUTINE_EDGE && e.start === nodeId)?.end ?? null;
+): SectionRoutine[] {
+  const singleFrom = (nodeId: string, scope: SectionRoutine["resolvedFromScope"]): SectionRoutine[] => {
+    const entryId = routineTargetsOf(raw, nodeId)[0];
+    return entryId === undefined ? [] : [{ entryId, resolvedFrom: nodeId, resolvedFromScope: scope, ...routineSubtree(raw, entryId) }];
+  };
 
-  // The nearest-wins chain, document-first: the section, the sections it is nested
-  // in, then its TLM, then the covered curriculum's ancestry (a covered lesson
-  // climbs to its Course-level routine).
-  const chain: Array<{ id: string; scope: SectionRoutine["resolvedFromScope"] }> = [
-    ...[sectionId, ...ancestry.sections].map((id) => ({ id, scope: "section" as const })),
+  const own = singleFrom(sectionId, "section");
+  if (own.length > 0) return own;
+
+  // A routine linked on two covered nodes is still one routine.
+  const covered: SectionRoutine[] = [];
+  for (const routine of coversTargets.flatMap((id) => routinesLinkedOn(raw, id))) {
+    if (!covered.some((kept) => kept.entryId === routine.entryId)) covered.push(routine);
+  }
+  if (covered.length > 0) return covered;
+
+  const rest: Array<{ id: string; scope: SectionRoutine["resolvedFromScope"] }> = [
+    ...ancestry.sections.map((id) => ({ id, scope: "section" as const })),
     ...(ancestry.tlm ? [{ id: ancestry.tlm.id, scope: "document" as const }] : []),
     ...ancestorsNearestFirst(raw, coversTargets).map((id) => ({ id, scope: "curriculum" as const })),
   ];
-
-  for (const link of chain) {
-    const entryId = routineTargetOf(link.id);
-    if (entryId === null) continue;
-    const routineIds = descendants(raw, [entryId], new Set([ROUTINE_EDGE_CONTENT]));
-    const subtree = inducedSubgraph(raw, routineIds, new Set([ROUTINE_EDGE_CONTENT]));
-    return { entryId, resolvedFrom: link.id, resolvedFromScope: link.scope, nodes: subtree.nodes, edges: subtree.edges };
+  for (const link of rest) {
+    const found = singleFrom(link.id, link.scope);
+    if (found.length > 0) return found;
   }
-  return null;
+  return [];
 }
 
 /*
@@ -856,7 +939,7 @@ export type DocumentSectionScope = {
   document: { id: string; assemblyGuide?: string | null; node?: NodeOut; assemblyGuideOmitted?: true } | null;
   covers: string[];                                    // [] ⇒ front-matter (cover, TOC, intro)
   curriculum?: { nodes: NodeOut[]; edges: EdgeOut[] };  // pure hasPart/hasChild from the covers targets
-  routine?: SectionRoutine | null;
+  routines?: SectionRoutine[];                         // [] ⇒ no routine applies (see SectionRoutine)
   formatters?: { nodes: NodeOut[]; edges: EdgeOut[] };  // the TLM's doc-wide stack ∪ this section's own
   // The pictures attached to the covered curriculum — what this page may place.
   // Always on the first page, whatever `include` says: a few small rows, and the
@@ -866,8 +949,9 @@ export type DocumentSectionScope = {
    * The parts `include` left out.
    *
    * Stated explicitly because absence is AMBIGUOUS in this shape and the two
-   * meanings matter: `routine: null` means no routine applies to this section,
-   * while a missing `routine` means you did not ask for it. A caller that read
+   * meanings matter: `routines: []` means no routine applies to this section,
+   * while a missing `routines` means you did not ask for it (the part is still
+   * named "routine" in `include`). A caller that read
    * the second as the first would compose a section with no routine at all.
    */
   omitted?: SectionPart[];
@@ -1004,7 +1088,7 @@ export function documentSectionSubgraph(
       ? { nodes: raw.nodes.filter((n) => curriculumIds.has(n.id)).map(nodeSkeleton), edges: [] }
       : inducedSubgraph(raw, curriculumIds, CURRICULUM_EDGES);
 
-  const routine = wanted.has("routine") ? resolveSectionRoutine(raw, sectionId, ancestry, covers) : undefined;
+  const routines = wanted.has("routine") ? resolveSectionRoutines(raw, sectionId, ancestry, covers) : undefined;
 
   // The section node and the stack are never trimmed for the budget, so they are
   // built once and the only thing the budget can move is HOW MANY formatters ride
@@ -1016,7 +1100,7 @@ export function documentSectionSubgraph(
     document,
     covers,
     ...(curriculum ? { curriculum } : {}),
-    ...(routine !== undefined ? { routine } : {}),
+    ...(routines !== undefined ? { routines } : {}),
     ...(wanted.has("pictures") ? { pictures: picturesAmong(raw, curriculumIds) } : {}),
     ...(omitted.length ? { omitted } : {}),
     ...(isContinuation ? { continued: true as const } : {}),
