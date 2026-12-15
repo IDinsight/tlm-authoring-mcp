@@ -1,0 +1,180 @@
+#!/usr/bin/env node
+/*
+ * Lay out the fiches of a review batch: what each writer returned → a Word file → a PDF → page images.
+ *
+ * The writer returns the fiche's content as JSON (FICHE_FORMAT.md, "Forme à rendre"). This script
+ * fills the parts the graph decides on its own — the header band, the discipline, the number, the
+ * duration, the activities — builds the block tree render_document takes, and lays it out with the
+ * server's own renderer (dist/render) and the fiche's layout settings (fiche-render.json). So a
+ * fiche here comes out the way the server would produce it.
+ *
+ * Then LibreOffice turns each .docx into a PDF and pdftoppm each PDF page into a JPEG, and the
+ * batch's séances get their fiche pages, one set per graph.
+ *
+ * Usage (from backend/, after `npm run build`):
+ *   node scripts/audit/fiche/render-fiches.mjs --work <dir> --batch-dir <review-tool/batches/<id>>
+ * <dir> holds fiches.json, inputs/<fiche>.json and content/<fiche>.json (prepare-fiche-inputs.py and
+ * the writers). Writes <dir>/docx, <dir>/pdf, the page images under <batch-dir>/fiches/, and updates
+ * <batch-dir>/batch.json.
+ */
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { documentSchema, renderDocx } from "../../../dist/render/index.js";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const spec = JSON.parse(readFileSync(join(here, "fiche-render.json"), "utf8"));
+
+const PHASES = {
+  1: ["1. Mise en train / Révision", "[Prérequis / Routines]"],
+  2: ["2. Présentation / Découverte", "[Mise en situation / JE FAIS]"],
+  3: ["3. Pratique guidée / Analyse", "[NOUS FAISONS]"],
+  4: ["4. Pratique autonome", "[TU FAIS / Synthèse]"],
+  5: ["5. Évaluation / Contrôle", "[Vérification de l'OS]"],
+};
+const PHASE_COLUMNS_CM = [3.3, 6.2, 5.1, 3.6];
+const IDENTITY_COLUMNS_CM = [10.6, 7.6];
+
+// What the experts must complete or confirm prints in orange: the ◊ of an addition, an
+// "[à compléter …]" and a "(proposition à valider)".
+const FOR_EXPERTS = /(◊|\[à compléter[^\]]*\]|\(proposition à valider\))/u;
+
+function option(args, name) {
+  const at = args.indexOf(name);
+  return at >= 0 ? args[at + 1] : undefined;
+}
+
+function runs(text, style) {
+  return String(text ?? "")
+    .split(FOR_EXPERTS)
+    .filter((piece) => piece !== "")
+    .map((piece) => (FOR_EXPERTS.test(piece) ? { text: piece, style: "todo" } : style ? { text: piece, style } : { text: piece }));
+}
+
+const line = (text, style) => ({ kind: "line", runs: runs(text), ...(style ? { style } : {}) });
+const cell = (blocks, extra = {}) => ({ blocks, ...extra });
+const labelled = (label, text) => ({ kind: "line", runs: [{ text: `${label} : `, style: "label" }, ...runs(text)] });
+
+function headerBand(input) {
+  const { course, week, lesson, day, tome, pages } = input.header;
+  const edition = course.split(" – ")[0];
+  const pageText = pages.length > 1 ? `p. ${pages[0]}-${pages.at(-1)}` : `p. ${pages[0] ?? "?"}`;
+  return {
+    kind: "table",
+    style: "banner",
+    // The fill is the CELL's: a table style carries borders, not shading.
+    rows: [[cell([
+      line("FICHE PÉDAGOGIQUE — NIVEAU CI", "banner"),
+      line(`Étape 1 • Cours d'Initiation • ${edition} • Semaine ${week} – Leçon ${lesson} – Jour ${day} • Guide de l'enseignant(e), tome ${tome}, ${pageText}`, "bannerSub"),
+    ], { style: "banner" })]],
+  };
+}
+
+function activityText(input) {
+  // The guide numbers activities across the day's séances ("Activité 3"), so the number is the guide's, never a count.
+  const titled = input.activities.map((a) => (a.number != null ? `Activité ${a.number} : ${a.title}` : a.title));
+  const heading = input.title.includes(":") ? input.title.split(":").slice(1).join(":").trim() : "";
+  return [heading, titled.join(" ; ")].filter(Boolean).join(" — ") || input.title;
+}
+
+function identityTable(input, content) {
+  const full = (label, text) => [cell([labelled(label, text)], { span: 2 })];
+  return {
+    kind: "table",
+    style: "identity",
+    columnsCm: IDENTITY_COLUMNS_CM,
+    rows: [
+      [cell([labelled("Étape / Niveau", "Étape 1 — CI")]), cell([labelled("Date", "____ / ____ / 20____")])],
+      [cell([labelled("Discipline", input.discipline || input.title)]),
+        cell([labelled("Fiche N°", `${input.number}   |   Durée : ${input.minutes ?? "?"} min`)])],
+      [cell([labelled("Activité", activityText(input))]), cell([labelled("Effectif", "____ (G : ___  |  F : ___)")])],
+      full("Compétence de Base (CB) / Palier", content.cb),
+      full("Objectif d'Apprentissage (OA)", content.oa),
+      full("Objectif Spécifique (OS)", content.os),
+      full("Contenu / Titre de la leçon", content.contenu),
+      full("Matériel / Supports", content.materiel),
+    ],
+  };
+}
+
+function phaseRow(phase) {
+  const [name, note] = PHASES[phase.phase] ?? [`${phase.phase}.`, ""];
+  const left = [line(name, "phaseName")];
+  if (phase.activite) left.push(line(phase.activite, "phaseActivity"));
+  if (phase.minutes != null) left.push(line(`(${phase.minutes} min)`, "phaseNote"));
+  left.push(line(note, "phaseNote"));
+  const bullets = (items) => (items?.length ? items.map((item) => line(item, "bullet")) : [line("")]);
+  return [
+    cell(left, { style: "phaseCell" }),
+    cell(bullets(phase.enseignant)),
+    cell(bullets(phase.eleves)),
+    cell([line(phase.modalites ?? "")]),
+  ];
+}
+
+function phasesTable(content) {
+  const head = ["Étapes / Phases (Durée)", "Activités de l'enseignant(e) (Consignes & Stratégies)",
+    "Activités des élèves (Tâches & Réponses attendues)", "Modalités / Évaluation"];
+  // The observations box is the table's last row, so it follows the last phase instead of
+  // starting a page of its own the way a separate box did in the pilot.
+  const observations = [cell([
+    line("Observations / Auto-évaluation de l'enseignant(e) (Réussites, difficultés, remédiations) :", "label"),
+    { kind: "spacer", sizePt: 9, leadingPt: 30 },
+  ], { span: 4, style: "observations" })];
+  return {
+    kind: "table",
+    style: "phases",
+    columnsCm: PHASE_COLUMNS_CM,
+    rows: [head.map((text) => cell([line(text)], { style: "phaseHead" })), ...content.phases.map(phaseRow), observations],
+  };
+}
+
+export function ficheTree(input, content) {
+  return {
+    blocks: [
+      headerBand(input),
+      { kind: "spacer", sizePt: 4, leadingPt: 6 },
+      identityTable(input, content),
+      { kind: "spacer", sizePt: 4, leadingPt: 8 },
+      line("DÉROULEMENT DE LA SÉANCE", "section"),
+      phasesTable(content),
+    ],
+    media: [], // a fiche has no pictures
+  };
+}
+
+function main() {
+  const args = process.argv.slice(2);
+  const work = resolve(option(args, "--work"));
+  const batchDir = resolve(option(args, "--batch-dir"));
+  for (const folder of ["docx", "pdf"]) mkdirSync(join(work, folder), { recursive: true });
+  mkdirSync(join(batchDir, "fiches"), { recursive: true });
+
+  const fiches = JSON.parse(readFileSync(join(work, "fiches.json"), "utf8"));
+  const written = fiches.filter((f) => existsSync(join(work, "content", `${f.fiche}.json`)));
+  for (const fiche of written) {
+    const input = JSON.parse(readFileSync(join(work, "inputs", `${fiche.fiche}.json`), "utf8"));
+    const content = JSON.parse(readFileSync(join(work, "content", `${fiche.fiche}.json`), "utf8"));
+    const tree = documentSchema.parse(ficheTree(input, content));
+    writeFileSync(join(work, "docx", `${fiche.fiche}.docx`), renderDocx(tree, spec));
+  }
+  // One LibreOffice start for every file: it takes seconds to start and milliseconds per page.
+  const docxFiles = written.map((f) => join(work, "docx", `${f.fiche}.docx`));
+  if (docxFiles.length) execFileSync("soffice", ["--headless", "--convert-to", "pdf", "--outdir", join(work, "pdf"), ...docxFiles], { stdio: "ignore" });
+
+  const batchPath = join(batchDir, "batch.json");
+  const batch = JSON.parse(readFileSync(batchPath, "utf8"));
+  const seances = new Map(batch.seances.map((s) => [s.id, s]));
+  for (const fiche of written) {
+    const prefix = join(batchDir, "fiches", fiche.fiche);
+    execFileSync("pdftoppm", ["-r", "110", "-jpeg", "-jpegopt", "quality=75", join(work, "pdf", `${fiche.fiche}.pdf`), prefix]);
+    const pages = readdirSync(join(batchDir, "fiches")).filter((name) => name.startsWith(`${fiche.fiche}-`) && name.endsWith(".jpg")).sort();
+    const seance = seances.get(fiche.seance);
+    seance.fiches = { ...(seance.fiches ?? {}), [fiche.graph]: { pages: pages.map((name) => `fiches/${name}`) } };
+  }
+  writeFileSync(batchPath, JSON.stringify(batch, null, 1));
+  console.log(`${written.length} of ${fiches.length} fiches laid out`);
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) main();

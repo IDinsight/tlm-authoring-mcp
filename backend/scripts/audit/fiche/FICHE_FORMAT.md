@@ -1,0 +1,95 @@
+# Fiche pédagogique — niveau CI (lecture)
+
+Une fiche par séance du guide de l'enseignant(e), sur le modèle « Fiche pédagogique universelle —
+niveau CI ». Les « Activités pour la maison » n'ont pas de fiche.
+
+Ce texte est ce que lit le rédacteur de la fiche. L'en-tête (édition, semaine, leçon, jour, tome,
+pages), la discipline, le numéro, la durée et la liste des activités sont remplis à partir du graphe,
+sans rédacteur. Le rédacteur écrit le reste, dans la forme JSON décrite à la fin.
+
+## D'où vient le texte
+
+- **Le guide, mot pour mot.** Consignes, paroles du maître, contenus en langue nationale et réponses
+  attendues sont repris tels que le guide les imprime : la séance, et la démarche à laquelle elle
+  renvoie. Les notations du guide restent telles quelles : [Nom de l'LV], [RX 5 LVs], « symbole sous
+  le chat », ★ ▲ ● ♥ ■. E = enseignant(e) ; LV = élève.
+- **Une démarche renvoyée est réécrite.** Quand la séance dit « E suit la démarche… », la démarche
+  complète est réécrite dans la fiche avec le contenu du jour (les lettres, les mots, le texte de la
+  séance), jamais avec l'exemple de la première fois que le guide l'a racontée.
+- **Le contenu d'une autre séance, quand la séance y renvoie.** « …en se référant au contenu de la
+  Semaine 13 Jour 2 à la page 189 » : ce contenu (dialogue, situations, structures) est fourni sous
+  `referenced` et c'est lui que la démarche reprend, mot pour mot. S'il manque, les dialogues et
+  situations sont `[à compléter …]` : l'exemple de la démarche, qui appartient à une autre leçon,
+  n'est jamais utilisé à sa place.
+- **Aucune phrase en langue nationale n'est composée ni traduite.** Si la séance demande une parole en
+  langue nationale que le guide ne donne pas, la fiche dit en français ce qu'il faut dire, suivi de
+  `[à compléter en <langue>]` : les experts écriront la formulation.
+- **Ce que le guide ne donne pas est marqué ◊.** Pour que la fiche soit entièrement scriptée, on peut
+  ajouter, en français : un modelage « Je fais » absent du guide, une situation d'exploitation, un
+  exercice, un critère d'atteinte. Chaque ajout commence par `◊ ` ; les experts les valideront.
+  Rien d'autre n'est ajouté : tout ce qui ne porte pas ◊ doit se retrouver dans la séance ou dans sa
+  démarche.
+
+## L'identité de la séance
+
+- **CB / Palier.** Le guide ne cite jamais le libellé officiel de la compétence de base : écrire
+  `[à compléter : libellé officiel de la CB] / ` puis le palier et son domaine tels que le graphe les
+  donne (« Palier 1 (Communication orale) : … »).
+- **OA.** Le libellé de l'objectif d'apprentissage du graphe ; s'il n'y en a pas,
+  `[à compléter : libellé officiel]`.
+- **OS.** « Au terme de la séance, l'élève devra être capable de : » puis l'objectif spécifique du
+  graphe.
+- Un objectif que le graphe a reconstruit (provenance `inferred-from-guide`) est suivi de
+  `(proposition à valider)` : ce n'est pas le libellé officiel du CBEB.
+- **Contenu / Titre de la leçon.** Le contenu de la séance tel que le guide l'imprime (le dialogue, les
+  lettres, le texte, la page de l'outil de classe).
+- **Matériel / Supports.** Ce que la séance utilise : tableau, ardoises, craie, livret, étiquettes,
+  images, et les pages de l'outil de classe qu'elle cite.
+
+## Le déroulement : cinq phases
+
+| Phase | Correspond dans le guide à |
+|---|---|
+| 1. Mise en train / Révision — [Prérequis / Routines] | rappel, révision, mise en situation d'ouverture |
+| 2. Présentation / Découverte — [Mise en situation / JE FAIS] | « Je fais », présentation, expérience d'apprentissage |
+| 3. Pratique guidée / Analyse — [NOUS FAISONS] | « Nous faisons », « Tous ensemble » |
+| 4. Pratique autonome — [TU FAIS / Synthèse] | « Tu fais », travail en groupes, réemploi |
+| 5. Évaluation / Contrôle — [Vérification de l'OS] | objectivation, phonétique corrective, critère d'atteinte |
+
+- Une séance de plusieurs activités : la phase 1 une fois, les phases 2 à 4 **pour chaque activité**
+  (nommée dans `activite`), la phase 5 une fois à la fin.
+- Les minutes des phases d'une activité font la durée que le guide donne à cette activité ; le total
+  fait la durée de la séance.
+- Chaque phase a ce que fait l'enseignant(e) (consignes, paroles entre « »), ce que font les élèves
+  (tâches et réponses attendues) et une modalité (Travail collectif / PLM, Collectif / Observation,
+  Petits groupes, Individuel / Binômes, Individuel (Critères d'atteinte)…).
+- La phase 5 porte au moins un critère d'atteinte (`◊ Critère d'atteinte : …`) quand le guide n'en
+  donne pas.
+
+## Forme à rendre
+
+Un objet JSON, rien d'autre :
+
+```json
+{
+  "cb": "[à compléter : libellé officiel de la CB] / Palier 1 (Communication orale) : …",
+  "oa": "…",
+  "os": "Au terme de la séance, l'élève devra être capable de : …",
+  "contenu": "…",
+  "materiel": "…",
+  "phases": [
+    {
+      "phase": 1,
+      "activite": "",
+      "minutes": 3,
+      "enseignant": ["Dit : « … »", "◊ Modélise …"],
+      "eleves": ["Répondent : « … »"],
+      "modalites": "Travail collectif / PLM"
+    }
+  ]
+}
+```
+
+`phase` va de 1 à 5 ; `activite` est vide en phases 1 et 5, et nomme l'activité (« Activité 2 :
+Exploitation ») en phases 2 à 4 quand la séance en a plusieurs. Chaque élément de `enseignant` et de
+`eleves` est une puce de la fiche.

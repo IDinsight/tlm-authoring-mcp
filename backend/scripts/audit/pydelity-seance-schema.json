@@ -1,0 +1,91 @@
+{
+  "type": "object",
+  "description": "A CI reading teacher's guide (Ministry of Education, Senegal): weeks of lessons, each lesson split into days, each day into teaching sessions (séances).",
+  "properties": {
+    "weeks": {
+      "type": "array",
+      "description": "Each teaching week, as headed 'Semaine N'.",
+      "x-key": ["week_number"],
+      "items": {
+        "type": "object",
+        "properties": {
+          "week_number": { "type": "integer", "description": "N in 'Semaine N'." },
+          "lessons": {
+            "type": "array",
+            "description": "Each lesson of the week, as headed 'Leçon N'.",
+            "x-key": ["lesson_number"],
+            "items": {
+              "type": "object",
+              "properties": {
+                "lesson_number": { "type": "integer", "description": "N in 'Leçon N'." },
+                "days": {
+                  "type": "array",
+                  "description": "Each day of the lesson, as headed 'Jour N'.",
+                  "x-key": ["day_number"],
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "day_number": { "type": "integer", "description": "N in 'Jour N'." },
+                      "seances": {
+                        "type": "array",
+                        "description": "Each teaching session of the day, in the order printed: a block headed by its discipline (e.g. 'Langage L1', 'Lecture L1', 'Production d'écrits L1', 'Graphisme', 'Activités pour la maison'), usually with a séance number and a duration.",
+                        "x-key": "position",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "discipline": { "type": "string", "x-verbatim": true, "description": "The discipline heading of the session, word for word." },
+                            "seance_number": { "type": ["integer", "null"], "description": "The séance number printed for this session, if any." },
+                            "duration_minutes": { "type": ["integer", "null"], "description": "The total duration printed for the session, in minutes, if any." },
+                            "routine_referral": { "type": ["string", "null"], "x-verbatim": true, "description": "A sentence sending the teacher to a method described elsewhere, such as 'E suit la démarche pour …', word for word; null if none." },
+                            "activities": {
+                              "type": "array",
+                              "description": "Each numbered activity of the session ('Activité N : title', with its minutes), in order.",
+                              "x-key": "position",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "number": { "type": ["integer", "null"], "description": "N in 'Activité N'." },
+                                  "title": { "type": "string", "x-verbatim": true, "description": "The activity's title, word for word." },
+                                  "minutes": { "type": ["integer", "null"], "description": "The activity's printed duration in minutes." },
+                                  "steps": {
+                                    "type": "array",
+                                    "description": "Every line of the activity's content in order: step headings ('Étape N : …'), instructions, questions and answers, letters, syllables, words and sentences, in either language.",
+                                    "x-key": "position",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "text": { "type": "string", "x-verbatim": true, "description": "The line, word for word." }
+                                      },
+                                      "required": ["text"],
+                                      "additionalProperties": false
+                                    }
+                                  }
+                                },
+                                "required": ["number", "title", "minutes", "steps"],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": ["discipline", "seance_number", "duration_minutes", "routine_referral", "activities"],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": ["day_number", "seances"],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": ["lesson_number", "days"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["week_number", "lessons"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["weeks"],
+  "additionalProperties": false
+}
