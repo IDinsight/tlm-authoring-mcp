@@ -124,7 +124,7 @@ def referenced_seances(graph, on_page, activity_id, text):
         entry = {"week": week, "day": day, "pages": (props.get("metadata") or {}).get("pages", []),
                  "title": props.get("description", ""), "text": props.get("content") or ""}
         if (int(named_week), int(named_day)) != (week, day):
-            entry["note"] = f"the guide says Semaine {named_week} Jour {named_day}; page {page} is Semaine {week} Jour {day}"
+            entry["note"] = f"le guide écrit Semaine {named_week} Jour {named_day}, mais la page {page} est celle de la Semaine {week} Jour {day}"
         found.append(entry)
     return found
 
