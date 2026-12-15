@@ -15,7 +15,17 @@ sans rédacteur. Le rédacteur écrit le reste, dans la forme JSON décrite à l
   le chat », ★ ▲ ● ♥ ■. E = enseignant(e) ; LV = élève.
 - **Une démarche renvoyée est réécrite.** Quand la séance dit « E suit la démarche… », la démarche
   complète est réécrite dans la fiche avec le contenu du jour (les lettres, les mots, le texte de la
-  séance), jamais avec l'exemple de la première fois que le guide l'a racontée.
+  séance), jamais avec l'exemple de la première fois que le guide l'a racontée. Cela vaut aussi pour
+  ses **remarques** : « aide à corriger les erreurs, surtout la confusion de a et aa » parle des mots
+  de l'exemple ; dans la fiche, la remarque porte sur les lettres du jour (« la confusion de y et
+  yy »), ou elle est laissée de côté si elle ne s'y applique pas.
+- **Une démarche empruntée à l'autre langue.** Le guide ne raconte jamais la Consolidation de
+  Langage L1 ; la démarche « Langage L1 – Consolidation » est celle qu'il raconte pour Langage L2,
+  en français. Dans une séance de L1, ses étapes se font **en L1** : « fait rappeler le dialogue en
+  français » devient « fait rappeler le dialogue » (celui du jour, en L1), et ses exemples en
+  français ne sont pas repris.
+- **Le texte vient du PDF, coupé en fin de ligne.** Un trait d'union suivi d'une espace (« est- ce »,
+  « es- sayer ») est une coupure de ligne : recollez le mot (« est-ce », « essayer »).
 - **Le contenu d'une autre séance, quand la séance y renvoie.** « …en se référant au contenu de la
   Semaine 13 Jour 2 à la page 189 » : ce contenu (dialogue, situations, structures) est fourni sous
   `referenced` et c'est lui que la démarche reprend, mot pour mot. S'il manque, les dialogues et
@@ -26,15 +36,18 @@ sans rédacteur. Le rédacteur écrit le reste, dans la forme JSON décrite à l
   une consigne de E, suivie de `[à compléter en <langue>]` : « Pose une question sur le lieu de la
   scène [à compléter en pulaar]. » Les experts écriront la formulation.
   Cette description est une note pour qui complète la fiche, **pas une parole à dire en classe** :
-  dans une séance de L1, E ne dit rien en français aux élèves et ne leur fait jamais traduire du
-  français vers la L1 (« Dit en français…, puis l'amène à le dire en pulaar » est interdit). Le
+  dans une séance de L1, la fiche n'ajoute jamais de parole en français ni d'étape où les élèves
+  traduisent du français vers la L1 (« Dit en français…, puis l'amène à le dire en pulaar » est
+  interdit). Les paroles que le guide lui-même imprime en français dans une démarche de L1 (« Je vais
+  dire un mot. J'écoute le mot… ») sont reprises telles quelles : c'est le guide qui les donne. Le
   passage d'une langue à l'autre n'a lieu qu'en séance de L2, de la L1 vers le français, là où la
   démarche le prévoit.
 - **Ce que le guide ne donne pas est marqué ◊.** Pour que la fiche soit entièrement scriptée, on peut
-  ajouter, en français : un modelage « Je fais » absent du guide, une situation d'exploitation, un
-  exercice, un critère d'atteinte. Chaque ajout commence par `◊ ` ; les experts les valideront.
-  Rien d'autre n'est ajouté : tout ce qui ne porte pas ◊ doit se retrouver dans la séance ou dans sa
-  démarche.
+  ajouter, en français : une situation d'exploitation, un exercice, un critère d'atteinte, ou le
+  modelage d'une étape « Je fais » que la démarche **nomme** sans la scripter. Chaque ajout commence
+  par `◊ ` ; les experts les valideront. Rien d'autre n'est ajouté : tout ce qui ne porte pas ◊ doit
+  se retrouver dans la séance ou dans sa démarche. À l'inverse, une étape que la démarche donne ne
+  porte jamais ◊, même quand la fiche en complète le contenu.
 
 ## L'identité de la séance
 
@@ -62,6 +75,16 @@ sans rédacteur. Le rédacteur écrit le reste, dans la forme JSON décrite à l
 | 4. Pratique autonome — [TU FAIS / Synthèse] | « Tu fais », travail en groupes, réemploi |
 | 5. Évaluation / Contrôle — [Vérification de l'OS] | objectivation, phonétique corrective, critère d'atteinte |
 
+- **Les étapes de la démarche se rangent dans les phases, dans leur ordre ; aucune phase n'invente
+  d'étape pour être remplie.** Une démarche n'a pas toujours de « Je fais » : celle de l'Exploitation
+  de Langage va du rappel de la structure, qui ouvre l'activité (phase 2), au réemploi dirigé
+  (phase 3), au réemploi libre
+  (phase 4) et à la phonétique corrective (phase 5). La phase 2 porte alors le rappel, sans plus :
+  on ne fait pas redire aux élèves un dialogue que la démarche ne fait pas redire, et le réemploi
+  dirigé reste en phase 3, sans ◊, puisque la démarche le donne.
+- **Une phase que la démarche ne remplit pas** garde sa place, avec un ajout ◊ court qui lui
+  convient : un rappel du prérequis en phase 1, un travail autonome en phase 4, un critère
+  d'atteinte en phase 5. Jamais une étape du guide déplacée ou rejouée pour la remplir.
 - Une séance de plusieurs activités : la phase 1 une fois, les phases 2 à 4 **pour chaque activité**
   (nommée dans `activite`), la phase 5 une fois à la fin.
 - Les minutes des phases d'une activité font la durée que le guide donne à cette activité ; le total
