@@ -86,8 +86,6 @@ mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
 .choice button[aria-pressed=true][data-v=wrong]{background:var(--warnTint);border:2px solid var(--warn);color:var(--warn)}
 .choice button[aria-pressed=true][data-v=partly]{background:var(--warnTint);border:2px dashed var(--warn);color:var(--warn)}
 .choice button[aria-pressed=true][data-v=unsure]{background:var(--paper);border:2px solid var(--mute);color:var(--ink)}
-.choice button[aria-pressed=true][data-v=faux],.choice button[aria-pressed=true][data-v=manque]{background:var(--warnTint);border:2px solid var(--warn);color:var(--warn)}
-.choice button[aria-pressed=true][data-v=question]{background:var(--paper);border:2px solid var(--mute);color:var(--ink)}
 .detail.solo{grid-template-columns:minmax(0,1fr)}
 .comment textarea{min-height:96px}
 .detail{display:grid;grid-template-columns:9em minmax(0,1fr);gap:8px;margin-top:8px}
@@ -118,6 +116,11 @@ ol.list{margin:6px 0;padding-left:22px}
 .figs div{background:var(--bg);padding:14px}
 .figs strong{display:block;font:700 34px/1.05 "Libre Caslon Text",serif;color:var(--teal)}
 .figs span{font-size:14px;color:var(--mute)}
+.dots{display:inline-flex;gap:3px;flex:none}
+.which{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 12px}
+.which .switch{margin:0}
+.which.py{border:2px solid #8a6bd1;border-radius:8px;padding:8px 12px;background:rgba(138,107,209,.12)}
+.which.py strong{color:#8a6bd1}
 .navsep{flex:none;align-self:center;color:#9fc9cb;font-size:13px;padding:0 6px 0 18px;white-space:nowrap}
 .strip button.pending{border-style:dashed;border-color:var(--teal);background:var(--tint);color:var(--teal)}
 .flist{border:1px solid var(--rule);border-radius:8px;margin:10px 0 16px}
@@ -128,7 +131,7 @@ ol.list{margin:6px 0;padding-left:22px}
 .fi:hover{background:var(--paper)}.fi.here{background:var(--tint);font-weight:500}
 .dot{flex:none;width:10px;height:10px;border-radius:99px;border:1.5px solid var(--mute)}
 .dot.done{background:var(--teal);border-color:var(--teal)}.dot.bad{background:var(--warn);border-color:var(--warn)}
-.dot.pending{border-color:var(--teal);background:linear-gradient(90deg,var(--teal) 50%,transparent 50%)}.dot.started{border-style:dashed;border-color:var(--teal)}
+.dot.noted{background:var(--teal);border-color:var(--teal)}.dot.started{border-style:dashed;border-color:var(--teal)}
 .legendrow{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mute);padding:0 14px 10px}
 .legendrow span{display:inline-flex;gap:6px;align-items:center}
 .ficheWork{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
@@ -145,20 +148,12 @@ ol.list{margin:6px 0;padding-left:22px}
 .fsec>h4{margin:0;padding:8px 12px;background:var(--paper);font-size:14px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
 .fsec>h4 small{color:var(--mute);font-weight:400}
 .who{font-size:12px;color:var(--mute);padding:6px 12px 0;text-transform:uppercase;letter-spacing:.04em}
-.ln{display:block;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;padding:5px 12px;color:var(--ink);font:14px/1.5 Inter,sans-serif;cursor:pointer}
-.ln:hover{background:var(--paper)}
 .ln b{font-weight:600}
+.ln{border-left:3px solid transparent;padding:5px 12px;font:14px/1.5 Inter,sans-serif}
 .ln.add{border-left-color:#8a6bd1}
-.ln.flag-faux,.ln.flag-manque{background:var(--warnTint);border-left-color:var(--warn)}
-.ln.flag-question{background:var(--paper);border-left-color:var(--mute)}
-.ln .tag{display:inline-block;margin-left:6px;font-size:12px;color:var(--warn);font-weight:600}
 .addmark{color:#8a6bd1;font-weight:700}
 .todo{color:var(--warn);background:var(--warnTint);border-radius:3px;padding:0 3px}
-.flagform{border-left:3px solid var(--warn);background:var(--paper);padding:8px 12px 10px}
-.flagform .choice{justify-content:flex-start}
 .decide{border:2px solid var(--teal);border-radius:10px;padding:12px 14px;margin:16px 0}
-.decide label.tick{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:8px 0;cursor:pointer}
-.decide label.tick input{width:20px;height:20px;margin-top:2px;flex:none}
 .decide .why{font-size:13px;color:var(--mute);margin:6px 0 0}
 .decide .row{margin-bottom:0}
 .bar{display:grid;grid-template-columns:11em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px;margin:4px 0}
@@ -221,15 +216,9 @@ const READING_CHOICES = [
   { v: 'theirs', label: 'la lecture de pydelity a raison', mistake: true, placeholder: 'Ce que la page imprime' },
   { v: 'neither', label: 'aucune des deux', mistake: true, placeholder: 'Ce que la page imprime' },
 ];
-// What an expert can say of one line of a fiche. A line nobody flags is a line the expert let pass.
-const FLAGS = [
-  { v: 'faux', label: 'Faux', mistake: true, level: 'blocker', placeholder: 'Ce qui est faux, et ce que dit le guide' },
-  { v: 'manque', label: 'Il manque quelque chose ici', mistake: true, level: 'major', placeholder: 'Ce que le guide demande et que la fiche n’a pas' },
-  { v: 'question', label: 'Question', placeholder: 'Votre question, et qui pourrait y répondre' },
-];
-const choiceOf = (value) => [...CHOICES, ...READING_CHOICES, ...FLAGS].find((c) => c.v === value);
+const choiceOf = (value) => [...CHOICES, ...READING_CHOICES].find((c) => c.v === value);
 const isMistake = (value) => Boolean(choiceOf(value)?.mistake);
-const isQuestion = (value) => value === 'unsure' || value === 'question';
+const isQuestion = (value) => value === 'unsure';
 // Stored in English (the log's history predates the French screens); shown in French.
 const SOURCES = ['the graph: guide misread', 'a routine script', 'translation: wrong term', 'the fiche: writing', 'the model made it up', "the guide's own mistake", 'not traced yet'];
 const SOURCE_NAMES = {
@@ -277,7 +266,7 @@ const state = {
   verdicts: new Map(), errors: [], loaded: false,
   db: null, user: null, me: null, names: {},
   position: { fiches: 0, routines: 0, days: 0, seances: 0 }, drafts: {}, zoom: false,
-  fiches: [], openLine: null, sourceTab: 'page', listOpen: false,
+  ficheSets: { ours: [], pydelity: [] }, ficheSeances: [], ficheGraph: 'ours', sourceTab: 'page', listOpen: false,
   // Which reading of the guide the team screens show. Not remembered between visits: a reviewer who
   // left it on pydelity's would otherwise judge pydelity's text without noticing.
   reading: 'graph',
@@ -303,7 +292,7 @@ const myVerdict = (item) => verdictsFor(item).find((v) => v.judge === state.me) 
 const isCurrent = (verdict, item) => Boolean(verdict?.version) && verdict.version === item.version;
 const isOpen = (logged) => !['fixed', 'withdrawn'].includes(logged.status);
 const nameOf = (judge) => state.names[judge] || 'Un relecteur';
-const itemsOf = (view) => ({ fiches: state.fiches, routines: state.batch.routines, days: state.batch.days, seances: state.batch.seances }[view] || []);
+const itemsOf = (view) => ({ fiches: state.ficheSeances, routines: state.batch.routines, days: state.batch.days, seances: state.batch.seances }[view] || []);
 const pageLabel = (key) => { const [tome, page] = key.slice(1).split('-'); return `Tome ${tome}, page ${Number(page)}`; };
 const segmentsHtml = (segments) => segments.map(([text, marked]) => (marked ? `<mark>${esc(text)}</mark>` : esc(text))).join('');
 
@@ -349,21 +338,57 @@ async function contentVersion(item) {
   return [...new Uint8Array(digest)].slice(0, 8).map((byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
+const FICHE_GRAPHS = { ours: 'notre graphe', pydelity: 'la lecture de pydelity' };
+
+function ficheItems(graph) {
+  return state.batch.seances.filter((seance) => seance.fiches?.[graph]?.content).map((seance) => ({
+    // Our fiches keep the keys they were first saved under, so earlier decisions still find them.
+    id: graph === 'ours' ? `f-${seance.id}` : `fp-${seance.id}`,
+    node: graph === 'ours' ? `fiche-${seance.node}` : `fiche-pydelity-${seance.node}`,
+    where: seance.where, heading: seance.heading, logHeading: `${seance.heading} (fiche ${graph === 'ours' ? 'de notre graphe' : 'pydelity'})`,
+    graph, seance, fiche: seance.fiches[graph], version: seance.fiches[graph].md5,
+  }));
+}
+
+// The activities and minutes the fiche was written from: our graph's, or pydelity's reading
+// (which prints them as « Activité 6 : Dictée » and « 15 min »).
+function sourceActivities(item) {
+  if (item.graph === 'ours') return item.seance.activities;
+  return (item.seance.pydelity?.activities || []).map((activity) => {
+    const named = /^Activité\s*(\d+)?\s*:?\s*(.*)$/u.exec(activity.title || '') || [];
+    const minutes = /(\d+)\s*min/u.exec(activity.duration || '')?.[1];
+    return { number: named[1] ? Number(named[1]) : null, title: (named[2] || activity.title || '').trim(), minutes: minutes ? Number(minutes) : null };
+  });
+}
+
+// The fiche a séance shows: the one the reviewer switched to, else ours, else the only one there is.
+const shownFiche = (entry) => entry && (entry[state.ficheGraph] || entry.ours || entry.pydelity);
+const versionsOf = (entry) => ['ours', 'pydelity'].filter((graph) => entry[graph]).map((graph) => entry[graph]);
+
+function showFichesOf(graph) {
+  state.ficheGraph = graph;
+  state.sourceTab = 'page';
+}
+
 async function openBatch(id) {
   state.batchId = id;
   state.batch = await loadJson(`batches/${id}/batch.json`);
   for (const item of [...state.batch.routines, ...state.batch.days, ...state.batch.seances]) item.version = await contentVersion(item);
-  // What experts review: each séance's fiche from our graph, the file teachers would receive. Its
-  // version IS that file's md5, so an approval holds for the exact PDF and nothing regenerated since.
-  state.fiches = state.batch.seances.filter((seance) => seance.fiches?.ours?.content).map((seance) => ({
-    id: `f-${seance.id}`, node: `fiche-${seance.node}`, where: seance.where, heading: seance.heading,
-    seance, fiche: seance.fiches.ours, version: seance.fiches.ours.md5,
-  }));
+  // What experts review: each séance's fiche, as written from our graph and from pydelity's reading
+  // of the same pages. Each file is its own item with its own decisions: its version IS the file's
+  // md5, so an approval holds for that exact PDF and nothing regenerated since.
+  state.ficheSets = { ours: ficheItems('ours'), pydelity: ficheItems('pydelity') };
+  // The expert moves through séances; a séance shows its one fiche, or a switch when it has two.
+  state.ficheSeances = state.batch.seances.map((seance) => ({
+    seance,
+    ours: state.ficheSets.ours.find((item) => item.seance === seance),
+    pydelity: state.ficheSets.pydelity.find((item) => item.seance === seance),
+  })).filter((entry) => entry.ours || entry.pydelity);
+  state.ficheGraph = 'ours';
   state.verdicts = new Map();
   state.errors = [];
   state.drafts = remembered(`review.drafts.${id}`, {});
   state.position = { fiches: 0, routines: 0, days: 0, seances: 0, ...remembered(`review.position.${id}`, {}) };
-  state.openLine = null;
   state.sourceTab = 'page';
   try { localStorage.setItem('review.batch', id); } catch {}
   subscribe();
@@ -458,12 +483,12 @@ function draftFor(item) {
   if (unsaved && unsaved.version === item.version) return unsaved;
   const saved = myVerdict(item);
   return isCurrent(saved, item)
-    ? { version: item.version, aspects: { ...saved.aspects }, levels: { ...saved.levels }, notes: { ...saved.notes }, checklist: { ...saved.checklist }, comment: saved.comment || '' }
-    : { version: item.version, aspects: {}, levels: {}, notes: {}, checklist: {}, comment: '' };
+    ? { version: item.version, aspects: { ...saved.aspects }, levels: { ...saved.levels }, notes: { ...saved.notes }, comment: saved.comment || '' }
+    : { version: item.version, aspects: {}, levels: {}, notes: {}, comment: '' };
 }
 
 function editDraft(item) {
-  state.drafts[itemKey(item)] = { checklist: {}, ...draftFor(item) };
+  state.drafts[itemKey(item)] = draftFor(item);
   return state.drafts[itemKey(item)];
 }
 
@@ -573,7 +598,7 @@ async function logAspect(view, item, aspect, draft) {
   await state.db.doc(`errors/${id}`).set({
     batch: state.batchId, item: item.id, key: itemKey(item), node: item.node || null, version: item.version,
     aspect: aspect.id, kind: view,
-    where: `${item.where || item.name}${item.heading ? ' · ' + item.heading : ''}`,
+    where: `${item.where || item.name}${item.heading ? ' · ' + (item.logHeading || item.heading) : ''}`,
     edition: state.batch.edition, fiche: item.fiche?.md5 || null,
     level: draft.levels[aspect.id] || aspect.level,
     verdict: answer,
@@ -914,7 +939,6 @@ const PHASE_NAMES = { 1: 'Mise en train / Révision', 2: 'Présentation / Décou
 const IDENTITY = [['cb', 'Compétence de base (CB)'], ['oa', 'Objectif d’apprentissage (OA)'], ['os', 'Objectif spécifique (OS)'], ['contenu', 'Contenu'], ['materiel', 'Matériel']];
 // What the fiche adds to the guide (◊) and what an expert must still complete or confirm.
 const FOR_EXPERTS = /(◊|\[à compléter[^\]]*\]|\(proposition à valider\))/u;
-const DECISION_NAMES = { approved: 'approuvée', right_pending: 'juste, reste à compléter', sent_back: 'renvoyée pour correction' };
 
 // The fiche as lines an expert can point at: its objectives, then each phase's duration and lines.
 // A line's id is its place in the writer's content, so a flag finds its line again on the next visit.
@@ -951,7 +975,7 @@ function markedHtml(text) {
 // A total that adds up can still hide two activities whose minutes were traded (s024).
 function ficheChecks(item) {
   const { content, borrowedFrom = [] } = item.fiche;
-  const activities = item.seance.activities;
+  const activities = sourceActivities(item);
   const minutes = activities.map(() => 0);
   const strays = [];
   for (const phase of content.phases) {
@@ -962,7 +986,7 @@ function ficheChecks(item) {
     else if (activities.length) strays.push(phase);
   }
   const durations = activities.flatMap((activity, i) => (activity.minutes != null && minutes[i] !== activity.minutes
-    ? [`${activity.number != null ? `Activité ${activity.number}` : 'L’activité'} (${activity.title}) : ${minutes[i]} min dans la fiche, ${activity.minutes} min dans le guide.`]
+    ? [`${activity.number != null ? `Activité ${activity.number}` : 'L’activité'} (${activity.title}) : ${minutes[i]} min dans la fiche, ${activity.minutes} min dans ${FICHE_GRAPHS[item.graph]}.`]
     : []));
   for (const phase of strays) durations.push(`La phase ${phase.phase} (${phase.activite || 'sans activité'}) ne correspond à aucune activité du guide.`);
   const lines = ficheLines(content);
@@ -975,52 +999,15 @@ function ficheChecks(item) {
   };
 }
 
-// What the expert confirms by ticking: what no machine can check.
-function checklistFor(item, checks) {
-  const list = [
-    { id: 'complete', label: 'Rien de ce que le guide demande pour cette séance ne manque dans la fiche.' },
-    { id: 'objectives', label: 'Ce qui est écrit des objectifs (CB, OA, OS) est juste pour cette séance.' },
-  ];
-  if (checks.additions.length || checks.proposals.length) {
-    list.push({ id: 'additions', label: `Chaque ajout ◊ (${checks.additions.length}) et chaque proposition à valider (${checks.proposals.length}) est acceptable.` });
-  }
-  const borrowed = item.fiche.borrowedFrom || [];
-  if (borrowed.length) list.push({ id: 'borrowed', label: `Le contenu repris d’une autre séance (${borrowed.map((b) => pageWords(b.pages)).join(', ')}) est le bon.` });
-  return list;
-}
-
 const plural = (n, word, words = `${word}s`) => `${n} ${n === 1 ? word : words}`;
 
-// Which decisions the expert may take now, and why not the others. Approval is the release gate:
-// nothing flagged, no question open, every box ticked, the minutes as the guide gives them — and
-// nothing left to complete, else the fiche is "right, still to complete", never approved.
-function ficheGate(item, draft) {
-  const checks = ficheChecks(item);
-  const answers = Object.values(draft.aspects);
-  const flags = answers.filter(isMistake).length;
-  const questions = answers.filter(isQuestion).length;
-  const unticked = checklistFor(item, checks).filter((entry) => !draft.checklist?.[entry.id]).length;
-  const blocking = [];
-  if (checks.durations.length) blocking.push('les minutes ne suivent pas le guide');
-  if (flags) blocking.push(`${plural(flags, 'ligne signalée', 'lignes signalées')}`);
-  if (questions) blocking.push(`${plural(questions, 'question ouverte', 'questions ouvertes')}`);
-  if (unticked) blocking.push(`${plural(unticked, 'case à cocher', 'cases à cocher')}`);
-  return {
-    checks, flags, blocking,
-    approve: !blocking.length && !checks.toComplete.length,
-    pending: !blocking.length && checks.toComplete.length > 0,
-    sendBack: flags > 0 || checks.durations.length > 0 || draft.comment.trim() !== '',
-  };
-}
-
-// A fiche is sent back once anyone sends this exact file back, approved once anyone approves it.
+// A fiche counts as read once someone has left a remark on this exact file. A remark on an
+// earlier version shows the fiche was read, then changed.
+const remarkOn = (verdict) => Boolean(verdict.comment?.trim());
 function ficheStatus(item) {
-  const all = verdictsFor(item);
-  const current = all.filter((verdict) => isCurrent(verdict, item));
-  if (current.some((verdict) => verdict.decision === 'sent_back')) return 'bad';
-  if (current.some((verdict) => verdict.decision === 'approved')) return 'done';
-  if (current.some((verdict) => verdict.decision === 'right_pending')) return 'pending';
-  return all.length ? 'started' : '';
+  const remarks = verdictsFor(item).filter(remarkOn);
+  if (remarks.some((verdict) => isCurrent(verdict, item))) return 'noted';
+  return remarks.length ? 'started' : '';
 }
 
 const pageNumber = (key) => Number(key.split('-')[1]);
@@ -1055,7 +1042,7 @@ function sourcesHtml(item) {
 function checksHtml(checks) {
   const lines = checks.durations.length
     ? checks.durations.map((text) => `<li class="stop">${esc(text)}</li>`)
-    : ['<li class="fine">Les minutes de chaque activité suivent le guide.</li>'];
+    : ['<li class="fine">Les minutes de chaque activité suivent la lecture du guide dont la fiche est tirée.</li>'];
   if (checks.toComplete.length) {
     lines.push(`<li class="stop">${plural(checks.toComplete.length, 'partie', 'parties')} à compléter avant l’envoi aux enseignants, <span class="todo">en orange</span> ci-dessous.</li>`);
   }
@@ -1065,147 +1052,133 @@ function checksHtml(checks) {
   return `<div class="checks"><h4>Contrôles automatiques</h4><ul>${lines.join('')}</ul></div>`;
 }
 
-function lineHtml(line, draft) {
-  const flag = draft.aspects[line.id];
-  const flagged = Boolean(flag && flag !== 'ok');
+function lineHtml(line) {
   const label = line.who ? '' : `<b>${esc(line.label)} :</b> `;
-  const classes = ['ln', line.text.includes('◊') ? 'add' : '', flagged ? `flag-${flag}` : ''].filter(Boolean).join(' ');
-  const button = `<button class="${classes}" data-act="line" data-line="${line.id}" aria-expanded="${state.openLine === line.id}">${label}${markedHtml(line.text)}${flagged ? `<span class="tag">${esc(choiceOf(flag).label)}</span>` : ''}</button>`;
-  return button + (state.openLine === line.id ? flagFormHtml(line, draft) : '');
+  return `<div class="ln${line.text.includes('◊') ? ' add' : ''}">${label}${markedHtml(line.text)}</div>`;
 }
 
-function flagFormHtml(line, draft) {
-  const current = draft.aspects[line.id];
-  const flag = FLAGS.find((candidate) => candidate.v === current);
-  const choices = FLAGS.map((candidate) => `<button data-act="flag" data-line="${line.id}" data-v="${candidate.v}" aria-pressed="${current === candidate.v}">${esc(candidate.label)}</button>`).join('');
-  const remove = flag ? `<button class="ghost" data-act="unflag" data-line="${line.id}">Retirer le signalement</button>` : '';
-  const detail = flag ? detailHtml({ id: line.id, label: line.label, level: flag.level }, draft) : '<p class="meta">Qu’est-ce qui ne va pas sur cette ligne ?</p>';
-  return `<div class="flagform"><div class="choice">${choices}${remove}</div>${detail}</div>`;
-}
-
-function ficheBodyHtml(item, draft) {
+function ficheBodyHtml(item) {
   return ficheSections(item.fiche.content).map((section) => {
     let lastWho = null;
     const lines = section.lines.map((line) => {
       const who = line.who && line.who !== lastWho ? `<div class="who">${esc(line.who)}</div>` : '';
       lastWho = line.who;
-      return who + lineHtml(line, draft);
+      return who + lineHtml(line);
     }).join('');
-    const head = section.head ? lineHtml(section.head, draft) : '';
+    const head = section.head ? lineHtml(section.head) : '';
     return `<section class="fsec"><h4>${esc(section.title)}</h4>${head}${lines}</section>`;
   }).join('');
 }
 
-function decisionHtml(item, draft) {
-  const gate = ficheGate(item, draft);
-  const ticks = checklistFor(item, gate.checks).map((entry) =>
-    `<label class="tick"><input type="checkbox" data-check="${entry.id}" ${draft.checklist?.[entry.id] ? 'checked' : ''}><span>${esc(entry.label)}</span></label>`).join('');
-  const primary = gate.pending
-    ? '<button class="go" data-act="decide" data-v="right_pending">Juste — reste à compléter</button>'
-    : `<button class="go" data-act="decide" data-v="approved" ${gate.approve ? '' : 'disabled'}>Approuver la fiche</button>`;
-  const why = gate.blocking.length
-    ? `<p class="why">Pour approuver, il reste : ${esc(gate.blocking.join(' ; '))}.</p>`
-    : gate.pending ? `<p class="why">La fiche est juste, mais ses parties à compléter doivent être remplies avant d’aller aux enseignants : elle n’est pas encore approuvée.</p>` : '';
-  return `<div class="decide"><h3 style="margin-top:0">Votre décision</h3>${ticks}
-    <label for="comment">Remarque sur toute la fiche (facultatif)</label>
-    <textarea id="comment" data-comment="1" placeholder="Ce que vous voulez dire de la fiche entière">${esc(draft.comment)}</textarea>
-    <div class="row">${primary}
-      <button class="ghost" data-act="decide" data-v="sent_back" ${gate.sendBack ? '' : 'disabled'}>Renvoyer pour correction</button>
-      <button class="ghost" data-act="decide" data-v="">Enregistrer sans décider</button></div>
-    ${why}</div>`;
+function remarkHtml(item, draft) {
+  const saved = myVerdict(item);
+  const canSave = draft.comment.trim() !== '' || remarkOn(saved || {});
+  return `<div class="decide"><label for="comment" style="margin-top:0">Vos remarques sur cette fiche</label>
+    <textarea id="comment" data-comment="1" rows="8" placeholder="Ce qui est juste, ce qui manque, ce qui est faux, et ce que dit le guide. Citez la ligne ou l’étape dont vous parlez.">${esc(draft.comment)}</textarea>
+    <div class="row"><button class="go" data-act="remark" data-v="next" ${canSave ? '' : 'disabled'}>Enregistrer et passer à la suivante</button>
+      <button class="ghost" data-act="remark" ${canSave ? '' : 'disabled'}>Enregistrer</button></div></div>`;
 }
 
-const STATUS_LEGEND = [['done', 'approuvée'], ['pending', 'juste, reste à compléter'], ['bad', 'renvoyée'], ['started', 'commencée'], ['', 'à relire']];
+const STATUS_LEGEND = [['noted', 'remarque enregistrée'], ['started', 'remarque sur une version antérieure'], ['', 'à relire']];
 
 function ficheListHtml() {
-  const fiches = state.fiches;
+  const entries = itemsOf('fiches');
   const counts = {};
-  for (const item of fiches) counts[ficheStatus(item)] = (counts[ficheStatus(item)] || 0) + 1;
+  for (const item of entries.flatMap(versionsOf)) counts[ficheStatus(item)] = (counts[ficheStatus(item)] || 0) + 1;
   const days = new Map();
-  fiches.forEach((item, index) => days.set(item.where, [...(days.get(item.where) || []), { item, index }]));
+  entries.forEach((entry, index) => days.set(entry.seance.where, [...(days.get(entry.seance.where) || []), { entry, index }]));
   const tally = STATUS_LEGEND.filter(([status]) => counts[status]).map(([status, word]) => `${counts[status]} ${word}`).join(' · ');
-  return `<details class="flist" data-list="1" ${state.listOpen ? 'open' : ''}><summary>Toutes les fiches (${fiches.length}) — ${esc(tally)}</summary>
-    <div class="legendrow">${STATUS_LEGEND.map(([status, word]) => `<span><i class="dot ${status}"></i>${word}</span>`).join('')}</div>
-    <div class="days">${[...days].map(([where, entries]) => `<div><h4>${esc(where)}</h4>${entries.map(({ item, index }) =>
-      `<button class="fi${index === state.position.fiches ? ' here' : ''}" data-act="go" data-i="${index}"><i class="dot ${ficheStatus(item)}"></i>${esc(item.heading)}</button>`).join('')}</div>`).join('')}</div></details>`;
+  const statusWord = (item) => STATUS_LEGEND.find(([status]) => status === ficheStatus(item))[1];
+  const dots = (entry) => versionsOf(entry).map((item) =>
+    `<i class="dot ${ficheStatus(item)}" title="Fiche ${item.graph === 'ours' ? 'de notre graphe' : 'pydelity'} : ${statusWord(item)}"></i>`).join('');
+  return `<details class="flist" data-list="1" ${state.listOpen ? 'open' : ''}><summary>Toutes les séances (${entries.length}) — fiches : ${esc(tally)}</summary>
+    <div class="legendrow">${STATUS_LEGEND.map(([status, word]) => `<span><i class="dot ${status}"></i>${word}</span>`).join('')}
+      <span>Un point par fiche : notre graphe, puis pydelity quand il y en a une.</span></div>
+    <div class="days">${[...days].map(([where, list]) => `<div><h4>${esc(where)}</h4>${list.map(({ entry, index }) =>
+      `<button class="fi${index === state.position.fiches ? ' here' : ''}" data-act="go" data-i="${index}"><span class="dots">${dots(entry)}</span>${esc(entry.seance.heading)}</button>`).join('')}</div>`).join('')}</div></details>`;
+}
+
+function whichFicheHtml(entry, item) {
+  const pydelityNote = '<span><strong>Vous relisez la fiche tirée de la lecture de pydelity.</strong> Vos décisions ici ne valent que pour elle.</span>';
+  if (entry.ours && entry.pydelity) {
+    const button = (graph, label) => `<button data-act="ficheGraph" data-v="${graph}" aria-pressed="${item.graph === graph}"><i class="dot ${ficheStatus(entry[graph])}"></i> ${label}</button>`;
+    return `<div class="which${item.graph === 'pydelity' ? ' py' : ''}"><span class="meta">Deux fiches pour cette séance :</span>
+      <div class="switch" role="group" aria-label="Quelle fiche">${button('ours', 'Notre graphe')}${button('pydelity', 'pydelity')}</div>
+      ${item.graph === 'pydelity' ? pydelityNote : ''}</div>`;
+  }
+  if (item.graph === 'pydelity') return `<div class="which py"><span><strong>Seule la lecture de pydelity a une fiche pour cette séance.</strong> Notre graphe n’en a pas.</span></div>`;
+  return '';
 }
 
 function fichesView() {
-  const fiches = state.fiches;
+  const entries = itemsOf('fiches');
   const heading = '<h2>La fiche est-elle fidèle au guide ?</h2>';
-  if (!fiches.length) return `${heading}<p class="meta">Aucune fiche n’a encore été produite pour ce lot.</p>`;
-  state.position.fiches = Math.min(state.position.fiches, fiches.length - 1);
-  const item = fiches[state.position.fiches];
+  if (!entries.length) return `${heading}<p class="meta">Aucune fiche n’a encore été produite pour ce lot.</p>`;
+  state.position.fiches = Math.min(state.position.fiches, entries.length - 1);
+  const entry = entries[state.position.fiches];
+  const item = shownFiche(entry);
   const draft = draftFor(item);
   const mine = myVerdict(item);
   const date = (verdict) => esc(String(verdict.at).slice(0, 10));
-  const outdated = mine && !isCurrent(mine, item)
+  const outdated = mine && remarkOn(mine) && !isCurrent(mine, item)
     ? `<p class="status warn">Vous avez relu une version antérieure de cette fiche (${date(mine)}). Elle a été refaite depuis : relisez-la.</p>` : '';
-  const decided = mine && isCurrent(mine, item) && mine.decision
-    ? `<p class="meta">Votre décision du ${date(mine)} : <b>${DECISION_NAMES[mine.decision]}</b>. Vous pouvez la changer.</p>` : '';
-  const withoutFiche = state.batch.seances.filter((seance) => !seance.fiches?.ours?.content);
+  const decided = mine && isCurrent(mine, item) && remarkOn(mine)
+    ? `<p class="meta">Votre remarque du ${date(mine)} est enregistrée. Vous pouvez la modifier.</p>` : '';
+  const withoutFiche = state.batch.seances.filter((seance) => !entries.some((candidate) => candidate.seance === seance));
   const without = withoutFiche.length
     ? ` ${plural(withoutFiche.length, 'séance n’a', 'séances n’ont')} pas de fiche : ${esc([...new Set(withoutFiche.map((s) => s.heading))].join(', '))}.` : '';
   return `${heading}
-  <p class="meta">Lisez la fiche à côté de la page du guide, et touchez une ligne pour la signaler. <span class="addmark">◊</span> marque ce que la fiche ajoute au guide ; <span class="todo">en orange</span>, ce qui reste à compléter ou à valider.${without}</p>
+  <p class="meta">Lisez la fiche à côté de la page du guide, puis écrivez ce que vous remarquez. <span class="addmark">◊</span> marque ce que la fiche ajoute au guide ; <span class="todo">en orange</span>, ce qui reste à compléter ou à valider.${without}</p>
   ${ficheListHtml()}
   <div class="row" style="align-items:flex-end;justify-content:space-between">
-    <div><div class="where">${esc(item.where)} · fiche ${state.position.fiches + 1} sur ${fiches.length}</div><div class="title" style="margin:0">${esc(item.heading)}</div></div>
+    <div><div class="where">${esc(item.where)} · séance ${state.position.fiches + 1} sur ${entries.length}</div><div class="title" style="margin:0">${esc(item.heading)}</div></div>
     <div class="row" style="margin:0"><button class="ghost" data-act="prev">← Précédente</button><button class="ghost" data-act="nextTodo">Suivante à relire →</button></div>
   </div>
-  ${outdated}${decided}${othersHtml(item)}
+  ${whichFicheHtml(entry, item)}${outdated}${decided}${othersHtml(item)}
   <div class="ficheWork">
     ${sourcesHtml(item)}
-    <div>${checksHtml(ficheChecks(item))}${ficheBodyHtml(item, draft)}${decisionHtml(item, draft)}</div>
+    <div>${checksHtml(ficheChecks(item))}${ficheBodyHtml(item)}${remarkHtml(item, draft)}</div>
   </div>`;
 }
 
-// One verdict per expert and fiche, tied to the file's md5; every flagged line also goes to the log.
-async function saveFiche(item, decision) {
+// One remark per reader and fiche, tied to the file's md5 so a regenerated fiche reads as unread.
+async function saveRemark(item, moveOn) {
   if (!state.db || !state.me) { say('Connectez-vous pour enregistrer.', true); return; }
   const draft = draftFor(item);
-  const gate = ficheGate(item, draft);
-  const allowed = { approved: gate.approve, right_pending: gate.pending, sent_back: gate.sendBack }[decision] ?? true;
-  if (!allowed) { say(`Cette décision n’est pas encore possible : ${gate.blocking.join(' ; ') || 'rien à renvoyer'}.`, true); return; }
-  // A fiche sent back for its minutes carries them into the log, so the fix knows what to change.
-  if (decision === 'sent_back' && gate.checks.durations.length) {
-    draft.aspects['auto.durations'] = 'faux';
-    draft.notes['auto.durations'] = gate.checks.durations.join(' ');
-  }
   const body = {
-    ...draft, decision: decision || null, batch: state.batchId, item: item.id, key: itemKey(item), node: item.node,
-    version: item.version, kind: 'fiches', where: `${item.where} · ${item.heading}`,
-    fiche: item.fiche.md5, pdf: item.fiche.pdf, judge: state.me, at: new Date().toISOString(),
+    comment: draft.comment, batch: state.batchId, item: item.id, key: itemKey(item), node: item.node,
+    version: item.version, kind: 'fiches', where: `${item.where} · ${item.logHeading}`,
+    fiche: item.fiche.md5, pdf: item.fiche.pdf, graph: item.graph, judge: state.me, at: new Date().toISOString(),
   };
   try {
     await state.db.doc(`verdicts/${verdictId(item, state.me)}`).set(body);
-    const lines = new Map(ficheLines(item.fiche.content).map((line) => [line.id, line]));
-    for (const id of Object.keys(draft.aspects)) {
-      const line = lines.get(id);
-      const label = line
-        ? `${line.section} · ${line.label} : « ${line.text.length > 90 ? `${line.text.slice(0, 90)}…` : line.text} »`
-        : 'Minutes par activité (contrôle automatique)';
-      const level = FLAGS.find((flag) => flag.v === draft.aspects[id])?.level || 'blocker';
-      await logAspect('fiches', item, { id, label, level, source: 'the fiche: writing' }, draft);
-    }
     delete state.drafts[itemKey(item)];
-    state.openLine = null;
-    if (decision) moveToNextFiche();
+    if (moveOn) moveToNextFiche();
     remember();
-    say(decision ? `Fiche ${DECISION_NAMES[decision]}.` : 'Enregistré.');
+    say('Remarque enregistrée.');
     render();
   } catch (error) {
     say(notSaved(error), true);
   }
 }
 
-// The next fiche this reviewer has not decided on, after the current one and then from the start.
+// The next fiche this reader has left no remark on, after the current one and then from the start.
 function moveToNextFiche() {
-  const fiches = state.fiches;
-  const undecided = (item) => { const mine = myVerdict(item); return !(isCurrent(mine, item) && mine.decision); };
-  const after = fiches.findIndex((item, index) => index > state.position.fiches && undecided(item));
-  const next = after >= 0 ? after : fiches.findIndex(undecided);
-  if (next >= 0) state.position.fiches = next;
+  const entries = itemsOf('fiches');
+  const undecided = (item) => { const mine = myVerdict(item); return !(isCurrent(mine, item) && remarkOn(mine)); };
+  const here = state.position.fiches;
+  // "Next" never means the fiche already on screen.
+  const showing = shownFiche(entries[here]);
+  const firstUndecided = (entry) => versionsOf(entry).find((item) => item !== showing && undecided(item));
+  // The other fiche of this séance first, then the séances after it, then from the start.
+  const order = [here, ...entries.map((_, i) => i).filter((i) => i > here), ...entries.map((_, i) => i).filter((i) => i < here)];
+  for (const index of order) {
+    const item = firstUndecided(entries[index]);
+    if (!item) continue;
+    state.position.fiches = index;
+    state.ficheGraph = item.graph;
+    break;
+  }
   state.sourceTab = 'page';
 }
 
@@ -1288,11 +1261,17 @@ function bars(counts, total, bad) {
 
 const isFicheVerdict = (verdict) => String(verdict.key || '').startsWith('fiche-');
 
+function ficheTally(fiches) {
+  const read = fiches.filter((item) => ficheStatus(item) === 'noted');
+  const earlier = fiches.filter((item) => ficheStatus(item) === 'started');
+  return { fiches, read, earlier, toRead: fiches.length - read.length - earlier.length };
+}
+
 function summaryView() {
-  const fiches = state.fiches;
-  const withStatus = (status) => fiches.filter((item) => ficheStatus(item) === status);
-  const approved = withStatus('done'), pending = withStatus('pending'), sentBack = withStatus('bad');
-  const toRead = fiches.length - approved.length - pending.length - sentBack.length;
+  const tallies = Object.keys(FICHE_GRAPHS).map((graph) => ({ graph, ...ficheTally(state.ficheSets[graph]) }));
+  const ficheTable = `<div class="scroll"><table class="stack"><thead><tr><th>Fiches tirées de</th><th>Avec une remarque</th><th>Remarque sur une version antérieure</th><th>Pas encore relues</th></tr></thead><tbody>
+    ${tallies.map((t) => `<tr><td>${FICHE_GRAPHS[t.graph]} (${t.fiches.length})</td><td><strong>${t.read.length}</strong></td><td>${t.earlier.length}</td><td>${t.toRead}</td></tr>`).join('')}
+  </tbody></table></div>`;
   const graphFigures = [['routines', 'routines'], ['days', 'jours'], ['seances', 'séances']].map(([view, word]) =>
     `<div><strong>${checkedCount(view)}/${itemsOf(view).length}</strong><span>${word} vérifiés en entier</span></div>`).join('');
   const found = {};
@@ -1310,20 +1289,11 @@ function summaryView() {
   const open = state.errors.filter(isOpen);
   const blockers = open.filter((e) => e.level === 'blocker').length;
   const majors = open.filter((e) => e.level === 'major').length;
-  const ready = approved.length
-    ? `<details class="flist"><summary>Les ${approved.length} fichiers approuvés, avec leur empreinte</summary><ul>${approved.map((item) =>
-      `<li>${esc(item.where)} · ${esc(item.heading)} — <code>${esc(item.fiche.md5)}</code></li>`).join('')}</ul></details>` : '';
   return `<h2>${esc(state.batch.title)}</h2>
-  <p class="meta">Construit le ${esc(state.batch.built)} depuis ${esc(state.batch.graph)}. ${fiches.length} fiches pour ${state.batch.seances.length} séances.</p>
+  <p class="meta">Construit le ${esc(state.batch.built)} depuis ${esc(state.batch.graph)}, pour ${state.batch.seances.length} séances.</p>
   <h3>Les fiches</h3>
-  <div class="figs">
-    <div><strong>${approved.length}</strong><span>approuvées — prêtes pour le chatbot</span></div>
-    <div><strong>${pending.length}</strong><span>justes, reste à compléter</span></div>
-    <div><strong>${sentBack.length}</strong><span>renvoyées pour correction</span></div>
-    <div><strong>${toRead}</strong><span>pas encore décidées</span></div>
-  </div>
-  ${ready}
-  <p class="meta">Une approbation vaut pour le fichier exact relu : une fiche refaite depuis redevient « à relire ».</p>
+  ${ficheTable}
+  <p class="meta">Pour l’instant, les relecteurs écrivent leurs remarques : aucune fiche n’est encore approuvée pour le chatbot. Les remarques se lisent dans le Journal.</p>
   <h3>Le graphe et les erreurs</h3>
   <div class="figs">${graphFigures}
     <div><strong>${blockers}</strong><span>erreurs bloquantes ouvertes — elles arrêtent le lot</span></div>
@@ -1343,7 +1313,7 @@ function exportCsv() {
   const quote = (value) => `"${String(value ?? '').replace(/"/g, '""')}"`;
   const lines = [['record', 'kind', 'item', 'where', 'who', 'aspect', 'verdict', 'level', 'note', 'source', 'status', 'at', 'history', 'fiche_md5'].join(',')];
   for (const v of state.verdicts.values()) {
-    if (isFicheVerdict(v)) lines.push(['fiche', 'fiches', v.item, v.where, nameOf(v.judge), '', v.decision || 'undecided', '', v.comment || '', '', '', v.at, '', v.fiche].map(quote).join(','));
+    if (isFicheVerdict(v)) lines.push(['fiche', 'fiches', v.item, v.where, nameOf(v.judge), '', 'remark', '', v.comment || '', '', '', v.at, '', v.fiche].map(quote).join(','));
     for (const [aspect, value] of Object.entries(v.aspects || {})) {
       lines.push(['check', v.kind, v.item, v.where, nameOf(v.judge), aspect, value, v.levels?.[aspect] || '', v.notes?.[aspect] || '', '', '', v.at, '', v.fiche || ''].map(quote).join(','));
     }
@@ -1369,9 +1339,11 @@ function render() {
   for (const link of document.querySelectorAll('#nav a')) {
     if (link.getAttribute('href') === '#' + view) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
   }
-  for (const kind of ['fiches', 'routines', 'days', 'seances']) {
+  for (const kind of ['routines', 'days', 'seances']) {
     $(`#n-${kind}`).textContent = `${checkedCount(kind)}/${itemsOf(kind).length}`;
   }
+  const allFiches = Object.values(state.ficheSets).flat();
+  $('#n-fiches').textContent = `${allFiches.filter((item) => ficheStatus(item) === 'noted').length}/${allFiches.length}`;
   $('#n-corrections').textContent = state.errors.length ? String(state.errors.filter(isOpen).length) : '';
   const screens = { fiches: fichesView, summary: summaryView, routines: routinesView, days: daysView, seances: seancesView, corrections: correctionsView };
   $('#view').innerHTML = screens[view]();
@@ -1379,6 +1351,7 @@ function render() {
 
 function currentItem() {
   const view = currentView();
+  if (view === 'fiches') return { view, item: shownFiche(itemsOf('fiches')[state.position.fiches]) };
   if (!ASPECTS[view]) return null;
   return { view, item: itemsOf(view)[state.position[view]] };
 }
@@ -1386,7 +1359,7 @@ function currentItem() {
 // Moving to another item closes any open line and shows its own guide page first.
 function moveTo(view, index) {
   state.position[view] = Math.max(0, Math.min(itemsOf(view).length - 1, index));
-  state.openLine = null;
+  state.ficheGraph = 'ours';
   state.sourceTab = 'page';
 }
 
@@ -1400,28 +1373,18 @@ $('#view').addEventListener('click', (event) => {
   if (act === 'reading') { state.reading = target.dataset.v; return render(); }
   if (act === 'copy') { navigator.clipboard.writeText(exportCsv()).then(() => say('Copié.'), () => say('La copie a été refusée.', true)); return; }
   if (act === 'source') { state.sourceTab = target.dataset.v; return render(); }
+  if (act === 'ficheGraph') { showFichesOf(target.dataset.v); remember(); return render(); }
   const here = currentItem();
   if (!here?.item) return;
   const { view, item } = here;
-  const { line } = target.dataset;
   if (act === 'go') moveTo(view, Number(target.dataset.i));
   if (act === 'prev') moveTo(view, state.position[view] - 1);
   if (act === 'next') moveTo(view, state.position[view] + 1);
-  if (act === 'nextTodo') { moveToNextFiche(); state.openLine = null; }
+  if (act === 'nextTodo') moveToNextFiche();
   if (act === 'aspect') editDraft(item).aspects[target.dataset.a] = target.dataset.v;
   if (act === 'allRight') for (const aspect of ASPECTS[view]) editDraft(item).aspects[aspect.id] = 'ok';
-  if (act === 'line') state.openLine = state.openLine === line ? null : line;
-  if (act === 'flag') editDraft(item).aspects[line] = target.dataset.v;
-  if (act === 'unflag') {
-    // "ok" rather than deleting the answer, so a flag already in the log is withdrawn on save.
-    const draft = editDraft(item);
-    draft.aspects[line] = 'ok';
-    delete draft.levels[line];
-    delete draft.notes[line];
-    state.openLine = null;
-  }
   if (act === 'save') return saveCheck(view, item);
-  if (act === 'decide') return saveFiche(item, target.dataset.v || null);
+  if (act === 'remark') return saveRemark(item, target.dataset.v === 'next');
   remember();
   render();
 });
@@ -1436,25 +1399,15 @@ $('#view').addEventListener('input', (event) => {
     const draft = editDraft(here.item);
     draft.comment = event.target.value;
     // Enabled in place: re-rendering would take the cursor out of the box being typed in.
-    const save = $('#view [data-act="save"]');
-    if (save) save.disabled = false;
-    const sendBack = $('#view [data-act="decide"][data-v="sent_back"]');
-    if (sendBack) sendBack.disabled = !ficheGate(here.item, draft).sendBack;
+    for (const save of document.querySelectorAll('#view [data-act="save"], #view [data-act="remark"]')) save.disabled = false;
   }
   remember();
 });
 
 $('#view').addEventListener('change', (event) => {
-  const { src, fix, check } = event.target.dataset;
+  const { src, fix } = event.target.dataset;
   if (src) updateError(src, { source: event.target.value });
   if (fix) updateError(fix, { fix: event.target.value });
-  if (check) {
-    const here = currentItem();
-    if (!here?.item) return;
-    editDraft(here.item).checklist[check] = event.target.checked;
-    remember();
-    render();
-  }
 });
 
 // The fiche list's open/closed state survives re-renders; "toggle" does not bubble, hence capture.
