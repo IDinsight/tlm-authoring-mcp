@@ -49,7 +49,7 @@ const IDENTITY_COLUMNS_CM = [10.6, 7.6];
 // A mark may quote the guide's own brackets ("[à vérifier : notation « [RX …] »]"), so one level of
 // brackets inside it is part of the mark.
 const FOR_EXPERTS =
-  /(◊|\[(?:à (?:compléter|traduire|vérifier)|le guide ne précise pas|démarche reprise de)(?:[^[\]]|\[[^\]]*\])*\]|\(proposition à valider\))/u;
+  /(◊|\[(?:à (?:compléter|traduire|vérifier)|le guide ne précise pas|démarche reprise de|proposition :)(?:[^[\]]|\[[^\]]*\])*\]|\(proposition à valider\))/u;
 const markStyle = (mark) => (mark.startsWith("[à vérifier") ? "check" : "todo");
 
 function option(args, name) {

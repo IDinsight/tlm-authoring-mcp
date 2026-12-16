@@ -165,7 +165,10 @@ guide. Il n'y a pas de grille de phases à remplir : les lignes viennent du guid
   **façon** de conduire est reprise (E montre, tous ensemble, puis un LV à la fois), jamais
   l'**exercice** de l'ancienne : « Aller à une page » fait chercher une page aux élèves, même si la
   séance reprise leur faisait ouvrir et fermer le livre. Une étape que rien ne permet de conduire garde
-  `[le guide ne précise pas : la conduite de l'étape]`.
+  `[le guide ne précise pas : la conduite de l'étape]`, sauf quand `text` porte une décision du
+  relecteur qui permet d'en proposer une : l'étape se conduit alors comme la fiche le propose, sous
+  la marque `[proposition : le guide ne donne pas la conduite de cette étape]` en tête de l'étape
+  (elle vaut pour toutes ses lignes). Sans cette décision, on ne propose rien.
 - Une activité dont la séance ne donne ni démarche ni étapes et qu'aucune entrée de `borrowed` ne
   couvre : une seule ligne, nommée comme l'activité, qui porte ce que le guide imprime, suivi de
   `[le guide ne précise pas : la conduite de l'activité]`.

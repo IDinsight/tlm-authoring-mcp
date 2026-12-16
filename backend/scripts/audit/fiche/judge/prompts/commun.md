@@ -45,6 +45,12 @@ relève d'un autre aspect.
 - **`[le guide ne précise pas : …]`** marque ce que le guide laisse à l'enseignant(e) (quelles
   lettres, quelle réponse, comment conduire une activité sans démarche). C'est la forme attendue :
   la fiche n'a pas à l'inventer, et ce n'est pas une question à poser.
+- **`[proposition : le guide ne donne pas la conduite de cette étape]`** marque, en tête d'une
+  étape, une conduite que la fiche propose parce qu'un relecteur l'a décidé : la décision est écrite
+  dans `text` (« Décision du relecteur … proposition »). Avec cette décision, ces lignes ne sont pas
+  une invention : ne les signalez pas pour F5 ni R6. Jugez seulement qu'elles font ce que le nom de
+  l'étape dit, ne contredisent ni le guide ni l'outil de l'élève, et que la marque est là. Sans
+  décision écrite dans `text`, la marque ne couvre rien : signalez la conduite comme d'habitude.
 - **`[démarche reprise de la Semaine N, Jour N : …]`** marque une conduite prise dans la séance
   fournie sous `borrowed`. C'est la forme attendue, pas un ajout : jugez ces lignes contre cette
   séance-là pour la conduite, et contre cette séance-ci pour le contenu. La marque, en tête d'une
