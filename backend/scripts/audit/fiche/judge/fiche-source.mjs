@@ -42,9 +42,10 @@ export function labelledFiche(content) {
   return { identity, phases };
 }
 
-// The séance's own pages, then the pages of any séance it sends the teacher to.
+// The séance's own pages, then the pages of any séance it sends the teacher to or borrows a method from.
 export function guidePages(input) {
   const tome = input.header.tome ?? 1;
-  const pages = [...input.header.pages, ...(input.referenced ?? []).flatMap((r) => r.pages ?? [])];
+  const elsewhere = [...(input.referenced ?? []), ...(input.borrowed ?? [])];
+  const pages = [...input.header.pages, ...elsewhere.flatMap((r) => r.pages ?? [])];
   return [...new Set(pages)].map((page) => ({ tome, page, file: `t${tome}-${String(page).padStart(3, "0")}.jpg` }));
 }

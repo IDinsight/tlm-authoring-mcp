@@ -15,7 +15,10 @@ relève d'un autre aspect.
   activités et leurs minutes, l'objectif auquel le programme la rattache, et la **démarche** (la
   « routine ») qu'elle suit : la séance du guide entièrement scriptée la première fois, à laquelle
   les séances suivantes renvoient par « E suit la démarche… ». Parfois aussi **une séance
-  renvoyée** (`referenced`) : une autre séance dont la séance reprend le contenu. Et les **pages de
+  renvoyée** (`referenced`) : une autre séance dont la séance reprend le contenu. Parfois **une
+  démarche reprise** (`borrowed`) : pour une activité dont la séance ne donne que le nom des étapes,
+  la dernière séance du même genre qui les conduit en entier ; la fiche en suit la conduite avec le
+  contenu de cette séance-ci (règle décidée par une personne, voir la marque plus bas). Et les **pages de
   l'outil de l'élève** que la séance cite (`pupilBook`, leur texte lu sur la page), avec ce qu'une
   personne y a vérifié à la main (`bookChecks`), et **les autres pages de la même leçon**
   (`lessonPages`), qu'une séance utilise souvent sans les citer (le graphisme, l'encadré « main qui
@@ -42,6 +45,13 @@ relève d'un autre aspect.
 - **`[le guide ne précise pas : …]`** marque ce que le guide laisse à l'enseignant(e) (quelles
   lettres, quelle réponse, comment conduire une activité sans démarche). C'est la forme attendue :
   la fiche n'a pas à l'inventer, et ce n'est pas une question à poser.
+- **`[démarche reprise de la Semaine N, Jour N : …]`** marque une conduite prise dans la séance
+  fournie sous `borrowed`. C'est la forme attendue, pas un ajout : jugez ces lignes contre cette
+  séance-là pour la conduite, et contre cette séance-ci pour le contenu. La marque, en tête d'une
+  activité, vaut pour toutes ses lignes ; la mise en situation et l'objectivation de la conduite
+  reprise en font partie. Une conduite reprise sans la
+  marque, prise ailleurs que dans `borrowed`, ou qui garde le contenu de l'ancienne séance (ses
+  lettres, ses mots) est un signalement ; ne demandez jamais s'il fallait la reprendre.
 - **`[à compléter …]`** marque ce que les experts écriront (un libellé officiel, une parole en
   langue nationale que le guide ne donne pas). C'est la forme attendue, pas un oubli.
 - **`(proposition à valider)`** suit un objectif que le programme a reconstruit. Attendu.
@@ -88,7 +98,7 @@ relève d'un autre aspect.
   le sens ou la justesse d'un mot en langue nationale (des locuteurs relisent la langue nationale,
   pas cette personne) ; ce que la fiche marque `[à vérifier …]`, `[à compléter …]` ou
   `[à traduire …]` ; une page ou une séance qui vous est fournie (`pupilBook`, `lessonPages`, `bookFrame`,
-  `referenced`) : lisez-la et tranchez vous-même, c'est un signalement ou rien ; ce
+  `referenced`, `borrowed`) : lisez-la et tranchez vous-même, c'est un signalement ou rien ; ce
   que le guide ne donne pas et que la fiche laisse `[à compléter …]` ou
   `[le guide ne précise pas : …]`. **Ce que le guide ne dit pas et que la séance ne permet pas de
   déduire ne se décide pas : on ne l'écrit pas.** Ne demandez donc jamais s'il faut préciser,

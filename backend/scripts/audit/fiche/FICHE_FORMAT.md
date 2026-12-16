@@ -150,8 +150,24 @@ guide. Il n'y a pas de grille de phases à remplir : les lignes viennent du guid
   cette étape, jamais dans une ligne à part.
 - **L'ordre est celui du guide**, même quand un temps mené avec toute la classe vient après un
   travail en groupes : la fiche ne déplace aucune étape. L'objectivation est là où le guide la met.
-- Une activité dont la séance ne donne ni démarche ni étapes : une seule ligne, nommée comme
-  l'activité, qui porte ce que le guide imprime, suivi de
+- **Une activité dont la séance ne donne pas la conduite suit la dernière séance du même genre qui
+  la donne.** Le guide écrit un genre de séance en entier la première fois (« Je fais / Nous faisons /
+  Tu fais »), puis n'imprime souvent plus que les noms de ses étapes. Cette séance plus ancienne est
+  fournie sous `borrowed`, une entrée par activité (`for` : l'activité de cette séance ; `activity` :
+  l'activité reprise, ou rien quand c'est la séance entière). La fiche en suit la conduite, étape par
+  étape, avec le contenu de **cette** séance (ses lettres, ses mots, ses pages, ses noms d'étapes) et
+  jamais celui de l'ancienne. La première ligne de l'activité porte la marque
+  `[démarche reprise de la Semaine 1, Jour 3 : le guide ne la redonne pas ici]` (la semaine et le
+  jour de l'entrée) ; elle vaut pour toutes les lignes de l'activité. L'entrée et la sortie de la
+  conduite reprise (sa mise en situation, son « Expérience d'apprentissage », son objectivation)
+  viennent avec elle, à la place qu'elles y ont, appliquées à cette séance. Quand l'ancienne séance a
+  d'autres étapes que celle-ci, les étapes et leur ordre restent ceux de cette séance ; seule la
+  **façon** de conduire est reprise (E montre, tous ensemble, puis un LV à la fois), jamais
+  l'**exercice** de l'ancienne : « Aller à une page » fait chercher une page aux élèves, même si la
+  séance reprise leur faisait ouvrir et fermer le livre. Une étape que rien ne permet de conduire garde
+  `[le guide ne précise pas : la conduite de l'étape]`.
+- Une activité dont la séance ne donne ni démarche ni étapes et qu'aucune entrée de `borrowed` ne
+  couvre : une seule ligne, nommée comme l'activité, qui porte ce que le guide imprime, suivi de
   `[le guide ne précise pas : la conduite de l'activité]`.
 - Une séance de plusieurs activités : les lignes de chaque activité, dans l'ordre des activités ;
   `activite` nomme l'activité de la ligne (« Activité 2 : Exploitation – 15 min », avec la durée

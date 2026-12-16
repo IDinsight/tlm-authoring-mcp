@@ -26,9 +26,10 @@ cherchez chacune dans la fiche.
   démarche, et la fiche mêle leurs étapes ou en déroule une seule.
 - **R6 — Démarche inventée.** La fiche suit une démarche qui n'est pas celle que la séance nomme
   (par exemple la démarche d'Acquisition pour une séance d'Exploitation), ou déroule des étapes
-  pour une activité dont la séance ne donne pas la démarche. Une telle activité garde ce que le
-  guide imprime (son titre, son contenu), suivi de `[le guide ne précise pas : la conduite de
-  l'activité]`, sans étapes inventées.
+  pour une activité dont la séance ne donne pas la démarche. Une telle activité suit la séance
+  fournie pour elle sous `borrowed`, marquée `[démarche reprise de …]` ; si aucune ne l'est, elle
+  garde ce que le guide imprime (son titre, son contenu), suivi de `[le guide ne précise pas : la
+  conduite de l'activité]`, sans étapes inventées.
 
 Ne vérifiez pas ici si le contenu lui-même est exact (lettres, mots, réponses) : c'est un autre
 aspect. Vérifiez seulement que chaque étape est là, à sa place, et qu'elle porte le contenu de la

@@ -49,7 +49,7 @@ const IDENTITY_COLUMNS_CM = [10.6, 7.6];
 // A mark may quote the guide's own brackets ("[à vérifier : notation « [RX …] »]"), so one level of
 // brackets inside it is part of the mark.
 const FOR_EXPERTS =
-  /(◊|\[(?:à (?:compléter|traduire|vérifier)|le guide ne précise pas)(?:[^[\]]|\[[^\]]*\])*\]|\(proposition à valider\))/u;
+  /(◊|\[(?:à (?:compléter|traduire|vérifier)|le guide ne précise pas|démarche reprise de)(?:[^[\]]|\[[^\]]*\])*\]|\(proposition à valider\))/u;
 const markStyle = (mark) => (mark.startsWith("[à vérifier") ? "check" : "todo");
 
 function option(args, name) {
@@ -163,13 +163,20 @@ const pageKey = (tome, page) => `t${tome}-${String(page).padStart(3, "0")}`;
 
 // The pages a fiche borrows from beyond its own séance's: the séance the guide sends the teacher to
 // (« en se référant au contenu de la Semaine 12 Jour 1 page 173 »), with prepare-fiche-inputs'
-// note when the guide's week or day misnames that page.
+// note when the guide's week or day misnames that page, and the earlier séance whose method an
+// activity with none of its own follows.
 function borrowedFrom(input) {
-  return (input.referenced ?? []).map((ref) => ({
+  const referenced = (input.referenced ?? []).map((ref) => ({
     title: ref.title, week: ref.week, day: ref.day,
     pages: ref.pages.map((page) => pageKey(input.header.tome, page)),
     ...(ref.note ? { note: ref.note } : {}),
   }));
+  const methods = (input.borrowed ?? []).map((source) => ({
+    title: source.title, week: source.week, day: source.day,
+    pages: source.pages.map((page) => pageKey(input.header.tome, page)),
+    note: `démarche reprise pour « ${source.for} »`,
+  }));
+  return [...referenced, ...methods];
 }
 
 function main() {

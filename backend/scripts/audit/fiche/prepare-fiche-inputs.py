@@ -8,7 +8,8 @@ graph the same way, so the two can be set side by side; a séance on which they 
 Each input file holds everything the fiche is written from, and nothing else: the séance's place
 and pages, its activities and minutes, the standards it is aligned to (with the palier and domain
 above them, and whether each was quoted or reconstructed), its text, and the full steps of every
-routine it follows, the séance a refer-back names, the pupil's-book pages it cites (with any
+routine it follows, the séance a refer-back names, the earlier séance of its kind whose method an
+activity with none of its own borrows, the pupil's-book pages it cites (with any
 hand-checked note on them), and the other book pages of its lesson, which it may use uncited. The writer reads FICHE_FORMAT.md and this file, and returns the fiche's
 content; render-fiches.mjs lays it out.
 
@@ -230,12 +231,125 @@ def referenced_seances(graph, on_page, above, activity_id, text):
     return found
 
 
-def fiche_input(graph, course_id, edition, place, activity_id, number, on_page, above):
+# The guide writes a kind of séance out in full the first time (« Je fais / Nous faisons / Tu fais »),
+# then often prints only its step names: week 2's « L'outil de classe » names three steps and says
+# nothing of how to conduct them. The earlier séance is the method. Decided by a reviewer on
+# 2026-12-16: an activity with no teaching steps, no routine and no refer-back follows the latest
+# earlier séance of the same kind that is written out, and the fiche says where it took it from.
+TEACHING_STEPS = re.compile(
+    r"Je fais|Nous faisons|Tu fais|Mise en situation|Expérience d.apprentissage|\bE dit\b", re.IGNORECASE)
+# « E suit la démarche … comme pour la Semaine 1, jour 2 » gives the séance a method, but only by
+# pointing elsewhere: it is never itself a method to borrow (week 1 day 4's comptine says just that).
+POINTS_TO_A_METHOD = re.compile(r"E suit la démarche", re.IGNORECASE)
+# « Lecture L1 : Acquisition globale … (suite) » is the same kind of séance as the one without « (suite) ».
+SEANCE_KIND_NOISE = re.compile(r"\(suite\)|\blecture\s+l[12]\b\s*:?", re.IGNORECASE)
+# « Activité 1 : Chanson de l'alphabet » and « Étape 1 : Chanson de l'alphabet » are the same activity.
+ACTIVITY_LABEL = re.compile(r"^\s*(?:activité|étape)\s*\d*\s*:?\s*", re.IGNORECASE)
+
+
+def seance_kind(title):
+    return review_batch.comparable(SEANCE_KIND_NOISE.sub(" ", title or ""))
+
+
+def activity_kind(title):
+    return review_batch.comparable(ACTIVITY_LABEL.sub("", title or ""))
+
+
+def same_activity(title, other):
+    """Two activity titles name the same activity when nearly all their words agree: week 2 prints
+    « … dans son prénom ou un mot familier » where week 1 printed « … ou mot familier »."""
+    words, other_words = set(activity_kind(title).split()), set(activity_kind(other).split())
+    return bool(words) and len(words & other_words) / len(words | other_words) >= 0.8
+
+
+def activity_blocks(text, activity_titles):
+    """The séance's text cut at each activity's heading line, as [(activity title, block)]. Where a
+    heading cannot be found the cut would be a guess, so the whole text goes to every activity."""
+    lines = text.split("\n")
+    starts = []
+    for title in activity_titles:
+        wanted = review_batch.comparable(title)
+        after = starts[-1] + 1 if starts else 0
+        start = next((i for i in range(after, len(lines)) if review_batch.comparable(lines[i]).startswith(wanted)), None)
+        if start is None:
+            return [(title, text) for title in activity_titles]
+        starts.append(start)
+    ends = starts[1:] + [len(lines)]
+    return [(title, "\n".join(lines[start:end])) for title, start, end in zip(activity_titles, starts, ends)]
+
+
+def seance_activity_titles(graph, activity_id):
+    activities = (graph.props(activity_id).get("metadata") or {}).get("activities") or []
+    return [a.get("title") or "" for a in activities] or [graph.props(activity_id).get("description", "")]
+
+
+def written_out_blocks(graph, activity_id):
+    """[(activity title, block)] of the séance's activities whose text gives teaching steps."""
+    text = graph.props(activity_id).get("content") or ""
+    return [(title, block) for title, block in activity_blocks(text, seance_activity_titles(graph, activity_id))
+            if TEACHING_STEPS.search(block)]
+
+
+def seances_in_order(graph, edition):
+    """[(week, day, activity id)] for every séance of the edition, in printed order."""
+    return [(week, day, activity_id)
+            for week, _lesson, day, day_id in review_batch.days_in_weeks(graph, edition, EVERY_WEEK)
+            for activity_id in graph.ordered_children(day_id) if graph.label(activity_id) == "Activity"]
+
+
+def borrowed_entry(graph, week, day, source_id, borrowed_for, source_activity, block):
+    props = graph.props(source_id)
+    return {"for": borrowed_for, "week": week, "day": day, "pages": review_batch.guide_place(props.get("metadata"))[1],
+            "title": props.get("description", ""), "activity": source_activity, "text": block}
+
+
+def borrowed_demarches(graph, in_order, activity_id, routines):
+    """For each activity of the séance that gives no teaching steps and follows no routine, the latest
+    earlier séance of the same kind that does: preferably the same activity written out, else that
+    séance's written-out text as a whole (« L'outil de classe » takes its method from « L'organisation
+    d'un livre »)."""
+    text = graph.props(activity_id).get("content") or ""
+    titles = seance_activity_titles(graph, activity_id)
+    routine_names = [review_batch.comparable(routine["name"]) for routine in routines]
+    missing = [title for title, block in activity_blocks(text, titles)
+               if not TEACHING_STEPS.search(block) and not POINTS_TO_A_METHOD.search(block)
+               and not any(activity_kind(title) in name for name in routine_names)]
+    kind = seance_kind(graph.props(activity_id).get("description"))
+    position = next((i for i, (_, _, node) in enumerate(in_order) if node == activity_id), None)
+    if not missing or not kind or position is None:
+        return []
+    earlier = [(week, day, node) for week, day, node in reversed(in_order[:position])
+               if seance_kind(graph.props(node).get("description")) == kind]
+    found = []
+    for title in missing:
+        match = next(
+            ((week, day, node, source_title, block)
+             for week, day, node in earlier
+             for source_title, block in written_out_blocks(graph, node)
+             if same_activity(source_title, title)),
+            None,
+        )
+        if match:
+            week, day, node, source_title, block = match
+            found.append(borrowed_entry(graph, week, day, node, title, source_title, block))
+            continue
+        written_out = next(((week, day, node) for week, day, node in earlier if written_out_blocks(graph, node)), None)
+        if written_out:
+            week, day, node = written_out
+            found.append(borrowed_entry(graph, week, day, node, title, None, graph.props(node).get("content") or ""))
+    return found
+
+
+def fiche_input(graph, course_id, edition, place, activity_id, number, on_page, above, in_order):
     week, lesson, day = place
     props = graph.props(activity_id)
     metadata = props.get("metadata") or {}
     activities = metadata.get("activities") or []
     tome, pages = review_batch.guide_place(metadata)
+    routines = graph.routines_of_activity(activity_id)
+    referenced = referenced_seances(graph, on_page, above, activity_id, props.get("content") or "")
+    # A refer-back already says how to conduct the séance, and a routine how to conduct its activity.
+    borrowed = [] if referenced else borrowed_demarches(graph, in_order, activity_id, routines)
     course_name = graph.props(course_id).get("description", "")
     cited = pupil_book_pages(graph, activity_id)
     book = book_pages(graph, course_id, tome)
@@ -255,8 +369,9 @@ def fiche_input(graph, course_id, edition, place, activity_id, number, on_page, 
         "minutes": sum(a.get("minutes") or 0 for a in activities) or None,
         "standards": graph.standards_of(activity_id),
         "text": props.get("content") or "",
-        "routines": graph.routines_of_activity(activity_id),
-        "referenced": referenced_seances(graph, on_page, above, activity_id, props.get("content") or ""),
+        "routines": routines,
+        "referenced": referenced,
+        "borrowed": borrowed,
         "pupilBook": cited,
         "lessonPages": lesson_pages(book, week, lesson, {page["page"] for page in cited}),
         "bookFrame": book_frame(book, ABOUT_THE_BOOK.search(f"{props.get('description', '')} {props.get('content') or ''}")),
@@ -281,6 +396,7 @@ def main():
     pages = {name: seances_by_page(graph, edition) for name, graph in graphs.items()}
     above = {name: seances_above(graph, edition) for name, graph in graphs.items()}
     courses = {name: graph.course(edition) for name, graph in graphs.items()}
+    in_order = {name: seances_in_order(graph, edition) for name, graph in graphs.items()}
 
     out = pathlib.Path(args.out)
     (out / "inputs").mkdir(parents=True, exist_ok=True)
@@ -301,7 +417,7 @@ def main():
                 continue
             lesson, activity_id = found
             fiche_id = f"{seance['id']}-{name}"
-            data = fiche_input(graphs[name], courses[name], edition, (week, lesson, day), activity_id, number, pages[name], above[name])
+            data = fiche_input(graphs[name], courses[name], edition, (week, lesson, day), activity_id, number, pages[name], above[name], in_order[name])
             (out / "inputs" / f"{fiche_id}.json").write_text(json.dumps(data, ensure_ascii=False, indent=1))
             fiches.append({"fiche": fiche_id, "seance": seance["id"], "graph": name, "heading": seance["heading"]})
 

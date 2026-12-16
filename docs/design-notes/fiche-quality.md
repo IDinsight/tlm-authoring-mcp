@@ -194,6 +194,18 @@ is left out, and the fiche prints what the guide gives followed by `[le guide ne
 That mark is not a question for the experts: it is what the guide leaves to the teacher, so the
 judge no longer asks whether to add such things, and reports a fiche that invents them.
 
+**A séance with no method borrows the last one of its kind.** Decided 2026-12-16. The guide writes a
+kind of séance out in full the first time (week 1's « L'organisation d'un livre » scripts « Je fais /
+Nous faisons / Tu fais »), then often prints only its step names (week 2's « L'outil de classe »),
+with no routine and no « E suit la démarche… ». In weeks 1–2 that is 13 séances per edition, all in
+week 2. Such an activity now follows the latest earlier séance of the same kind that is written out:
+the same activity where one matches, else that whole séance. The builder supplies it as `borrowed`,
+and the fiche takes its **way** of teaching, with its opening and closing, never its exercise or its
+content, and marks it « [démarche reprise de la Semaine N, Jour N : …] ». A sentence that only
+points to another séance (« comme pour la Semaine 1, jour 2 ») is never borrowed itself; the search
+goes on past it. A séance with no earlier one of its kind (the integration-week révision) keeps
+« le guide ne précise pas ».
+
 **The pupil's book reaches every fiche.** A séance's input carries the book pages it cites, the other
 pages of its lesson (the book prints the week and lesson on a lesson's first page only, and a
 Graphisme séance names no page yet traces what the « main qui écrit » box shows), and the book's
