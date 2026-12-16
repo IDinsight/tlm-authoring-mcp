@@ -24,7 +24,11 @@
  *
  *   node scripts/audit/fiche/judge/write-and-judge.mjs --work <dir> --pages <batch dir>/pages \
  *     [--out <dir>] [--fiches s001-ours,s004-ours] [--limit 5] [--rounds 3] [--parallel 2]
- *     [--inline-pages] [--force]
+ *     [--inline-pages] [--force] [--review <notes.json>]
+ *
+ * --review takes a person's decisions from the review screen, { "<fiche>": ["note", …] }. Each fiche
+ * it names is done again, starting from its last draft rewritten with those notes rather than from
+ * a blank page; the notes stay with every later rewrite, ranked above the judge's flags.
  *
  * <dir> holds fiches.json and inputs/ (the séances). <out> (default <dir>/loop) becomes a work
  * directory of its own, so the impartial judge can run on it with --work <out>:
@@ -53,11 +57,12 @@ const writeJson = (path, value) => writeFileSync(path, JSON.stringify(value, nul
  * One fiche through the loop. Returns its record for loop.json: state, rounds, cost, and the
  * flags left for the writer at the end (none when ready).
  */
-export async function loopOne({ fiche, provider, out, pagesDir, maxRounds, version }) {
+export async function loopOne({ fiche, provider, out, pagesDir, maxRounds, version, notes = null }) {
   const input = readJson(join(out, "inputs", `${fiche.fiche}.json`));
   const usages = [];
   const rounds = [];
-  let rewrite = null;
+  // A reviewed fiche starts from its last draft and the person's notes, not from a blank page.
+  let rewrite = notes ? { content: readJson(join(out, "content", `${fiche.fiche}.json`)), flags: [], notes } : null;
   let content = null;
   let verdict = null;
   let writerError = null;
@@ -81,7 +86,7 @@ export async function loopOne({ fiche, provider, out, pagesDir, maxRounds, versi
     const fixable = writerFixable(verdict);
     rounds.push({ round, verdict: verdictOf(verdict), fixable: fixable.length, errors: hasErrors(verdict) });
     if (hasErrors(verdict) || fixable.length === 0) break;
-    rewrite = { content, flags: fixable };
+    rewrite = { content, flags: fixable, ...(notes ? { notes } : {}) };
   }
 
   const cost = addUsage(usages);
@@ -116,18 +121,24 @@ async function main() {
   const version = promptVersion(`${provider.name}:${provider.model}`);
 
   for (const dir of ["inputs", "content", "judge", "rounds"]) mkdirSync(join(out, dir), { recursive: true });
-  const wanted = option(args, "--fiches")?.split(",");
-  let fiches = readJson(join(work, "fiches.json")).filter((f) => !wanted || wanted.includes(f.fiche));
-  fiches = fiches.slice(0, Number(option(args, "--limit") ?? fiches.length));
+  // The output stays a whole work directory, whichever fiches this run takes on: --fiches or --limit
+  // narrows what is written, never what the report, the renderer or the impartial judge see.
+  const fiches = readJson(join(work, "fiches.json"));
   writeJson(join(out, "fiches.json"), fiches);
   for (const fiche of fiches) copyFileSync(join(work, "inputs", `${fiche.fiche}.json`), join(out, "inputs", `${fiche.fiche}.json`));
+  const wanted = option(args, "--fiches")?.split(",");
+  let selected = fiches.filter((f) => !wanted || wanted.includes(f.fiche));
+  selected = selected.slice(0, Number(option(args, "--limit") ?? selected.length));
 
   const loopPath = join(out, "loop.json");
   const records = existsSync(loopPath) ? readJson(loopPath).fiches : {};
-  const todo = fiches.filter((f) => args.includes("--force") || !records[f.fiche] || records[f.fiche].state === "incomplete");
+  const reviewPath = option(args, "--review");
+  const review = reviewPath ? readJson(reviewPath) : {};
+  const redo = (f) => args.includes("--force") || Boolean(review[f.fiche]) || !records[f.fiche] || records[f.fiche].state === "incomplete";
+  const todo = selected.filter(redo);
 
   const tasks = todo.map((fiche) => async () => {
-    const record = await loopOne({ fiche, provider, out, pagesDir, maxRounds, version });
+    const record = await loopOne({ fiche, provider, out, pagesDir, maxRounds, version, notes: review[fiche.fiche] ?? null });
     records[fiche.fiche] = record;
     // Saved after every fiche, so a stopped run loses at most the fiches in flight.
     writeJson(loopPath, { model: `${provider.name}:${provider.model}`, maxRounds, fiches: records, totals: batchTotals(records) });

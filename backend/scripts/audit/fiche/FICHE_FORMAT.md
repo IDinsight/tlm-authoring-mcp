@@ -40,9 +40,19 @@ sans rédacteur. Le rédacteur écrit le reste, dans la forme JSON décrite à l
   dans une séance de L1, la fiche n'ajoute jamais de parole en français ni d'étape où les élèves
   traduisent du français vers la L1 (« Dit en français…, puis l'amène à le dire en pulaar » est
   interdit). Les paroles que le guide lui-même imprime en français dans une démarche de L1 (« Je vais
-  dire un mot. J'écoute le mot… ») sont reprises telles quelles : c'est le guide qui les donne. Le
-  passage d'une langue à l'autre n'a lieu qu'en séance de L2, de la L1 vers le français, là où la
-  démarche le prévoit.
+  dire un mot. J'écoute le mot… ») sont reprises telles quelles, puisque c'est le guide qui les
+  donne, mais **suivies de `[à traduire en <langue>]`** : dans une séance de L1, tout ce qui est
+  entre guillemets se dit en L1, et les experts en écriront la traduction. Le passage d'une langue à
+  l'autre n'a lieu qu'en séance de L2, de la L1 vers le français, là où la démarche le prévoit.
+- **Un découpage en syllabes est du contenu en langue nationale.** Si le guide n'imprime ni le
+  découpage d'un mot ni son nombre de syllabes, la fiche ne les donne pas : la réponse attendue est
+  décrite (« Disent combien de syllabes a le mot. »). Ce que la fiche inventerait ici, elle le laisse
+  de côté.
+- **Ce qui ne peut pas être vérifié est signalé, pas retenu.** Ce que la fiche reprend sans pouvoir
+  le confirmer est suivi de `[à vérifier : ce qu'il faut vérifier]`, imprimé en rouge : une page de
+  l'outil que la séance cite sans la montrer (« les lettres de la rangée ★ [à vérifier : rangée ★ de
+  la page 16] »), un mot que le texte du guide écrit de deux façons. La fiche passe ainsi aux
+  experts ; on ne la bloque pas pour autant.
 - **Ce que le guide ne donne pas est marqué ◊.** Pour que la fiche soit entièrement scriptée, on peut
   ajouter, en français : une situation d'exploitation, un exercice, un critère d'atteinte, ou le
   modelage d'une étape « Je fais » que la démarche **nomme** sans la scripter. Chaque ajout commence
@@ -65,6 +75,9 @@ sans rédacteur. Le rédacteur écrit le reste, dans la forme JSON décrite à l
   lettres, le texte, la page de l'outil de classe).
 - **Matériel / Supports.** Ce que la séance utilise : tableau, ardoises, craie, livret, étiquettes,
   images, et les pages de l'outil de classe qu'elle cite.
+- **L'outil de l'élève.** Une page que le guide signale par l'icône du livre, sans dire « outil de
+  classe », est dans l'**outil individuel de l'élève** : chaque élève a le sien, l'ouvre à cette page
+  et peut y suivre du doigt. Seul ce que le guide appelle « outil de classe » est montré par E.
 
 ## Le déroulement : cinq phases
 

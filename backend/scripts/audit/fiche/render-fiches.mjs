@@ -42,8 +42,12 @@ const PHASE_COLUMNS_CM = [3.3, 6.2, 5.1, 3.6];
 const IDENTITY_COLUMNS_CM = [10.6, 7.6];
 
 // What the experts must complete or confirm prints in orange: the ◊ of an addition, an
-// "[à compléter …]" and a "(proposition à valider)".
-const FOR_EXPERTS = /(◊|\[à compléter[^\]]*\]|\(proposition à valider\))/u;
+// "[à compléter …]", an "[à traduire …]" and a "(proposition à valider)". What the fiche could not
+// confirm, "[à vérifier …]", prints in red: the experts asked to see it rather than have it held.
+// A mark may quote the guide's own brackets ("[à vérifier : notation « [RX …] »]"), so one level of
+// brackets inside it is part of the mark.
+const FOR_EXPERTS = /(◊|\[à (?:compléter|traduire|vérifier)(?:[^[\]]|\[[^\]]*\])*\]|\(proposition à valider\))/u;
+const markStyle = (mark) => (mark.startsWith("[à vérifier") ? "check" : "todo");
 
 function option(args, name) {
   const at = args.indexOf(name);
@@ -54,7 +58,7 @@ function runs(text, style) {
   return String(text ?? "")
     .split(FOR_EXPERTS)
     .filter((piece) => piece !== "")
-    .map((piece) => (FOR_EXPERTS.test(piece) ? { text: piece, style: "todo" } : style ? { text: piece, style } : { text: piece }));
+    .map((piece) => (FOR_EXPERTS.test(piece) ? { text: piece, style: markStyle(piece) } : style ? { text: piece, style } : { text: piece }));
 }
 
 const line = (text, style) => ({ kind: "line", runs: runs(text), ...(style ? { style } : {}) });

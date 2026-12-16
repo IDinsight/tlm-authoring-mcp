@@ -64,11 +64,32 @@ function flagForWriter(flag, index) {
   return lines.join("\n");
 }
 
-// The user turn: the séance, and on a rewrite the previous draft with what the judge found in it.
+// A person's notes on the fiche, from the review screen. They outrank the judge: a person read the
+// fiche and the guide and decided, so the writer follows them over any flag that says otherwise.
+function reviewerPart(notes) {
+  return {
+    text: [
+      "CE QU'UNE PERSONNE A DÉCIDÉ",
+      "Une personne a relu ta fiche avec les pages du guide. Applique chacune de ses décisions. Elles",
+      "priment sur le relecteur automatique : si un signalement plus bas les contredit, suis la",
+      "personne.",
+      "",
+      ...notes.map((note, index) => `${index + 1}. ${note}`),
+    ].join("\n"),
+  };
+}
+
+// The user turn: the séance, and on a rewrite the previous draft with what a person decided about
+// it and what the judge found in it.
 function writerParts(input, rewrite) {
   const parts = [{ text: `LA SÉANCE\n\n${JSON.stringify(input, null, 1)}` }];
   if (!rewrite) return parts;
   parts.push({ text: `TA FICHE PRÉCÉDENTE\n\n${JSON.stringify(rewrite.content, null, 1)}` });
+  if (rewrite.notes?.length) parts.push(reviewerPart(rewrite.notes));
+  if (!rewrite.flags.length) {
+    parts.push({ text: "Réécris la fiche entière en appliquant ces décisions, sans rien changer d'autre." });
+    return parts;
+  }
   parts.push({
     text: [
       "CE QU'UN RELECTEUR Y A TROUVÉ",
@@ -85,7 +106,8 @@ function writerParts(input, rewrite) {
 }
 
 /**
- * Write (or rewrite) one fiche. `rewrite` = { content, flags } for a second round onwards.
+ * Write (or rewrite) one fiche. `rewrite` = { content, flags, notes? } for a second round onwards,
+ * or for a first round that starts from a reviewed draft (flags empty, a person's notes given).
  * Returns { content, usage }.
  */
 export async function writeFiche({ provider, input, rewrite = null }) {

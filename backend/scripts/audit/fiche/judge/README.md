@@ -22,6 +22,10 @@ flowchart TD
    fiche itself, at most three rounds. Faults the guide itself prints stay: fiches keep the guide's
    words, mistakes included, so the report lists them for information and they never hold a fiche
    back. The judge never sees the writer's notes.
+   A person then reads the judge's report and decides, fiche by fiche, on the review screen. Their
+   decisions go back into the loop with `--review <notes.json>` (`{ "<fiche>": ["note", …] }`): each
+   fiche named there starts again from its last draft, rewritten with those notes, and the notes
+   rank above the judge's flags in every later round.
 2. **Afterwards, as an impartial judge** — `judge-fiches.mjs --provider gemini|openai` on the
    loop's output, then `compare-judges.mjs` lists the lines one judge flags and the other passes.
    With `--experts` it also scores each judge against experts' verdicts, once there are some.
@@ -61,6 +65,10 @@ node scripts/audit/fiche/judge/judge-fiches.mjs --work <dir>/loop --pages <batch
 
 ```bash
 node scripts/audit/fiche/judge/compare-judges.mjs --a <dir>/loop/judge --b <dir>/impartial
+```
+
+```bash
+node scripts/audit/fiche/judge/write-and-judge.mjs --work <dir> --pages <batch>/pages --review <notes.json>
 ```
 
 `<dir>` holds `fiches.json` and `inputs/` (one séance per fiche). The loop's `loop.json` gives
