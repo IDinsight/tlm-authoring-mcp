@@ -215,7 +215,8 @@ them) keep « le guide ne précise pas ».
 pages of its lesson (the book prints the week and lesson on a lesson's first page only, and a
 Graphisme séance names no page yet traces what the « main qui écrit » box shows), and the book's
 cover, where its title is printed. A séance about the book itself also gets its opening pages and
-its last page. So "this page was not supplied" is no longer a question for a person.
+its last page; the opening runs up to week 1, so it includes the two « Familiarisation avec le monde
+de l'écrit » pages (p. 12, the sentence; p. 13, the text), which the book lays out like lessons. So "this page was not supplied" is no longer a question for a person.
 
 ## 2. Automatic checks and the LLM judge — run on every fiche
 

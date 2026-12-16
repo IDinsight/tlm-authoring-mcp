@@ -67,7 +67,11 @@ relève d'un autre aspect.
   le signalez pas comme un oubli ; mettez dans `non_verifie` seulement ce que la fiche ne marque pas.
 - Une page que le guide signale par l'icône du livre, sans dire « outil de classe », est dans
   l'**outil individuel de l'élève** : chaque élève a le sien. Les élèves peuvent donc y suivre du
-  doigt.
+  doigt. L'icône seule n'oblige pas à ouvrir l'outil : une fiche qui ne le fait pas ouvrir à une
+  étape dont la consigne ne le nomme pas est juste, ne posez pas la question.
+- Une ligne du tableau du guide qui redonne **mot pour mot** le contenu de la ligne d'avant, sous un
+  autre titre, est une coquille d'impression : c'est une seule étape. Une fiche qui la compte une
+  fois est juste, ne posez pas la question.
 - Le déroulement de la fiche **suit les étapes du guide** : une ligne par étape, nommée comme le
   guide la nomme, dans son ordre, avec les minutes que le guide lui donne (aucune sinon). Il n'y a
   pas de mise en train, de travail autonome ni d'évaluation à attendre si le guide n'en a pas, et

@@ -183,6 +183,10 @@ def lesson_pages(book, week, lesson, cited):
 ABOUT_THE_BOOK = re.compile(r"monde de l.écrit|première page|dernière page|couverture|aller à une page", re.IGNORECASE)
 
 
+def is_week_lesson(printed):
+    return printed.get("pageKind") == "lecon" and (printed.get("week") or 0) >= 1
+
+
 def book_frame(book, about_the_book):
     """The cover for every séance, since a fiche names the book it uses and the cover is where its
     title is printed. A séance about the book itself also gets the pages before the first lesson and
@@ -191,7 +195,9 @@ def book_frame(book, about_the_book):
     if not about_the_book:
         return cover
     printed_pages = [(printed, props) for printed, props in book if printed.get("pageKind") != "vierge"]
-    first_lesson = next((i for i, (printed, _) in enumerate(printed_pages) if printed.get("pageKind") == "lecon"), 0)
+    # The pages before week 1 count as the opening, the two « Familiarisation avec le monde de
+    # l'écrit » pages (p. 12, the sentence; p. 13, the text) included, though they read as lessons.
+    first_lesson = next((i for i, (printed, _) in enumerate(printed_pages) if is_week_lesson(printed)), 0)
     opening = [page_entry(props) for printed, props in printed_pages[:first_lesson] if printed.get("pageKind") != "couverture"]
     last = [page_entry(printed_pages[-1][1])] if printed_pages else []
     return cover + opening + last
