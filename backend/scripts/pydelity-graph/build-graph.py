@@ -250,7 +250,8 @@ def language_of(discipline):
 
 
 def same_discipline(first, second):
-    first, second = key(first), key(second)
+    # Seereer prints « Poésie - Récitation L1 » with a hyphen on one page and an en dash on the next.
+    first, second = (key(text).replace(" - ", " – ") for text in (first, second))
     return bool(first and second) and (first.endswith(second) or second.endswith(first))
 
 
@@ -1080,6 +1081,8 @@ class Builder:
                    and same_discipline(routine_discipline(entry["seance"]["discipline"]), discipline)]
         if spec.get("only_one"):
             names = {key(self.activities[pointer]["name"]) for pointer in printed}
+            if not names:
+                return self.first_printing_after(activity, discipline)
             if len(names) != 1:
                 self.expert(activity, "free-prose", f"{discipline} has printed {len(names)} démarches in full before it, "
                                                      "so « the démarche of the discipline » names none of them")
@@ -1098,6 +1101,23 @@ class Builder:
             if name not in latest or order(pointer) > order(latest[name]):
                 latest[name] = pointer
         return list(latest.values())
+
+    def first_printing_after(self, activity, discipline):
+        """« E suit la démarche pour la récitation L2 » in week 2, when the guide prints that démarche
+        only in week 9: the séance follows the first printing after it (decided 2026-12-16), provided
+        the discipline prints one démarche in the whole guide. Listed for the experts to confirm."""
+        later = sorted((pointer for pointer, entry in self.activities.items()
+                        if entry["full"] and order(pointer) > order(activity["pointer"])
+                        and same_discipline(routine_discipline(entry["seance"]["discipline"]), discipline)), key=order)
+        names = {key(self.activities[pointer]["name"]) for pointer in later}
+        if len(names) != 1:
+            self.expert(activity, "free-prose", f"{discipline} has printed no démarche in full before it, and "
+                                                 f"{len(names)} after it, so « the démarche of the discipline » names none of them")
+            return None
+        self.notes["printed-later"].append(
+            f"{self.activity_where(activity)}: « {activity['sentence'][:90]} » → {self.activities[later[0]]['name']} "
+            f"(printed {self.activity_where(self.activities[later[0]])})")
+        return [later[0]]
 
     def week_day(self, seance):
         day = seance["day"]
@@ -1786,6 +1806,8 @@ def report(builder, graph, merged, out_folder):
     lines += [f"- {case}" for case in builder.unphased] + [""]
     lines += ["## Decided by a stated rule (for the sample check)", ""]
     for kind, title in [("pinned-day", "Refer-backs linked to the printing on the week and day their sentence names: please confirm"),
+                        ("printed-later", "Refer-backs linked to the first printing AFTER them, the guide printing that démarche "
+                                          "only later: please confirm"),
                         ("tie-by-title", "Same-day ties settled by the séance's own activity title"),
                         ("content-from", "Content found by page where the printed week and day disagree"),
                         ("example-elsewhere", "Example content not taken from the printing séance's own contents table"),
