@@ -108,7 +108,9 @@ printing before it** (decided 2026-12-15): weeks 2–8 follow p.6–8, weeks 9 o
   `metadata.activity` is the activity title as printed, without "Activité N :". Its `description`
   is exactly "<discipline> – <activity> (Semaine N)", N being the week it is printed in, so a
   re-printing gets its own name: "Langage L1 – Acquisition (Semaine 1)", "Langage L1 – Acquisition
-  (Semaine 9)". `metadata.source` points at that printing; no two routines share one.
+  (Semaine 9)". When the same activity is printed twice in one week and both printings are followed,
+  each name adds the day, then the page: "(Semaine 1, Jour 2)". `metadata.source` points at that
+  printing; no two routines share one.
 - **Its steps are its children** (`InstructionalRoutine` under `hasPart`, in `position` order): one per
   table row and one per printed step, every row and step of the printing, each `quoted-from-guide`
   with its own `source` (`…/tables/T/rows/R`, `…/steps/S`). A step's `description` starts with its
@@ -141,6 +143,13 @@ printing before it** (decided 2026-12-15): weeks 2–8 follow p.6–8, weeks 9 o
   words, not after "Activité :". Resolve each one to a printing of the same discipline by a rule your
   script states, and list the ones it cannot resolve. The audit checks their discipline and that they
   follow the latest printing, not which activity they name: the team checks those on the sample.
+- **A refer-back that says where its démarche is printed** ("E suit la démarche de la semaine 1,
+  jour 2 pour l'acquisition globale des mots", "…du jour 5 de la semaine 1…") follows the printing on
+  that day, in its discipline, whose name its remaining words give, even when the guide printed the
+  same démarche again later: the guide's own pointer decides. When the words name a séance rather
+  than an activity ("…pour la production d'écrits"), it follows every printing of that séance. When
+  nothing on that day answers to the words, the other rules read it as before; when several do, it
+  goes to the experts. Every such link is listed in `BUILD_REPORT.md` for the experts to confirm.
 - **Content from another séance.** "…en se référant au contenu de la Semaine 13 Jour 2 à la page 189":
   set `metadata.contentFrom` on the activity entry to that séance's `source.pointer`.
 

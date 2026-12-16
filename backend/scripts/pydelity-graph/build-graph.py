@@ -161,6 +161,44 @@ FREE_PROSE = [
     (r"chanter des comptines comme pour la semaine\s*(\d+)\s*:?\s*jour\s*(\d+)", {"names": r"comptines", "day": True}),
 ]
 
+# A refer-back that says where its démarche is printed (« E suit la démarche de la semaine 1, jour 2
+# pour l'acquisition globale des mots », « …du jour 5 de la semaine 1… ») follows the printing on
+# that day, in the séance's own discipline, whose name the remaining words give. That printing,
+# not the latest one of the same name: the guide's own pointer decides (decided 2026-12-16).
+PINNED_DAY = [re.compile(r"semaine\s*(?P<week>\d+)\s*[,:]?\s*(?:et\s+)?(?:au\s+)?jour\s*(?P<day>\d+)"),
+              re.compile(r"jour\s*(?P<day>\d+)\s*(?:de\s+la\s+)?semaine\s*(?P<week>\d+)")]
+# Words that name no démarche: articles, the sentence's own frame, and the discipline itself.
+PINNED_FILLER = set("""a au aux avec ce ces cette ci comme contenu contenus d dans de des dessous dessus du e en et jour l
+    la le les lecon lecons leur leurs meme page par pour sa se semaine seance ses son suit suivant suivante sur un une
+    utilise demarche demarches activite activites""".split())
+DISCIPLINE_WORDS = {"lecture", "langage", "ecriture", "production", "ecrit", "ecrits", "poesie", "recitation"}
+
+
+def pinned_day(sentence):
+    """(week, day) a refer-back names as where its démarche is printed, or None."""
+    for pattern in PINNED_DAY:
+        found = pattern.search(bare(sentence))
+        if found:
+            return int(found.group("week")), int(found.group("day"))
+    return None
+
+
+def demarche_words(sentence):
+    """The words of a pinned refer-back that name its démarche: what follows « démarche », with the
+    week and day, the content it brings (« avec le contenu… ») and filler words taken out."""
+    text = bare(sentence).split("demarche", 1)[-1]
+    for pattern in PINNED_DAY:
+        text = pattern.sub(" ", text)
+    text = re.split(r"\b(?:avec|en se|en vous|en utilisant)\b|\bpour (?:le|les) contenus?\b", text)[0]
+    return content_words(text)
+
+
+def content_words(text):
+    """The meaning-bearing words of a name, singular: « Acquisition globale de mots » → {acquisition, globale, mot}."""
+    words = re.findall(r"[a-z]+", bare(text))
+    return {re.sub(r"(?<=..)[sx]$", "", word) for word in words if word not in PINNED_FILLER and len(word) > 1}
+
+
 # Page furniture pydelity keeps in `other_text`: not part of what a séance prints.
 FURNITURE = {"page_number", "running_footer", "lesson_tab", "repeated_lesson_tab", "page_furniture"}
 
@@ -941,6 +979,8 @@ class Builder:
                             f"names « {name} » ({discipline}), which the guide has not printed in full before it for that discipline")
 
     def follow_free_prose(self, activity, discipline):
+        if self.follow_pinned_day(activity, discipline):
+            return
         sentence = key(activity["sentence"])
         rule = next(((pattern, spec) for pattern, spec in FREE_PROSE if re.search(pattern, sentence)), None)
         if not rule:
@@ -980,6 +1020,57 @@ class Builder:
             return
         options = ", ".join(sorted(self.activities[pointer]["name"] for pointer in same_day))
         self.expert(activity, "same-day", f"two printings on the same day could each be the one it follows: {options}")
+
+    def follow_pinned_day(self, activity, discipline):
+        """Follow the printing a sentence locates by week and day (`PINNED_DAY`); False when it names
+        no day, or nothing on that day answers to its words — the other rules then read it as before.
+
+        An activity whose name is the démarche's words wins; failing that, one whose name holds them
+        or is held by them; failing that, a séance whose subject is the démarche (« la production
+        d'écrits »), whose every printing it follows. Several at one rank go to the experts."""
+        pinned = pinned_day(activity["sentence"])
+        if not pinned:
+            return False
+        words = demarche_words(activity["sentence"])
+        said_language = re.search(r"\bl([12])\b", key(activity["sentence"]).split("démarche", 1)[-1])
+        if not words or (said_language and language_of(discipline) not in (None, said_language.group(1))):
+            return False
+        on_day = [pointer for pointer, entry in self.activities.items()
+                  if entry["full"] and order(pointer) <= order(activity["pointer"])
+                  and self.week_day(entry["seance"]) == pinned
+                  and same_discipline(routine_discipline(entry["seance"]["discipline"]), discipline)]
+        named = {pointer: content_words(self.activities[pointer]["name"].split("/")[-1]) for pointer in on_day}
+        exact = [pointer for pointer in on_day if named[pointer] == words]
+        nested = [pointer for pointer in on_day if named[pointer] and (named[pointer] <= words or words <= named[pointer])]
+        by_subject = defaultdict(list)
+        for pointer in on_day:
+            seance = self.activities[pointer]["seance"]
+            subject = content_words(seance["session"].get("subject"))
+            if words <= subject and subject - DISCIPLINE_WORDS <= words:
+                by_subject[seance["pointer"]].append(pointer)
+        week, day = pinned
+        for rank, found in (("its name", exact), ("its name", nested)):
+            if len(found) == 1:
+                self.follow(activity, found[0])
+                self.note_pinned(activity, week, day, self.activities[found[0]]["name"], found[0])
+                return True
+            if len(found) > 1:
+                options = ", ".join(sorted(self.activities[pointer]["name"] for pointer in found))
+                self.expert(activity, "same-day", f"Semaine {week} Jour {day} prints several démarches its words name: {options}")
+                return True
+        if len(by_subject) == 1:
+            printings = next(iter(by_subject.values()))
+            for printing in printings:
+                self.follow(activity, printing)
+            seance = self.activities[printings[0]]["seance"]
+            self.note_pinned(activity, week, day, f"the whole séance « {normalize(seance['session'].get('subject'))} »", printings[0])
+            return True
+        return False
+
+    def note_pinned(self, activity, week, day, what, printing):
+        self.notes["pinned-day"].append(
+            f"{self.activity_where(activity)}: « {activity['sentence'][:100]} » → Semaine {week} Jour {day}, {what} "
+            f"(printed {self.activity_where(self.activities[printing])})")
 
     def free_prose_candidates(self, activity, discipline, pattern, spec, sentence):
         """The printings a free-prose sentence may follow, each the latest of its name; None when the
@@ -1040,17 +1131,40 @@ class Builder:
 
     # ── Routines: one per followed printing ──
 
+    def routine_names(self):
+        """Each followed printing's name, "<discipline> – <activity> (Semaine N)". A printing of the
+        same activity twice in one week, both followed (a refer-back can name the earlier one by its
+        day), adds the day, then the page, so no two routines share a name."""
+        def name_at(pointer, detail):
+            activity = self.activities[pointer]
+            seance = activity["seance"]
+            where = [f"Semaine {day_number(seance['day'], 'week')}"]
+            if detail >= 1:
+                where.append(f"Jour {day_number(seance['day'], 'day')}")
+            if detail >= 2:
+                where.append(f"p.{self.source(seance['tome'], activity['local'])['printedPages'][0]}")
+            return f"{routine_discipline(seance['discipline'])} – {activity['name']} ({', '.join(where)})"
+        names = {}
+        for detail in range(3):
+            pending = [pointer for pointer in self.followed if pointer not in names]
+            counts = Counter(key(name_at(pointer, detail)) for pointer in pending)
+            for pointer in pending:
+                if counts[key(name_at(pointer, detail))] == 1 or detail == 2:
+                    names[pointer] = name_at(pointer, detail)
+        return names
+
     def build_routines(self):
         self.routine_ids = {}
         self.steps_by_routine = defaultdict(set)
         self.unphased = []
+        names = self.routine_names()
         for pointer in sorted(self.followed, key=order):
             activity = self.activities[pointer]
             seance = activity["seance"]
             tome = seance["tome"]
             discipline = routine_discipline(seance["discipline"])
             week = day_number(seance["day"], "week")
-            name = f"{discipline} – {activity['name']} (Semaine {week})"
+            name = names[pointer]
             routine_id = self.node(stable_id(self.namespace, self.edition, "routine", tome.number, activity["local"]),
                                    "InstructionalRoutine", {
                                        "description": name, "position": len(self.routine_ids) + 1,
@@ -1671,7 +1785,8 @@ def report(builder, graph, merged, out_folder):
     lines += [f"### Routine steps whose label has no phase ({len(builder.unphased)})", ""]
     lines += [f"- {case}" for case in builder.unphased] + [""]
     lines += ["## Decided by a stated rule (for the sample check)", ""]
-    for kind, title in [("tie-by-title", "Same-day ties settled by the séance's own activity title"),
+    for kind, title in [("pinned-day", "Refer-backs linked to the printing on the week and day their sentence names: please confirm"),
+                        ("tie-by-title", "Same-day ties settled by the séance's own activity title"),
                         ("content-from", "Content found by page where the printed week and day disagree"),
                         ("example-elsewhere", "Example content not taken from the printing séance's own contents table"),
                         ("continued-row", "Table rows printed under a merged step cell (kept as a node marked `continues`, "
