@@ -63,9 +63,11 @@ function stableId(namespace, key) {
  */
 function keyStandards(graph) {
   const nodesById = new Map(graph.nodes.map((node) => [node.id, node]));
-  const parentOf = new Map();
+  const parentsOf = new Map();
   for (const edge of graph.relationships) {
-    if (edge.type === "hasChild" && isStandard(nodesById.get(edge.end))) parentOf.set(edge.end, edge.start);
+    if (edge.type !== "hasChild" || !isStandard(nodesById.get(edge.end))) continue;
+    if (!parentsOf.has(edge.end)) parentsOf.set(edge.end, []);
+    parentsOf.get(edge.end).push(edge.start);
   }
   const keyOf = (id) => {
     const node = nodesById.get(id);
@@ -74,8 +76,13 @@ function keyStandards(graph) {
     // differently; the reading converters leave it to the wording.
     const wording = node.properties.metadata?.mergeKey ?? squashSpaces(node.properties.description);
     const own = `${node.labels[0]}:${node.properties.statementType ?? ""}:${wording}`;
-    const parent = parentOf.get(id);
-    return parent ? `${keyOf(parent)} > ${own}` : own;
+    const parents = parentsOf.get(id) ?? [];
+    if (parents.length === 0) return own;
+    if (parents.length === 1) return `${keyOf(parents[0])} > ${own}`;
+    // The pydelity converter files one objective under every Palier that states it (« Restituer
+    // des comptines » under Paliers 1–4): it is the same standard in two editions only under the
+    // same set of Paliers, in any order.
+    return `[${parents.map(keyOf).sort().join(" | ")}] > ${own}`;
   };
   return new Map(graph.nodes.filter(isStandard).map((node) => [node.id, keyOf(node.id)]));
 }
@@ -95,7 +102,7 @@ function attributionFor(editionNames, template) {
 function mergeStandard(newId, copies) {
   const [first] = copies;
   const editions = copies.map((copy) => copy.edition);
-  const { tome, pages, wordingsInGuide, mergeKey, ...restOfMetadata } = first.node.properties.metadata ?? {};
+  const { tome, pages, source, wordingsInGuide, mergeKey, ...restOfMetadata } = first.node.properties.metadata ?? {};
   const metadata = {
     ...restOfMetadata,
     editions,
@@ -103,14 +110,16 @@ function mergeStandard(newId, copies) {
       edition: copy.edition,
       tome: copy.node.properties.metadata?.tome,
       pages: copy.node.properties.metadata?.pages,
+      // The pydelity converter records where it read the standard as one `source` (pointer, tome, pages).
+      source: copy.node.properties.metadata?.source,
     })),
   };
   const pooledWordings = [...new Set(copies.flatMap((copy) => copy.node.properties.metadata?.wordingsInGuide ?? []))];
   if (pooledWordings.length > 0) metadata.wordingsInGuide = pooledWordings;
-  // Each edition prints the standard in its own first language too (CI maths), keyed by
-  // language code: one node holds them all.
+  // Each edition prints the standard in its own first language too, keyed by language code:
+  // one node holds them all.
   for (const field of FIRST_LANGUAGE_FIELDS) {
-    const pooled = Object.assign({}, ...copies.map((copy) => copy.node.properties.metadata?.[field] ?? {}));
+    const pooled = Object.assign({}, ...copies.map((copy) => byLanguage(copy.node.properties.metadata?.[field], copy.edition)));
     if (Object.keys(pooled).length > 0) metadata[field] = pooled;
   }
   return {
@@ -125,7 +134,22 @@ function mergeStandard(newId, copies) {
   };
 }
 
+/**
+ * One edition's first-language wording, keyed by its language code. The maths converter
+ * already keys it ({ fuc: "…" }); the pydelity reading converter writes the edition's own
+ * label and text ({ label: "Rogere 1", text: "…" }), which pooled as-is would overwrite
+ * the other editions' wording.
+ */
+function byLanguage(wording, edition) {
+  if (!wording) return {};
+  const isOneEditionsWording = "label" in wording || "text" in wording;
+  return isOneEditionsWording ? { [EDITION_LANGUAGES[edition].code]: wording } : wording;
+}
+
+// A course the pydelity converter wrote already names its language (`firstLanguage: "Wolof"`),
+// and the live CI graph's guide describes that form, so it is left as the converter wrote it.
 function markFirstLanguage(course, edition) {
+  if (course.properties.metadata?.firstLanguage) return course;
   return {
     ...course,
     properties: {
@@ -137,7 +161,10 @@ function markFirstLanguage(course, edition) {
 
 export function mergeEditions(editionGraphs, namespace = DEFAULT_NAMESPACE) {
   const standardCopiesByKey = new Map(); // key → [{ edition, node }]
-  const mergedIdOf = new Map(); // an edition's standard id → the merged standard's id
+  // An edition's standard → the merged standard's id, looked up by edition AND id: the pydelity
+  // converter gives a standard the same id in every edition that prints it.
+  const mergedIdOf = new Map();
+  const inEdition = (edition, id) => `${edition}|${id}`;
   const nodes = [];
 
   for (const [edition, graph] of editionGraphs) {
@@ -148,7 +175,7 @@ export function mergeEditions(editionGraphs, namespace = DEFAULT_NAMESPACE) {
         const key = keys.get(node.id);
         if (!standardCopiesByKey.has(key)) standardCopiesByKey.set(key, []);
         standardCopiesByKey.get(key).push({ edition, node });
-        mergedIdOf.set(node.id, stableId(namespace, `standard|${key}`));
+        mergedIdOf.set(inEdition(edition, node.id), stableId(namespace, `standard|${key}`));
       } else if (node.labels[0] === "Course") {
         nodes.push(markFirstLanguage(node, edition));
       } else {
@@ -168,12 +195,12 @@ export function mergeEditions(editionGraphs, namespace = DEFAULT_NAMESPACE) {
   // what they join and kept once, with an id from that same key.
   const relationships = [];
   const seenStandardEdges = new Set();
-  for (const [, graph] of editionGraphs) {
+  for (const [edition, graph] of editionGraphs) {
     for (const edge of graph.relationships) {
-      const start = mergedIdOf.get(edge.start) ?? edge.start;
-      const end = mergedIdOf.get(edge.end) ?? edge.end;
+      const start = mergedIdOf.get(inEdition(edition, edge.start)) ?? edge.start;
+      const end = mergedIdOf.get(inEdition(edition, edge.end)) ?? edge.end;
       if (!nodeIds.has(start) || !nodeIds.has(end)) throw new Error(`merge-reading-editions: edge ${edge.id} points outside the graph`);
-      const joinsTwoStandards = mergedIdOf.has(edge.start) && mergedIdOf.has(edge.end);
+      const joinsTwoStandards = mergedIdOf.has(inEdition(edition, edge.start)) && mergedIdOf.has(inEdition(edition, edge.end));
       if (!joinsTwoStandards) {
         relationships.push({ ...edge, start, end });
         continue;
