@@ -14,7 +14,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { guidePages, labelledFiche } from "./fiche-source.mjs";
-import { flagsOf, MINOR_CHECKS, verdictOf } from "./report.mjs";
+import { flagsOf, fromGuide, MINOR_CHECKS, verdictOf } from "./report.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 
@@ -149,10 +149,11 @@ export async function judgeFiche({ provider, input, content, pagesDir, aspects =
 
 /**
  * The flags a rewrite can fix: the ones the judge lays on the fiche itself. A fault the guide
- * prints is for an expert, and a phase placement (MINOR_CHECKS) never holds a fiche back.
+ * prints stays, since fiches keep the guide's words, and a phase placement (MINOR_CHECKS) never
+ * holds a fiche back.
  */
 export function writerFixable(verdict) {
-  return flagsOf(verdict).filter((flag) => flag.origine !== "guide" && !MINOR_CHECKS.has(flag.controle));
+  return flagsOf(verdict).filter((flag) => !fromGuide(flag) && !MINOR_CHECKS.has(flag.controle));
 }
 
 export const hasErrors = (verdict) => Object.values(verdict.aspects).some((result) => result.error);

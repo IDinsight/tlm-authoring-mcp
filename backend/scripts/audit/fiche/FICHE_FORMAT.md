@@ -11,7 +11,7 @@ sans rédacteur. Le rédacteur écrit le reste, dans la forme JSON décrite à l
 
 - **Le guide, mot pour mot.** Consignes, paroles du maître, contenus en langue nationale et réponses
   attendues sont repris tels que le guide les imprime : la séance, et la démarche à laquelle elle
-  renvoie. Les notations du guide restent telles quelles : [Nom de l'LV], [RX 5 LVs], « symbole sous
+  renvoie. Une faute du guide est reprise elle aussi : on ne corrige pas le texte du Ministère. Les notations du guide restent telles quelles : [Nom de l'LV], [RX 5 LVs], « symbole sous
   le chat », ★ ▲ ● ♥ ■. E = enseignant(e) ; LV = élève.
 - **Une démarche renvoyée est réécrite.** Quand la séance dit « E suit la démarche… », la démarche
   complète est réécrite dans la fiche avec le contenu du jour (les lettres, les mots, le texte de la

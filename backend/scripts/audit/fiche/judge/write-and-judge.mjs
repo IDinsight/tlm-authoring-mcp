@@ -11,7 +11,7 @@
  *
  * Each fiche ends in one of three states:
  *   ready      nothing left for the writer to fix. Faults the guide itself prints may remain:
- *              those are for the expert, who also gets the report.
+ *              fiches keep the guide's words, mistakes included; the report lists them.
  *   held       still flagged after the last round: a person looks before anything else happens.
  *   incomplete a call failed (or was refused): the fiche was not fully judged.
  *
