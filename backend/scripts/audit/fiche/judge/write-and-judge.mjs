@@ -116,15 +116,18 @@ async function main() {
   const version = promptVersion(`${provider.name}:${provider.model}`);
 
   for (const dir of ["inputs", "content", "judge", "rounds"]) mkdirSync(join(out, dir), { recursive: true });
-  const wanted = option(args, "--fiches")?.split(",");
-  let fiches = readJson(join(work, "fiches.json")).filter((f) => !wanted || wanted.includes(f.fiche));
-  fiches = fiches.slice(0, Number(option(args, "--limit") ?? fiches.length));
+  // The output stays a whole work directory, whichever fiches this run takes on: --fiches or --limit
+  // narrows what is written, never what the report, the renderer or the impartial judge see.
+  const fiches = readJson(join(work, "fiches.json"));
   writeJson(join(out, "fiches.json"), fiches);
   for (const fiche of fiches) copyFileSync(join(work, "inputs", `${fiche.fiche}.json`), join(out, "inputs", `${fiche.fiche}.json`));
+  const wanted = option(args, "--fiches")?.split(",");
+  let selected = fiches.filter((f) => !wanted || wanted.includes(f.fiche));
+  selected = selected.slice(0, Number(option(args, "--limit") ?? selected.length));
 
   const loopPath = join(out, "loop.json");
   const records = existsSync(loopPath) ? readJson(loopPath).fiches : {};
-  const todo = fiches.filter((f) => args.includes("--force") || !records[f.fiche] || records[f.fiche].state === "incomplete");
+  const todo = selected.filter((f) => args.includes("--force") || !records[f.fiche] || records[f.fiche].state === "incomplete");
 
   const tasks = todo.map((fiche) => async () => {
     const record = await loopOne({ fiche, provider, out, pagesDir, maxRounds, version });
