@@ -67,7 +67,8 @@ translated or corrected. A guide typo stays a typo.
 - `LessonGrouping` "Semaine N" (`groupName` "Semaine") → `LessonGrouping` "Leçon N" (`groupName`
   "Leçon") → `Lesson` per day, joined by `hasPart`. A day is quoted: `source` `/lesson_days/N`,
   `description` the day as printed (`value.lesson_days[N].day`, "Jour 1"), `metadata.week/lesson/day`.
-  An integration day (tab "Intégration") is an `Assessment` under its week; its séances are `Activity`
+  An integration or evaluation day (a tab that prints no « Leçon N »: « Semaine 14 Tabitingol Intégration »,
+  « SEMAINE 9 : Boole mooñ », « Semaine 25 ƁETO TOLNO Évaluation de niveau ») is an `Assessment` under its week; its séances are `Activity`
   nodes under it with `sessionKind` "integration", and get no fiche for now.
 - One `Activity` per séance, under its day by `hasPart`, in printed order (`position`), with `source`
   `/lesson_days/N/sessions/M`. This is the node a fiche is written from:

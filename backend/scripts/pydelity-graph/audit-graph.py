@@ -65,6 +65,16 @@ def key(text):
     return normalize(text).casefold()
 
 
+# A day is an integration (or evaluation) day when its page tab prints no « Leçon N ». Testing
+# for the word « Intégration » missed the tabs that name the week in the first language only
+# (CP: « SEMAINE 9 : Boole mooñ ») and every « Évaluation de niveau » day.
+LESSON_NUMBER = re.compile(r"le[cç]on\s*\d", re.I)
+
+
+def is_integration_day(day):
+    return not (LESSON_NUMBER.search(day.get("tab_label") or "") or LESSON_NUMBER.search(day.get("lesson") or ""))
+
+
 def discipline_of(subject):
     """"Lecture L1 : Révision" → "Lecture L1"; with no L1/L2, the part before " : "."""
     subject = normalize(subject)
@@ -153,7 +163,7 @@ class Guide:
     def _read_lesson_days(self):
         for day_index, day in enumerate(self.value["lesson_days"]):
             day_pointer = f"/lesson_days/{day_index}"
-            integration = "intégration" in key(day.get("tab_label"))
+            integration = is_integration_day(day)
             self.days[day_pointer] = {"integration": integration}
             if day.get("home_activities"):
                 self.home.add(f"{day_pointer}/home_activities")
