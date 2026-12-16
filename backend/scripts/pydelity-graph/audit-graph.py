@@ -119,8 +119,9 @@ def name_keys(name):
 
 
 def same_discipline(first, second):
-    """"Récitation L2" is the discipline of a "Poésie – Récitation L2" séance. An empty one matches nothing."""
-    first, second = key(first), key(second)
+    """"Récitation L2" is the discipline of a "Poésie – Récitation L2" séance. An empty one matches nothing.
+    Seereer prints « Poésie - Récitation L1 » with a hyphen on one page and an en dash on the next."""
+    first, second = (key(text).replace(" - ", " – ") for text in (first, second))
     return bool(first and second) and (first.endswith(second) or second.endswith(first))
 
 

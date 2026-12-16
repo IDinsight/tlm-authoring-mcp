@@ -143,6 +143,11 @@ printing before it** (decided 2026-12-15): weeks 2–8 follow p.6–8, weeks 9 o
   words, not after "Activité :". Resolve each one to a printing of the same discipline by a rule your
   script states, and list the ones it cannot resolve. The audit checks their discipline and that they
   follow the latest printing, not which activity they name: the team checks those on the sample.
+- **A démarche the guide prints only later.** « E suit la démarche pour la récitation L2 » in week 2,
+  when the guide first prints that démarche in week 9: when the discipline has printed nothing in full
+  before the séance, and prints exactly one démarche after it, the séance follows the first printing
+  after it (decided 2026-12-16). Each such link is listed in `BUILD_REPORT.md` for the experts to
+  confirm.
 - **A refer-back that says where its démarche is printed** ("E suit la démarche de la semaine 1,
   jour 2 pour l'acquisition globale des mots", "…du jour 5 de la semaine 1…") follows the printing on
   that day, in its discipline, whose name its remaining words give, even when the guide printed the
