@@ -27,7 +27,8 @@ sans rédacteur. Le rédacteur écrit le reste, dans la forme JSON décrite à l
 - **Le texte vient du PDF, coupé en fin de ligne.** Un trait d'union suivi d'une espace (« est- ce »,
   « es- sayer ») est une coupure de ligne : recollez le mot (« est-ce », « essayer »).
 - **Le contenu d'une autre séance, quand la séance y renvoie.** « …en se référant au contenu de la
-  Semaine 13 Jour 2 à la page 189 » : ce contenu (dialogue, situations, structures) est fourni sous
+  Semaine 13 Jour 2 à la page 189 », ou « …au contenu de la séance ci-dessus » (la séance de la même
+  discipline plus tôt dans la journée) : ce contenu (dialogue, situations, structures) est fourni sous
   `referenced` et c'est lui que la démarche reprend, mot pour mot. S'il manque, les dialogues et
   situations sont `[à compléter …]` : l'exemple de la démarche, qui appartient à une autre leçon,
   n'est jamais utilisé à sa place.
