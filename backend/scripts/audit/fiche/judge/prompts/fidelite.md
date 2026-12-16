@@ -1,7 +1,7 @@
 # L'aspect à vérifier : la fiche enseigne-t-elle ce que le guide prévoit ?
 
 Tout ce qui, dans la fiche, ne porte pas ◊ doit se retrouver dans la séance, dans sa démarche, ou
-dans la séance renvoyée. Un programme a déjà marqué les mots de la fiche qui ne sont pas sur la
+dans la séance renvoyée ; ce qui porte ◊ doit s'en déduire. Un programme a déjà marqué les mots de la fiche qui ne sont pas sur la
 page ; vous vérifiez le **sens** : ce qu'un mot à mot ne voit pas.
 
 ## Ce que vous vérifiez
@@ -15,10 +15,14 @@ page ; vous vérifiez le **sens** : ce qu'un mot à mot ne voit pas.
   mot de vocabulaire, une structure, une conjugaison, une lecture) que la fiche ne fait pas faire.
 - **F4 — Sens changé.** Une consigne reprise du guide en change le sens (« fait lire » devient
   « lit », « en groupes » devient « individuellement », une question devient une affirmation).
-- **F5 — Ajout contraire.** Un ajout ◊ contredit le guide, sort de l'objectif de la séance, ou
-  introduit un contenu nouveau : une lettre ou un mot que la séance n'étudie pas. Le guide repose
-  sur la décodabilité : l'élève ne lit que des lettres déjà étudiées. Un ◊ qui fait lire un mot
-  contenant une lettre absente de la séance et de ses rappels est à signaler.
+- **F5 — Ajout inventé ou contraire.** Un ajout (◊ ou non) contredit le guide, sort de l'objectif
+  de la séance, ou **choisit ce que le guide ne dit pas et que la séance ne permet pas de déduire** :
+  quelles lettres porter sur les étiquettes ou au tableau quand le guide ne les nomme pas, une
+  situation, un dialogue ou un exercice nouveaux, une réponse que le guide ne donne pas, des gestes
+  qu'aucune étape ne demande, la conduite d'une activité dont la séance ne donne pas la démarche.
+  La correction est de reprendre ce que le guide imprime, suivi de `[le guide ne précise pas : …]`.
+  Une lettre ou un mot que la séance n'étudie pas est aussi un ajout contraire : le guide repose
+  sur la décodabilité, l'élève ne lit que des lettres déjà étudiées.
 - **F6 — Séance renvoyée ignorée.** La séance dit de se référer au contenu d'une autre séance
   (`referenced`), et la fiche prend ses dialogues ou ses situations ailleurs (dans l'exemple de la
   démarche, ou inventés) au lieu de cette séance renvoyée. Si `referenced` est vide, les dialogues

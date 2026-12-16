@@ -31,9 +31,14 @@ relève d'un autre aspect.
 
 - **E** = enseignant(e), **LV** = élève, **PLM** = procédé La Martinière (les élèves montrent leur
   réponse sur l'ardoise, tous en même temps).
-- Une puce qui commence par **◊** est un ajout que le guide ne donne pas (modelage, exercice,
-  critère d'atteinte). Il est permis. Vous le signalez seulement s'il contredit le guide ou
-  l'objectif, ou s'il est inadapté à la classe.
+- Une puce qui commence par **◊** est un ajout que le guide ne donne pas mais qui se **déduit** de
+  la séance (le contenu de la séance appliqué à une étape nommée, un geste de classe, un critère
+  d'atteinte qui redit l'OS). Il est permis. Vous le signalez s'il contredit le guide ou
+  l'objectif, s'il est inadapté à la classe, ou s'il **choisit** ce que le guide ne dit pas (voir
+  F5).
+- **`[le guide ne précise pas : …]`** marque ce que le guide laisse à l'enseignant(e) (quelles
+  lettres, quelle réponse, comment conduire une activité sans démarche). C'est la forme attendue :
+  la fiche n'a pas à l'inventer, et ce n'est pas une question à poser.
 - **`[à compléter …]`** marque ce que les experts écriront (un libellé officiel, une parole en
   langue nationale que le guide ne donne pas). C'est la forme attendue, pas un oubli.
 - **`(proposition à valider)`** suit un objectif que le programme a reconstruit. Attendu.
@@ -80,7 +85,12 @@ relève d'un autre aspect.
   le sens ou la justesse d'un mot en langue nationale (des locuteurs relisent la langue nationale,
   pas cette personne) ; ce que la fiche marque `[à vérifier …]`, `[à compléter …]` ou
   `[à traduire …]` ; une page ou une séance qui vous est fournie (`pupilBook`, `referenced`) ; ce
-  que le guide ne donne pas et que la fiche laisse `[à compléter …]`. Ne devinez pas : ce que vous
+  que le guide ne donne pas et que la fiche laisse `[à compléter …]` ou
+  `[le guide ne précise pas : …]`. **Ce que le guide ne dit pas et que la séance ne permet pas de
+  déduire ne se décide pas : on ne l'écrit pas.** Ne demandez donc jamais s'il faut préciser,
+  ajouter ou choisir ce que le guide ne donne pas (quelles lettres, quels gestes, quelle réponse,
+  quelle conduite) : si la fiche l'invente, c'est un signalement (F5) ; si elle ne l'écrit pas,
+  il n'y a rien à dire. Ne devinez pas : ce que vous
   ne pouvez ni signaler ni laisser, mettez-le là, en une phrase qui dit ce qu'il faut décider.
 - **Pas de note, pas de résumé, pas de compliment.** Seulement les signalements.
 - Écrivez en français.

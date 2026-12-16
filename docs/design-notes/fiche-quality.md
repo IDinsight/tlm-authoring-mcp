@@ -185,6 +185,15 @@ the wrong language named, and a word to find in a text that does not hold it. A 
 in the guide's own wording stays, and the judge no longer reports it. The graph itself is not
 corrected; who may correct the Ministry's text there is still the open question below.
 
+**What the guide does not say.** Also decided 2026-12-16: where the guide is silent and the séance
+does not let you work the answer out, the fiche does not invent it. An addition (◊) is allowed only
+when it follows from the séance: its own letters or words applied to a step the routine names, or a
+classroom gesture with no new content. A choice the guide does not make (which letters go on the
+labels, a situation, an answer the guide does not give, the steps of an activity with no routine)
+is left out, and the fiche prints what the guide gives followed by `[le guide ne précise pas : …]`.
+That mark is not a question for the experts: it is what the guide leaves to the teacher, so the
+judge no longer asks whether to add such things, and reports a fiche that invents them.
+
 ## 2. Automatic checks and the LLM judge — run on every fiche
 
 ### Checks with no AI (they block a fiche)
@@ -393,7 +402,8 @@ word-by-word **Differences** view. On weeks 12–13 of Pulaar: 15 séances diffe
 niveau CI »: a header band, an identity table (CB / Palier, OA, OS, contenu, matériel), five phases
 (mise en train, présentation / JE FAIS, pratique guidée / NOUS FAISONS, pratique autonome / TU FAIS,
 évaluation), and orange marks for what experts must complete or confirm (◊ an addition,
-« [à compléter …] », « (proposition à valider) »). The writer's rules are
+« [à compléter …] », « (proposition à valider) », and « [le guide ne précise pas …] » where the guide
+leaves a choice to the teacher). The writer's rules are
 `backend/scripts/audit/fiche/FICHE_FORMAT.md` and the layout `fiche-render.json`; a séance's fiche is
 written from its graph alone and laid out by the server's renderer (`render-fiches.mjs`). Where the
 two graphs agree, one fiche serves both; where they disagree, each graph gets its own, and the

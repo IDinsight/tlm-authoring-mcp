@@ -79,12 +79,22 @@ sans rédacteur. Le rédacteur écrit le reste, dans la forme JSON décrite à l
   l'outil que la séance cite sans la montrer (« les lettres de la rangée ★ [à vérifier : rangée ★ de
   la page 16] »), un mot que le texte du guide écrit de deux façons. La fiche passe ainsi aux
   experts ; on ne la bloque pas pour autant.
-- **Ce que le guide ne donne pas est marqué ◊.** Pour que la fiche soit entièrement scriptée, on peut
-  ajouter, en français : une situation d'exploitation, un exercice, un critère d'atteinte, ou le
-  modelage d'une étape « Je fais » que la démarche **nomme** sans la scripter. Chaque ajout commence
-  par `◊ ` ; les experts les valideront. Rien d'autre n'est ajouté : tout ce qui ne porte pas ◊ doit
-  se retrouver dans la séance ou dans sa démarche. À l'inverse, une étape que la démarche donne ne
-  porte jamais ◊, même quand la fiche en complète le contenu.
+- **Ce que le guide ne dit pas, la fiche ne l'invente pas.** Une puce que le guide ne donne pas est
+  permise seulement quand elle se **déduit** de la séance, sans rien choisir à sa place : elle
+  applique le contenu de la séance (ses lettres, ses mots, son texte, ses réponses) à une étape que
+  la démarche nomme sans la scripter (« Dit chaque mot de la séance en hochant la tête à chaque
+  syllabe. »), ou c'est un geste de classe sans contenu nouveau (installer la classe, faire sortir
+  l'outil, reprendre une erreur, un critère d'atteinte qui redit l'OS). Elle commence par `◊ `.
+  Ce qui demanderait un **choix** que le guide ne fait pas n'est pas écrit : quelles lettres porter
+  sur les étiquettes ou au tableau quand le guide ne les nomme pas, une situation, un dialogue, un
+  exercice nouveau, la réponse à une question dont le guide ne donne pas la réponse, des gestes ou
+  un mime qu'aucune étape ne demande, la conduite d'une activité dont la séance ne donne pas la
+  démarche. À la place, la fiche reprend ce que le guide imprime, suivi de
+  `[le guide ne précise pas : …]` : « Écrit au tableau les lettres et formes à copier [le guide ne
+  précise pas lesquelles]. » Ce n'est pas une question pour les experts : c'est ce que le guide
+  laisse à l'enseignant(e). Tout ce qui ne porte ni ◊ ni une de ces marques doit se retrouver dans
+  la séance ou dans sa démarche. À l'inverse, une étape que la démarche donne ne porte jamais ◊,
+  même quand la fiche en complète le contenu.
 
 ## L'identité de la séance
 
@@ -129,9 +139,10 @@ sans rédacteur. Le rédacteur écrit le reste, dans la forme JSON décrite à l
   (phase 4) et à la phonétique corrective (phase 5). La phase 2 porte alors le rappel, sans plus :
   on ne fait pas redire aux élèves un dialogue que la démarche ne fait pas redire, et le réemploi
   dirigé reste en phase 3, sans ◊, puisque la démarche le donne.
-- **Une phase que la démarche ne remplit pas** garde sa place, avec un ajout ◊ court qui lui
-  convient : un rappel du prérequis en phase 1, un travail autonome en phase 4, un critère
-  d'atteinte en phase 5. Jamais une étape du guide déplacée ou rejouée pour la remplir.
+- **Une phase que la démarche ne remplit pas** garde sa place, avec un ajout ◊ court qui se déduit
+  de la séance : un rappel du prérequis en phase 1, la tâche de la séance refaite seul(e) en
+  phase 4, un critère d'atteinte qui redit l'OS en phase 5. Jamais une étape du guide déplacée ou
+  rejouée pour la remplir, ni un exercice nouveau.
 - Une séance de plusieurs activités : la phase 1 une fois, les phases 2 à 4 **pour chaque activité**
   (nommée dans `activite`), la phase 5 une fois à la fin.
 - Les minutes des phases d'une activité font la durée que le guide donne à cette activité ; le total
