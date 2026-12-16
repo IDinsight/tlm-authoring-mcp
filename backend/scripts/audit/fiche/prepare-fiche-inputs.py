@@ -8,8 +8,8 @@ graph the same way, so the two can be set side by side; a séance on which they 
 Each input file holds everything the fiche is written from, and nothing else: the séance's place
 and pages, its activities and minutes, the standards it is aligned to (with the palier and domain
 above them, and whether each was quoted or reconstructed), its text, and the full steps of every
-routine it follows, the séance a refer-back names, and the pupil's-book pages it cites (with any
-hand-checked note on them). The writer reads FICHE_FORMAT.md and this file, and returns the fiche's
+routine it follows, the séance a refer-back names, the pupil's-book pages it cites (with any
+hand-checked note on them), and the other book pages of its lesson, which it may use uncited. The writer reads FICHE_FORMAT.md and this file, and returns the fiche's
 content; render-fiches.mjs lays it out.
 
 Usage (from backend/):
@@ -147,6 +147,55 @@ def pupil_book_pages(graph, activity_id):
     return pages
 
 
+def book_pages(graph, course_id, tome):
+    """Every page read off the pupil's book of this edition's tome, in page order, as (printed, props)."""
+    book = []
+    for child in graph.ordered_children(course_id):
+        props = graph.props(child)
+        printed = (props.get("metadata") or {}).get("pupilBook")
+        if graph.label(child) == "Material" and printed and printed.get("tome") == tome:
+            book.append((printed, props))
+    return sorted(book, key=lambda entry: entry[0]["page"])
+
+
+def page_entry(props):
+    return {"page": props.get("description", ""), "content": props.get("content") or ""}
+
+
+def lesson_pages(book, week, lesson, cited):
+    """The pupil's-book pages of the séance's lesson that it does not cite. The book prints the week
+    and lesson on a lesson's first page only; the pages after it, up to the next one so headed, are
+    the rest of that lesson. A séance often uses them without naming a page: the Graphisme séance of
+    week 2, lesson 4 names none, yet its tracing is the « main qui écrit » box on p. 20."""
+    pages, inside = [], False
+    for printed, props in book:
+        if printed.get("pageKind") != "lecon":
+            inside = False
+        elif printed.get("week") is not None:
+            inside = (printed["week"], printed.get("lesson")) == (week, lesson)
+        if inside and props.get("description") not in cited:
+            pages.append(page_entry(props))
+    return pages
+
+
+# A séance that teaches the book itself: its cover, its first page, turning to a page, its last page.
+ABOUT_THE_BOOK = re.compile(r"monde de l.écrit|première page|dernière page|couverture|aller à une page", re.IGNORECASE)
+
+
+def book_frame(book, about_the_book):
+    """The cover for every séance, since a fiche names the book it uses and the cover is where its
+    title is printed. A séance about the book itself also gets the pages before the first lesson and
+    the last printed page, which it has the pupils find."""
+    cover = [page_entry(props) for printed, props in book if printed.get("pageKind") == "couverture"]
+    if not about_the_book:
+        return cover
+    printed_pages = [(printed, props) for printed, props in book if printed.get("pageKind") != "vierge"]
+    first_lesson = next((i for i, (printed, _) in enumerate(printed_pages) if printed.get("pageKind") == "lecon"), 0)
+    opening = [page_entry(props) for printed, props in printed_pages[:first_lesson] if printed.get("pageKind") != "couverture"]
+    last = [page_entry(printed_pages[-1][1])] if printed_pages else []
+    return cover + opening + last
+
+
 def book_checks(metadata):
     """What a person checked by hand on the pupil's book for this séance, where the guide and the
     book disagree (metadata.bookCheck): these notes outrank the guide's own wording."""
@@ -181,12 +230,15 @@ def referenced_seances(graph, on_page, above, activity_id, text):
     return found
 
 
-def fiche_input(graph, course_name, edition, place, activity_id, number, on_page, above):
+def fiche_input(graph, course_id, edition, place, activity_id, number, on_page, above):
     week, lesson, day = place
     props = graph.props(activity_id)
     metadata = props.get("metadata") or {}
     activities = metadata.get("activities") or []
     tome, pages = review_batch.guide_place(metadata)
+    course_name = graph.props(course_id).get("description", "")
+    cited = pupil_book_pages(graph, activity_id)
+    book = book_pages(graph, course_id, tome)
     return {
         "number": number,
         "header": {
@@ -205,7 +257,9 @@ def fiche_input(graph, course_name, edition, place, activity_id, number, on_page
         "text": props.get("content") or "",
         "routines": graph.routines_of_activity(activity_id),
         "referenced": referenced_seances(graph, on_page, above, activity_id, props.get("content") or ""),
-        "pupilBook": pupil_book_pages(graph, activity_id),
+        "pupilBook": cited,
+        "lessonPages": lesson_pages(book, week, lesson, {page["page"] for page in cited}),
+        "bookFrame": book_frame(book, ABOUT_THE_BOOK.search(f"{props.get('description', '')} {props.get('content') or ''}")),
         "bookChecks": book_checks(metadata),
     }
 
@@ -226,7 +280,7 @@ def main():
     indexes = {name: seance_index(graph, edition, weeks) for name, graph in graphs.items()}
     pages = {name: seances_by_page(graph, edition) for name, graph in graphs.items()}
     above = {name: seances_above(graph, edition) for name, graph in graphs.items()}
-    courses = {name: graph.props(graph.course(edition)).get("description", "") for name, graph in graphs.items()}
+    courses = {name: graph.course(edition) for name, graph in graphs.items()}
 
     out = pathlib.Path(args.out)
     (out / "inputs").mkdir(parents=True, exist_ok=True)

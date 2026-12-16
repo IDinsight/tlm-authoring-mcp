@@ -194,6 +194,12 @@ is left out, and the fiche prints what the guide gives followed by `[le guide ne
 That mark is not a question for the experts: it is what the guide leaves to the teacher, so the
 judge no longer asks whether to add such things, and reports a fiche that invents them.
 
+**The pupil's book reaches every fiche.** A séance's input carries the book pages it cites, the other
+pages of its lesson (the book prints the week and lesson on a lesson's first page only, and a
+Graphisme séance names no page yet traces what the « main qui écrit » box shows), and the book's
+cover, where its title is printed. A séance about the book itself also gets its opening pages and
+its last page. So "this page was not supplied" is no longer a question for a person.
+
 ## 2. Automatic checks and the LLM judge — run on every fiche
 
 ### Checks with no AI (they block a fiche)

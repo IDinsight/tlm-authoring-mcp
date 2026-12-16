@@ -17,7 +17,10 @@ relève d'un autre aspect.
   les séances suivantes renvoient par « E suit la démarche… ». Parfois aussi **une séance
   renvoyée** (`referenced`) : une autre séance dont la séance reprend le contenu. Et les **pages de
   l'outil de l'élève** que la séance cite (`pupilBook`, leur texte lu sur la page), avec ce qu'une
-  personne y a vérifié à la main (`bookChecks`). Sur ce que les élèves voient dans leur outil (sous
+  personne y a vérifié à la main (`bookChecks`), et **les autres pages de la même leçon**
+  (`lessonPages`), qu'une séance utilise souvent sans les citer (le graphisme, l'encadré « main qui
+  écrit »), et la couverture du livre (`bookFrame`), où son titre est imprimé ; pour une séance qui
+  fait découvrir le livre, aussi ses premières pages et sa dernière. Sur ce que les élèves voient dans leur outil (sous
   quel dessin est une rangée, quelles lettres elle porte), l'outil et ces vérifications font foi sur
   le texte du guide.
 - **LES PAGES DU GUIDE** (images), quand l'aspect les demande. Elles font foi : le texte extrait du
@@ -84,7 +87,8 @@ relève d'un autre aspect.
   doit trancher elle-même, que la fiche ne marque pas déjà, et qui relève de votre aspect. Jamais :
   le sens ou la justesse d'un mot en langue nationale (des locuteurs relisent la langue nationale,
   pas cette personne) ; ce que la fiche marque `[à vérifier …]`, `[à compléter …]` ou
-  `[à traduire …]` ; une page ou une séance qui vous est fournie (`pupilBook`, `referenced`) ; ce
+  `[à traduire …]` ; une page ou une séance qui vous est fournie (`pupilBook`, `lessonPages`, `bookFrame`,
+  `referenced`) : lisez-la et tranchez vous-même, c'est un signalement ou rien ; ce
   que le guide ne donne pas et que la fiche laisse `[à compléter …]` ou
   `[le guide ne précise pas : …]`. **Ce que le guide ne dit pas et que la séance ne permet pas de
   déduire ne se décide pas : on ne l'écrit pas.** Ne demandez donc jamais s'il faut préciser,

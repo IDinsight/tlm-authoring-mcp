@@ -119,8 +119,19 @@ sans rédacteur. Le rédacteur écrit le reste, dans la forme JSON décrite à l
   sont, les mots et les phrases), et `bookChecks` ce qu'une personne a vérifié à la main là où le
   guide et l'outil diffèrent. Les deux font foi sur le texte du guide : si le guide dit « sous le
   mouton » et que l'outil met l'alphabet sous un coq, la fiche dit « sous le coq ». Une page citée
-  qui n'est pas dans `pupilBook` reste `[à vérifier : …]`. L'outil ne donne ni comptine ni paroles
-  de chanson : ce que le guide ne donne pas reste `[à compléter …]`.
+  qui n'est ni dans `pupilBook` ni dans `lessonPages` reste `[à vérifier : …]`. L'outil ne donne ni
+  comptine ni paroles de chanson : ce que le guide ne donne pas reste `[à compléter …]`.
+- **Les autres pages de la leçon.** `lessonPages` donne les pages de l'outil de la même leçon que la
+  séance ne cite pas. Une séance s'en sert souvent sans le dire : le graphisme trace ce que montre
+  l'encadré « main qui écrit », la remédiation reprend une rangée de la leçon. Quand la séance fait
+  ce qu'une de ces pages montre, la fiche la nomme (« outil de l'élève, p. 20, encadré « main qui
+  écrit » ») et en reprend le contenu mot pour mot, sans `[à vérifier]`. Quand aucune page ne
+  correspond à ce que fait la séance, la fiche n'en cite pas : elle ne devine pas une page.
+- **Le livre lui-même.** `bookFrame` donne la couverture de l'outil, où son titre est imprimé : la
+  fiche nomme le livre par ce titre, ou par « outil de l'élève » s'il n'y en a pas. Une séance qui
+  fait découvrir le livre (sa couverture, sa première page, aller à une page, sa dernière page)
+  reçoit aussi les pages qui précèdent la première leçon et la dernière page imprimée : la fiche
+  décrit ce qu'elles portent d'après elles, et rien d'autre.
 
 ## Le déroulement : cinq phases
 
