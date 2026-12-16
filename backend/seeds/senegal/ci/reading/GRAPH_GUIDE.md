@@ -74,7 +74,7 @@ person after checking the PDF, and listed in the build report for the experts to
 confirm: Pulaar tome 1 p.11, 47, 55, 57 and tome 2 p.46; Wolof tome 2 p.44, 46, 48;
 Seereer tome 1 p.139, 141 (two page tabs misprinted) and tome 2 p.67, 108, 130, 132, 146.
 
-## Four parts
+## Five parts
 
 - **The calendar (what a teacher delivers).** The `Course` —`hasPart`→ 25 `Semaine`
   groupings (`groupName` « Semaine ») —`hasPart`→ their `Leçon` groupings (`groupName`
@@ -90,6 +90,7 @@ Seereer tome 1 p.139, 141 (two page tabs misprinted) and tome 2 p.67, 108, 130, 
 - **Routines (how a recurring activity is run).** See *Routines* below.
 - **The standards** the guide's planning boxes print. See *Standards* below.
 - **The fiche document**, one section per séance. See *The fiche document* below.
+- **The pupil's book**, one `Material` per printed page. See *The pupil's book* below.
 
 ## The séance node
 
@@ -111,6 +112,35 @@ Each séance is an `Activity` under its day:
     `minutes`, `source`, `routines` (the names of the routines that activity follows,
     empty when none) and, when the guide says « en se référant au contenu de la Semaine
     X Jour Y », `contentFrom` (the pointer of the séance whose content it uses).
+
+## The pupil's book
+
+The pupils' own book, the *Outil de l'élève* (« outil de classe » in the guide), is in the
+graph: **one `Material` per printed page**, under the edition's `Course` (`hasPart`).
+A Material cannot hold another, so there is no book node: each page says where it sits.
+
+- `name` / `description` — « Outil de l'élève, Tome 1, p. 19 »;
+- `content` — what the page shows, top to bottom: each block under its drawing (« Sous
+  le mouton : », « Sous le chat — d-D/e-E : », « Maison »…), each row with its symbol
+  (★ ▲ ■ ● ♥ ☾) and its letters or words exactly as printed, then « Images : » and one
+  sentence per picture;
+- `metadata.pupilBook` — `tome`, `page`, `pageKind` (alphabet, lecon, revision, lecture,
+  evaluation…), `week` and `lesson` from the page's header; `metadata.blocks` the same
+  rows as data; `metadata.wordsMatchPdf` false on the rare page whose layout could not be
+  checked against the PDF's own words (its `content` then gives the PDF text instead).
+
+**A séance links to every book page its text cites** (« p.19 »), with `hasPart`: walk
+one step down from the séance to reach them. A citation the guide makes of its own pages
+(« voir p.87 », « en se référant au contenu de la semaine 2 jour 2 page 36 ») is not a
+book page and is not linked. The guide often names the left page of a spread for
+content printed on the facing page (the capitals of « p.10 » are on p.11): read both.
+
+**Where the guide and the book disagree, the séance says so** in `metadata.bookCheck`:
+one entry per finding (`tome`, `page`, `kind`, `note` in French, `by`, `checkedOn`).
+`kind` is `mots` (words the guide gives with a page that the page does not print —
+often a list meant for the board), `symbole` (a row the guide marks with another symbol
+than the book) or `dessin` (« sous le mouton » where the page has no sheep). The guide's
+own words are never changed: the note sits beside them.
 
 ## Routines
 
@@ -206,9 +236,13 @@ the objectives it is aligned to.
    with the routine's `exampleContent`. Where the séance says something for a step, its
    words win; do not thin the steps out.
 4. An activity that follows no routine is written from the séance's own text only.
-5. Take every quoted text verbatim. Where the guide prints nothing (an objective, a
+5. **Read the book pages the séance links to, and its `bookCheck` notes.** When the fiche
+   sends pupils to a page, say what they will find there as the page prints it (the
+   row's symbol, the drawing above it). Where a note says the page does not print what
+   the guide gives, do not send pupils to look for it there: put it on the board.
+6. Take every quoted text verbatim. Where the guide prints nothing (an objective, a
    duration), leave a visible placeholder (`[à compléter]`) rather than inventing one.
-6. Write the first language at native quality, keeping every special letter: Pulaar ɓ,
+7. Write the first language at native quality, keeping every special letter: Pulaar ɓ,
    ɗ, ŋ, ñ, ƴ and the apostrophe of the glottal stop; Wolof à, é, ë, ó, ñ, ŋ; Seereer ɓ,
    ɗ, ƈ, ƭ, ƴ, ñ, ŋ and the glottal stop ꞌ.
 

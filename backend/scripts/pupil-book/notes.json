@@ -1,0 +1,19 @@
+{
+  "ci": [
+    {
+      "edition": "pulaar", "week": 1, "day": 1, "seance": 1, "title": "Lecture L1 : Acquisition globale des lettres de l'alphabet", "tome": 1, "page": 10, "kind": "dessin",
+      "note": "Le guide dit « Sous le mouton, mettez le doigt sur les symboles » ; à la p.10 de l'outil de l'élève, l'alphabet est sous un coq (la séance de la semaine 1, jour 5 le dit : « sous le coq »). Le mouton est sur les pages de leçon, au-dessus des rangées de révision.",
+      "by": "vérifié à la main sur l’outil de l’élève", "checkedOn": "2026-12-16"
+    },
+    {
+      "edition": "wolof", "week": 1, "day": 1, "seance": 1, "title": "Lecture L1 : Acquisition globale des lettres de l'alphabet", "tome": 1, "page": 10, "kind": "dessin",
+      "note": "Le guide dit « Sous le mouton, mettez le doigt sur les symboles » ; à la p.10 de l'outil de l'élève, l'alphabet est sous un coq (la séance de la semaine 1, jour 5 le dit : « sous le coq »). Le mouton est sur les pages de leçon, au-dessus des rangées de révision.",
+      "by": "vérifié à la main sur l’outil de l’élève", "checkedOn": "2026-12-16"
+    },
+    {
+      "edition": "seereer", "week": 1, "day": 1, "seance": 1, "title": "Lecture L1 : Acquisition globale des lettres de l'alphabet", "tome": 1, "page": 10, "kind": "dessin",
+      "note": "Le guide dit « Sous le mouton, mettez le doigt sur les symboles » ; à la p.10 de l'outil de l'élève, l'alphabet est sous un coq (la séance de la semaine 1, jour 5 le dit : « sous le coq »). Le mouton est sur les pages de leçon, au-dessus des rangées de révision.",
+      "by": "vérifié à la main sur l’outil de l’élève", "checkedOn": "2026-12-16"
+    }
+  ]
+}
