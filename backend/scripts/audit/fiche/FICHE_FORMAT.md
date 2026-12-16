@@ -11,7 +11,9 @@ sans rédacteur. Le rédacteur écrit le reste, dans la forme JSON décrite à l
 
 - **Le guide, mot pour mot.** Consignes, paroles du maître, contenus en langue nationale et réponses
   attendues sont repris tels que le guide les imprime : la séance, et la démarche à laquelle elle
-  renvoie. Une faute du guide est reprise elle aussi : on ne corrige pas le texte du Ministère. Les notations du guide restent telles quelles : [Nom de l'LV], [RX 5 LVs], « symbole sous
+  renvoie. Une faute de **français** du guide est reprise telle quelle : on ne réécrit pas le texte du
+  Ministère. Une erreur de **contenu**, elle, est corrigée et signalée (« Quand le guide se trompe »,
+  plus bas). Les notations du guide restent telles quelles : [Nom de l'LV], [RX 5 LVs], « symbole sous
   le chat », ★ ▲ ● ♥ ■. E = enseignant(e) ; LV = élève.
 - **Une démarche renvoyée est réécrite.** Quand la séance dit « E suit la démarche… », la démarche
   complète est réécrite dans la fiche avec le contenu du jour (les lettres, les mots, le texte de la
@@ -44,10 +46,34 @@ sans rédacteur. Le rédacteur écrit le reste, dans la forme JSON décrite à l
   donne, mais **suivies de `[à traduire en <langue>]`** : dans une séance de L1, tout ce qui est
   entre guillemets se dit en L1, et les experts en écriront la traduction. Le passage d'une langue à
   l'autre n'a lieu qu'en séance de L2, de la L1 vers le français, là où la démarche le prévoit.
+  Une séance dont le guide ne dit pas la langue (le graphisme) se fait en L1 : `language` vaut
+  alors `L1`, et ses paroles en français sont elles aussi suivies de `[à traduire en <langue>]`.
 - **Un découpage en syllabes est du contenu en langue nationale.** Si le guide n'imprime ni le
   découpage d'un mot ni son nombre de syllabes, la fiche ne les donne pas : la réponse attendue est
   décrite (« Disent combien de syllabes a le mot. »). Ce que la fiche inventerait ici, elle le laisse
   de côté.
+- **Quand le guide se trompe.** Une erreur de contenu que la séance elle-même, ou l'outil de
+  l'élève, permet de voir est corrigée, et la correction est suivie de
+  `[à vérifier : le guide imprime « … »]`, pour que les experts la voient. Ce sont :
+  - **le guide qui se contredit** dans la séance : il annonce « dara et Fara » et répond pour
+    « dara et radi » ; il fait pointer « Bada » alors que le tableau porte « Abda » ; il fait
+    entendre « ba, ce, da » puis affiche « ba, fa, la, ɗo ». La fiche garde une seule version,
+    partout : celle que la suite de la séance utilise (ce qui est au tableau, la réponse donnée) ;
+  - **un nombre que le guide contredit lui-même** : il découpe « fi-ɗi » et montre un seul doigt ;
+    il compte trois syllabes à un mot qu'il découpe en deux ;
+  - **le guide et l'outil de l'élève qui diffèrent** : l'outil fait foi (voir « L'outil de
+    l'élève ») ;
+  - **une réponse attendue qui parle d'autre chose** que ce que la séance fait (« la chanson de
+    l'alphabet » à la fin d'une séance où l'on ne chante pas) : elle se limite à ce que la séance
+    a fait ;
+  - **la mauvaise langue nommée** (« en wolof » dans l'édition seereer) ;
+  - **un mot à retrouver dans un texte qui ne le contient pas** : il est écrit à part au tableau
+    (ou sur une étiquette), et les élèves l'y retrouvent.
+
+  Une correction ne compose jamais de langue nationale : si elle demande un mot nouveau (un autre
+  mot avec une syllabe répétée), l'élément est retiré ou remplacé par
+  `[à compléter en <langue> : …]`. Ce qui n'est qu'un doute, pas une erreur visible, reste tel que
+  le guide l'imprime, avec `[à vérifier : …]`.
 - **Ce qui ne peut pas être vérifié est signalé, pas retenu.** Ce que la fiche reprend sans pouvoir
   le confirmer est suivi de `[à vérifier : ce qu'il faut vérifier]`, imprimé en rouge : une page de
   l'outil que la séance cite sans la montrer (« les lettres de la rangée ★ [à vérifier : rangée ★ de
@@ -78,6 +104,13 @@ sans rédacteur. Le rédacteur écrit le reste, dans la forme JSON décrite à l
 - **L'outil de l'élève.** Une page que le guide signale par l'icône du livre, sans dire « outil de
   classe », est dans l'**outil individuel de l'élève** : chaque élève a le sien, l'ouvre à cette page
   et peut y suivre du doigt. Seul ce que le guide appelle « outil de classe » est montré par E.
+- **Ce que les élèves voient, c'est l'outil qui le dit.** `pupilBook` donne le texte des pages de
+  l'outil que la séance cite (les rangées ★ ▲ ■ ● ♥ et leurs lettres, le dessin sous lequel elles
+  sont, les mots et les phrases), et `bookChecks` ce qu'une personne a vérifié à la main là où le
+  guide et l'outil diffèrent. Les deux font foi sur le texte du guide : si le guide dit « sous le
+  mouton » et que l'outil met l'alphabet sous un coq, la fiche dit « sous le coq ». Une page citée
+  qui n'est pas dans `pupilBook` reste `[à vérifier : …]`. L'outil ne donne ni comptine ni paroles
+  de chanson : ce que le guide ne donne pas reste `[à compléter …]`.
 
 ## Le déroulement : cinq phases
 
@@ -106,8 +139,33 @@ sans rédacteur. Le rédacteur écrit le reste, dans la forme JSON décrite à l
 - Chaque phase a ce que fait l'enseignant(e) (consignes, paroles entre « »), ce que font les élèves
   (tâches et réponses attendues) et une modalité (Travail collectif / PLM, Collectif / Observation,
   Petits groupes, Individuel / Binômes, Individuel (Critères d'atteinte)…).
+- **L'objectivation** d'une activité (« Qu'avons-nous appris ? ») et sa réponse attendue vont en
+  phase 5, dans l'ordre des activités, jamais au milieu du travail autonome. Un échange de questions
+  et de réponses que E mène avec toute la classe est en phase 3, pas en phase 4.
 - La phase 5 porte au moins un critère d'atteinte (`◊ Critère d'atteinte : …`) quand le guide n'en
   donne pas.
+
+## Écrire les puces
+
+L'enseignant(e) lit la fiche sur un téléphone, pendant la leçon : chaque puce doit se lire d'un coup
+d'œil et se faire telle quelle.
+
+- **Une puce, une action.** Deux verbes au plus, quand ils vont ensemble (« Prononce et fait
+  répéter »). Une consigne qui enchaîne plusieurs actions, plusieurs cas ou un « sinon » est coupée
+  en plusieurs puces, une par action ou par cas.
+- **Au présent, comme le guide.** E est le sujet sous-entendu (« Montre », « Fait lire ») ; les
+  élèves sont au pluriel (« Lisent », « Répètent »). Jamais d'infinitif, d'impératif, de « vous » ou
+  de « nous » hors des paroles entre « ». Une note de renvoi se lit de même : « (→ Enchaîne aussitôt
+  avec le Nous faisons de l'étape 1.) », pas « enchaîner aussitôt ».
+- **Une puce dit ce que fait quelqu'un.** Ni un titre (« Acquisition globale de mots »), ni une
+  étiquette (« consigne de classement à formuler »), ni « aide à corriger les erreurs » sans dire
+  comment : « En cas d'erreur, montre de nouveau la lettre, la nomme et la fait répéter. »
+- **Rien d'ambigu.** Pas d'alternative laissée ouverte (« sur l'ardoise ou au tableau ») : la fiche
+  choisit. Pas de « son camarade » quand on peut lire « le camarade de E » : « l'autre élève du
+  binôme ». Un pronom renvoie à un nom de la même puce.
+- **Un français juste.** Accords, conjugaison, prépositions (« la réponse attendue dans le guide »,
+  « la paire prononcée »). Ce que la fiche cite du guide garde ses fautes de français ; ce que la
+  fiche rédige elle-même est en français juste.
 
 ## Forme à rendre
 

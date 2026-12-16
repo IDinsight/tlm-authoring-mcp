@@ -177,8 +177,13 @@ ourselves; they are marked `provenance: "inferred-from-guide"`. The Ministry did
 experts sign them off as a set, once, before the first batch.
 
 **The guide's own mistakes.** The conversion reports already list misprints in the guides. The
-graph copies the guide faithfully, so these reach the fiches. Who may correct the Ministry's text,
-and how the correction is recorded, is an open question below.
+graph copies the guide faithfully, so these reach the fiches. Decided 2026-12-16, after the first
+review of CI reading weeks 1–2: a **content** error the guide itself makes visible is corrected in
+the fiche and marked `[à vérifier : le guide imprime « … »]`. That covers the guide contradicting
+itself within a séance, a syllable count against its own split, a difference with the pupil's book,
+the wrong language named, and a word to find in a text that does not hold it. A **French** mistake
+in the guide's own wording stays, and the judge no longer reports it. The graph itself is not
+corrected; who may correct the Ministry's text there is still the open question below.
 
 ## 2. Automatic checks and the LLM judge — run on every fiche
 

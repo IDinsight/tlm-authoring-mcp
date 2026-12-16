@@ -8,7 +8,8 @@ graph the same way, so the two can be set side by side; a séance on which they 
 Each input file holds everything the fiche is written from, and nothing else: the séance's place
 and pages, its activities and minutes, the standards it is aligned to (with the palier and domain
 above them, and whether each was quoted or reconstructed), its text, and the full steps of every
-routine it follows. The writer reads FICHE_FORMAT.md and this file, and returns the fiche's
+routine it follows, the séance a refer-back names, and the pupil's-book pages it cites (with any
+hand-checked note on them). The writer reads FICHE_FORMAT.md and this file, and returns the fiche's
 content; render-fiches.mjs lays it out.
 
 Usage (from backend/):
@@ -31,7 +32,10 @@ EVERY_WEEK = set(range(1, 100))
 # The second Langage séance of a day prints no dialogue of its own: « E suit la démarche …, en se
 # référant au contenu de la Semaine 13 Jour 2 à la page 189 ». Without that page's séance the writer
 # can only fall back on the routine's example dialogue, which belongs to another lesson.
-CONTENT_ELSEWHERE = re.compile(r"contenu\s*de la semaine (\d+)\s+jour (\d+)[^.]*?page (\d+)", re.IGNORECASE)
+# The guide punctuates the week, day and page every which way (« semaine 2, jour 2, page 37 »,
+# « semaine 5 - jour 2 - page 76 », « Semaine 17, page 52 »): any non-word run between them is
+# allowed, and the day may be missing. A narrower pattern missed nearly every Wolof refer-back.
+CONTENT_ELSEWHERE = re.compile(r"contenu\s*de la semaine\W*(\d+)\W*(?:jour\W*(\d+))?[^.]*?page\W*(\d+)", re.IGNORECASE)
 # A Séance 2 can also send the teacher back to the same subject's Séance 1 earlier that day:
 # « en se référant au contenu de la séance ci-dessus ». (« au contenu ci-dessus » alone is the
 # séance's own text, printed just above the sentence, and needs nothing more.)
@@ -127,6 +131,28 @@ def seances_above(graph, edition):
     return above
 
 
+# A séance of the pupil's book (« Outil de l'élève, Tome 1, p. 10 ») hangs under the séance that
+# cites it, read from the book page by page (scripts/pupil-book). The writer needs it to name what
+# the pupils actually see — the alphabet sits under a coq, not a mouton — and the judge to check it.
+PUPIL_BOOK = "read-from-pupil-book"
+
+
+def pupil_book_pages(graph, activity_id):
+    """The pupil's-book pages the séance cites, each as the text read off the page."""
+    pages = []
+    for child in graph.ordered_children(activity_id):
+        props = graph.props(child)
+        if graph.label(child) == "Material" and (props.get("metadata") or {}).get("provenance") == PUPIL_BOOK:
+            pages.append({"page": props.get("description", ""), "content": props.get("content") or ""})
+    return pages
+
+
+def book_checks(metadata):
+    """What a person checked by hand on the pupil's book for this séance, where the guide and the
+    book disagree (metadata.bookCheck): these notes outrank the guide's own wording."""
+    return [{"page": f"Tome {c.get('tome')}, p. {c.get('page')}", "note": c.get("note", "")} for c in metadata.get("bookCheck") or []]
+
+
 def referenced_entry(graph, week, day, target):
     props = graph.props(target)
     return {"week": week, "day": day, "pages": review_batch.guide_place(props.get("metadata"))[1],
@@ -146,8 +172,9 @@ def referenced_seances(graph, on_page, above, activity_id, text):
             continue
         week, day, target = same_kind[0]
         entry = referenced_entry(graph, week, day, target)
-        if (int(named_week), int(named_day)) != (week, day):
-            entry["note"] = f"le guide écrit Semaine {named_week} Jour {named_day}, mais la page {page} est celle de la Semaine {week} Jour {day}"
+        named = f"Semaine {named_week}" + (f" Jour {named_day}" if named_day else "")
+        if int(named_week) != week or (named_day and int(named_day) != day):
+            entry["note"] = f"le guide écrit {named}, mais la page {page} est celle de la Semaine {week} Jour {day}"
         found.append(entry)
     if CONTENT_ABOVE.search(text) and activity_id in above:
         found.append(referenced_entry(graph, *above[activity_id]))
@@ -169,13 +196,17 @@ def fiche_input(graph, course_name, edition, place, activity_id, number, on_page
         "discipline": metadata.get("discipline") or "",
         "title": props.get("description", ""),
         "seance": metadata.get("seance"),
-        "language": metadata.get("language") or "",
+        # A séance the guide gives no language (Graphisme, mostly) is taught in the national language:
+        # a reviewer settled it, and the writer and judge had been asking it fiche after fiche.
+        "language": metadata.get("language") or "L1",
         "activities": [{"number": a.get("number"), "title": a.get("title") or "", "minutes": a.get("minutes")} for a in activities],
         "minutes": sum(a.get("minutes") or 0 for a in activities) or None,
         "standards": graph.standards_of(activity_id),
         "text": props.get("content") or "",
         "routines": graph.routines_of_activity(activity_id),
         "referenced": referenced_seances(graph, on_page, above, activity_id, props.get("content") or ""),
+        "pupilBook": pupil_book_pages(graph, activity_id),
+        "bookChecks": book_checks(metadata),
     }
 
 

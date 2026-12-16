@@ -43,4 +43,7 @@ tire quatre règles, que la fiche doit garder.
   et la fiche ne la marque pas `[à compléter en {{langue}}]` (elle l'écrit en français comme si
   c'était la parole à dire, ou la laisse de côté).
 
+Une parole que le guide imprime lui-même en français dans une séance de L1, et que la fiche reprend
+suivie de `[à traduire en {{langue}}]`, est la forme attendue : ne la signalez pas.
+
 Ne jugez pas ici la qualité du français, ni si le contenu est le bon (un autre aspect le fait).

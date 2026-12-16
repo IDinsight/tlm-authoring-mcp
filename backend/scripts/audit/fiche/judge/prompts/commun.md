@@ -15,7 +15,11 @@ relève d'un autre aspect.
   activités et leurs minutes, l'objectif auquel le programme la rattache, et la **démarche** (la
   « routine ») qu'elle suit : la séance du guide entièrement scriptée la première fois, à laquelle
   les séances suivantes renvoient par « E suit la démarche… ». Parfois aussi **une séance
-  renvoyée** (`referenced`) : une autre séance dont la séance reprend le contenu.
+  renvoyée** (`referenced`) : une autre séance dont la séance reprend le contenu. Et les **pages de
+  l'outil de l'élève** que la séance cite (`pupilBook`, leur texte lu sur la page), avec ce qu'une
+  personne y a vérifié à la main (`bookChecks`). Sur ce que les élèves voient dans leur outil (sous
+  quel dessin est une rangée, quelles lettres elle porte), l'outil et ces vérifications font foi sur
+  le texte du guide.
 - **LES PAGES DU GUIDE** (images), quand l'aspect les demande. Elles font foi : le texte extrait du
   PDF perd les colonnes et les symboles dessinés (★ ▲ ● ♥ ■). En cas de désaccord entre le texte
   et l'image, c'est l'image.
@@ -35,6 +39,12 @@ relève d'un autre aspect.
 - **`(proposition à valider)`** suit un objectif que le programme a reconstruit. Attendu.
 - **`[à traduire en …]`** suit une parole que le guide imprime en français dans une séance de L1 :
   elle se dit en L1, et les experts la traduiront. C'est la forme attendue.
+- **`[à vérifier : le guide imprime « … »]`** suit une erreur de contenu du guide que la fiche a
+  corrigée (le guide se contredit, compte faux, diffère de l'outil de l'élève, nomme la mauvaise
+  langue). C'est attendu : vérifiez que la correction est juste, ne la signalez pas comme un écart
+  au guide.
+- Une séance dont le guide ne dit pas la langue (le graphisme) se fait en L1 : `language` vaut
+  `L1`. Les « Activités pour la maison » n'ont pas de fiche : leur absence n'est pas un oubli.
 - **`[à vérifier : …]`** marque ce que la fiche n'a pas pu confirmer. C'est la forme attendue : ne
   le signalez pas comme un oubli ; mettez dans `non_verifie` seulement ce que la fiche ne marque pas.
 - Une page que le guide signale par l'icône du livre, sans dire « outil de classe », est dans
@@ -65,8 +75,13 @@ relève d'un autre aspect.
     sautée, consigne impossible à exécuter).
   - `a_revoir` : un doute réel, ou un défaut qui ne fausse pas la leçon (formulation maladroite,
     ordre discutable).
-- **Ce que vous n'avez pas pu vérifier** va dans `non_verifie` (par exemple : une page illisible,
-  le sens d'une phrase en langue nationale). Ne devinez pas.
+- **`non_verifie` est lu par une personne qui a peu de temps.** N'y mettez qu'un point qu'elle
+  doit trancher elle-même, que la fiche ne marque pas déjà, et qui relève de votre aspect. Jamais :
+  le sens ou la justesse d'un mot en langue nationale (des locuteurs relisent la langue nationale,
+  pas cette personne) ; ce que la fiche marque `[à vérifier …]`, `[à compléter …]` ou
+  `[à traduire …]` ; une page ou une séance qui vous est fournie (`pupilBook`, `referenced`) ; ce
+  que le guide ne donne pas et que la fiche laisse `[à compléter …]`. Ne devinez pas : ce que vous
+  ne pouvez ni signaler ni laisser, mettez-le là, en une phrase qui dit ce qu'il faut décider.
 - **Pas de note, pas de résumé, pas de compliment.** Seulement les signalements.
 - Écrivez en français.
 
