@@ -7,6 +7,7 @@
     "identity": { "border": "thin", "cellMarginsCm": 0.1 },
     "label": { "textColour": "#1E3A8A", "bold": true },
     "todo": { "textColour": "#C2410C" },
+    "check": { "textColour": "#B91C1C", "bold": true },
     "section": { "textColour": "#1E3A8A", "bold": true, "sizePt": 11, "keepWithNext": true },
     "phases": { "border": "thin", "cellMarginsCm": 0.1 },
     "phaseHead": { "fill": "#1E3A8A", "textColour": "#FFFFFF", "bold": true, "sizePt": 8.5 },

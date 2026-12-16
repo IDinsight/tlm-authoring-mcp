@@ -33,6 +33,13 @@ relève d'un autre aspect.
 - **`[à compléter …]`** marque ce que les experts écriront (un libellé officiel, une parole en
   langue nationale que le guide ne donne pas). C'est la forme attendue, pas un oubli.
 - **`(proposition à valider)`** suit un objectif que le programme a reconstruit. Attendu.
+- **`[à traduire en …]`** suit une parole que le guide imprime en français dans une séance de L1 :
+  elle se dit en L1, et les experts la traduiront. C'est la forme attendue.
+- **`[à vérifier : …]`** marque ce que la fiche n'a pas pu confirmer. C'est la forme attendue : ne
+  le signalez pas comme un oubli ; mettez dans `non_verifie` seulement ce que la fiche ne marque pas.
+- Une page que le guide signale par l'icône du livre, sans dire « outil de classe », est dans
+  l'**outil individuel de l'élève** : chaque élève a le sien. Les élèves peuvent donc y suivre du
+  doigt.
 - Les cinq phases de la fiche ne sont pas celles du guide : la fiche range les étapes du guide dans
   1. Mise en train, 2. Découverte (« Je fais »), 3. Pratique guidée (« Nous faisons »),
   4. Pratique autonome (« Tu fais »), 5. Évaluation. Une séance de plusieurs activités a les
