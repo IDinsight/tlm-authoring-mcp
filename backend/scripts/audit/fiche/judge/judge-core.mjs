@@ -82,7 +82,9 @@ function numberedFiche(content) {
   const lines = identity.map((line) => `${line.label} : ${line.text}`);
   for (const phase of phases) {
     const activity = phase.activity ? ` — ${phase.activity}` : "";
-    lines.push("", `${phase.label} — phase ${phase.phase}${activity} — ${phase.minutes ?? "?"} min — ${phase.modality}`);
+    const name = phase.step ? `« ${phase.step} »` : `phase ${phase.phase}`;
+    const minutes = phase.minutes == null ? "" : ` — ${phase.minutes} min`;
+    lines.push("", `${phase.label} — ${name}${activity}${minutes} — ${phase.modality}`);
     for (const line of [...phase.teacher, ...phase.pupils]) lines.push(`${line.label} : ${line.text}`);
   }
   return lines.join("\n");
@@ -149,7 +151,7 @@ export async function judgeFiche({ provider, input, content, pagesDir, aspects =
 
 /**
  * The flags a rewrite can fix: the ones the judge lays on the fiche itself. A fault the guide
- * prints stays, since fiches keep the guide's words, and a phase placement (MINOR_CHECKS) never
+ * prints stays, since fiches keep the guide's words, and a minor check (MINOR_CHECKS) never
  * holds a fiche back.
  */
 export function writerFixable(verdict) {

@@ -26,9 +26,9 @@ relève d'un autre aspect.
 - **LES PAGES DU GUIDE** (images), quand l'aspect les demande. Elles font foi : le texte extrait du
   PDF perd les colonnes et les symboles dessinés (★ ▲ ● ♥ ■). En cas de désaccord entre le texte
   et l'image, c'est l'image.
-- **LA FICHE**, dont chaque puce porte un repère : `P2.E3` = phase 2, colonne enseignant(e), 3ᵉ
-  puce ; `P2.L1` = phase 2, colonne élèves, 1ʳᵉ puce ; `P2b.E1` = la phase 2 de la deuxième
-  activité ; `ID.contenu`, `ID.os`… = l'identité de la séance. Utilisez ces repères.
+- **LA FICHE**, dont chaque puce porte un repère : `P2.E3` = 2ᵉ ligne du déroulement, colonne
+  enseignant(e), 3ᵉ puce ; `P2.L1` = 2ᵉ ligne, colonne élèves, 1ʳᵉ puce ; `ID.contenu`, `ID.os`… =
+  l'identité de la séance. Utilisez ces repères.
 
 # Les conventions de la fiche (ce ne sont pas des erreurs)
 
@@ -58,10 +58,10 @@ relève d'un autre aspect.
 - Une page que le guide signale par l'icône du livre, sans dire « outil de classe », est dans
   l'**outil individuel de l'élève** : chaque élève a le sien. Les élèves peuvent donc y suivre du
   doigt.
-- Les cinq phases de la fiche ne sont pas celles du guide : la fiche range les étapes du guide dans
-  1. Mise en train, 2. Découverte (« Je fais »), 3. Pratique guidée (« Nous faisons »),
-  4. Pratique autonome (« Tu fais »), 5. Évaluation. Une séance de plusieurs activités a les
-  phases 2 à 4 pour chaque activité.
+- Le déroulement de la fiche **suit les étapes du guide** : une ligne par étape, nommée comme le
+  guide la nomme, dans son ordre, avec les minutes que le guide lui donne (aucune sinon). Il n'y a
+  pas de mise en train, de travail autonome ni d'évaluation à attendre si le guide n'en a pas, et
+  aucune grille « Je fais / Nous faisons / Tu fais » à respecter.
 - L'en-tête, la durée, les minutes et les objectifs sont remplis par un programme, pas par le
   rédacteur, et sont vérifiés ailleurs. Ne les vérifiez pas.
 

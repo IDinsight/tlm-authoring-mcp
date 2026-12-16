@@ -9,7 +9,7 @@
  * Then its problems as plain sentences, the serious ones first, the evidence folded away. Two kinds
  * are shown but never move the verdict: a fault the guide itself prints (fiches keep the guide's
  * words, mistakes included — nobody corrects the Ministry's text in a fiche, so there is nothing to
- * decide), and the minor details (which phase a step sits in), at the bottom.
+ * decide), and any minor check (MINOR_CHECKS, none at present), at the bottom.
  * Last, folded, the whole fiche beside the séance's guide pages: every line a problem points at
  * carries that problem's number, so a reader can see it in context and check it against the page.
  */
@@ -24,9 +24,9 @@ const VERDICTS = {
   nothing: { order: 4, label: "Rien trouvé", tone: "neutral", meaning: "aucun signalement — ce n'est pas une validation" },
 };
 
-// Where a step sits among the five phases says little about whether the lesson is right, and the
-// judge reads the phase grid loosely: it is shown, never counted towards the verdict.
-export const MINOR_CHECKS = new Set(["R4"]);
+// Checks shown but never counted towards the verdict. There are none since fiches follow the
+// guide's own steps: the one there was, which of five fixed phases a step sat in, went with them.
+export const MINOR_CHECKS = new Set();
 
 const PHASE_NAMES = { 1: "mise en train", 2: "découverte", 3: "pratique guidée", 4: "pratique autonome", 5: "évaluation" };
 const IDENTITY_NAMES = { cb: "compétence de base", oa: "objectif d'apprentissage", os: "objectif spécifique", contenu: "contenu", materiel: "matériel" };
@@ -41,11 +41,14 @@ const ordinal = (n) => (n === 1 ? "1ʳᵉ" : `${n}ᵉ`);
 function placeInWords(label) {
   const identity = label.match(/^ID\.(\w+)$/);
   if (identity) return `en-tête : ${IDENTITY_NAMES[identity[1]] ?? identity[1]}`;
-  const bullet = label.match(/^P(\d)([a-z]?)(?:\.([EL])(\d+))?$/);
+  const bullet = label.match(/^P(\d+)([a-z]?)(?:\.([EL])(\d+))?$/);
   if (!bullet) return label;
-  const [, phase, run, column, rank] = bullet;
-  const activity = run ? ` de la ${ordinal(run.charCodeAt(0) - 96)} activité` : "";
-  const where = `phase ${phase} (${PHASE_NAMES[phase] ?? "?"})${activity}`;
+  const [, row, run, column, rank] = bullet;
+  // A fiche on the guide's steps numbers its rows. Only an older fiche on the five fixed phases
+  // has a run letter, for a phase repeated per activity.
+  const where = run
+    ? `phase ${row} (${PHASE_NAMES[row] ?? "?"}) de la ${ordinal(run.charCodeAt(0) - 96)} activité`
+    : `ligne ${row} du déroulement`;
   if (!column) return where;
   const who = column === "E" ? "consigne de l'enseignant(e)" : "réponse des élèves";
   return `${where}, ${ordinal(Number(rank))} ${who}`;
@@ -154,8 +157,8 @@ function wholeFiche(content, flags) {
       const activity = phase.activity ? ` — ${escape(phase.activity)}` : "";
       return `
         <div class="phase">
-          <p class="phase-head">${marksFor(phase.label, flags)}${phase.phase}. ${PHASE_NAMES[phase.phase] ?? ""}${activity}
-            <span>${phase.minutes ?? "?"} min · ${escape(phase.modality)}</span></p>
+          <p class="phase-head">${marksFor(phase.label, flags)}${phase.phase}. ${escape(phase.step || PHASE_NAMES[phase.phase] || "")}${activity}
+            <span>${phase.minutes == null ? "" : `${phase.minutes} min · `}${escape(phase.modality)}</span></p>
           <div class="cols">
             <div><p class="label">Enseignant(e)</p><ul>${phase.teacher.map((item) => line(item, flags)).join("")}</ul></div>
             <div><p class="label">Élèves</p><ul>${phase.pupils.map((item) => line(item, flags)).join("")}</ul></div>

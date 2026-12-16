@@ -29,14 +29,14 @@ export const FICHE_SCHEMA = {
       items: {
         type: "object",
         properties: {
-          phase: { type: "integer", description: "1 à 5" },
+          etape: { type: "string", description: "le nom de l'étape tel que le guide l'imprime" },
           activite: { type: "string" },
-          minutes: { type: "integer" },
+          minutes: { anyOf: [{ type: "integer" }, { type: "null" }], description: "celles que le guide donne à l'étape, sinon null" },
           enseignant: line,
           eleves: line,
           modalites: { type: "string" },
         },
-        required: ["phase", "activite", "minutes", "enseignant", "eleves", "modalites"],
+        required: ["etape", "activite", "minutes", "enseignant", "eleves", "modalites"],
       },
     },
   },
@@ -94,8 +94,8 @@ function writerParts(input, rewrite) {
     text: [
       "CE QU'UN RELECTEUR Y A TROUVÉ",
       "Il a comparé ta fiche aux pages du guide. Réécris la fiche entière en corrigeant ces points,",
-      "sans rien changer d'autre. Les repères (P2.E3 = phase 2, 3e consigne de l'enseignant ;",
-      "P2b = phase 2 de la 2e activité ; L = élèves ; ID = en-tête) désignent les puces visées.",
+      "sans rien changer d'autre. Les repères (P2.E3 = 2e ligne du déroulement, 3e consigne de",
+      "l'enseignant ; L = élèves ; ID = en-tête) désignent les puces visées.",
       "Les consignes de FICHE_FORMAT.md priment : si une correction proposée les contredit, ne la",
       "suis pas.",
       "",

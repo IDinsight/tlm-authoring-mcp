@@ -110,12 +110,15 @@ function identityTable(input, content) {
   };
 }
 
+// A row is one step of the guide, named as the guide names it. An older fiche on the five fixed
+// phases still lays out with their names.
 function phaseRow(phase) {
-  const [name, note] = PHASES[phase.phase] ?? [`${phase.phase}.`, ""];
+  // The guide's own name, unnumbered: it often carries its number already (« Étape 1 : … »).
+  const [name, note] = phase.etape != null ? [phase.etape, ""] : (PHASES[phase.phase] ?? [`${phase.phase}.`, ""]);
   const left = [line(name, "phaseName")];
   if (phase.activite) left.push(line(phase.activite, "phaseActivity"));
   if (phase.minutes != null) left.push(line(`(${phase.minutes} min)`, "phaseNote"));
-  left.push(line(note, "phaseNote"));
+  if (note) left.push(line(note, "phaseNote"));
   const bullets = (items) => (items?.length ? items.map((item) => line(item, "bullet")) : [line("")]);
   return [
     cell(left, { style: "phaseCell" }),

@@ -17,11 +17,11 @@ cherchez chacune dans la fiche.
   lettres, ses mots, son dialogue, ses personnages, ses questions) au lieu du contenu de la séance.
   Exemple : la démarche fait répéter [ɗ] dans « faɗo, waɗ, ɗati », la séance porte sur [ƴ] ; une
   fiche qui fait répéter « faɗo » est fautive. C'est l'erreur la plus grave de cet aspect.
-- **R3 — Ordre.** Les étapes ne sont pas dans l'ordre de la démarche.
-- **R4 — Mauvaise phase.** Une étape est rangée dans une phase qui ne lui correspond pas : ce que
-  la démarche fait faire par E seul va en phase 2 (« Je fais »), ce qui se fait ensemble en phase 3
-  (« Nous faisons »), ce que les élèves font seuls ou en groupes en phase 4 (« Tu fais »), la
-  correction et l'objectivation en phase 5.
+- **R3 — Ordre.** Les étapes ne sont pas dans l'ordre de la démarche. L'ordre du guide prime
+  toujours, même quand un temps mené avec toute la classe vient après un travail en groupes.
+- **R4 — Ligne ajoutée.** Le déroulement a une ligne qui n'est pas une étape du guide : une mise
+  en train, un travail autonome, une évaluation ou un critère d'atteinte que ni la séance ni sa
+  démarche ne donnent. (Le nom d'une ligne qui reprend mal le nom de l'étape est aussi R4.)
 - **R5 — Activités confondues.** La séance a plusieurs activités (`activities`) suivant chacune sa
   démarche, et la fiche mêle leurs étapes ou en déroule une seule.
 - **R6 — Démarche inventée.** La fiche suit une démarche qui n'est pas celle que la séance nomme

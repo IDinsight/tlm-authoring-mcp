@@ -1,7 +1,8 @@
 # Fiche pédagogique — niveau CI (lecture)
 
 Une fiche par séance du guide de l'enseignant(e), sur le modèle « Fiche pédagogique universelle —
-niveau CI ». Les « Activités pour la maison » n'ont pas de fiche.
+niveau CI », dont elle garde l'en-tête et le tableau d'identité ; son déroulement suit les étapes
+du guide, pas les cinq phases du modèle. Les « Activités pour la maison » n'ont pas de fiche.
 
 Ce texte est ce que lit le rédacteur de la fiche. L'en-tête (édition, semaine, leçon, jour, tome,
 pages), la discipline, le numéro, la durée et la liste des activités sont remplis à partir du graphe,
@@ -84,7 +85,7 @@ sans rédacteur. Le rédacteur écrit le reste, dans la forme JSON décrite à l
   applique le contenu de la séance (ses lettres, ses mots, son texte, ses réponses) à une étape que
   la démarche nomme sans la scripter (« Dit chaque mot de la séance en hochant la tête à chaque
   syllabe. »), ou c'est un geste de classe sans contenu nouveau (installer la classe, faire sortir
-  l'outil, reprendre une erreur, un critère d'atteinte qui redit l'OS). Elle commence par `◊ `.
+  l'outil, reprendre une erreur). Elle commence par `◊ `.
   Ce qui demanderait un **choix** que le guide ne fait pas n'est pas écrit : quelles lettres porter
   sur les étiquettes ou au tableau quand le guide ne les nomme pas, une situation, un dialogue, un
   exercice nouveau, la réponse à une question dont le guide ne donne pas la réponse, des gestes ou
@@ -133,39 +134,34 @@ sans rédacteur. Le rédacteur écrit le reste, dans la forme JSON décrite à l
   reçoit aussi les pages qui précèdent la première leçon et la dernière page imprimée : la fiche
   décrit ce qu'elles portent d'après elles, et rien d'autre.
 
-## Le déroulement : cinq phases
+## Le déroulement : les étapes du guide
 
-| Phase | Correspond dans le guide à |
-|---|---|
-| 1. Mise en train / Révision — [Prérequis / Routines] | rappel, révision, mise en situation d'ouverture |
-| 2. Présentation / Découverte — [Mise en situation / JE FAIS] | « Je fais », présentation, expérience d'apprentissage |
-| 3. Pratique guidée / Analyse — [NOUS FAISONS] | « Nous faisons », « Tous ensemble » |
-| 4. Pratique autonome — [TU FAIS / Synthèse] | « Tu fais », travail en groupes, réemploi |
-| 5. Évaluation / Contrôle — [Vérification de l'OS] | objectivation, phonétique corrective, critère d'atteinte |
+La fiche déroule la séance **comme le guide la découpe**, une ligne par étape, dans l'ordre du
+guide. Il n'y a pas de grille de phases à remplir : les lignes viennent du guide, et de lui seul.
 
-- **Les étapes de la démarche se rangent dans les phases, dans leur ordre ; aucune phase n'invente
-  d'étape pour être remplie.** Une démarche n'a pas toujours de « Je fais » : celle de l'Exploitation
-  de Langage va du rappel de la structure, qui ouvre l'activité (phase 2), au réemploi dirigé
-  (phase 3), au réemploi libre
-  (phase 4) et à la phonétique corrective (phase 5). La phase 2 porte alors le rappel, sans plus :
-  on ne fait pas redire aux élèves un dialogue que la démarche ne fait pas redire, et le réemploi
-  dirigé reste en phase 3, sans ◊, puisque la démarche le donne.
-- **Une phase que la démarche ne remplit pas** garde sa place, avec un ajout ◊ court qui se déduit
-  de la séance : un rappel du prérequis en phase 1, la tâche de la séance refaite seul(e) en
-  phase 4, un critère d'atteinte qui redit l'OS en phase 5. Jamais une étape du guide déplacée ou
-  rejouée pour la remplir, ni un exercice nouveau.
-- Une séance de plusieurs activités : la phase 1 une fois, les phases 2 à 4 **pour chaque activité**
-  (nommée dans `activite`), la phase 5 une fois à la fin.
-- Les minutes des phases d'une activité font la durée que le guide donne à cette activité ; le total
-  fait la durée de la séance.
-- Chaque phase a ce que fait l'enseignant(e) (consignes, paroles entre « »), ce que font les élèves
-  (tâches et réponses attendues) et une modalité (Travail collectif / PLM, Collectif / Observation,
-  Petits groupes, Individuel / Binômes, Individuel (Critères d'atteinte)…).
-- **L'objectivation** d'une activité (« Qu'avons-nous appris ? ») et sa réponse attendue vont en
-  phase 5, dans l'ordre des activités, jamais au milieu du travail autonome. Un échange de questions
-  et de réponses que E mène avec toute la classe est en phase 3, pas en phase 4.
-- La phase 5 porte au moins un critère d'atteinte (`◊ Critère d'atteinte : …`) quand le guide n'en
-  donne pas.
+- **Une ligne par étape du guide.** L'étape est celle que la séance ou sa démarche nomme
+  (« Étape 1 : Chanson de l'alphabet », « Rappel de la structure », « Réemploi dirigé »,
+  « Phonétique corrective », « Objectivation »). `etape` reprend ce nom tel que le guide
+  l'imprime. Une démarche raconte la façon de conduire avec le contenu d'une autre leçon : ses
+  étapes donnent les lignes, la séance donne le contenu. Quand la séance imprime elle-même ses
+  étapes, ce sont les siennes.
+- **Rien n'est ajouté pour remplir.** Pas de mise en train, de travail autonome, d'évaluation ni de
+  critère d'atteinte que le guide ne donne pas. Ce qui se déduit d'une étape (◊) va dans la ligne de
+  cette étape, jamais dans une ligne à part.
+- **L'ordre est celui du guide**, même quand un temps mené avec toute la classe vient après un
+  travail en groupes : la fiche ne déplace aucune étape. L'objectivation est là où le guide la met.
+- Une activité dont la séance ne donne ni démarche ni étapes : une seule ligne, nommée comme
+  l'activité, qui porte ce que le guide imprime, suivi de
+  `[le guide ne précise pas : la conduite de l'activité]`.
+- Une séance de plusieurs activités : les lignes de chaque activité, dans l'ordre des activités ;
+  `activite` nomme l'activité de la ligne (« Activité 2 : Exploitation – 15 min », avec la durée
+  que le guide lui donne).
+- **Les minutes** sont celles que le guide donne à l'étape (« Étape 1 : Chanson de l'alphabet –
+  10 min »), et rien d'autre : la durée d'une activité ne se répartit pas entre ses étapes. Une
+  étape sans minutes imprimées a `minutes: null`.
+- Chaque ligne a ce que fait l'enseignant(e) (consignes, paroles entre « »), ce que font les élèves
+  (tâches et réponses attendues) et une modalité, telle que l'étape la donne ou la laisse déduire
+  (Collectif, Petits groupes, Individuel, Binômes, PLM…).
 
 ## Écrire les puces
 
@@ -178,7 +174,7 @@ d'œil et se faire telle quelle.
 - **Au présent, comme le guide.** E est le sujet sous-entendu (« Montre », « Fait lire ») ; les
   élèves sont au pluriel (« Lisent », « Répètent »). Jamais d'infinitif, d'impératif, de « vous » ou
   de « nous » hors des paroles entre « ». Une note de renvoi se lit de même : « (→ Enchaîne aussitôt
-  avec le Nous faisons de l'étape 1.) », pas « enchaîner aussitôt ».
+  avec l'étape 2.) », pas « enchaîner aussitôt ».
 - **Une puce dit ce que fait quelqu'un.** Ni un titre (« Acquisition globale de mots »), ni une
   étiquette (« consigne de classement à formuler »), ni « aide à corriger les erreurs » sans dire
   comment : « En cas d'erreur, montre de nouveau la lettre, la nomme et la fait répéter. »
@@ -202,17 +198,18 @@ Un objet JSON, rien d'autre :
   "materiel": "…",
   "phases": [
     {
-      "phase": 1,
+      "etape": "Étape 1 : Chanson de l'alphabet",
       "activite": "",
-      "minutes": 3,
-      "enseignant": ["Dit : « … »", "◊ Modélise …"],
-      "eleves": ["Répondent : « … »"],
-      "modalites": "Travail collectif / PLM"
+      "minutes": 10,
+      "enseignant": ["Chante : « … »", "◊ Montre chaque lettre de la rangée ▲ en la chantant."],
+      "eleves": ["Chantent avec E : « … »"],
+      "modalites": "Collectif"
     }
   ]
 }
 ```
 
-`phase` va de 1 à 5 ; `activite` est vide en phases 1 et 5, et nomme l'activité (« Activité 2 :
-Exploitation ») en phases 2 à 4 quand la séance en a plusieurs. Chaque élément de `enseignant` et de
+`phases` a une entrée par étape du guide, dans son ordre. `etape` est le nom de l'étape tel que le
+guide l'imprime ; `minutes`, celles que le guide lui donne, sinon `null` ; `activite` nomme
+l'activité quand la séance en a plusieurs, sinon vide. Chaque élément de `enseignant` et de
 `eleves` est une puce de la fiche.

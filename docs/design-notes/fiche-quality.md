@@ -405,9 +405,12 @@ word-by-word **Differences** view. On weeks 12–13 of Pulaar: 15 séances diffe
 37 agree.
 
 **The fiches.** A fiche follows the Wolof pilot's model, the « fiche pédagogique universelle —
-niveau CI »: a header band, an identity table (CB / Palier, OA, OS, contenu, matériel), five phases
-(mise en train, présentation / JE FAIS, pratique guidée / NOUS FAISONS, pratique autonome / TU FAIS,
-évaluation), and orange marks for what experts must complete or confirm (◊ an addition,
+niveau CI »: a header band, an identity table (CB / Palier, OA, OS, contenu, matériel), then the
+séance's steps as the guide cuts them, one row per step, named and ordered as the guide prints them,
+with the minutes the guide gives (the model's five fixed phases — mise en train, JE FAIS, NOUS
+FAISONS, TU FAIS, évaluation — were dropped on 2026-12-16: the guide, not the model, says what the
+steps are, and the grid had the writer invent rows to fill it and the judge argue where a step
+belonged), and orange marks for what experts must complete or confirm (◊ an addition,
 « [à compléter …] », « (proposition à valider) », and « [le guide ne précise pas …] » where the guide
 leaves a choice to the teacher). The writer's rules are
 `backend/scripts/audit/fiche/FICHE_FORMAT.md` and the layout `fiche-render.json`; a séance's fiche is
