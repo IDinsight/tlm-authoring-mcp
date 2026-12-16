@@ -204,7 +204,12 @@ and the fiche takes its **way** of teaching, with its opening and closing, never
 content, and marks it « [démarche reprise de la Semaine N, Jour N : …] ». A sentence that only
 points to another séance (« comme pour la Semaine 1, jour 2 ») is never borrowed itself; the search
 goes on past it. A séance with no earlier one of its kind (the integration-week révision) keeps
-« le guide ne précise pas ».
+« le guide ne précise pas ». From week 9 most reading séances are titled just « Lecture L1 » and
+their activities carry the kind (« Révision », « Vocabulaire »), so those borrow activity by
+activity, never a whole séance. Titles are compared without regard to capitals, which the guide
+uses at random. Across weeks 3–23 this gives about 131 of the 148 séances per edition that lack a
+method one to follow; the 17 left (« Développement de la fluidité », scripted nowhere, is most of
+them) keep « le guide ne précise pas ».
 
 **The pupil's book reaches every fiche.** A séance's input carries the book pages it cites, the other
 pages of its lesson (the book prints the week and lesson on a lesson's first page only, and a

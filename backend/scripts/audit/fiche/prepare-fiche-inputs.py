@@ -248,11 +248,19 @@ ACTIVITY_LABEL = re.compile(r"^\s*(?:activité|étape)\s*\d*\s*:?\s*", re.IGNORE
 
 
 def seance_kind(title):
-    return review_batch.comparable(SEANCE_KIND_NOISE.sub(" ", title or ""))
+    """What makes two séances the same kind. From week 9 most reading séances are titled just
+    « Lecture L1 », and their activities (« Révision », « Vocabulaire ») carry the kind: those séances
+    are one kind among themselves, matched activity by activity, never as a whole."""
+    kind = review_batch.comparable(SEANCE_KIND_NOISE.sub(" ", title or "")).casefold()
+    return kind or GENERIC + review_batch.comparable(title).casefold()
+
+
+GENERIC = "generic:"
 
 
 def activity_kind(title):
-    return review_batch.comparable(ACTIVITY_LABEL.sub("", title or ""))
+    # The guide capitalises at random: « Chanter des Comptines » one day, « … comptines » the next.
+    return review_batch.comparable(ACTIVITY_LABEL.sub("", title or "")).casefold()
 
 
 def same_activity(title, other):
@@ -310,13 +318,13 @@ def borrowed_demarches(graph, in_order, activity_id, routines):
     d'un livre »)."""
     text = graph.props(activity_id).get("content") or ""
     titles = seance_activity_titles(graph, activity_id)
-    routine_names = [review_batch.comparable(routine["name"]) for routine in routines]
+    routine_names = [review_batch.comparable(routine["name"]).casefold() for routine in routines]
     missing = [title for title, block in activity_blocks(text, titles)
                if not TEACHING_STEPS.search(block) and not POINTS_TO_A_METHOD.search(block)
                and not any(activity_kind(title) in name for name in routine_names)]
     kind = seance_kind(graph.props(activity_id).get("description"))
     position = next((i for i, (_, _, node) in enumerate(in_order) if node == activity_id), None)
-    if not missing or not kind or position is None:
+    if not missing or kind == GENERIC or position is None:
         return []
     earlier = [(week, day, node) for week, day, node in reversed(in_order[:position])
                if seance_kind(graph.props(node).get("description")) == kind]
@@ -333,6 +341,8 @@ def borrowed_demarches(graph, in_order, activity_id, routines):
             week, day, node, source_title, block = match
             found.append(borrowed_entry(graph, week, day, node, title, source_title, block))
             continue
+        if kind.startswith(GENERIC):
+            continue  # a « Lecture L1 » séance shares only its activities with the one before
         written_out = next(((week, day, node) for week, day, node in earlier if written_out_blocks(graph, node)), None)
         if written_out:
             week, day, node = written_out
