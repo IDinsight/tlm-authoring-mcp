@@ -80,6 +80,21 @@ def number_in(text):
     return int(found.group()) if found else None
 
 
+def guide_place(metadata):
+    """(tome, pages) where the guide prints a node: pages are the PDF's own, counted from 1.
+
+    Graphs from our PDF converter keep them in metadata.tome and metadata.pages. Graphs built from
+    pydelity's reading keep them in metadata.source, as page INDEXES counted from 0 — the séance on
+    PDF page 6 says 5 — so they are moved up by one. In every CI and CP reading guide that is also
+    the number printed in the page's footer (source.printedPages), which the guide's « voir page N »
+    refers to.
+    """
+    source = (metadata or {}).get("source") or {}
+    if source.get("pages"):
+        return source.get("tome", 1), [index + 1 for index in source["pages"]]
+    return (metadata or {}).get("tome", 1), (metadata or {}).get("pages", [])
+
+
 def title_line(text):
     return (text or "").split("\n")[0].strip()
 
@@ -234,7 +249,7 @@ def build_items(graph, guide, edition, weeks, pydelity=None):
                 continue
             props = graph.props(activity_id)
             metadata = props.get("metadata", {})
-            tome, pages = metadata.get("tome", 1), metadata.get("pages", [])
+            tome, pages = guide_place(metadata)
             heading = props.get("description", "")
             if metadata.get("seance"):
                 heading += f" · Séance {metadata['seance']}"
@@ -271,11 +286,11 @@ def build_items(graph, guide, edition, weeks, pydelity=None):
     for routine_id, used_by in routine_use.most_common():
         props = graph.props(routine_id)
         metadata = props.get("metadata", {})
-        tome = metadata.get("tome", 1)
+        tome, pages = guide_place(metadata)
         steps = []
         for step_id in graph.ordered_children(routine_id):
             step = graph.props(step_id)
-            step_pages = step.get("metadata", {}).get("pages") or metadata.get("pages", [])
+            step_pages = guide_place(step.get("metadata"))[1] or pages
             segments = guide.segments(step.get("description", ""), tome, step_pages)
             steps.append({"segments": segments, "marked": marked_count(segments)})
         routines.append({
@@ -283,9 +298,9 @@ def build_items(graph, guide, edition, weeks, pydelity=None):
             "node": routine_id,
             "name": title_line(props.get("description")),
             "usedBy": used_by,
-            "pages": page_keys(tome, metadata.get("pages", [])),
+            "pages": page_keys(tome, pages),
             "steps": steps,
-            "pydelity": pydelity.activities_on(tome, metadata.get("pages", [])) if pydelity else None,
+            "pydelity": pydelity.activities_on(tome, pages) if pydelity else None,
         })
     return days, routines, seances
 

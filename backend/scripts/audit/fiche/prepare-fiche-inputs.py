@@ -32,6 +32,10 @@ EVERY_WEEK = set(range(1, 100))
 # référant au contenu de la Semaine 13 Jour 2 à la page 189 ». Without that page's séance the writer
 # can only fall back on the routine's example dialogue, which belongs to another lesson.
 CONTENT_ELSEWHERE = re.compile(r"contenu\s*de la semaine (\d+)\s+jour (\d+)[^.]*?page (\d+)", re.IGNORECASE)
+# A Séance 2 can also send the teacher back to the same subject's Séance 1 earlier that day:
+# « en se référant au contenu de la séance ci-dessus ». (« au contenu ci-dessus » alone is the
+# séance's own text, printed just above the sentence, and needs nothing more.)
+CONTENT_ABOVE = re.compile(r"contenu\s*de la séance ci-dessus", re.IGNORECASE)
 
 # The batch builder already knows how to walk a reading graph and match séances across two graphs.
 spec = importlib.util.spec_from_file_location("review_batch", HERE.parent / "build-review-batch.py")
@@ -103,12 +107,33 @@ def seances_by_page(graph, edition):
         for activity_id in graph.ordered_children(day_id):
             if graph.label(activity_id) != "Activity":
                 continue
-            for page in (graph.props(activity_id).get("metadata") or {}).get("pages", []):
+            for page in review_batch.guide_place(graph.props(activity_id).get("metadata"))[1]:
                 on_page[page].append((week, day, activity_id))
     return on_page
 
 
-def referenced_seances(graph, on_page, activity_id, text):
+def seances_above(graph, edition):
+    """séance → (week, day, the latest earlier séance of the same subject that day), where one exists."""
+    above = {}
+    for week, _lesson, day, day_id in review_batch.days_in_weeks(graph, edition, EVERY_WEEK):
+        latest_of_subject = {}
+        for activity_id in graph.ordered_children(day_id):
+            if graph.label(activity_id) != "Activity":
+                continue
+            subject = (graph.props(activity_id).get("metadata") or {}).get("discipline")
+            if subject in latest_of_subject:
+                above[activity_id] = (week, day, latest_of_subject[subject])
+            latest_of_subject[subject] = activity_id
+    return above
+
+
+def referenced_entry(graph, week, day, target):
+    props = graph.props(target)
+    return {"week": week, "day": day, "pages": review_batch.guide_place(props.get("metadata"))[1],
+            "title": props.get("description", ""), "text": props.get("content") or ""}
+
+
+def referenced_seances(graph, on_page, above, activity_id, text):
     """The séances a séance sends the teacher to, found by PAGE: the week and day it names are
     sometimes misprinted (« Semaine 12 Jour 4 à la page 194 » is week 13), and that is said."""
     title = review_batch.comparable(graph.props(activity_id).get("description"))
@@ -120,25 +145,26 @@ def referenced_seances(graph, on_page, activity_id, text):
         if not same_kind:
             continue
         week, day, target = same_kind[0]
-        props = graph.props(target)
-        entry = {"week": week, "day": day, "pages": (props.get("metadata") or {}).get("pages", []),
-                 "title": props.get("description", ""), "text": props.get("content") or ""}
+        entry = referenced_entry(graph, week, day, target)
         if (int(named_week), int(named_day)) != (week, day):
             entry["note"] = f"le guide écrit Semaine {named_week} Jour {named_day}, mais la page {page} est celle de la Semaine {week} Jour {day}"
         found.append(entry)
+    if CONTENT_ABOVE.search(text) and activity_id in above:
+        found.append(referenced_entry(graph, *above[activity_id]))
     return found
 
 
-def fiche_input(graph, course_name, edition, place, activity_id, number, on_page):
+def fiche_input(graph, course_name, edition, place, activity_id, number, on_page, above):
     week, lesson, day = place
     props = graph.props(activity_id)
     metadata = props.get("metadata") or {}
     activities = metadata.get("activities") or []
+    tome, pages = review_batch.guide_place(metadata)
     return {
         "number": number,
         "header": {
             "course": course_name, "edition": edition, "week": week, "lesson": lesson, "day": day,
-            "tome": metadata.get("tome", 1), "pages": metadata.get("pages", []),
+            "tome": tome, "pages": pages,
         },
         "discipline": metadata.get("discipline") or "",
         "title": props.get("description", ""),
@@ -149,7 +175,7 @@ def fiche_input(graph, course_name, edition, place, activity_id, number, on_page
         "standards": graph.standards_of(activity_id),
         "text": props.get("content") or "",
         "routines": graph.routines_of_activity(activity_id),
-        "referenced": referenced_seances(graph, on_page, activity_id, props.get("content") or ""),
+        "referenced": referenced_seances(graph, on_page, above, activity_id, props.get("content") or ""),
     }
 
 
@@ -168,6 +194,7 @@ def main():
         graphs["pydelity"] = AlignedGraph(args.compare_graph)
     indexes = {name: seance_index(graph, edition, weeks) for name, graph in graphs.items()}
     pages = {name: seances_by_page(graph, edition) for name, graph in graphs.items()}
+    above = {name: seances_above(graph, edition) for name, graph in graphs.items()}
     courses = {name: graph.props(graph.course(edition)).get("description", "") for name, graph in graphs.items()}
 
     out = pathlib.Path(args.out)
@@ -189,7 +216,7 @@ def main():
                 continue
             lesson, activity_id = found
             fiche_id = f"{seance['id']}-{name}"
-            data = fiche_input(graphs[name], courses[name], edition, (week, lesson, day), activity_id, number, pages[name])
+            data = fiche_input(graphs[name], courses[name], edition, (week, lesson, day), activity_id, number, pages[name], above[name])
             (out / "inputs" / f"{fiche_id}.json").write_text(json.dumps(data, ensure_ascii=False, indent=1))
             fiches.append({"fiche": fiche_id, "seance": seance["id"], "graph": name, "heading": seance["heading"]})
 
