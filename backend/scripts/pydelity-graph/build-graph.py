@@ -161,6 +161,44 @@ FREE_PROSE = [
     (r"chanter des comptines comme pour la semaine\s*(\d+)\s*:?\s*jour\s*(\d+)", {"names": r"comptines", "day": True}),
 ]
 
+# A refer-back that says where its démarche is printed (« E suit la démarche de la semaine 1, jour 2
+# pour l'acquisition globale des mots », « …du jour 5 de la semaine 1… ») follows the printing on
+# that day, in the séance's own discipline, whose name the remaining words give. That printing,
+# not the latest one of the same name: the guide's own pointer decides (decided 2026-12-16).
+PINNED_DAY = [re.compile(r"semaine\s*(?P<week>\d+)\s*[,:]?\s*(?:et\s+)?(?:au\s+)?jour\s*(?P<day>\d+)"),
+              re.compile(r"jour\s*(?P<day>\d+)\s*(?:de\s+la\s+)?semaine\s*(?P<week>\d+)")]
+# Words that name no démarche: articles, the sentence's own frame, and the discipline itself.
+PINNED_FILLER = set("""a au aux avec ce ces cette ci comme contenu contenus d dans de des dessous dessus du e en et jour l
+    la le les lecon lecons leur leurs meme page par pour sa se semaine seance ses son suit suivant suivante sur un une
+    utilise demarche demarches activite activites""".split())
+DISCIPLINE_WORDS = {"lecture", "langage", "ecriture", "production", "ecrit", "ecrits", "poesie", "recitation"}
+
+
+def pinned_day(sentence):
+    """(week, day) a refer-back names as where its démarche is printed, or None."""
+    for pattern in PINNED_DAY:
+        found = pattern.search(bare(sentence))
+        if found:
+            return int(found.group("week")), int(found.group("day"))
+    return None
+
+
+def demarche_words(sentence):
+    """The words of a pinned refer-back that name its démarche: what follows « démarche », with the
+    week and day, the content it brings (« avec le contenu… ») and filler words taken out."""
+    text = bare(sentence).split("demarche", 1)[-1]
+    for pattern in PINNED_DAY:
+        text = pattern.sub(" ", text)
+    text = re.split(r"\b(?:avec|en se|en vous|en utilisant)\b|\bpour (?:le|les) contenus?\b", text)[0]
+    return content_words(text)
+
+
+def content_words(text):
+    """The meaning-bearing words of a name, singular: « Acquisition globale de mots » → {acquisition, globale, mot}."""
+    words = re.findall(r"[a-z]+", bare(text))
+    return {re.sub(r"(?<=..)[sx]$", "", word) for word in words if word not in PINNED_FILLER and len(word) > 1}
+
+
 # Page furniture pydelity keeps in `other_text`: not part of what a séance prints.
 FURNITURE = {"page_number", "running_footer", "lesson_tab", "repeated_lesson_tab", "page_furniture"}
 
@@ -445,7 +483,11 @@ class SessionBuilder:
 
     def fill(self, template):
         if isinstance(template, list):
-            return [self.fill(item) for item in template]
+            # A number in a list is a block that stands as one item (a table cell, a board row's cell).
+            filled = []
+            for item in template:
+                filled.append(self.text(item, filled, len(filled)) if isinstance(item, int) else self.fill(item))
+            return filled
         if not isinstance(template, dict):
             raise CorrectionError(f"a template holds {template!r}: only block numbers may stand for text")
         if "row" in template:
@@ -523,7 +565,9 @@ def apply_corrections(tome, corrections):
         elif "build" in correction:
             blocks = value.get("other_text") or []
             builder = SessionBuilder(blocks)
-            session = builder.fill(correction["session"])
+            # The template is a séance (`session`) or, for homework pydelity left in no day, a day's
+            # `home_activities`.
+            session = builder.fill(correction["session"] if "session" in correction else correction["home_activities"])
             expect(correction, session)
             put(value, correction["build"], session)
             used_blocks |= {id(blocks[index]) for index in builder.used}
@@ -598,10 +642,16 @@ def merged_pointer(tome, pointer, is_first):
 # ─── The builder ──────────────────────────────────────────────────────────────
 
 
+# The CBEB level each grade's guide cites in its planning boxes (« Documentation : Guide du CBEB,
+# étape 1, niveau 1 » in CI, « … niveau 2 » in CP).
+CBEB_LEVEL = {"CI": "niveau 1", "CP": "niveau 2"}
+
+
 class Builder:
-    def __init__(self, tomes, edition, namespace, fiche_template):
+    def __init__(self, tomes, edition, namespace, fiche_template, grade="CI"):
         self.tomes = tomes
         self.edition = edition
+        self.grade = grade
         self.namespace = namespace
         self.fiche_template = fiche_template
         self.nodes, self.edges = [], []
@@ -614,7 +664,7 @@ class Builder:
             for index, day in enumerate(tome.value["lesson_days"]):
                 self.days.append((tome, index + tome.day_shift, day))
         self.attribution = dict(ATTRIBUTION, attributionStatement=(
-            f"© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) CI – "
+            f"© RÉPUBLIQUE DU SÉNÉGAL, Ministère de l’Éducation nationale, 2023. Source: Guide de l’enseignant(e) {grade} – "
             f"{edition}, Tomes {' et '.join(str(tome.number) for tome in tomes)}."))
 
     # ── Writing nodes and edges ──
@@ -649,16 +699,18 @@ class Builder:
     # ── The whole build ──
 
     def find_split_days(self):
-        """pydelity starts a new day whenever a page tab reads differently, so a tab misprinted on the
-        second page of a day (« Leçon 22 » for 23, « jour 1 » for « Jour 1 ») splits that day in two.
-        The graph keeps the days as read (each séance must hang under the day pydelity put it in);
-        the experts are told which ones to join."""
+        """pydelity starts a new day whenever a page tab reads differently, so one printed day can be
+        read as two. The graph keeps the days as read (each séance must hang under the day pydelity
+        put it in) and tells the experts, in two lists: tabs that print the same week, day and lesson
+        numbers and differ only in bars, spacing or capitals (« Semaine 15 | Jour 1 | Leçon 37 », then
+        « Semaine 15 Jour 1 Leçon 37 »), and tabs whose lesson numbers differ (« Leçon 22 » for 23)."""
         for (tome, _, before), (next_tome, _, after) in zip(self.days, self.days[1:]):
             if tome is not next_tome:
                 continue
-            same_day = key(before.get("week")) == key(after.get("week")) and key(before.get("day")) == key(after.get("day"))
+            same_day = day_number(before, "week") == day_number(after, "week") and day_number(before, "day") == day_number(after, "day")
             if same_day:
-                self.experts["split-day"].append(
+                kind = "split-day-format" if day_numbers(before) == day_numbers(after) else "split-day"
+                self.experts[kind].append(
                     f"Tome {tome.number}: « {normalize(before.get('tab_label'))} » is followed by « {normalize(after.get('tab_label'))} », "
                     "read as two days because the page tab changes; kept as two day nodes")
 
@@ -700,7 +752,7 @@ class Builder:
         tab_days = {tome.number: tome.tab_days() for tome in self.tomes}
         for seance in self.seances:
             tome, day = seance["tome"], seance["day"]
-            read_as = (number_in(day.get("week")), number_in(day.get("day")))
+            read_as = (day_number(day, "week"), day_number(day, "day"))
             if not seance["activities"]:
                 self.experts["empty-seance"].append(
                     f"{self.seance_where(seance)}: a séance with no activity. Some are printed so (a « Contenus » table and "
@@ -728,16 +780,16 @@ class Builder:
     def build(self):
         self.find_split_days()
         self.course = self.node(stable_id(self.namespace, self.edition, "course"), "Course", {
-            "description": f"Lecture CI ({self.edition}) – Guide de l’enseignant(e)", "normalizedType": "Course",
+            "description": f"Lecture {self.grade} ({self.edition}) – Guide de l’enseignant(e)", "normalizedType": "Course",
             "position": 1, "audience": "teacher",
-            "metadata": {"provenance": "inferred-from-guide", "gradeLevel": "CI", "firstLanguage": self.edition,
+            "metadata": {"provenance": "inferred-from-guide", "gradeLevel": self.grade, "firstLanguage": self.edition,
                          "tomes": [tome.number for tome in self.tomes], "readBy": "pydelity",
-                         "inferredFrom": "the guide's cover: its title (« Guide de l'enseignant(e) CI »), its language and its tomes"}})
+                         "inferredFrom": f"the guide's cover: its title (« Guide de l'enseignant(e) {self.grade} »), its language and its tomes"}})
         self.framework = self.node(stable_id(self.namespace, "framework"), "StandardsFramework", {
-            "description": "CBEB – Langue et Communication, étape 1, niveau 1 (CI)", "jurisdiction": "Sénégal",
+            "description": f"CBEB – Langue et Communication, étape 1, {CBEB_LEVEL[self.grade]} ({self.grade})", "jurisdiction": "Sénégal",
             "adoptionStatus": "Adopted",
             "metadata": {"provenance": "inferred-from-guide",
-                         "inferredFrom": "the planning boxes' « Documentation » entry: « Guide du CBEB, étape 1, niveau 1 »"}})
+                         "inferredFrom": f"the planning boxes' « Documentation » entry: « Guide du CBEB, étape 1, {CBEB_LEVEL[self.grade]} »"}})
         self.read_seances()
         self.check_reading()
         self.build_standards()
@@ -754,7 +806,7 @@ class Builder:
         self.seances = []    # dicts, printed order
         self.activities = {}  # merged activity pointer → dict
         for tome, merged_index, day in self.days:
-            integration = "intégration" in key(day.get("tab_label"))
+            integration = is_integration_day(day)
             for session_index, session in enumerate(day["sessions"]):
                 local = f"/lesson_days/{merged_index - tome.day_shift}/sessions/{session_index}"
                 pointer = f"/lesson_days/{merged_index}/sessions/{session_index}"
@@ -795,7 +847,7 @@ class Builder:
                 if not text:
                     continue
                 pointer = f"{seance['local']}/planning/{entry_index}"
-                first_language = {"label": entry.get("pulaar_label"), "text": entry.get("pulaar_text")}
+                first_language = {"label": l1_field(entry, "label"), "text": l1_field(entry, "text")}
                 if label.startswith("palier"):
                     palier = self.standard(seance, "substage", "Standard Grouping",
                                            f"{normalize(entry.get('french_label'))} : {text}", pointer, first_language,
@@ -927,6 +979,8 @@ class Builder:
                             f"names « {name} » ({discipline}), which the guide has not printed in full before it for that discipline")
 
     def follow_free_prose(self, activity, discipline):
+        if self.follow_pinned_day(activity, discipline):
+            return
         sentence = key(activity["sentence"])
         rule = next(((pattern, spec) for pattern, spec in FREE_PROSE if re.search(pattern, sentence)), None)
         if not rule:
@@ -967,6 +1021,57 @@ class Builder:
         options = ", ".join(sorted(self.activities[pointer]["name"] for pointer in same_day))
         self.expert(activity, "same-day", f"two printings on the same day could each be the one it follows: {options}")
 
+    def follow_pinned_day(self, activity, discipline):
+        """Follow the printing a sentence locates by week and day (`PINNED_DAY`); False when it names
+        no day, or nothing on that day answers to its words — the other rules then read it as before.
+
+        An activity whose name is the démarche's words wins; failing that, one whose name holds them
+        or is held by them; failing that, a séance whose subject is the démarche (« la production
+        d'écrits »), whose every printing it follows. Several at one rank go to the experts."""
+        pinned = pinned_day(activity["sentence"])
+        if not pinned:
+            return False
+        words = demarche_words(activity["sentence"])
+        said_language = re.search(r"\bl([12])\b", key(activity["sentence"]).split("démarche", 1)[-1])
+        if not words or (said_language and language_of(discipline) not in (None, said_language.group(1))):
+            return False
+        on_day = [pointer for pointer, entry in self.activities.items()
+                  if entry["full"] and order(pointer) <= order(activity["pointer"])
+                  and self.week_day(entry["seance"]) == pinned
+                  and same_discipline(routine_discipline(entry["seance"]["discipline"]), discipline)]
+        named = {pointer: content_words(self.activities[pointer]["name"].split("/")[-1]) for pointer in on_day}
+        exact = [pointer for pointer in on_day if named[pointer] == words]
+        nested = [pointer for pointer in on_day if named[pointer] and (named[pointer] <= words or words <= named[pointer])]
+        by_subject = defaultdict(list)
+        for pointer in on_day:
+            seance = self.activities[pointer]["seance"]
+            subject = content_words(seance["session"].get("subject"))
+            if words <= subject and subject - DISCIPLINE_WORDS <= words:
+                by_subject[seance["pointer"]].append(pointer)
+        week, day = pinned
+        for rank, found in (("its name", exact), ("its name", nested)):
+            if len(found) == 1:
+                self.follow(activity, found[0])
+                self.note_pinned(activity, week, day, self.activities[found[0]]["name"], found[0])
+                return True
+            if len(found) > 1:
+                options = ", ".join(sorted(self.activities[pointer]["name"] for pointer in found))
+                self.expert(activity, "same-day", f"Semaine {week} Jour {day} prints several démarches its words name: {options}")
+                return True
+        if len(by_subject) == 1:
+            printings = next(iter(by_subject.values()))
+            for printing in printings:
+                self.follow(activity, printing)
+            seance = self.activities[printings[0]]["seance"]
+            self.note_pinned(activity, week, day, f"the whole séance « {normalize(seance['session'].get('subject'))} »", printings[0])
+            return True
+        return False
+
+    def note_pinned(self, activity, week, day, what, printing):
+        self.notes["pinned-day"].append(
+            f"{self.activity_where(activity)}: « {activity['sentence'][:100]} » → Semaine {week} Jour {day}, {what} "
+            f"(printed {self.activity_where(self.activities[printing])})")
+
     def free_prose_candidates(self, activity, discipline, pattern, spec, sentence):
         """The printings a free-prose sentence may follow, each the latest of its name; None when the
         case has gone to the experts."""
@@ -996,7 +1101,7 @@ class Builder:
 
     def week_day(self, seance):
         day = seance["day"]
-        return number_in(day.get("week")), number_in(day.get("day"))
+        return day_number(day, "week"), day_number(day, "day")
 
     def content_from(self, activity):
         """« …en se référant au contenu de la Semaine 13 Jour 2 à la page 189 »: the séance whose
@@ -1026,17 +1131,40 @@ class Builder:
 
     # ── Routines: one per followed printing ──
 
+    def routine_names(self):
+        """Each followed printing's name, "<discipline> – <activity> (Semaine N)". A printing of the
+        same activity twice in one week, both followed (a refer-back can name the earlier one by its
+        day), adds the day, then the page, so no two routines share a name."""
+        def name_at(pointer, detail):
+            activity = self.activities[pointer]
+            seance = activity["seance"]
+            where = [f"Semaine {day_number(seance['day'], 'week')}"]
+            if detail >= 1:
+                where.append(f"Jour {day_number(seance['day'], 'day')}")
+            if detail >= 2:
+                where.append(f"p.{self.source(seance['tome'], activity['local'])['printedPages'][0]}")
+            return f"{routine_discipline(seance['discipline'])} – {activity['name']} ({', '.join(where)})"
+        names = {}
+        for detail in range(3):
+            pending = [pointer for pointer in self.followed if pointer not in names]
+            counts = Counter(key(name_at(pointer, detail)) for pointer in pending)
+            for pointer in pending:
+                if counts[key(name_at(pointer, detail))] == 1 or detail == 2:
+                    names[pointer] = name_at(pointer, detail)
+        return names
+
     def build_routines(self):
         self.routine_ids = {}
         self.steps_by_routine = defaultdict(set)
         self.unphased = []
+        names = self.routine_names()
         for pointer in sorted(self.followed, key=order):
             activity = self.activities[pointer]
             seance = activity["seance"]
             tome = seance["tome"]
             discipline = routine_discipline(seance["discipline"])
-            week = number_in(seance["day"].get("week"))
-            name = f"{discipline} – {activity['name']} (Semaine {week})"
+            week = day_number(seance["day"], "week")
+            name = names[pointer]
             routine_id = self.node(stable_id(self.namespace, self.edition, "routine", tome.number, activity["local"]),
                                    "InstructionalRoutine", {
                                        "description": name, "position": len(self.routine_ids) + 1,
@@ -1083,7 +1211,7 @@ class Builder:
                 return {"text": "\n".join(lines), "source": {"pointer": f"{holder['pointer']}/contents"}}
         for index, entry in enumerate(seance["session"].get("planning") or []):
             if key(entry.get("french_label")).startswith("contenu"):
-                lines = labelled(entry.get("pulaar_label"), entry.get("pulaar_text")) + labelled(entry.get("french_label"), entry.get("french_text"))
+                lines = labelled(l1_field(entry, "label"), l1_field(entry, "text")) + labelled(entry.get("french_label"), entry.get("french_text"))
                 self.notes["example-elsewhere"].append(f"{self.activity_where(activity)}: from its planning box's « Contenu »")
                 return {"text": "\n".join(lines), "source": {"pointer": f"{seance['pointer']}/planning/{index}"}}
         shown = shown_lines(activity["activity"], activity["local"], seance["tome"])
@@ -1126,32 +1254,32 @@ class Builder:
         for seance_group in self.days_with_seances():
             tome, merged_index, day, seances = seance_group
             local_day = f"/lesson_days/{merged_index - tome.day_shift}"
-            week_number = number_in(day.get("week"))
+            week_number = day_number(day, "week")
             if week_number not in weeks:
                 weeks[week_number] = self.node(stable_id(self.namespace, self.edition, "week", week_number), "LessonGrouping", {
-                    "description": normalize(day.get("week")), "normalizedType": "Lesson Grouping", "groupName": "Semaine",
+                    "description": day_text(day, "week"), "normalizedType": "Lesson Grouping", "groupName": "Semaine",
                     "position": week_number,
                     "metadata": {"provenance": "quoted-from-guide", "source": self.source(tome, local_day), "tome": tome.number}})
                 self.edge("hasPart", self.course, weeks[week_number])
-            integration = "intégration" in key(day.get("tab_label"))
+            integration = is_integration_day(day)
             metadata = {"provenance": "quoted-from-guide", "source": self.source(tome, local_day), "week": week_number,
-                        "day": number_in(day.get("day")), "lesson": number_in(day.get("lesson"))}
+                        "day": day_number(day, "day"), "lesson": day_number(day, "lesson")}
             if integration:
                 day_id = self.node(stable_id(self.namespace, self.edition, "day", tome.number, local_day), "Assessment", {
                     "description": normalize(day.get("tab_label")), "normalizedType": "Assessment", "educationalUse": "Assessment",
                     "metadata": metadata})
                 self.edge("hasPart", weeks[week_number], day_id)
             else:
-                lesson_key = (week_number, number_in(day.get("lesson")))
+                lesson_key = (week_number, day_number(day, "lesson"))
                 if lesson_key not in lessons:
                     lessons[lesson_key] = self.node(stable_id(self.namespace, self.edition, "lesson", *lesson_key), "LessonGrouping", {
-                        "description": normalize(day.get("lesson")), "normalizedType": "Lesson Grouping", "groupName": "Leçon",
+                        "description": day_text(day, "lesson"), "normalizedType": "Lesson Grouping", "groupName": "Leçon",
                         "position": lesson_key[1],
                         "metadata": {"provenance": "quoted-from-guide", "source": self.source(tome, local_day), "week": week_number}})
                     self.edge("hasPart", weeks[week_number], lessons[lesson_key])
                 day_position[lesson_key] += 1
                 day_id = self.node(stable_id(self.namespace, self.edition, "day", tome.number, local_day), "Lesson", {
-                    "description": normalize(day.get("day")), "normalizedType": "Lesson", "position": day_position[lesson_key],
+                    "description": day_text(day, "day"), "normalizedType": "Lesson", "position": day_position[lesson_key],
                     "metadata": metadata})
                 self.edge("hasPart", lessons[lesson_key], day_id)
             for position, seance in enumerate(seances, start=1):
@@ -1160,10 +1288,14 @@ class Builder:
                 self.homework_node(tome, local_day, day, day_id, len(seances) + 1)
 
     def days_with_seances(self):
+        """Each day with its séances. A day with no séance and no homework gets no node: a page tab
+        pydelity read twice (Wolof tome 2 opens so), or a misprinted tab whose séances the corrections
+        file moved to their day — that tab alone would open a week that is not there (Seereer tome 1, p.139)."""
         by_day = defaultdict(list)
         for seance in self.seances:
             by_day[seance["day_index"]].append(seance)
-        return [(tome, merged_index, day, by_day[merged_index]) for tome, merged_index, day in self.days]
+        return [(tome, merged_index, day, by_day[merged_index]) for tome, merged_index, day in self.days
+                if by_day[merged_index] or day.get("home_activities")]
 
     def seance_node(self, seance, day_id, position):
         tome, session = seance["tome"], seance["session"]
@@ -1184,8 +1316,8 @@ class Builder:
             "metadata": {"provenance": "quoted-from-guide", "source": self.source(tome, seance["local"]),
                          "discipline": seance["discipline"], "language": f"L{language.group(1)}" if language else None,
                          "seance": number_in(session.get("session_badge")), "badge": session.get("session_badge"),
-                         "sessionKind": seance["kind"], "week": number_in(seance["day"].get("week")),
-                         "day": number_in(seance["day"].get("day")), "lesson": number_in(seance["day"].get("lesson")),
+                         "sessionKind": seance["kind"], "week": day_number(seance["day"], "week"),
+                         "day": day_number(seance["day"], "day"), "lesson": day_number(seance["day"], "lesson"),
                          "activities": entries}}
         if minutes:
             properties["timeRequired"] = f"PT{minutes}M"
@@ -1213,17 +1345,17 @@ class Builder:
             "description": normalize(home.get("heading")), "normalizedType": "Activity", "educationalUse": "Instruction",
             "position": position, "content": "\n".join(lines),
             "metadata": {"provenance": "quoted-from-guide", "source": self.source(tome, pointer), "sessionKind": "homework",
-                         "week": number_in(day.get("week")), "day": number_in(day.get("day"))}}))
+                         "week": day_number(day, "week"), "day": day_number(day, "day")}}))
 
     # ── The fiche document ──
 
     def build_document(self):
         document = self.node(stable_id(self.namespace, self.edition, "fiches"), "TeachingLearningMaterial", {
-            "description": f"Fiches de leçon – CI {self.edition}", "position": 1, "audience": "teacher",
+            "description": f"Fiches de leçon – {self.grade} {self.edition}", "position": 1, "audience": "teacher",
             "metadata": {"provenance": "document", "role": "teaching-learning-material"}})
         self.edge("covers", document, self.course)
         formatter = self.node(stable_id(self.namespace, self.edition, "fiche-formatter"), "Formatter", {
-            "description": "Fiche pédagogique – niveau CI", "position": 1, "gradeLevel": ["CI"],
+            "description": f"Fiche pédagogique – niveau {self.grade}", "position": 1, "gradeLevel": [self.grade],
             "metadata": {"provenance": "document", "template": "backend/scripts/audit/fiche/FICHE_FORMAT.md"}})
         self.edge("hasPart", document, formatter)
         for position, (title, text) in enumerate(fiche_sections(self.fiche_template), start=1):
@@ -1282,12 +1414,12 @@ def seance_lines(session, local, tome):
     if session.get("planning_heading"):
         lines += lines_of(session["planning_heading"])
     for entry in session.get("planning") or []:
-        for label, text in ((entry.get("pulaar_label"), entry.get("pulaar_text")), (entry.get("french_label"), entry.get("french_text"))):
+        for label, text in ((l1_field(entry, "label"), l1_field(entry, "text")), (entry.get("french_label"), entry.get("french_text"))):
             lines += labelled(label, text)
     lines += lines_of(session.get("contents_heading"))
     for row in session.get("contents") or []:
-        label = " / ".join(filter(None, [row.get("pulaar_label"), row.get("french_label")]))
-        for value in (row.get("content_pulaar"), row.get("content_french")):
+        label = " / ".join(filter(None, [l1_field(row, "label"), row.get("french_label")]))
+        for value in (l1_field(row, "content"), row.get("content_french")):
             lines += labelled(label, value)
     lines += lines_of(session.get("contents_note"))
     for index, activity in enumerate(session.get("activities") or []):
@@ -1299,8 +1431,8 @@ def seance_lines(session, local, tome):
 def contents_lines(session):
     lines = []
     for row in session.get("contents") or []:
-        label = " / ".join(filter(None, [row.get("pulaar_label"), row.get("french_label")]))
-        for value in (row.get("content_pulaar"), row.get("content_french")):
+        label = " / ".join(filter(None, [l1_field(row, "label"), row.get("french_label")]))
+        for value in (l1_field(row, "content"), row.get("content_french")):
             lines += labelled(label, value)
     return lines
 
@@ -1324,6 +1456,51 @@ def shown_lines(node, pointer, tome):
             elif isinstance(child, str):
                 lines += [line for line in lines_of(child) if re.match(r"\s*Exemples?\s*:", line)]
     return lines
+
+
+# A day's week, day and lesson as its page tab prints them, part by part. pydelity fills `week`,
+# `day` and `lesson` from the tab; when it leaves them empty (tome 2 of the Seereer guide, p.84),
+# the numbers are read from the whole tab and the tab's own text stands for the part.
+TAB_PART = {"week": r"semaine\s*(\d+)", "day": r"jour\s*(\d+)", "lesson": r"lecon\s*(\d+)"}
+
+
+def day_number(day, part):
+    number = number_in(day.get(part))
+    if number is None and not normalize(day.get(part)):
+        found = re.search(TAB_PART[part], bare(day.get("tab_label")))
+        number = int(found.group(1)) if found else None
+    return number
+
+
+def day_text(day, part):
+    return normalize(day.get(part)) or normalize(day.get("tab_label"))
+
+
+# A day is an integration (or evaluation) day when its page tab prints no « Leçon N ». Testing
+# for the word « Intégration » missed the tabs that name the week in the first language only
+# (CP: « SEMAINE 9 : Boole mooñ ») and every « Évaluation de niveau » day.
+LESSON_NUMBER = re.compile(r"le[cç]on\s*\d", re.I)
+
+
+def is_integration_day(day):
+    return not (LESSON_NUMBER.search(day.get("tab_label") or "") or LESSON_NUMBER.search(day.get("lesson") or ""))
+
+
+def day_numbers(day):
+    """What identifies a printed day: its week, day and lesson numbers, and whether it is an
+    integration day (`is_integration_day`). Two tabs that agree on these are one day, however their bars, spacing or
+    capitals differ."""
+    return (day_number(day, "week"), day_number(day, "day"), day_number(day, "lesson"),
+            is_integration_day(day))
+
+
+def l1_field(entry, field):
+    """A first-language field of a planning box or « Contenus » row. The Pulaar schema
+    named these after Pulaar (pulaar_label, content_pulaar); the schema of every other
+    edition names them l1_label, content_l1. Both read the same."""
+    if field == "content":
+        return entry.get("content_l1", entry.get("content_pulaar"))
+    return entry.get(f"l1_{field}", entry.get(f"pulaar_{field}"))
 
 
 def labelled(label, text):
@@ -1548,7 +1725,8 @@ EXPERT_KINDS = [
     ("page-day", "Séances or activities pydelity put in a day other than the one their page's tab prints"),
     ("dropped", "Guide text pydelity read on a page but kept nowhere (a heading lost when two séances were merged, …)"),
     ("empty-seance", "Séances with no activity"),
-    ("split-day", "One printed day read as two, because a page tab is printed differently"),
+    ("split-day-format", "One printed day read as two: its page tabs print the same numbers, differently laid out"),
+    ("split-day", "One printed day read as two: its page tabs print different lesson numbers"),
     ("label-shift", "Step tables whose labels were read one row off their text"),
     ("language-mismatch", "Sentences naming L1 or L2 against the discipline they are read in"),
     ("no-discipline", "Séances with no subject whose sentence names no discipline"),
@@ -1568,13 +1746,13 @@ def report(builder, graph, merged, out_folder):
     links = edges.get("usesRoutine", 0)
     expert_total = sum(len(lines) for lines in builder.experts.values()) + len(builder.unphased)
     lines = [
-        f"# Build report — CI reading ({builder.edition}), from pydelity", "",
-        f"Target namespace `{builder.namespace}`, Course « Lecture CI ({builder.edition}) – Guide de l’enseignant(e) ». "
+        f"# Build report — {builder.grade} reading ({builder.edition}), from pydelity", "",
+        f"Target namespace `{builder.namespace}`, Course « Lecture {builder.grade} ({builder.edition}) – Guide de l’enseignant(e) ». "
         f"Built by `backend/scripts/pydelity-graph/build-graph.py` from pydelity's reading of "
         + ", ".join(f"tome {tome.number} ({len(tome.value['lesson_days'])} days, pydelity {tome.domain.get('pydelity_version')})"
                     for tome in builder.tomes) + ".", "",
         "## Counts", "",
-        f"- {len(seances)} séances over {len(builder.days)} days: {lesson} lesson séances (one fiche section each), "
+        f"- {len(seances)} séances over {labels.get('Lesson', 0) + labels.get('Assessment', 0)} days: {lesson} lesson séances (one fiche section each), "
         f"{len(seances) - lesson} on integration days; {homework} days of homework.",
         f"- {len(routines)} routines (one per printing in full that some séance follows), "
         f"{sum(1 for node in graph['nodes'] if node['labels'] == ['InstructionalRoutine']) - len(routines)} steps, {links} usesRoutine links.",
@@ -1607,7 +1785,8 @@ def report(builder, graph, merged, out_folder):
     lines += [f"### Routine steps whose label has no phase ({len(builder.unphased)})", ""]
     lines += [f"- {case}" for case in builder.unphased] + [""]
     lines += ["## Decided by a stated rule (for the sample check)", ""]
-    for kind, title in [("tie-by-title", "Same-day ties settled by the séance's own activity title"),
+    for kind, title in [("pinned-day", "Refer-backs linked to the printing on the week and day their sentence names: please confirm"),
+                        ("tie-by-title", "Same-day ties settled by the séance's own activity title"),
                         ("content-from", "Content found by page where the printed week and day disagree"),
                         ("example-elsewhere", "Example content not taken from the printing séance's own contents table"),
                         ("continued-row", "Table rows printed under a merged step cell (kept as a node marked `continues`, "
@@ -1670,6 +1849,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--edition", required=True, help="the edition's first language, e.g. Pulaar")
     parser.add_argument("--namespace", required=True, help="e.g. senegal/ci/reading")
+    parser.add_argument("--grade", default="CI", choices=sorted(CBEB_LEVEL), help="the guide's grade (default CI)")
     parser.add_argument("--tome", nargs=2, action="append", metavar=("NUMBER", "FOLDER"), required=True,
                         help="a tome's number and its pydelity output folder (domain.json + document.json); repeat per tome")
     parser.add_argument("--merged-domain", required=True, help="where to write the merged domain.json the audit reads")
@@ -1683,7 +1863,7 @@ def main():
     merged = merge(tomes)
     with open(args.merged_domain, "w", encoding="utf-8") as handle:
         json.dump(merged, handle, ensure_ascii=False)
-    builder = Builder(tomes, args.edition, args.namespace, args.fiche_template)
+    builder = Builder(tomes, args.edition, args.namespace, args.fiche_template, args.grade)
     graph = builder.build()
     os.makedirs(args.out, exist_ok=True)
     with open(os.path.join(args.out, "knowledge_graph.json"), "w", encoding="utf-8") as handle:

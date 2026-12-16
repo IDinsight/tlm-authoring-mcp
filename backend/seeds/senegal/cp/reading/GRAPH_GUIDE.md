@@ -13,6 +13,7 @@
   brand-new namespace, and it is not shipped in the production image.
 -->
 
+
 # CP Reading — graph guide
 
 How the CP-reading knowledge graph is shaped, and how to author it. Guidance for
@@ -22,142 +23,224 @@ to know the conventions before you walk or edit it.
 ## The subject in one line
 
 A **bilingual** (first language L1 / French L2) second-year reading and language
-programme, organised by **week**, built from the Ministry's teacher's guide (*Guide de
-l'enseignant(e) CP*, two tomes). It follows the CI year: pupils first revisit the
-letters of their first language learnt at the CI, then learn to read French. The guide
-has one edition per first language, and this graph holds every edition: **one `Course`
-per edition**, side by side, over one shared standards spine. The texts, the dialogues
-and the L1 words differ between editions, so never carry one edition's content into
-another by translating it. There was no curriculum file: the courses, the sessions and
-the routines are the guide's own; part of the standards are reconstructed (see *Where
-each node comes from*).
+programme, organised by **week**, copied from the Ministry's teacher's guide (*Guide de
+l'enseignant(e) CP*, tomes 1 and 2). It follows the CI year, whose reading graph is
+`senegal/ci/reading`. The guide has one edition per first language, and
+this graph holds three of them, **one `Course` per edition** over one shared set of
+standards:
 
-## The editions
+| Edition | Its course (`metadata.firstLanguage`) | Its fiche document | Code |
+|---|---|---|---|
+| Pulaar | « Lecture CP (Pulaar) – Guide de l'enseignant(e) » (`"Pulaar"`) | « Fiches de leçon – CP Pulaar » | `fuc` |
+| Wolof | « Lecture CP (Wolof) – Guide de l'enseignant(e) » (`"Wolof"`) | « Fiches de leçon – CP Wolof » | `wo` |
+| Seereer | « Lecture CP (Seereer) – Guide de l'enseignant(e) » (`"Seereer"`) | « Fiches de leçon – CP Seereer » | `srr` |
 
-| Edition | Its course | `metadata.firstLanguage` |
-|---|---|---|
-| Pulaar | **Lecture CP (Pulaar) – Guide de l'enseignant(e)** | `fuc` |
-| Wolof | **Lecture CP (Wolof) – Guide de l'enseignant(e)** | `wo` |
-| Seereer | **Lecture CP (Seereer) – Guide de l'enseignant(e)** | `srr` |
-| Sooninke | **Lecture CP (Sooninke) – Guide de l'enseignant(e)** | `snk` |
-| Mandinka | **Lecture CP (Mandinka) – Guide de l'enseignant(e)** | `mnk` |
-
-- **Find the edition first.** Every week, lesson, day, session and routine belongs to
+- **Find the edition first.** Every week, leçon, day and séance belongs to
   exactly one course, so start from the edition's course (`namespace_stats` lists the
-  courses as roots) and walk down from it. Two editions both have a « Semaine 3 »:
-  `find_node` returns each match's `path`, which names its course.
-- **The language of the text is French** in every edition (`inLanguage: "fr"`). The
-  language an edition teaches is its course's `metadata.firstLanguage`; a session's own
-  `metadata.language` (`L1`/`L2`) says whether it works in that language or in French.
-- **Standards are shared where the editions agree.** A standard worded the same, under
-  the same parents, in several editions is one node; `metadata.editions` lists the
-  editions that hold it and `metadata.sources` where each guide states it. The
-  reconstructed reading standards name no edition (they say « langue nationale (L1) »
-  and list only French letters), so editions can share them. Editing a shared standard
-  changes it for every edition listed.
-- **Each edition's own words.** The graph titles the integration and evaluation weeks in
-  French in every edition (« Semaine 9 – Intégration », « Semaine 25 – Évaluation »);
-  their pages also print the first language's word: Pulaar *Tabitingol* / *Ɓeto tolno*,
-  Wolof *Boole mooñ* / *Nattum tolluwaay*, Seereer *A tokrand* / *A liiƥ o podel*,
-  Sooninke *Yeregende* / *Sigiran xencende*, Mandinka *Kafuñoomoo* / *Tenbesumaŋo*. A few
-  Langage L1 sessions are titled in the first language (Pulaar *Kaalgol*, Wolof *Waxin*,
-  Seereer *A layooƭ*, Sooninke *Sefemoxo*, Mandinka *Diyaamuñaa*).
+  courses as roots) and walk down from it. All three editions have a « SEMAINE 3 »: `find_node`
+  returns each match's `path`, which names its course. If the person has not said which
+  edition, ask.
+- **The text is French in every edition** (`inLanguage: "fr"`). The language an edition
+  teaches is its course's `metadata.firstLanguage`; a séance's own `metadata.language`
+  (`L1`/`L2`) says whether it works in that language or in French.
+- **The letters, texts and dialogues differ between editions.** Never carry one
+  edition's content into another by translating it, and never let a Wolof séance follow
+  a Pulaar routine: each edition was read from its own guide.
 
-## Three layers
+## How it was built, and what that means for you
 
-- **Content layer (what a teacher delivers).** Each edition's `Course` root —`hasPart`→
-  25 `Semaine` groupings —`hasPart`→ their `Leçon` groupings —`hasPart`→ their day
-  `Lesson`s (`Jour 1`…`Jour 5`) —`hasPart`→ that day's session `Activity`s. A lesson spans
-  two days (Jours 1–2, then 3–4), and Jour 5 is a lesson of its own: three lessons a
-  week, 60 in the year. Note the naming: the guide's *Leçon* is a `LessonGrouping`; its
-  *Jour* is a `Lesson`.
-- **Routines (how a recurring activity is run).** The guide tells each recurring
-  activity in full, then writes only "E suit la démarche… avec le contenu suivant" with
-  the new content. **The CP guide tells its methods in full again at the start of each
-  period — weeks 1, 10, 15 and 21 — and the method changes between periods** (the
-  letter lessons of week 10 are not those of week 1). So each telling is its own
-  `InstructionalRoutine`, named after its week when a method has more than one
-  (« Apprentissage de lettres (semaine 10) »); its steps are child
-  `InstructionalRoutine`s (`hasPart`, in `position` order). A session `usesRoutine` the
-  telling its sentence names (« la démarche de la semaine 15, jour 2 »), or, when it names
-  none, the telling of its own period. Sessions that write an activity out again are
-  linked by their title to their period's telling; such a link carries
-  `metadata.matchedBy: "activity title"` and `writtenInFull` (true when the session is at
-  least half as long as the telling).
-- **Standards spine (what the sessions teach).** A `StandardsFramework` (CBEB, étape 1,
-  niveau 2) —`hasChild`→ three domain SFIs (`statementType` `strand`: Communication
-  orale; Communication écrite – Production d'écrits; Communication écrite –
-  Lecture-écriture) —`hasChild`→ `Palier`s 5 to 8 (`substage`, continuing the CI's 1 to 4)
-  —`hasChild`→ objectifs d'apprentissage (`expectation`) —`hasChild`→ `Objectif
-  spécifique`s.
+The guide's PDF was read by pydelity, then turned into this graph by a script
+(`backend/scripts/pydelity-graph/build-graph.py`) and checked by an audit
+(`audit-graph.py`). Each edition was built and audited on its own, then the editions were
+merged into this graph (`merge-reading-editions.mjs`), which changes nothing but the ids of
+the standards they share. **No model wrote any of its text.** Every node is one of three
+things, said by `metadata.provenance`:
 
-## How the layers connect
+- `quoted-from-guide` — the guide's words, word for word, with
+  `metadata.source` saying where: `tome`, `printedPages`, and the pointer into pydelity's
+  reading (`tomePointer`). A guide typo stays a typo.
+- `inferred-from-guide` — implied by the guide but never printed as such (the Course,
+  the CBEB framework, the strands); `metadata.inferredFrom` says how.
+- `document` — the fiche document, its sections and its layout.
 
-- Each session `Activity` `hasEducationalAlignment` → what it teaches: the `Objectif
-  spécifique` it quotes or that we reconstructed for it. A Langage, Récitation or
-  Production d'écrits session that quotes nothing aligns to the last *objectif
-  d'apprentissage* (`expectation`) the guide quoted for its kind in that period. A weekly
-  review, remediation or homework session aligns to its period's `Palier`.
-- Each teaching `Semaine` `hasEducationalAlignment` → the Paliers in force that week.
-- Weeks 9, 14, 20 and 24 (integration) and 25 (evaluation) of each course hold one
-  `Assessment` each instead of lessons.
+Where the build could not decide something — a refer-back to a démarche the guide never
+prints in full, a sentence naming the wrong language, a day split in two by a misprinted
+page tab — **it left the link out on purpose** and listed the case for the experts in
+its build report. A missing link is not a gap for you to fill from a neighbouring
+séance; filling gaps from neighbours is exactly how an earlier graph of this guide went
+wrong. Ask.
 
-## Where each node comes from
+No séance had to be moved by hand in CP: pydelity filed every one under its printed day.
 
-Every standard and routine carries `metadata.provenance`, and so does every alignment
-we reconstructed or carried forward. Sessions, days, lessons, weeks, the Assessments and
-the alignments a session quotes carry none: they are always copied from the guide, and a
-session or Assessment says where with `metadata.tome` and `metadata.pages`.
+**Many CP refer-backs are still open.** The CP guide often points back in free prose, and
+about a hundred such sentences per edition name a démarche no rule can tie to one printing.
+They are listed for the experts in each edition's build report; until they decide, those
+séances follow no routine for that activity. Do not pick one for them.
 
-- `quoted-from-guide` — copied from the guide, with `metadata.tome` and
-  `metadata.pages`. The Langage, Récitation and Production d'écrits standards, and every
-  routine.
-- `inferred-from-guide` — reconstructed. The guide quotes no standard for its reading
-  and writing sessions, so one reading Palier per period (weeks 1–8, 10–13, 15–19,
-  21–23) and its objectives were worded from what those sessions make pupils do. **These
-  are proposals for the experts, not official text** — never present them as the CBEB's
-  wording.
-- An alignment marked `carried-forward` repeats the last objective the guide quoted for
-  that kind of session in the same period.
+## Four parts
 
-## The session node
+- **The calendar (what a teacher delivers).** The `Course` —`hasPart`→ 25 week
+  groupings (`groupName` « Semaine », titled as printed: « SEMAINE 1 ») —`hasPart`→ their `Leçon` groupings (`groupName`
+  « Leçon ») —`hasPart`→ their day `Lesson`s (« Jour 1 »…« Jour 5 ») —`hasPart`→ that
+  day's séance `Activity`s in printed order, then the day's *Activités pour la maison*
+  `Activity`. Note the naming: the guide's *Leçon* is a `LessonGrouping`; its *Jour* is
+  a `Lesson`. **A day whose page tab prints no « Leçon N » is an integration or
+  evaluation day**: an `Assessment` under its week, with its séances as `Activity`s under
+  it. In CP those are weeks 9, 14, 20 and 24 (integration) and 25 (evaluation), each
+  holding one such day and no leçon. Each edition names them in its own
+  language: « Tabitingol » and « Ɓeto tolno » (Pulaar), « Boole mooñ » and « Nattum
+  tolluwaay » (Wolof), « A tokrand » and « A liiɓ o podel » (Seereer).
+- **Routines (how a recurring activity is run).** See *Routines* below.
+- **The standards** the guide's planning boxes print. See *Standards* below.
+- **The fiche document**, one section per séance. See *The fiche document* below.
 
-A session `Activity` carries:
+## The séance node
 
-- `description` — its title as the guide prints it (`Langage L1`, `Lecture L2 : Travail
-  sur les CGP`, `Production d'écrits L2`, `Poésie – Récitation L1`…);
-- `content` — the session's own text, as printed: its numbered activities, the
-  content specific to this session (letters, words, the dialogue, the text);
-- `timeRequired` — its duration;
-- `metadata` — `discipline`, `language` (`L1`/`L2`), `seance`, and `activities` (each
-  numbered activity with its title and minutes).
+Each séance is an `Activity` under its day:
 
-A session that says "E suit la démarche…" holds only its own content; its full script
-is the routine it `usesRoutine`. A session that writes the activity out keeps its own
-script too; the routine still gives its steps.
+- `description` — its subject as printed (« Langage L1 », « Lecture L2 : Travail sur les CGP »,
+  « Poésie – Récitation L2 »…), empty when the guide prints none;
+- `content` — everything the séance prints, in printed order (its « Contenus » table,
+  its activities' paragraphs, tables, lists and board displays), one printed text per
+  line;
+- `timeRequired` — the sum of its activities' printed durations (`PT30M`);
+- `metadata`:
+  - `sessionKind` — `lesson`, `integration` (under an integration week's `Assessment`)
+    or `homework` (the day's *Activités pour la maison*);
+  - `discipline` (« Lecture L1 », « Langage L2 », « Graphisme »…), `language` (`L1`/`L2`
+    when printed), `seance` and `badge` (« Séance 3 », « Révision »), `week`, `lesson`,
+    `day`, `source`;
+  - `activities` — one entry per printed activity, in order: `number`, `title`,
+    `minutes`, `source`, `routines` (the names of the routines that activity follows,
+    empty when none) and, when the guide says « en se référant au contenu de la Semaine
+    X Jour Y », `contentFrom` (the pointer of the séance whose content it uses).
+
+## Routines
+
+The guide prints an activity in full the first time it appears — every step, what the
+teacher says, what the pupils do — and afterwards writes « E suit la démarche pour la
+leçon de Langage L1, Activité : Acquisition… » with only that day's content. Some
+activities are printed in full again at the start of a period.
+
+- **A routine is one full printing that some séance follows**: an `InstructionalRoutine`
+  named « <discipline> – <activité> (Semaine N) », N being the week it is printed in.
+  A re-printing is a routine of its own: « Langage L1 – Acquisition (Semaine 1) » and
+  « … (Semaine 9) ». When the same activity is printed twice in one week and both
+  printings are followed, the name adds the day: « … (Semaine 1, Jour 2) ». Each routine
+  belongs to one edition, but it hangs under no course and its name does not say which:
+  « Langage L1 – Acquisition (Semaine 1) » exists three times. Reach a routine from a
+  séance of the right edition (along `usesRoutine`), never by its name alone.
+- **A séance follows the latest printing before it, in its own discipline.** A Langage L1
+  séance never follows a Langage L2 routine, even when the steps look alike.
+- **Unless its sentence says where the démarche is printed.** « E suit la démarche de la
+  semaine 1, jour 2 pour l'acquisition globale des mots » follows the printing on that
+  day, even when the guide printed the same activity again later; when its words name a
+  whole séance (« …pour la production d'écrits »), it follows every printing of that
+  séance. The CP guide points back this way about eighty times per edition; the build
+  report lists every such link for the experts to confirm.
+- **Its steps are its children** (`InstructionalRoutine` under `hasPart`, in `position`
+  order): one per table row and per printed step, every one of them; in a *Je fais /
+  Nous faisons / Tu fais* table, one per cell. Each step's `description` starts with its
+  printed label. `metadata.phase` is one of the five fiche phases (`1 Mise en train /
+  Révision` … `5 Évaluation / Contrôle`), taken from that label by a fixed table; `null`
+  when the label is unknown. `metadata.continues: true` marks a row printed under a
+  merged step cell: it belongs with the step above it.
+- **`metadata.exampleContent`** holds the dialogue, letters or text of the séance that
+  printed the routine. It is an example only: **never** put it in another séance's fiche.
+- **Links:** each séance —`usesRoutine`→ every routine its activities follow; the names
+  in `metadata.activities[].routines` agree with those links. One activity can follow two
+  routines (« Activités : Consolidation et Exploitation »).
+
+## Standards
+
+A `StandardsFramework` (CBEB, étape 1, niveau 2; inferred) —`hasChild`→ two strands
+(Communication orale and Communication écrite – Production d'écrits; inferred)
+—`hasChild`→ `Palier`s 5 to 8 (`substage`, continuing the CI's 1 to 4) —`hasChild`→
+objectifs d'apprentissage (`expectation`) —`hasChild`→
+`Objectif spécifique`s. The Paliers and objectives are quoted from the planning boxes.
+One objective can sit under several Paliers, when the guide prints it under each.
+
+**The editions share a standard only when they word it the same, under the same
+Paliers.** Most Paliers name the edition's own letters and texts, so most standards
+belong to one edition: in CP only nine are shared, eight of them by all three. On every standard:
+
+- `metadata.editions` lists the editions that hold it (`pulaar`, `wolof`, `sereer`);
+- `metadata.sources` says where each edition's guide prints it (one entry per edition,
+  with its `source` pointer, tome and pages);
+- `metadata.firstLanguageText` holds each edition's own first-language wording, keyed by
+  its code: `{ "fuc": { "label": …, "text": … }, "wo": { … } }`. Use the entry of the
+  edition you are working in, never another's.
+
+Making two editions share a standard by rewording one of them is the experts' choice.
+
+A séance `hasEducationalAlignment` → only the objectives **its own planning box
+prints**. The guide prints that box on the first leçon of a period only, so most séances
+are aligned to nothing. That is deliberate (decided 2026-12-15): nothing is carried
+forward to the séances that print no box. Do not align a séance to an objective its
+page does not print unless an expert says so.
+
+## The fiche document
+
+- One document per edition, « Fiches de leçon – CP Pulaar » / « – CP Wolof » / « – CP
+  Seereer » (`TeachingLearningMaterial`, for teachers), each of which `covers` its
+  edition's Course.
+- One section per **lesson** séance, in printed order, titled « SEMAINE N · Jour D ·
+  <subject> · <badge> », which `covers` that séance. Homework and integration séances
+  have no section, so no fiche, for now.
+- Each document has its own copy of one layout, « Fiche pédagogique – niveau CP »
+  (`Formatter`), so `find_node` returns three; a change to the layout is made to all
+  three, unless the experts want the editions to differ. It has five parts
+  (`FormatterSpec`): *Principe*, *D'où vient le texte*, *L'identité de la séance*, *Le
+  déroulement*, *Forme à rendre*. It is the experts' model fiche, word for word, with one
+  change the team decided: a fiche's steps are the steps of the routine each activity
+  follows, in the routine's order, each labelled with its phase — not five fixed phases.
+
+## Generating a fiche
+
+A fiche is written from one section: its séance, the routines that séance follows, and
+the objectives it is aligned to.
+
+1. Read the section (`walk_document_section`) and its layout.
+2. **Read the routines from the séance itself.** The server's section read looks for a
+   routine on the section, the document and the séance's parents, never on the séance,
+   so it finds none here. Walk out from the covered séance along `usesRoutine`
+   (`walk_graph`) and take **every** routine it reaches, with its steps in order.
+3. Write the steps of each activity's routine in order, under their phases, filled with
+   **this séance's** content (its `content`, or the séance named by `contentFrom`), never
+   with the routine's `exampleContent`. Where the séance says something for a step, its
+   words win; do not thin the steps out.
+4. An activity that follows no routine is written from the séance's own text only.
+5. Take every quoted text verbatim. Where the guide prints nothing (an objective, a
+   duration), leave a visible placeholder (`[à compléter]`) rather than inventing one.
+6. Write the first language at native quality, keeping every special letter: Pulaar ɓ,
+   ɗ, ŋ, ñ, ƴ and the apostrophe of the glottal stop; Wolof à, é, ë, ó, ñ, ŋ; Seereer ɓ,
+   ɗ, ƈ, ƭ, ƴ, ñ, ŋ and the glottal stop ꞌ.
 
 ## Authoring conventions
 
-- **Stay inside one edition.** Add a node under a parent of the same course, and align
-  it to a standard its edition holds (`metadata.editions`).
-- **Add a session:** an `Activity` under its day `Lesson` (`hasPart`), with a
-  `position`, aligned to the objective it teaches (`hasEducationalAlignment`), and
-  `usesRoutine` to the routine of its period when it follows one.
-- **Add a day:** a `Lesson` under its `Leçon` (`hasPart`), at a `position`.
-- **Correct a routine step:** edit the step node, not the sessions; every session that
-  uses the routine reads it. A method told in several periods has one routine per
-  period: correct the one the sessions you mean use.
-- **Numbering** is the node's `position` (week, lesson and day number, session order
+- **Correcting a misreading:** check the PDF first, then edit the node's text in place
+  and keep it `quoted-from-guide`; the guide's own typos are kept.
+- **Correct a routine step**, not the séances: every séance that follows the routine
+  reads it.
+- **Add a séance:** an `Activity` under its day `Lesson` (`hasPart`) at a `position`,
+  `usesRoutine` to a routine of the same edition, and a section of that edition's fiche
+  document that `covers` it (`add_section`).
+- **Add an edition:** build its graph the same way, then merge it in
+  (`backend/scripts/merge-reading-editions.mjs`); it arrives as a course of its own and
+  shares the standards it words the same way.
+- **Resolving an expert case** (a missing routine link, a split day, an objective) is
+  the experts' decision: record what they decided, don't decide it yourself.
+- **Numbering** is the node's `position` (week, leçon and day number, séance order
   within the day); membership is the edge, so repositioning never cascades.
-- **Replacing an inferred standard with official wording:** edit that node's text in
-  place and set its `metadata.provenance` to `quoted-from-guide` (or name the source).
-  Its id stays, so no session loses its alignment.
+- **Replacing an inferred node with official wording:** edit its text in place and set
+  `metadata.provenance` to `quoted-from-guide` with its source. Its id stays, so nothing
+  loses its links.
 
 ## Removing content
 
 - **`delete_nodes` and `delete_edges` are bulk** (one atomic draft edit for many ids).
 - **`delete_nodes` cascades along containment** (`hasPart`): deleting a `Leçon` takes
-  its days and their sessions; deleting a routine takes its steps. The dry-run lists
+  its days and their séances; deleting a routine takes its steps. The dry-run lists
   everything that will vanish; read it before confirming.
 - **To keep a subtree, detach first** (`delete_edges` the `hasPart` into it).
 - Both are DRAFT edits — nothing is live until `publish_draft`.
@@ -167,38 +250,13 @@ script too; the routine still gives its steps.
 There are no automatic coverage warnings; `review_draft` checks these against the
 draft:
 
-- **No empty week, lesson or day** — every teaching `Semaine` has `Leçon`s, every
-  `Leçon` has days, every day has sessions, and every day ends with its *Activités pour
-  la maison*.
-- **One parent per session** — a session `Activity` has exactly one `hasPart` parent.
-- **Every session aligned** — to an `Objectif spécifique`, to the last quoted *objectif
-  d'apprentissage* of its kind (Langage, Récitation, Production d'écrits), or to its
-  period's `Palier` for review, remediation and homework.
-- **Every "E suit la démarche…" session reaches a routine** through `usesRoutine`.
-
-## Generating documents from the graph
-
-No document exists yet for this subject. A teacher guide covers one edition's course.
-When one is made, generate from the graph:
-walk week → lessons → days → sessions in `position` order, and produce exactly the
-sessions the graph returns. For a session that follows a routine, the full script is
-the routine's steps in order: where the session says something for a step, its words
-win; where it says nothing, the routine's script fills in — do not thin the steps
-out. Take standard wording verbatim from the tools; where an official
-statement is missing, insert a visible placeholder
-(`[à compléter : libellé officiel]`) rather than inventing one. Write the edition's
-first language at native quality, keeping its letters exactly:
-
-- **Pulaar:** every special letter (ɓ, ɗ, ŋ, ñ, ƴ) and the apostrophe of the glottal stop.
-- **Wolof:** every accented and special letter (à, é, ë, ó, ñ, ŋ), the doubled letters of
-  long vowels and geminate consonants (aa, ée, ll, mm…), and the hyphen of compound words
-  (gaynde-géej).
-- **Seereer:** every special letter (ɓ, ƥ, ɗ, ƈ, ƴ, ƭ, ñ, ŋ), the prenasalised consonants
-  as written (mb, nd, nj, ng, nq), the doubled letters of long vowels (aa, ee, ii, oo,
-  uu), and the mark of the glottal stop (ʹ, as in yuʹ).
-- **Sooninke:** every special letter (x, q, ñ, ŋ), the doubled letters of long vowels and
-  geminate consonants (aa, ee, oo, uu; tt, gg, bb, kk, ll…), and the prenasalised consonants
-  as the guide writes them (nb, nd, nj, ng).
-- **Mandinka:** every special letter (c, x, ñ, ŋ), the doubled letters of long vowels and
-  geminate consonants (aa, ee, ii, oo, uu; kk, pp, ll, jj), and the prenasalised consonants
-  as the guide writes them (nb, nd, ng, nj).
+- **No empty week, leçon or day** — every teaching week has `Leçon`s, every `Leçon`
+  has days, every day has séances.
+- **One parent per séance** — a séance `Activity` has exactly one `hasPart` parent.
+- **One edition per séance** — a séance, its routines and its fiche section all belong to
+  the same course.
+- **One fiche section per lesson séance**, covering it, and none for homework.
+- **Every « E suit la démarche… » séance reaches a routine** through `usesRoutine`,
+  except the cases listed for the experts; and `metadata.activities[].routines` names
+  exactly the routines it links.
+- **Every quoted node keeps its `metadata.source`.**

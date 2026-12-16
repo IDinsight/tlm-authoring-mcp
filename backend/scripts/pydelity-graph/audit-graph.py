@@ -47,8 +47,9 @@ NAMED_DEMARCHES = re.compile(r"Activités?\s*:\s*(.+?)(?:,|\.|\s+en se r|\s+avec
 NAMED_DISCIPLINE = re.compile(r"démarches? (?:pour|de) (?:la|les) leçons? de ([^,:.]+?\bL[12])\b", re.I)
 SEANCE_POINTER = re.compile(r"^/lesson_days/(\d+)/sessions/(\d+)$")
 DAY_POINTER = re.compile(r"^/lesson_days/(\d+)$")
-# A routine's name: "Langage L1 – Acquisition (Semaine 9)".
-ROUTINE_NAME = re.compile(r"^(?P<discipline>.+?) – (?P<activity>.+?)(?: \(Semaine \d+\))?$")
+# A routine's name: "Langage L1 – Acquisition (Semaine 9)"; "(Semaine 1, Jour 2)", then ", p.15",
+# when the same activity is printed, and followed, twice in one week.
+ROUTINE_NAME = re.compile(r"^(?P<discipline>.+?) – (?P<activity>.+?)(?: \(Semaine \d+(?:, Jour \d+)?(?:, p\.\d+)?\))?$")
 # What may sit between two quoted pieces on one line: "Dialogue L1/L2 : …", "Rôle de l'E : …", "- …".
 SEPARATORS = re.compile(r"[\s:;,.\-–—•/|()\[\]«»\"'*]+")
 
@@ -63,6 +64,41 @@ def normalize(text):
 
 def key(text):
     return normalize(text).casefold()
+
+
+# A day is an integration (or evaluation) day when its page tab prints no « Leçon N ». Testing
+# for the word « Intégration » missed the tabs that name the week in the first language only
+# (CP: « SEMAINE 9 : Boole mooñ ») and every « Évaluation de niveau » day.
+LESSON_NUMBER = re.compile(r"le[cç]on\s*\d", re.I)
+
+
+# A refer-back that says where its démarche is printed (« …de la semaine 1, jour 2 pour… ») follows
+# the printing on that day, not the latest one of its name (BUILD_PROMPT.md, decided 2026-12-16).
+PINNED_DAY = [re.compile(r"semaine\s*(?P<week>\d+)\s*[,:]?\s*(?:et\s+)?(?:au\s+)?jour\s*(?P<day>\d+)"),
+              re.compile(r"jour\s*(?P<day>\d+)\s*(?:de\s+la\s+)?semaine\s*(?P<week>\d+)")]
+
+
+def unaccented(text):
+    text = unicodedata.normalize("NFD", key(text))
+    return "".join(char for char in text if unicodedata.category(char) != "Mn")
+
+
+def pinned_day(sentence):
+    for pattern in PINNED_DAY:
+        found = pattern.search(unaccented(sentence))
+        if found:
+            return int(found.group("week")), int(found.group("day"))
+    return None
+
+
+def tab_number(day, part, pattern):
+    """A day's week or day number: pydelity's own field, else read from the page tab."""
+    found = re.search(r"\d+", day.get(part) or "") or re.search(pattern + r"\s*(\d+)", unaccented(day.get("tab_label")))
+    return int(found.group(found.lastindex or 0)) if found else None
+
+
+def is_integration_day(day):
+    return not (LESSON_NUMBER.search(day.get("tab_label") or "") or LESSON_NUMBER.search(day.get("lesson") or ""))
 
 
 def discipline_of(subject):
@@ -153,13 +189,14 @@ class Guide:
     def _read_lesson_days(self):
         for day_index, day in enumerate(self.value["lesson_days"]):
             day_pointer = f"/lesson_days/{day_index}"
-            integration = "intégration" in key(day.get("tab_label"))
+            integration = is_integration_day(day)
             self.days[day_pointer] = {"integration": integration}
             if day.get("home_activities"):
                 self.home.add(f"{day_pointer}/home_activities")
             for session_index, session in enumerate(day["sessions"]):
                 pointer = f"{day_pointer}/sessions/{session_index}"
                 self.seances[pointer] = {
+                    "week_day": (tab_number(day, "week", "semaine"), tab_number(day, "day", "jour")),
                     "discipline": discipline_of(session.get("subject")),
                     "kind": "integration" if integration else "lesson",
                     "activities": len(session["activities"]),
@@ -631,6 +668,10 @@ class Audit:
         actual = self.graph.meta(routine).get("discipline")
         if not same_discipline(actual, expected):
             return f"a {actual} routine, where the guide says {expected}"
+        printed = self.guide.activities.get(self.graph.source(routine))
+        pinned = pinned_day(activity["sentence"]) if activity["sentence"] else None
+        if pinned and printed and self.guide.seances[printed["seance"]]["week_day"] == pinned:
+            return None  # the printing on the day its sentence names: the guide's own pointer
         latest = self.guide.latest_printing(actual, self.graph.meta(routine).get("activity"), activity_pointer)
         if latest and self.graph.source(routine) != latest:
             return f"the latest printing before it is {self.guide.where(latest)}"
