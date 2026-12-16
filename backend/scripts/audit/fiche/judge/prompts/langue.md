@@ -15,8 +15,8 @@ reprend, et le rédacteur n'y est pour rien. Le texte de la séance vous est don
 différence. Pour chaque signalement, cherchez le passage dans `text`, `routines` et `referenced` :
 
 - le passage fautif est dans le guide, mot pour mot : signalez-le quand même, avec
-  `"origine": "guide"` et la citation du guide — ce sont les experts qui décideront de corriger le
-  texte du Ministère ;
+  `"origine": "guide"` et la citation du guide. La fiche garde le texte du Ministère tel quel,
+  fautes comprises : ce signalement est une information, pas une correction à faire ;
 - sinon : `"origine": "fiche"`.
 
 Une exception : le texte du guide vous est donné **extrait du PDF**, et l'extraction abîme les fins

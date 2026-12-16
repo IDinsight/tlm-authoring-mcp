@@ -19,8 +19,9 @@ flowchart TD
 1. **While fiches are written** — `write-and-judge.mjs`. Claude writes the fiche from its séance
    (`write-fiche.mjs`, which reads only `../FICHE_FORMAT.md` and the séance), Claude judges it, and
    the fiche is rewritten with the judge's flags until nothing is left that the judge lays on the
-   fiche itself, at most three rounds. Faults the guide itself prints go to the expert, not back to
-   the writer. The judge never sees the writer's notes.
+   fiche itself, at most three rounds. Faults the guide itself prints stay: fiches keep the guide's
+   words, mistakes included, so the report lists them for information and they never hold a fiche
+   back. The judge never sees the writer's notes.
 2. **Afterwards, as an impartial judge** — `judge-fiches.mjs --provider gemini|openai` on the
    loop's output, then `compare-judges.mjs` lists the lines one judge flags and the other passes.
    With `--experts` it also scores each judge against experts' verdicts, once there are some.

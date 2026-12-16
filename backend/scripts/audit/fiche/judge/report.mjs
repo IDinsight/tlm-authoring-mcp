@@ -4,12 +4,12 @@
  * Each fiche gets ONE verdict, worked out from its flags:
  *   - incomplete   the judge did not answer an aspect: nothing can be said, so nothing is implied;
  *   - do_not_send  a blocking flag the writer is responsible for — the lesson would be taught wrong;
- *   - expert       a blocking flag on a fault the guide itself prints — copying the guide was right,
- *                  so only an expert can decide whether the Ministry's text is corrected;
  *   - touch_up     only small problems;
  *   - nothing      no flag at all. Never "approved": the judge flags, a person approves.
- * Then its problems as plain sentences, the serious ones first, the evidence folded away, and the
- * minor details (which phase a step sits in) at the bottom, where they never move the verdict.
+ * Then its problems as plain sentences, the serious ones first, the evidence folded away. Two kinds
+ * are shown but never move the verdict: a fault the guide itself prints (fiches keep the guide's
+ * words, mistakes included — nobody corrects the Ministry's text in a fiche, so there is nothing to
+ * decide), and the minor details (which phase a step sits in), at the bottom.
  * Last, folded, the whole fiche beside the séance's guide pages: every line a problem points at
  * carries that problem's number, so a reader can see it in context and check it against the page.
  */
@@ -20,7 +20,6 @@ import { guidePages, labelledFiche } from "./fiche-source.mjs";
 const VERDICTS = {
   incomplete: { order: 0, label: "Relecture incomplète", tone: "danger", meaning: "le juge n'a pas répondu sur un aspect : rien n'est dit de cette fiche" },
   do_not_send: { order: 1, label: "Ne pas envoyer", tone: "danger", meaning: "une erreur du rédacteur fausse la leçon" },
-  expert: { order: 2, label: "Un expert décide", tone: "accent", meaning: "la fiche suit le guide, mais le guide lui-même est fautif" },
   touch_up: { order: 3, label: "Envoyable après retouches", tone: "warning", meaning: "seulement de petits problèmes" },
   nothing: { order: 4, label: "Rien trouvé", tone: "neutral", meaning: "aucun signalement — ce n'est pas une validation" },
 };
@@ -58,16 +57,18 @@ const labelsOf = (flag) => String(flag.repere ?? "").split(/[,;]\s*/).map((s) =>
 // one — the first sentence of its reasoning.
 const summaryOf = (flag) => flag.resume || String(flag.pourquoi ?? "").split(/(?<=[.!?])\s/)[0];
 
+// A fault printed in the guide: the fiche copied it, as it must. Shown for information only.
+export const fromGuide = (flag) => flag.origine === "guide";
+
 export function flagsOf(verdict) {
   return Object.entries(verdict.aspects).flatMap(([aspect, result]) => (result.signalements ?? []).map((flag) => ({ ...flag, aspect })));
 }
 
 export function verdictOf(verdict) {
   const flags = flagsOf(verdict);
-  const counted = flags.filter((f) => !MINOR_CHECKS.has(f.controle));
+  const counted = flags.filter((f) => !MINOR_CHECKS.has(f.controle) && !fromGuide(f));
   if (Object.values(verdict.aspects).some((r) => r.error)) return "incomplete";
-  if (counted.some((f) => f.gravite === "bloquant" && f.origine !== "guide")) return "do_not_send";
-  if (counted.some((f) => f.gravite === "bloquant")) return "expert";
+  if (counted.some((f) => f.gravite === "bloquant")) return "do_not_send";
   return counted.length ? "touch_up" : "nothing";
 }
 
@@ -190,9 +191,9 @@ function ficheCard(verdict, input, content, pageSrc) {
   const kind = verdictOf(verdict);
   const allFlags = flagsOf(verdict);
   const minor = allFlags.filter((f) => MINOR_CHECKS.has(f.controle));
-  const counted = allFlags.filter((f) => !MINOR_CHECKS.has(f.controle));
-  const mustFix = counted.filter((f) => f.gravite === "bloquant" && f.origine !== "guide");
-  const forExpert = counted.filter((f) => f.gravite === "bloquant" && f.origine === "guide");
+  const inGuide = allFlags.filter((f) => !MINOR_CHECKS.has(f.controle) && fromGuide(f));
+  const counted = allFlags.filter((f) => !MINOR_CHECKS.has(f.controle) && !fromGuide(f));
+  const mustFix = counted.filter((f) => f.gravite === "bloquant");
   const touchUps = counted.filter((f) => f.gravite !== "bloquant");
   const failed = Object.entries(verdict.aspects).filter(([, r]) => r.error);
   const unchecked = Object.entries(verdict.aspects).flatMap(([aspect, r]) => (r.non_verifie ?? []).map((u) => `${ASPECT_NAMES[aspect] ?? aspect} : ${u}`));
@@ -200,8 +201,8 @@ function ficheCard(verdict, input, content, pageSrc) {
   // Number the problems in the order they are shown, so the same number marks the fiche's line.
   const shown = [
     ...mustFix.map((f) => ({ ...f, tone: "danger" })),
-    ...forExpert.map((f) => ({ ...f, tone: "accent" })),
     ...touchUps.map((f) => ({ ...f, tone: "warning" })),
+    ...inGuide.map((f) => ({ ...f, tone: "accent" })),
     ...minor.map((f) => ({ ...f, tone: "neutral" })),
   ];
   const numbered = mergeSameSpot(shown).map((f, i) => ({ ...f, number: i + 1, anchor: `${verdict.fiche}-${i + 1}` }));
@@ -210,8 +211,8 @@ function ficheCard(verdict, input, content, pageSrc) {
   const howMany = (tone) => inTone(tone).length;
   const counts = [
     howMany("danger") && `${howMany("danger")} à corriger avant envoi`,
-    howMany("accent") && `${howMany("accent")} pour un expert`,
     howMany("warning") && `${howMany("warning")} retouche${howMany("warning") > 1 ? "s" : ""}`,
+    howMany("accent") && `${howMany("accent")} dans le guide, gardé${howMany("accent") > 1 ? "s" : ""} tel quel`,
   ].filter(Boolean).join(" · ");
 
   const failures = failed.length
@@ -230,8 +231,8 @@ function ficheCard(verdict, input, content, pageSrc) {
     <p class="verdict"><span class="badge ${VERDICTS[kind].tone}">${VERDICTS[kind].label}</span> <span class="counts">${counts}</span></p>
     ${failures}
     ${group("À corriger avant envoi", "danger", inTone("danger"), allFlags)}
-    ${group("Un expert décide : le guide lui-même est fautif", "accent", inTone("accent"), allFlags)}
     ${group("Retouches", "warning", inTone("warning"), allFlags)}
+    ${group("Dans le guide, gardé tel quel : pour information, rien à décider", "accent", inTone("accent"), allFlags)}
     ${footer}
     <details class="sources"><summary>Voir la fiche entière et la séance du guide</summary>
       <div class="side">

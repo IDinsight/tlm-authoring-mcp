@@ -45,8 +45,9 @@ function flaggedLines(verdict) {
   return lines;
 }
 
-// "Clean" for a judge = nothing left for the writer and nothing blocking: the fiche would go to an expert as is.
-const judgedClean = (verdict) => writerFixable(verdict).length === 0 && !flagsOf(verdict).some((flag) => flag.gravite === "bloquant");
+// "Clean" for a judge = nothing left for the writer: the fiche would go to an expert as is. A fault
+// printed in the guide does not count, since the fiche keeps the guide's words.
+const judgedClean = (verdict) => writerFixable(verdict).length === 0;
 
 function compareFiche(a, b) {
   const linesA = flaggedLines(a);
