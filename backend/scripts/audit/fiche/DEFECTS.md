@@ -213,14 +213,21 @@ redone.
 - **Cause:** a note written from memory of the method, not from the page.
 - **Fix:** notes quote the guide's own words for the step they correct. Redone 2026-12-17: all 5 ready.
 
-### D19 · A séance with no subject banner loses its borrowed method — open
+### D19 · Stacked activity banners share one sentence — patched by hand, builder fix open
 
 - **Seen:** Seereer w20 s025. Guide p. 104 prints a Consolidation/Exploitation block with no subject
   banner; it is the day's French (L2) part, but the graph tags it L1, and its input came with no
   method and no « séance précédente » content (its sibling s026 got both). The fiche invents a
   role-play and a substitution exercise.
-- **Fix:** to do, in `prepare-fiche-inputs.py`: resolve « séance précédente » for this block as for
-  s026. Held until then.
+- **Cause, on the page:** p. 104 stacks the « Activité 2 : Consolidation » and « Activité 3 :
+  Exploitation » banners over ONE shared sentence; the builder gave that sentence, the methods and
+  the referenced content to Activité 3 only. It also took the séance just above (Activité 2, empty)
+  as Activité 3's « séance précédente », where the guide means the Langage L1/L2 contents of p. 102.
+- **Fix so far (Karimou, 2026-12-17):** s025's input patched by hand with the printed sentence, the
+  Langage L2 – Consolidation method and the p. 102 contents; redone: ready ($0.40).
+- **Still to do,** in `prepare-fiche-inputs.py`: give a shared sentence to every banner stacked above
+  it, and resolve « séance précédente » to the last Langage séance, not the block just above. Fix
+  s026's reference with it (it passed the judge on the wrong reference).
 
 ### D20 · Langage L1 Séance 1 borrowed the Séance 2 method — decision 2026-12-17
 
@@ -251,7 +258,9 @@ when, why), and the next `--force` run judges it afresh. Released on Karimou's d
 - Pulaar w07 s012, whose spelling check read the misextracted « ñedde » where the page prints
   « ñeɗɗe » (D5); Wolof w18 s028, whose ◊ correction gesture the judge did not know was allowed
   (judge fixed, D17);
-- 7 fiches whose every remaining flag the page check found false (record carries the verdicts).
+- 7 fiches whose every remaining flag the page check found false (record carries the verdicts);
+- Seereer w01–02 s056: it borrows week 1's manner (walk the rows, check each pupil) on this
+  séance's content (turning pages), as the borrowing rule says; the judge wanted week 1's exercise.
 
 ### Earlier checks, for the record
 
