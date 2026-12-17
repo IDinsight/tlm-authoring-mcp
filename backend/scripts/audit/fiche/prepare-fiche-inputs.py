@@ -46,11 +46,18 @@ EVERY_WEEK = set(range(1, 100))
 # The guide punctuates the week, day and page every which way (« semaine 2, jour 2, page 37 »,
 # « semaine 5 - jour 2 - page 76 », « Semaine 17, page 52 »): any non-word run between them is
 # allowed, and the day may be missing. A narrower pattern missed nearly every Wolof refer-back.
-CONTENT_ELSEWHERE = re.compile(r"contenu\s*de la semaine\W*(\d+)\W*(?:jour\W*(\d+))?[^.]*?page\W*(\d+)", re.IGNORECASE)
+# The guide also writes « contenu en langage de la Semaine 3, jour 2, p. 41 » and, once or twice,
+# drops the word « Semaine » (« contenu de la 16 Jour 1 à la page 35 »).
+CONTENT_ELSEWHERE = re.compile(
+    r"contenu\s*(?:en \w+\s*)?de la (?:semaine\W*)?(\d+)\W*(?:jour\W*(\d+))?[^.]*?(?:page|p\.)\W*(\d+)", re.IGNORECASE)
 # A Séance 2 can also send the teacher back to the same subject's Séance 1 earlier that day:
-# « en se référant au contenu de la séance ci-dessus ». (« au contenu ci-dessus » alone is the
-# séance's own text, printed just above the sentence, and needs nothing more.)
-CONTENT_ABOVE = re.compile(r"contenu\s*de la séance ci-dessus", re.IGNORECASE)
+# « en se référant au contenu de la séance ci-dessus », « … de la séance précédente », « … de la
+# première séance ». (« au contenu ci-dessus » alone is the séance's own text, printed just above
+# the sentence, and needs nothing more.)
+CONTENT_ABOVE = re.compile(r"contenu\s*de la (?:séance ci-dessus|séance précédente)", re.IGNORECASE)
+CONTENT_FIRST = re.compile(r"contenu\s*de la première séance", re.IGNORECASE)
+# « Langage L1 » and « Langage L2 » are the same kind of séance in two languages.
+LANGUAGE_NUMBER = re.compile(r"\s*\bL[12]\b")
 
 # The batch builder already knows how to walk a reading graph and match séances across two graphs.
 spec = importlib.util.spec_from_file_location("review_batch", HERE.parent / "build-review-batch.py")
@@ -116,29 +123,39 @@ def seance_index(graph, edition, weeks):
 
 
 def seances_by_page(graph, edition):
-    """page → [(week, day, activity id)] for every séance of the edition, in printed order."""
-    on_page = collections.defaultdict(list)
+    """Where each séance of the edition sits: (tome, page) → [(week, day, activity id)] and
+    (week, day) → [(week, day, activity id)], both in printed order.
+
+    Keyed by TOME as well as page: each tome numbers its pages from 1, and a week 21 séance sending
+    the teacher to « page 111 » means tome 2's page 111 — tome 1's is week 7.
+    """
+    on_page, on_day = collections.defaultdict(list), collections.defaultdict(list)
     for week, _lesson, day, day_id in review_batch.days_in_weeks(graph, edition, EVERY_WEEK):
         for activity_id in graph.ordered_children(day_id):
             if graph.label(activity_id) != "Activity":
                 continue
-            for page in review_batch.guide_place(graph.props(activity_id).get("metadata"))[1]:
-                on_page[page].append((week, day, activity_id))
-    return on_page
+            on_day[(week, day)].append((week, day, activity_id))
+            tome, pages = review_batch.guide_place(graph.props(activity_id).get("metadata"))
+            for page in pages:
+                on_page[(tome, page)].append((week, day, activity_id))
+    return on_page, on_day
 
 
 def seances_above(graph, edition):
-    """séance → (week, day, the latest earlier séance of the same subject that day), where one exists."""
+    """séance → {"latest": …, "first": …}: (week, day, séance) for the latest and the first earlier
+    séance of the same subject that day, where one exists."""
     above = {}
     for week, _lesson, day, day_id in review_batch.days_in_weeks(graph, edition, EVERY_WEEK):
-        latest_of_subject = {}
+        latest_of_subject, first_of_subject = {}, {}
         for activity_id in graph.ordered_children(day_id):
             if graph.label(activity_id) != "Activity":
                 continue
             subject = (graph.props(activity_id).get("metadata") or {}).get("discipline")
             if subject in latest_of_subject:
-                above[activity_id] = (week, day, latest_of_subject[subject])
+                above[activity_id] = {"latest": (week, day, latest_of_subject[subject]),
+                                      "first": (week, day, first_of_subject[subject])}
             latest_of_subject[subject] = activity_id
+            first_of_subject.setdefault(subject, activity_id)
     return above
 
 
@@ -225,25 +242,52 @@ def referenced_entry(graph, week, day, target):
             "title": props.get("description", ""), "text": props.get("content") or ""}
 
 
-def referenced_seances(graph, on_page, above, activity_id, text):
-    """The séances a séance sends the teacher to, found by PAGE: the week and day it names are
-    sometimes misprinted (« Semaine 12 Jour 4 à la page 194 » is week 13), and that is said."""
+def referenced_seances(graph, places, above, activity_id, text):
+    """The séances a séance sends the teacher to.
+
+    A named refer-back is found by PAGE first, in the séance's own tome: the week and day it names
+    are sometimes misprinted (« Semaine 12 Jour 4 à la page 194 » is week 13). When that page holds
+    no other séance of the same kind, the PAGE is the misprint (« Semaine 12, jour 1, page 175 »
+    is the séance's own page; the content is on p. 174), and the named week and day are used.
+    Whichever was overruled is said in the entry's note. Last, a Langage L2 séance may take its
+    content from the Langage L1 séance on the page it names (Seereer week 18 day 2, p. 64).
+    """
+    on_page, on_day = places
     title = review_batch.comparable(graph.props(activity_id).get("description"))
+    tome = review_batch.guide_place(graph.props(activity_id).get("metadata"))[0]
+
+    def same_kind(candidates, kind_of=lambda t: t):
+        # Only a séance of the same kind: where a reading merged the two, the séance already holds it.
+        return [c for c in candidates
+                if c[2] != activity_id and kind_of(review_batch.comparable(graph.props(c[2]).get("description"))) == kind_of(title)]
+
     found = []
     for named_week, named_day, page in CONTENT_ELSEWHERE.findall(text):
-        candidates = [c for c in on_page.get(int(page), []) if c[2] != activity_id]
-        # Only a séance of the same kind: where a reading merged the two, the séance already holds it.
-        same_kind = [c for c in candidates if review_batch.comparable(graph.props(c[2]).get("description")) == title]
-        if not same_kind:
-            continue
-        week, day, target = same_kind[0]
-        entry = referenced_entry(graph, week, day, target)
         named = f"Semaine {named_week}" + (f" Jour {named_day}" if named_day else "")
-        if int(named_week) != week or (named_day and int(named_day) != day):
-            entry["note"] = f"le guide écrit {named}, mais la page {page} est celle de la Semaine {week} Jour {day}"
-        found.append(entry)
-    if CONTENT_ABOVE.search(text) and activity_id in above:
-        found.append(referenced_entry(graph, *above[activity_id]))
+        by_page = same_kind(on_page.get((tome, int(page)), []))
+        if by_page:
+            week, day, target = by_page[0]
+            entry = referenced_entry(graph, week, day, target)
+            if int(named_week) != week or (named_day and int(named_day) != day):
+                entry["note"] = f"le guide écrit {named}, mais la page {page} est celle de la Semaine {week} Jour {day}"
+            found.append(entry)
+            continue
+        days = [(int(named_week), int(named_day))] if named_day else [d for d in on_day if d[0] == int(named_week)]
+        by_day = same_kind([c for d in sorted(days) for c in on_day.get(d, [])])
+        if by_day:
+            week, day, target = by_day[0]
+            entry = referenced_entry(graph, week, day, target)
+            entry["note"] = f"le guide renvoie à la page {page}, mais le contenu de la {named} est page {', '.join(map(str, entry['pages']))}"
+            found.append(entry)
+            continue
+        other_language = same_kind(on_page.get((tome, int(page)), []), kind_of=lambda t: LANGUAGE_NUMBER.sub("", t))
+        if other_language:
+            found.append(referenced_entry(graph, *other_language[0]))
+    earlier = above.get(activity_id)
+    if earlier and CONTENT_ABOVE.search(text):
+        found.append(referenced_entry(graph, *earlier["latest"]))
+    if earlier and CONTENT_FIRST.search(text):
+        found.append(referenced_entry(graph, *earlier["first"]))
     return found
 
 
@@ -459,7 +503,7 @@ def page_facts(pages):
     return facts
 
 
-def fiche_input(graph, course_id, edition, place, activity_id, number, on_page, above, in_order, decisions, word_counts):
+def fiche_input(graph, course_id, edition, place, activity_id, number, places, above, in_order, decisions, word_counts):
     """The séance's input file, and its activities whose conduct no source gives (see borrowed_demarches)."""
     week, lesson, day = place
     props = graph.props(activity_id)
@@ -467,7 +511,7 @@ def fiche_input(graph, course_id, edition, place, activity_id, number, on_page, 
     activities = metadata.get("activities") or []
     tome, pages = review_batch.guide_place(metadata)
     routines = graph.routines_of_activity(activity_id)
-    referenced = referenced_seances(graph, on_page, above, activity_id, props.get("content") or "")
+    referenced = referenced_seances(graph, places, above, activity_id, props.get("content") or "")
     # A refer-back already says how to conduct the séance, and a routine how to conduct its activity.
     borrowed, unresolved = ([], []) if referenced else borrowed_demarches(graph, in_order, activity_id, routines, decisions)
     course_name = graph.props(course_id).get("description", "")
