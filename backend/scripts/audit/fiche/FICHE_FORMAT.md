@@ -141,7 +141,9 @@ sans rédacteur. Le rédacteur écrit le reste, dans la forme JSON décrite à l
   rangée. Elle reprend chaque rangée que la démarche fait lire, sans en sauter, et ne la remplace pas
   par une lettre que E choisit et nomme lui-même.
 - **Ce qui se fait à la maison reste à la maison.** Ce que l'outil imprime sous le bandeau
-  « Activités pour la maison » n'est ni lu ni travaillé en classe.
+  « Activités pour la maison » n'est ni lu ni travaillé en classe, sauf quand la séance elle-même
+  y envoie la classe : si le guide fait lire « p. 78 » et que le seul texte à lire de cette page est
+  sous ce bandeau, la page que le guide nomme l'emporte, et la fiche le lit en classe.
 - **Les abréviations du guide ne sont pas du contenu.** « etc. », « ekn. » et leurs pareils
   ferment une liste : on ne les dicte pas, on ne les fait ni lire ni écrire.
 - **Un mot à retrouver qui n'est pas dans le texte.** L'acquisition globale fait d'abord retrouver
