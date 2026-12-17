@@ -19,9 +19,14 @@ flowchart TD
 1. **While fiches are written** — `write-and-judge.mjs`. Claude writes the fiche from its séance
    (`write-fiche.mjs`, which reads only `../FICHE_FORMAT.md` and the séance), Claude judges it, and
    the fiche is rewritten with the judge's flags until nothing is left that the judge lays on the
-   fiche itself, at most three rounds. Faults the guide itself prints stay: fiches keep the guide's
-   words, mistakes included, so the report lists them for information and they never hold a fiche
-   back. The judge never sees the writer's notes.
+   fiche itself, at most three rounds. The fiche keeps the guide's words, French mistakes included,
+   and the judge does not report those. A content error the guide itself makes visible (it
+   contradicts itself, miscounts a word it splits, differs from the pupil's book) is corrected and
+   marked `[à vérifier : le guide imprime « … »]`, so experts see every place the fiche departs
+   from the printed guide. Writer and judge both read the séance's pupil's-book pages
+   (`pupilBook`) and the hand-checked notes on them (`bookChecks`). The judge's `non_verifie` holds
+   only what a person must decide: never the wording of the national language, which speakers
+   read. The judge never sees the writer's notes.
    A person then reads the judge's report and decides, fiche by fiche, on the review screen. Their
    decisions go back into the loop with `--review <notes.json>` (`{ "<fiche>": ["note", …] }`): each
    fiche named there starts again from its last draft, rewritten with those notes, and the notes
@@ -39,6 +44,7 @@ flowchart TD
 | `providers/` | Anthropic, Gemini, OpenAI behind one `complete({system, parts, schema})` |
 | `write-fiche.mjs` | the writer: one call, a first draft or a rewrite with flags |
 | `write-and-judge.mjs` | the loop; its output is a work directory the impartial judge can read |
+| `fiche-checks.mjs` | free checks after each draft, no model: a word of another lesson's example, a sigle or a procedure no source gives, capitals on a page that prints none. What they find goes back to the writer once before the judge reads the draft |
 | `judge-fiches.mjs` | judge a batch through an API, or through an agent (`--requests` / `--collect`) |
 | `compare-judges.mjs` | two judges (and experts) side by side |
 | `report.mjs`, `fiche-source.mjs` | the page a person reads; the fiche as labelled lines |

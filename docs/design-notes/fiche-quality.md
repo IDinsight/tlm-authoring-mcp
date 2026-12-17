@@ -177,8 +177,46 @@ ourselves; they are marked `provenance: "inferred-from-guide"`. The Ministry did
 experts sign them off as a set, once, before the first batch.
 
 **The guide's own mistakes.** The conversion reports already list misprints in the guides. The
-graph copies the guide faithfully, so these reach the fiches. Who may correct the Ministry's text,
-and how the correction is recorded, is an open question below.
+graph copies the guide faithfully, so these reach the fiches. Decided 2026-12-16, after the first
+review of CI reading weeks 1–2: a **content** error the guide itself makes visible is corrected in
+the fiche and marked `[à vérifier : le guide imprime « … »]`. That covers the guide contradicting
+itself within a séance, a syllable count against its own split, a difference with the pupil's book,
+the wrong language named, and a word to find in a text that does not hold it. A **French** mistake
+in the guide's own wording stays, and the judge no longer reports it. The graph itself is not
+corrected; who may correct the Ministry's text there is still the open question below.
+
+**What the guide does not say.** Also decided 2026-12-16: where the guide is silent and the séance
+does not let you work the answer out, the fiche does not invent it. An addition (◊) is allowed only
+when it follows from the séance: its own letters or words applied to a step the routine names, or a
+classroom gesture with no new content. A choice the guide does not make (which letters go on the
+labels, a situation, an answer the guide does not give, the steps of an activity with no routine)
+is left out, and the fiche prints what the guide gives followed by `[le guide ne précise pas : …]`.
+That mark is not a question for the experts: it is what the guide leaves to the teacher, so the
+judge no longer asks whether to add such things, and reports a fiche that invents them.
+
+**A séance with no method borrows the last one of its kind.** Decided 2026-12-16. The guide writes a
+kind of séance out in full the first time (week 1's « L'organisation d'un livre » scripts « Je fais /
+Nous faisons / Tu fais »), then often prints only its step names (week 2's « L'outil de classe »),
+with no routine and no « E suit la démarche… ». In weeks 1–2 that is 13 séances per edition, all in
+week 2. Such an activity now follows the latest earlier séance of the same kind that is written out:
+the same activity where one matches, else that whole séance. The builder supplies it as `borrowed`,
+and the fiche takes its **way** of teaching, with its opening and closing, never its exercise or its
+content, and marks it « [démarche reprise de la Semaine N, Jour N : …] ». A sentence that only
+points to another séance (« comme pour la Semaine 1, jour 2 ») is never borrowed itself; the search
+goes on past it. A séance with no earlier one of its kind (the integration-week révision) keeps
+« le guide ne précise pas ». From week 9 most reading séances are titled just « Lecture L1 » and
+their activities carry the kind (« Révision », « Vocabulaire »), so those borrow activity by
+activity, never a whole séance. Titles are compared without regard to capitals, which the guide
+uses at random. Across weeks 3–23 this gives about 131 of the 148 séances per edition that lack a
+method one to follow; the 17 left (« Développement de la fluidité », scripted nowhere, is most of
+them) keep « le guide ne précise pas ».
+
+**The pupil's book reaches every fiche.** A séance's input carries the book pages it cites, the other
+pages of its lesson (the book prints the week and lesson on a lesson's first page only, and a
+Graphisme séance names no page yet traces what the « main qui écrit » box shows), and the book's
+cover, where its title is printed. A séance about the book itself also gets its opening pages and
+its last page; the opening runs up to week 1, so it includes the two « Familiarisation avec le monde
+de l'écrit » pages (p. 12, the sentence; p. 13, the text), which the book lays out like lessons. So "this page was not supplied" is no longer a question for a person.
 
 ## 2. Automatic checks and the LLM judge — run on every fiche
 
@@ -385,10 +423,14 @@ word-by-word **Differences** view. On weeks 12–13 of Pulaar: 15 séances diffe
 37 agree.
 
 **The fiches.** A fiche follows the Wolof pilot's model, the « fiche pédagogique universelle —
-niveau CI »: a header band, an identity table (CB / Palier, OA, OS, contenu, matériel), five phases
-(mise en train, présentation / JE FAIS, pratique guidée / NOUS FAISONS, pratique autonome / TU FAIS,
-évaluation), and orange marks for what experts must complete or confirm (◊ an addition,
-« [à compléter …] », « (proposition à valider) »). The writer's rules are
+niveau CI »: a header band, an identity table (CB / Palier, OA, OS, contenu, matériel), then the
+séance's steps as the guide cuts them, one row per step, named and ordered as the guide prints them,
+with the minutes the guide gives (the model's five fixed phases — mise en train, JE FAIS, NOUS
+FAISONS, TU FAIS, évaluation — were dropped on 2026-12-16: the guide, not the model, says what the
+steps are, and the grid had the writer invent rows to fill it and the judge argue where a step
+belonged), and orange marks for what experts must complete or confirm (◊ an addition,
+« [à compléter …] », « (proposition à valider) », and « [le guide ne précise pas …] » where the guide
+leaves a choice to the teacher). The writer's rules are
 `backend/scripts/audit/fiche/FICHE_FORMAT.md` and the layout `fiche-render.json`; a séance's fiche is
 written from its graph alone and laid out by the server's renderer (`render-fiches.mjs`). Where the
 two graphs agree, one fiche serves both; where they disagree, each graph gets its own, and the

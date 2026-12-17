@@ -1,7 +1,8 @@
 # Fiche pédagogique — niveau CI (lecture)
 
 Une fiche par séance du guide de l'enseignant(e), sur le modèle « Fiche pédagogique universelle —
-niveau CI ». Les « Activités pour la maison » n'ont pas de fiche.
+niveau CI », dont elle garde l'en-tête et le tableau d'identité ; son déroulement suit les étapes
+du guide, pas les cinq phases du modèle. Les « Activités pour la maison » n'ont pas de fiche.
 
 Ce texte est ce que lit le rédacteur de la fiche. L'en-tête (édition, semaine, leçon, jour, tome,
 pages), la discipline, le numéro, la durée et la liste des activités sont remplis à partir du graphe,
@@ -11,7 +12,9 @@ sans rédacteur. Le rédacteur écrit le reste, dans la forme JSON décrite à l
 
 - **Le guide, mot pour mot.** Consignes, paroles du maître, contenus en langue nationale et réponses
   attendues sont repris tels que le guide les imprime : la séance, et la démarche à laquelle elle
-  renvoie. Une faute du guide est reprise elle aussi : on ne corrige pas le texte du Ministère. Les notations du guide restent telles quelles : [Nom de l'LV], [RX 5 LVs], « symbole sous
+  renvoie. Une faute de **français** du guide est reprise telle quelle : on ne réécrit pas le texte du
+  Ministère. Une erreur de **contenu**, elle, est corrigée et signalée (« Quand le guide se trompe »,
+  plus bas). Les notations du guide restent telles quelles : [Nom de l'LV], [RX 5 LVs], « symbole sous
   le chat », ★ ▲ ● ♥ ■. E = enseignant(e) ; LV = élève.
 - **Une démarche renvoyée est réécrite.** Quand la séance dit « E suit la démarche… », la démarche
   complète est réécrite dans la fiche avec le contenu du jour (les lettres, les mots, le texte de la
@@ -44,21 +47,67 @@ sans rédacteur. Le rédacteur écrit le reste, dans la forme JSON décrite à l
   donne, mais **suivies de `[à traduire en <langue>]`** : dans une séance de L1, tout ce qui est
   entre guillemets se dit en L1, et les experts en écriront la traduction. Le passage d'une langue à
   l'autre n'a lieu qu'en séance de L2, de la L1 vers le français, là où la démarche le prévoit.
+  Une séance dont le guide ne dit pas la langue (le graphisme) se fait en L1 : `language` vaut
+  alors `L1`, et ses paroles en français sont elles aussi suivies de `[à traduire en <langue>]`.
 - **Un découpage en syllabes est du contenu en langue nationale.** Si le guide n'imprime ni le
   découpage d'un mot ni son nombre de syllabes, la fiche ne les donne pas : la réponse attendue est
   décrite (« Disent combien de syllabes a le mot. »). Ce que la fiche inventerait ici, elle le laisse
   de côté.
+- **Quand le guide se trompe.** Une erreur de contenu que la séance elle-même, ou l'outil de
+  l'élève, permet de voir est corrigée, et la correction est suivie de
+  `[à vérifier : le guide imprime « … »]`, pour que les experts la voient. Ce sont :
+  - **le guide qui se contredit** dans la séance : il annonce « dara et Fara » et répond pour
+    « dara et radi » ; il fait pointer « Bada » alors que le tableau porte « Abda » ; il fait
+    entendre « ba, ce, da » puis affiche « ba, fa, la, ɗo ». La fiche garde une seule version,
+    partout : celle que la suite de la séance utilise (ce qui est au tableau, la réponse donnée) ;
+  - **un nombre que le guide contredit lui-même** : il découpe « fi-ɗi » et montre un seul doigt ;
+    il compte trois syllabes à un mot qu'il découpe en deux ;
+  - **le guide et l'outil de l'élève qui diffèrent** : l'outil fait foi (voir « L'outil de
+    l'élève ») ;
+  - **une réponse attendue qui parle d'autre chose** que ce que la séance fait (« la chanson de
+    l'alphabet » à la fin d'une séance où l'on ne chante pas) : elle se limite à ce que la séance
+    a fait ;
+  - **la mauvaise langue nommée** (« en wolof » dans l'édition seereer) ;
+  - **un mot à retrouver dans un texte qui ne le contient pas** : il est écrit à part au tableau
+    (ou sur une étiquette), et les élèves l'y retrouvent.
+
+  Une correction ne compose jamais de langue nationale : si elle demande un mot nouveau (un autre
+  mot avec une syllabe répétée), l'élément est retiré ou remplacé par
+  `[à compléter en <langue> : …]`. Ce qui n'est qu'un doute, pas une erreur visible, reste tel que
+  le guide l'imprime, avec `[à vérifier : …]`.
 - **Ce qui ne peut pas être vérifié est signalé, pas retenu.** Ce que la fiche reprend sans pouvoir
   le confirmer est suivi de `[à vérifier : ce qu'il faut vérifier]`, imprimé en rouge : une page de
   l'outil que la séance cite sans la montrer (« les lettres de la rangée ★ [à vérifier : rangée ★ de
   la page 16] »), un mot que le texte du guide écrit de deux façons. La fiche passe ainsi aux
   experts ; on ne la bloque pas pour autant.
-- **Ce que le guide ne donne pas est marqué ◊.** Pour que la fiche soit entièrement scriptée, on peut
-  ajouter, en français : une situation d'exploitation, un exercice, un critère d'atteinte, ou le
-  modelage d'une étape « Je fais » que la démarche **nomme** sans la scripter. Chaque ajout commence
-  par `◊ ` ; les experts les valideront. Rien d'autre n'est ajouté : tout ce qui ne porte pas ◊ doit
-  se retrouver dans la séance ou dans sa démarche. À l'inverse, une étape que la démarche donne ne
-  porte jamais ◊, même quand la fiche en complète le contenu.
+- **Ce que le guide ne dit pas, la fiche ne l'invente pas.** Une puce que le guide ne donne pas est
+  permise seulement quand elle se **déduit** de la séance, sans rien choisir à sa place : elle
+  applique le contenu de la séance (ses lettres, ses mots, son texte, ses réponses) à une étape que
+  la démarche nomme sans la scripter (« Dit chaque mot de la séance en hochant la tête à chaque
+  syllabe. »), ou c'est un geste de classe sans contenu nouveau (installer la classe, faire sortir
+  l'outil, reprendre une erreur). Elle commence par `◊ `.
+  Ce qui demanderait un **choix** que le guide ne fait pas n'est pas écrit : quelles lettres porter
+  sur les étiquettes ou au tableau quand le guide ne les nomme pas, une situation, un dialogue, un
+  exercice nouveau, la réponse à une question dont le guide ne donne pas la réponse, des gestes ou
+  un mime qu'aucune étape ne demande, la conduite d'une activité dont la séance ne donne pas la
+  démarche. À la place, la fiche reprend ce que le guide imprime, suivi de
+  `[le guide ne précise pas : …]` : « Écrit au tableau les lettres et formes à copier [le guide ne
+  précise pas lesquelles]. » Ce n'est pas une question pour les experts : c'est ce que le guide
+  laisse à l'enseignant(e). Tout ce qui ne porte ni ◊ ni une de ces marques doit se retrouver dans
+  la séance ou dans sa démarche. À l'inverse, une étape que la démarche donne ne porte jamais ◊,
+  même quand la fiche en complète le contenu.
+- **Les mots de l'exemple (`exampleOnly`).** Ce sont les mots que seuls les exemples des démarches
+  de la séance impriment (`routines`, `borrowed`) : « Exemple : … », « Situation 1 : … », la réponse
+  que E montre (« Je dis : dans les mots dara et radi… »). L'exemple appartient à une autre leçon :
+  la fiche n'emploie aucun de ces mots. Elle met à la place le contenu de cette séance, ou
+  `[à compléter …]` quand la séance ne le donne pas. Un contrôle automatique renvoie au rédacteur
+  une fiche qui en emploie un.
+- **Ce que porte une page (`pageFacts`).** Pour chaque page de l'outil de l'élève fournie : combien
+  de rangées de lettres elle imprime, et si l'une d'elles porte une majuscule. Une page sans
+  majuscule (`capitals: false`) n'est jamais citée pour des majuscules. Celles que la séance fait
+  chanter ou lire viennent du tableau ou d'une autre page, et la fiche dit d'où.
+- **Un procédé que la séance ne nomme pas n'est pas ajouté.** Le procédé La Martinière (PLM, sur
+  ardoise) n'apparaît que là où la séance ou sa démarche le demandent ; une étape orale reste orale.
 
 ## L'identité de la séance
 
@@ -78,36 +127,95 @@ sans rédacteur. Le rédacteur écrit le reste, dans la forme JSON décrite à l
 - **L'outil de l'élève.** Une page que le guide signale par l'icône du livre, sans dire « outil de
   classe », est dans l'**outil individuel de l'élève** : chaque élève a le sien, l'ouvre à cette page
   et peut y suivre du doigt. Seul ce que le guide appelle « outil de classe » est montré par E.
+- **Ce que les élèves voient, c'est l'outil qui le dit.** `pupilBook` donne le texte des pages de
+  l'outil que la séance cite (les rangées ★ ▲ ■ ● ♥ et leurs lettres, le dessin sous lequel elles
+  sont, les mots et les phrases), et `bookChecks` ce qu'une personne a vérifié à la main là où le
+  guide et l'outil diffèrent. Les deux font foi sur le texte du guide : si le guide dit « sous le
+  mouton » et que l'outil met l'alphabet sous un coq, la fiche dit « sous le coq ». Une page citée
+  qui n'est ni dans `pupilBook` ni dans `lessonPages` reste `[à vérifier : …]`. L'outil ne donne ni
+  comptine ni paroles de chanson : ce que le guide ne donne pas reste `[à compléter …]`.
+- **Les autres pages de la leçon.** `lessonPages` donne les pages de l'outil de la même leçon que la
+  séance ne cite pas. Une séance s'en sert souvent sans le dire : le graphisme trace ce que montre
+  l'encadré « main qui écrit », la remédiation reprend une rangée de la leçon. Quand la séance fait
+  ce qu'une de ces pages montre, la fiche la nomme (« outil de l'élève, p. 20, encadré « main qui
+  écrit » ») et en reprend le contenu mot pour mot, sans `[à vérifier]`. Quand aucune page ne
+  correspond à ce que fait la séance, la fiche n'en cite pas : elle ne devine pas une page.
+- **Le livre lui-même.** `bookFrame` donne la couverture de l'outil, où son titre est imprimé : la
+  fiche nomme le livre par ce titre, ou par « outil de l'élève » s'il n'y en a pas. Une séance qui
+  fait découvrir le livre (sa couverture, sa première page, aller à une page, sa dernière page)
+  reçoit aussi les pages qui précèdent la première leçon et la dernière page imprimée : la fiche
+  décrit ce qu'elles portent d'après elles, et rien d'autre.
 
-## Le déroulement : cinq phases
+## Le déroulement : les étapes du guide
 
-| Phase | Correspond dans le guide à |
-|---|---|
-| 1. Mise en train / Révision — [Prérequis / Routines] | rappel, révision, mise en situation d'ouverture |
-| 2. Présentation / Découverte — [Mise en situation / JE FAIS] | « Je fais », présentation, expérience d'apprentissage |
-| 3. Pratique guidée / Analyse — [NOUS FAISONS] | « Nous faisons », « Tous ensemble » |
-| 4. Pratique autonome — [TU FAIS / Synthèse] | « Tu fais », travail en groupes, réemploi |
-| 5. Évaluation / Contrôle — [Vérification de l'OS] | objectivation, phonétique corrective, critère d'atteinte |
+La fiche déroule la séance **comme le guide la découpe**, une ligne par étape, dans l'ordre du
+guide. Il n'y a pas de grille de phases à remplir : les lignes viennent du guide, et de lui seul.
 
-- **Les étapes de la démarche se rangent dans les phases, dans leur ordre ; aucune phase n'invente
-  d'étape pour être remplie.** Une démarche n'a pas toujours de « Je fais » : celle de l'Exploitation
-  de Langage va du rappel de la structure, qui ouvre l'activité (phase 2), au réemploi dirigé
-  (phase 3), au réemploi libre
-  (phase 4) et à la phonétique corrective (phase 5). La phase 2 porte alors le rappel, sans plus :
-  on ne fait pas redire aux élèves un dialogue que la démarche ne fait pas redire, et le réemploi
-  dirigé reste en phase 3, sans ◊, puisque la démarche le donne.
-- **Une phase que la démarche ne remplit pas** garde sa place, avec un ajout ◊ court qui lui
-  convient : un rappel du prérequis en phase 1, un travail autonome en phase 4, un critère
-  d'atteinte en phase 5. Jamais une étape du guide déplacée ou rejouée pour la remplir.
-- Une séance de plusieurs activités : la phase 1 une fois, les phases 2 à 4 **pour chaque activité**
-  (nommée dans `activite`), la phase 5 une fois à la fin.
-- Les minutes des phases d'une activité font la durée que le guide donne à cette activité ; le total
-  fait la durée de la séance.
-- Chaque phase a ce que fait l'enseignant(e) (consignes, paroles entre « »), ce que font les élèves
-  (tâches et réponses attendues) et une modalité (Travail collectif / PLM, Collectif / Observation,
-  Petits groupes, Individuel / Binômes, Individuel (Critères d'atteinte)…).
-- La phase 5 porte au moins un critère d'atteinte (`◊ Critère d'atteinte : …`) quand le guide n'en
-  donne pas.
+- **Une ligne par étape du guide.** L'étape est celle que la séance ou sa démarche nomme
+  (« Étape 1 : Chanson de l'alphabet », « Rappel de la structure », « Réemploi dirigé »,
+  « Phonétique corrective », « Objectivation »). `etape` reprend ce nom tel que le guide
+  l'imprime. Une démarche raconte la façon de conduire avec le contenu d'une autre leçon : ses
+  étapes donnent les lignes, la séance donne le contenu. Quand la séance imprime elle-même ses
+  étapes, ce sont les siennes.
+- **Rien n'est ajouté pour remplir.** Pas de mise en train, de travail autonome, d'évaluation ni de
+  critère d'atteinte que le guide ne donne pas. Ce qui se déduit d'une étape (◊) va dans la ligne de
+  cette étape, jamais dans une ligne à part.
+- **L'ordre est celui du guide**, même quand un temps mené avec toute la classe vient après un
+  travail en groupes : la fiche ne déplace aucune étape. L'objectivation est là où le guide la met.
+- **Une activité dont la séance ne donne pas la conduite suit la dernière séance du même genre qui
+  la donne** — la même activité, écrite en entier ; une séance plus ancienne n'est reprise en entier
+  pour une autre activité que sur décision du relecteur. Le guide écrit un genre de séance en entier la première fois (« Je fais / Nous faisons /
+  Tu fais »), puis n'imprime souvent plus que les noms de ses étapes. Cette séance plus ancienne est
+  fournie sous `borrowed`, une entrée par activité (`for` : l'activité de cette séance ; `activity` :
+  l'activité reprise, ou rien quand c'est la séance entière). La fiche en suit la conduite, étape par
+  étape, avec le contenu de **cette** séance (ses lettres, ses mots, ses pages, ses noms d'étapes) et
+  jamais celui de l'ancienne. La première ligne de l'activité porte la marque
+  `[démarche reprise de la Semaine 1, Jour 3 : le guide ne la redonne pas ici]` (la semaine et le
+  jour de l'entrée) ; elle vaut pour toutes les lignes de l'activité. L'entrée et la sortie de la
+  conduite reprise (sa mise en situation, son « Expérience d'apprentissage », son objectivation)
+  viennent avec elle, à la place qu'elles y ont, appliquées à cette séance. Quand l'ancienne séance a
+  d'autres étapes que celle-ci, les étapes et leur ordre restent ceux de cette séance ; seule la
+  **façon** de conduire est reprise (E montre, tous ensemble, puis un LV à la fois), jamais
+  l'**exercice** de l'ancienne : « Aller à une page » fait chercher une page aux élèves, même si la
+  séance reprise leur faisait ouvrir et fermer le livre. Une étape que rien ne permet de conduire garde
+  `[le guide ne précise pas : la conduite de l'étape]`, sauf quand `text` porte une décision du
+  relecteur qui permet d'en proposer une : l'étape se conduit alors comme la fiche le propose, sous
+  la marque `[proposition : le guide ne donne pas la conduite de cette étape]` en tête de l'étape
+  (elle vaut pour toutes ses lignes). Sans cette décision, on ne propose rien.
+- Une activité dont la séance ne donne ni démarche ni étapes et qu'aucune entrée de `borrowed` ne
+  couvre : une seule ligne, nommée comme l'activité, qui porte ce que le guide imprime, suivi de
+  `[le guide ne précise pas : la conduite de l'activité]`.
+- Une séance de plusieurs activités : les lignes de chaque activité, dans l'ordre des activités ;
+  `activite` nomme l'activité de la ligne (« Activité 2 : Exploitation – 15 min », avec la durée
+  que le guide lui donne).
+- **Les minutes** sont celles que le guide donne à l'étape (« Étape 1 : Chanson de l'alphabet –
+  10 min »), et rien d'autre : la durée d'une activité ne se répartit pas entre ses étapes. Une
+  étape sans minutes imprimées a `minutes: null`.
+- Chaque ligne a ce que fait l'enseignant(e) (consignes, paroles entre « »), ce que font les élèves
+  (tâches et réponses attendues) et une modalité, telle que l'étape la donne ou la laisse déduire
+  (Collectif, Petits groupes, Individuel, Binômes, PLM…).
+
+## Écrire les puces
+
+L'enseignant(e) lit la fiche sur un téléphone, pendant la leçon : chaque puce doit se lire d'un coup
+d'œil et se faire telle quelle.
+
+- **Une puce, une action.** Deux verbes au plus, quand ils vont ensemble (« Prononce et fait
+  répéter »). Une consigne qui enchaîne plusieurs actions, plusieurs cas ou un « sinon » est coupée
+  en plusieurs puces, une par action ou par cas.
+- **Au présent, comme le guide.** E est le sujet sous-entendu (« Montre », « Fait lire ») ; les
+  élèves sont au pluriel (« Lisent », « Répètent »). Jamais d'infinitif, d'impératif, de « vous » ou
+  de « nous » hors des paroles entre « ». Une note de renvoi se lit de même : « (→ Enchaîne aussitôt
+  avec l'étape 2.) », pas « enchaîner aussitôt ».
+- **Une puce dit ce que fait quelqu'un.** Ni un titre (« Acquisition globale de mots »), ni une
+  étiquette (« consigne de classement à formuler »), ni « aide à corriger les erreurs » sans dire
+  comment : « En cas d'erreur, montre de nouveau la lettre, la nomme et la fait répéter. »
+- **Rien d'ambigu.** Pas d'alternative laissée ouverte (« sur l'ardoise ou au tableau ») : la fiche
+  choisit. Pas de « son camarade » quand on peut lire « le camarade de E » : « l'autre élève du
+  binôme ». Un pronom renvoie à un nom de la même puce.
+- **Un français juste.** Accords, conjugaison, prépositions (« la réponse attendue dans le guide »,
+  « la paire prononcée »). Ce que la fiche cite du guide garde ses fautes de français ; ce que la
+  fiche rédige elle-même est en français juste.
 
 ## Forme à rendre
 
@@ -122,17 +230,18 @@ Un objet JSON, rien d'autre :
   "materiel": "…",
   "phases": [
     {
-      "phase": 1,
+      "etape": "Étape 1 : Chanson de l'alphabet",
       "activite": "",
-      "minutes": 3,
-      "enseignant": ["Dit : « … »", "◊ Modélise …"],
-      "eleves": ["Répondent : « … »"],
-      "modalites": "Travail collectif / PLM"
+      "minutes": 10,
+      "enseignant": ["Chante : « … »", "◊ Montre chaque lettre de la rangée ▲ en la chantant."],
+      "eleves": ["Chantent avec E : « … »"],
+      "modalites": "Collectif"
     }
   ]
 }
 ```
 
-`phase` va de 1 à 5 ; `activite` est vide en phases 1 et 5, et nomme l'activité (« Activité 2 :
-Exploitation ») en phases 2 à 4 quand la séance en a plusieurs. Chaque élément de `enseignant` et de
+`phases` a une entrée par étape du guide, dans son ordre. `etape` est le nom de l'étape tel que le
+guide l'imprime ; `minutes`, celles que le guide lui donne, sinon `null` ; `activite` nomme
+l'activité quand la séance en a plusieurs, sinon vide. Chaque élément de `enseignant` et de
 `eleves` est une puce de la fiche.

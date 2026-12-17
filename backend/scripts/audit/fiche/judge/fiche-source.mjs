@@ -13,20 +13,25 @@ const IDENTITY_FIELDS = [
 ];
 
 /*
- * The fiche as labelled lines: `ID.os` for the identity, `P2.E3` for the 3rd teacher line of
- * phase 2, `P2.L1` for the 1st pupil line. Phases 2–4 repeat once per activity, so their second
- * run is `P2b`, their third `P2c`.
+ * The fiche as labelled lines: `ID.os` for the identity, `P2.E3` for the 3rd teacher line of the
+ * 2nd row, `P2.L1` for its 1st pupil line. A row is one step of the guide (`etape`), numbered in
+ * order. An older fiche laid out on the five fixed phases keeps their labels: phases 2–4 repeat
+ * once per activity, so their second run is `P2b`, their third `P2c`.
  */
 export function labelledFiche(content) {
   const identity = IDENTITY_FIELDS.map(([field, name]) => ({ label: `ID.${field}`, name, text: content[field] ?? "" }));
   const seen = {};
-  const phases = (content.phases ?? []).map((phase) => {
-    seen[phase.phase] = (seen[phase.phase] ?? 0) + 1;
-    const run = seen[phase.phase] > 1 ? String.fromCharCode(96 + seen[phase.phase]) : "";
-    const block = `P${phase.phase}${run}`;
+  const phases = (content.phases ?? []).map((phase, index) => {
+    let block = `P${index + 1}`;
+    if (phase.etape == null) {
+      seen[phase.phase] = (seen[phase.phase] ?? 0) + 1;
+      const run = seen[phase.phase] > 1 ? String.fromCharCode(96 + seen[phase.phase]) : "";
+      block = `P${phase.phase}${run}`;
+    }
     return {
       label: block,
-      phase: phase.phase,
+      phase: phase.phase ?? index + 1,
+      step: phase.etape ?? "",
       activity: phase.activite ?? "",
       minutes: phase.minutes,
       modality: phase.modalites ?? "",
@@ -37,9 +42,10 @@ export function labelledFiche(content) {
   return { identity, phases };
 }
 
-// The séance's own pages, then the pages of any séance it sends the teacher to.
+// The séance's own pages, then the pages of any séance it sends the teacher to or borrows a method from.
 export function guidePages(input) {
   const tome = input.header.tome ?? 1;
-  const pages = [...input.header.pages, ...(input.referenced ?? []).flatMap((r) => r.pages ?? [])];
+  const elsewhere = [...(input.referenced ?? []), ...(input.borrowed ?? [])];
+  const pages = [...input.header.pages, ...elsewhere.flatMap((r) => r.pages ?? [])];
   return [...new Set(pages)].map((page) => ({ tome, page, file: `t${tome}-${String(page).padStart(3, "0")}.jpg` }));
 }

@@ -42,11 +42,14 @@ const PHASE_COLUMNS_CM = [3.3, 6.2, 5.1, 3.6];
 const IDENTITY_COLUMNS_CM = [10.6, 7.6];
 
 // What the experts must complete or confirm prints in orange: the ◊ of an addition, an
-// "[à compléter …]", an "[à traduire …]" and a "(proposition à valider)". What the fiche could not
-// confirm, "[à vérifier …]", prints in red: the experts asked to see it rather than have it held.
+// "[à compléter …]", an "[à traduire …]" and a "(proposition à valider)". So does "[le guide ne
+// précise pas …]": nothing to complete, but the reader should see where the guide leaves the
+// choice to the teacher. What the fiche could not confirm, "[à vérifier …]", prints in red: the
+// experts asked to see it rather than have it held.
 // A mark may quote the guide's own brackets ("[à vérifier : notation « [RX …] »]"), so one level of
 // brackets inside it is part of the mark.
-const FOR_EXPERTS = /(◊|\[à (?:compléter|traduire|vérifier)(?:[^[\]]|\[[^\]]*\])*\]|\(proposition à valider\))/u;
+const FOR_EXPERTS =
+  /(◊|\[(?:à (?:compléter|traduire|vérifier)|le guide ne précise pas|démarche reprise de|proposition :)(?:[^[\]]|\[[^\]]*\])*\]|\(proposition à valider\))/u;
 const markStyle = (mark) => (mark.startsWith("[à vérifier") ? "check" : "todo");
 
 function option(args, name) {
@@ -107,12 +110,15 @@ function identityTable(input, content) {
   };
 }
 
+// A row is one step of the guide, named as the guide names it. An older fiche on the five fixed
+// phases still lays out with their names.
 function phaseRow(phase) {
-  const [name, note] = PHASES[phase.phase] ?? [`${phase.phase}.`, ""];
+  // The guide's own name, unnumbered: it often carries its number already (« Étape 1 : … »).
+  const [name, note] = phase.etape != null ? [phase.etape, ""] : (PHASES[phase.phase] ?? [`${phase.phase}.`, ""]);
   const left = [line(name, "phaseName")];
   if (phase.activite) left.push(line(phase.activite, "phaseActivity"));
   if (phase.minutes != null) left.push(line(`(${phase.minutes} min)`, "phaseNote"));
-  left.push(line(note, "phaseNote"));
+  if (note) left.push(line(note, "phaseNote"));
   const bullets = (items) => (items?.length ? items.map((item) => line(item, "bullet")) : [line("")]);
   return [
     cell(left, { style: "phaseCell" }),
@@ -157,13 +163,20 @@ const pageKey = (tome, page) => `t${tome}-${String(page).padStart(3, "0")}`;
 
 // The pages a fiche borrows from beyond its own séance's: the séance the guide sends the teacher to
 // (« en se référant au contenu de la Semaine 12 Jour 1 page 173 »), with prepare-fiche-inputs'
-// note when the guide's week or day misnames that page.
+// note when the guide's week or day misnames that page, and the earlier séance whose method an
+// activity with none of its own follows.
 function borrowedFrom(input) {
-  return (input.referenced ?? []).map((ref) => ({
+  const referenced = (input.referenced ?? []).map((ref) => ({
     title: ref.title, week: ref.week, day: ref.day,
     pages: ref.pages.map((page) => pageKey(input.header.tome, page)),
     ...(ref.note ? { note: ref.note } : {}),
   }));
+  const methods = (input.borrowed ?? []).map((source) => ({
+    title: source.title, week: source.week, day: source.day,
+    pages: source.pages.map((page) => pageKey(input.header.tome, page)),
+    note: `démarche reprise pour « ${source.for} »`,
+  }));
+  return [...referenced, ...methods];
 }
 
 function main() {

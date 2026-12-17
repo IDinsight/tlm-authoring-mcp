@@ -14,9 +14,10 @@ La fiche doit reprendre le guide **mot pour mot** : quand le guide imprime une f
 reprend, et le rédacteur n'y est pour rien. Le texte de la séance vous est donné pour faire la
 différence. Pour chaque signalement, cherchez le passage dans `text`, `routines` et `referenced` :
 
-- le passage fautif est dans le guide, mot pour mot : signalez-le quand même, avec
-  `"origine": "guide"` et la citation du guide. La fiche garde le texte du Ministère tel quel,
-  fautes comprises : ce signalement est une information, pas une correction à faire ;
+- le passage fautif est dans le guide, mot pour mot : **ne le signalez pas**. La fiche garde le
+  texte du Ministère tel quel, fautes comprises, et personne n'a à le relire. Une seule exception :
+  la phrase du guide rend une consigne impossible à exécuter ou trompeuse ; signalez-la alors avec
+  `"origine": "guide"` ;
 - sinon : `"origine": "fiche"`.
 
 Une exception : le texte du guide vous est donné **extrait du PDF**, et l'extraction abîme les fins

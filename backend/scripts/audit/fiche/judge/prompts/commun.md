@@ -15,35 +15,73 @@ relève d'un autre aspect.
   activités et leurs minutes, l'objectif auquel le programme la rattache, et la **démarche** (la
   « routine ») qu'elle suit : la séance du guide entièrement scriptée la première fois, à laquelle
   les séances suivantes renvoient par « E suit la démarche… ». Parfois aussi **une séance
-  renvoyée** (`referenced`) : une autre séance dont la séance reprend le contenu.
+  renvoyée** (`referenced`) : une autre séance dont la séance reprend le contenu. Parfois **une
+  démarche reprise** (`borrowed`) : pour une activité dont la séance ne donne que le nom des étapes,
+  la dernière séance du même genre qui les conduit en entier ; la fiche en suit la conduite avec le
+  contenu de cette séance-ci (règle décidée par une personne, voir la marque plus bas). Et les **pages de
+  l'outil de l'élève** que la séance cite (`pupilBook`, leur texte lu sur la page), avec ce qu'une
+  personne y a vérifié à la main (`bookChecks`), et **les autres pages de la même leçon**
+  (`lessonPages`), qu'une séance utilise souvent sans les citer (le graphisme, l'encadré « main qui
+  écrit »), et la couverture du livre (`bookFrame`), où son titre est imprimé ; pour une séance qui
+  fait découvrir le livre, aussi ses premières pages et sa dernière. Sur ce que les élèves voient dans leur outil (sous
+  quel dessin est une rangée, quelles lettres elle porte), l'outil et ces vérifications font foi sur
+  le texte du guide.
 - **LES PAGES DU GUIDE** (images), quand l'aspect les demande. Elles font foi : le texte extrait du
   PDF perd les colonnes et les symboles dessinés (★ ▲ ● ♥ ■). En cas de désaccord entre le texte
   et l'image, c'est l'image.
-- **LA FICHE**, dont chaque puce porte un repère : `P2.E3` = phase 2, colonne enseignant(e), 3ᵉ
-  puce ; `P2.L1` = phase 2, colonne élèves, 1ʳᵉ puce ; `P2b.E1` = la phase 2 de la deuxième
-  activité ; `ID.contenu`, `ID.os`… = l'identité de la séance. Utilisez ces repères.
+- **LA FICHE**, dont chaque puce porte un repère : `P2.E3` = 2ᵉ ligne du déroulement, colonne
+  enseignant(e), 3ᵉ puce ; `P2.L1` = 2ᵉ ligne, colonne élèves, 1ʳᵉ puce ; `ID.contenu`, `ID.os`… =
+  l'identité de la séance. Utilisez ces repères.
 
 # Les conventions de la fiche (ce ne sont pas des erreurs)
 
 - **E** = enseignant(e), **LV** = élève, **PLM** = procédé La Martinière (les élèves montrent leur
   réponse sur l'ardoise, tous en même temps).
-- Une puce qui commence par **◊** est un ajout que le guide ne donne pas (modelage, exercice,
-  critère d'atteinte). Il est permis. Vous le signalez seulement s'il contredit le guide ou
-  l'objectif, ou s'il est inadapté à la classe.
+- Une puce qui commence par **◊** est un ajout que le guide ne donne pas mais qui se **déduit** de
+  la séance (le contenu de la séance appliqué à une étape nommée, un geste de classe, un critère
+  d'atteinte qui redit l'OS). Il est permis. Vous le signalez s'il contredit le guide ou
+  l'objectif, s'il est inadapté à la classe, ou s'il **choisit** ce que le guide ne dit pas (voir
+  F5).
+- **`[le guide ne précise pas : …]`** marque ce que le guide laisse à l'enseignant(e) (quelles
+  lettres, quelle réponse, comment conduire une activité sans démarche). C'est la forme attendue :
+  la fiche n'a pas à l'inventer, et ce n'est pas une question à poser.
+- **`[proposition : le guide ne donne pas la conduite de cette étape]`** marque, en tête d'une
+  étape, une conduite que la fiche propose parce qu'un relecteur l'a décidé : la décision est écrite
+  dans `text` (« Décision du relecteur … proposition »). Avec cette décision, ces lignes ne sont pas
+  une invention : ne les signalez pas pour F5 ni R6. Jugez seulement qu'elles font ce que le nom de
+  l'étape dit, ne contredisent ni le guide ni l'outil de l'élève, et que la marque est là. Sans
+  décision écrite dans `text`, la marque ne couvre rien : signalez la conduite comme d'habitude.
+- **`[démarche reprise de la Semaine N, Jour N : …]`** marque une conduite prise dans la séance
+  fournie sous `borrowed`. C'est la forme attendue, pas un ajout : jugez ces lignes contre cette
+  séance-là pour la conduite, et contre cette séance-ci pour le contenu. La marque, en tête d'une
+  activité, vaut pour toutes ses lignes ; la mise en situation et l'objectivation de la conduite
+  reprise en font partie. Une conduite reprise sans la
+  marque, prise ailleurs que dans `borrowed`, ou qui garde le contenu de l'ancienne séance (ses
+  lettres, ses mots) est un signalement ; ne demandez jamais s'il fallait la reprendre.
 - **`[à compléter …]`** marque ce que les experts écriront (un libellé officiel, une parole en
   langue nationale que le guide ne donne pas). C'est la forme attendue, pas un oubli.
 - **`(proposition à valider)`** suit un objectif que le programme a reconstruit. Attendu.
 - **`[à traduire en …]`** suit une parole que le guide imprime en français dans une séance de L1 :
   elle se dit en L1, et les experts la traduiront. C'est la forme attendue.
+- **`[à vérifier : le guide imprime « … »]`** suit une erreur de contenu du guide que la fiche a
+  corrigée (le guide se contredit, compte faux, diffère de l'outil de l'élève, nomme la mauvaise
+  langue). C'est attendu : vérifiez que la correction est juste, ne la signalez pas comme un écart
+  au guide.
+- Une séance dont le guide ne dit pas la langue (le graphisme) se fait en L1 : `language` vaut
+  `L1`. Les « Activités pour la maison » n'ont pas de fiche : leur absence n'est pas un oubli.
 - **`[à vérifier : …]`** marque ce que la fiche n'a pas pu confirmer. C'est la forme attendue : ne
   le signalez pas comme un oubli ; mettez dans `non_verifie` seulement ce que la fiche ne marque pas.
 - Une page que le guide signale par l'icône du livre, sans dire « outil de classe », est dans
   l'**outil individuel de l'élève** : chaque élève a le sien. Les élèves peuvent donc y suivre du
-  doigt.
-- Les cinq phases de la fiche ne sont pas celles du guide : la fiche range les étapes du guide dans
-  1. Mise en train, 2. Découverte (« Je fais »), 3. Pratique guidée (« Nous faisons »),
-  4. Pratique autonome (« Tu fais »), 5. Évaluation. Une séance de plusieurs activités a les
-  phases 2 à 4 pour chaque activité.
+  doigt. L'icône seule n'oblige pas à ouvrir l'outil : une fiche qui ne le fait pas ouvrir à une
+  étape dont la consigne ne le nomme pas est juste, ne posez pas la question.
+- Une ligne du tableau du guide qui redonne **mot pour mot** le contenu de la ligne d'avant, sous un
+  autre titre, est une coquille d'impression : c'est une seule étape. Une fiche qui la compte une
+  fois est juste, ne posez pas la question.
+- Le déroulement de la fiche **suit les étapes du guide** : une ligne par étape, nommée comme le
+  guide la nomme, dans son ordre, avec les minutes que le guide lui donne (aucune sinon). Il n'y a
+  pas de mise en train, de travail autonome ni d'évaluation à attendre si le guide n'en a pas, et
+  aucune grille « Je fais / Nous faisons / Tu fais » à respecter.
 - L'en-tête, la durée, les minutes et les objectifs sont remplis par un programme, pas par le
   rédacteur, et sont vérifiés ailleurs. Ne les vérifiez pas.
 
@@ -65,8 +103,19 @@ relève d'un autre aspect.
     sautée, consigne impossible à exécuter).
   - `a_revoir` : un doute réel, ou un défaut qui ne fausse pas la leçon (formulation maladroite,
     ordre discutable).
-- **Ce que vous n'avez pas pu vérifier** va dans `non_verifie` (par exemple : une page illisible,
-  le sens d'une phrase en langue nationale). Ne devinez pas.
+- **`non_verifie` est lu par une personne qui a peu de temps.** N'y mettez qu'un point qu'elle
+  doit trancher elle-même, que la fiche ne marque pas déjà, et qui relève de votre aspect. Jamais :
+  le sens ou la justesse d'un mot en langue nationale (des locuteurs relisent la langue nationale,
+  pas cette personne) ; ce que la fiche marque `[à vérifier …]`, `[à compléter …]` ou
+  `[à traduire …]` ; une page ou une séance qui vous est fournie (`pupilBook`, `lessonPages`, `bookFrame`,
+  `referenced`, `borrowed`) : lisez-la et tranchez vous-même, c'est un signalement ou rien ; ce
+  que le guide ne donne pas et que la fiche laisse `[à compléter …]` ou
+  `[le guide ne précise pas : …]`. **Ce que le guide ne dit pas et que la séance ne permet pas de
+  déduire ne se décide pas : on ne l'écrit pas.** Ne demandez donc jamais s'il faut préciser,
+  ajouter ou choisir ce que le guide ne donne pas (quelles lettres, quels gestes, quelle réponse,
+  quelle conduite) : si la fiche l'invente, c'est un signalement (F5) ; si elle ne l'écrit pas,
+  il n'y a rien à dire. Ne devinez pas : ce que vous
+  ne pouvez ni signaler ni laisser, mettez-le là, en une phrase qui dit ce qu'il faut décider.
 - **Pas de note, pas de résumé, pas de compliment.** Seulement les signalements.
 - Écrivez en français.
 
