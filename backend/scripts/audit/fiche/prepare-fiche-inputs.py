@@ -13,10 +13,20 @@ activity with none of its own borrows, the pupil's-book pages it cites (with any
 hand-checked note on them), and the other book pages of its lesson, which it may use uncited. The writer reads FICHE_FORMAT.md and this file, and returns the fiche's
 content; render-fiches.mjs lays it out.
 
+Each input also carries what the free checks after writing read (judge/fiche-checks.mjs): the words
+only its methods' examples print (`exampleOnly`), and what each book page holds (`pageFacts`).
+
+An activity with no conduct of its own borrows only the same activity written out earlier. Any other
+is listed in <dir>/no-conduct.json, with the earlier séance that could lend its method, for a
+reviewer to decide once per kind of activity in conduct-decisions.json (borrow it, propose a
+conduct, or leave the « [le guide ne précise pas …] » line).
+
 Usage (from backend/):
   python3 -I scripts/audit/fiche/prepare-fiche-inputs.py --batch <batch.json> \\
-      --graph <knowledge_graph.json> [--compare-graph <other knowledge_graph.json>] --out <dir>
-Writes <dir>/inputs/<fiche>.json and <dir>/fiches.json (the list of fiches to produce).
+      --graph <knowledge_graph.json> [--compare-graph <other knowledge_graph.json>] --out <dir> \\
+      [--decisions conduct-decisions.json]
+Writes <dir>/inputs/<fiche>.json, <dir>/fiches.json (the list of fiches to produce) and
+<dir>/no-conduct.json.
 """
 
 import argparse
@@ -317,11 +327,15 @@ def borrowed_entry(graph, week, day, source_id, borrowed_for, source_activity, b
             "title": props.get("description", ""), "activity": source_activity, "text": block}
 
 
-def borrowed_demarches(graph, in_order, activity_id, routines):
+def borrowed_demarches(graph, in_order, activity_id, routines, decisions):
     """For each activity of the séance that gives no teaching steps and follows no routine, the latest
-    earlier séance of the same kind that does: preferably the same activity written out, else that
-    séance's written-out text as a whole (« L'outil de classe » takes its method from « L'organisation
-    d'un livre »)."""
+    earlier séance of the same kind that writes the SAME activity out. Returns (borrowed, unresolved).
+
+    An earlier séance that writes out only a different activity is a guess at the method, not the
+    method: week 3's « La phrase dans un texte » borrowed week 1's « L'organisation d'un livre » and
+    had the pupils open and close their book. So such a séance is borrowed whole only when a reviewer
+    decided so for that kind of activity (conduct-decisions.json); otherwise the activity is
+    unresolved, listed in no-conduct.json for the reviewer to decide once per kind."""
     text = graph.props(activity_id).get("content") or ""
     titles = seance_activity_titles(graph, activity_id)
     routine_names = [review_batch.comparable(routine["name"]).casefold() for routine in routines]
@@ -331,10 +345,10 @@ def borrowed_demarches(graph, in_order, activity_id, routines):
     kind = seance_kind(graph.props(activity_id).get("description"))
     position = next((i for i, (_, _, node) in enumerate(in_order) if node == activity_id), None)
     if not missing or kind == GENERIC or position is None:
-        return []
+        return [], []
     earlier = [(week, day, node) for week, day, node in reversed(in_order[:position])
                if seance_kind(graph.props(node).get("description")) == kind]
-    found = []
+    found, unresolved = [], []
     for title in missing:
         match = next(
             ((week, day, node, source_title, block)
@@ -347,16 +361,93 @@ def borrowed_demarches(graph, in_order, activity_id, routines):
             week, day, node, source_title, block = match
             found.append(borrowed_entry(graph, week, day, node, title, source_title, block))
             continue
-        if kind.startswith(GENERIC):
-            continue  # a « Lecture L1 » séance shares only its activities with the one before
-        written_out = next(((week, day, node) for week, day, node in earlier if written_out_blocks(graph, node)), None)
-        if written_out:
+        # A « Lecture L1 » séance shares only its activities with the one before, never its whole text.
+        written_out = None if kind.startswith(GENERIC) else next(
+            ((week, day, node) for week, day, node in earlier if written_out_blocks(graph, node)), None)
+        decision = decisions.get(activity_kind(title))
+        if written_out and decision and decision.get("borrow"):
             week, day, node = written_out
             found.append(borrowed_entry(graph, week, day, node, title, None, graph.props(node).get("content") or ""))
-    return found
+            continue
+        candidate = None
+        if written_out:
+            week, day, node = written_out
+            candidate = {"week": week, "day": day, "title": graph.props(node).get("description", "")}
+        unresolved.append({"activity": title, "kind": activity_kind(title), "candidate": candidate, "decision": decision})
+    return found, unresolved
 
 
-def fiche_input(graph, course_id, edition, place, activity_id, number, on_page, above, in_order):
+# A reviewer's decision on an activity the guide gives no conduct for, keyed by the activity's kind:
+# {"borrow": true} takes the earlier séance's method whole; {"proposal": "…"} lets the fiche propose
+# a conduct, under the « [proposition …] » mark FICHE_FORMAT.md describes; {"none": true} leaves the
+# « [le guide ne précise pas …] » line.
+DECISIONS = HERE / "conduct-decisions.json"
+
+
+def proposals_for(unresolved):
+    """The reviewer's proposals, appended to the séance's text where the writer and judge read them."""
+    return "".join(f"\n\n[Décision du relecteur : {entry['decision']['proposal']}]"
+                   for entry in unresolved if (entry["decision"] or {}).get("proposal"))
+
+
+WORD = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)*")
+# A word printed in this few séances of the edition, or fewer, is the content of a lesson (« dara »,
+# « Penda », « jangitkaa »), not the vocabulary of the guide's methods, which recurs in many.
+RARE_IN_EDITION = 3
+
+
+def words_of(text):
+    return {word.casefold() for word in WORD.findall(text or "") if len(word) >= 3}
+
+
+def edition_word_counts(graph, in_order):
+    """word → in how many séances of the edition it is printed."""
+    counts = collections.Counter()
+    for _week, _day, node in in_order:
+        props = graph.props(node)
+        counts.update(words_of(f"{props.get('description', '')}\n{props.get('content') or ''}"))
+    return counts
+
+
+# Where a method's EXAMPLE lesson starts on a line, rather than the method itself: « Exemple : … »,
+# « Situation 1 : … », and the answer the teacher demonstrates, « … Je dis : dans les mots dara et
+# radi … ». The rest of a routine — its teacher script, in French or in the national language — is
+# the method, and a fiche reuses it on purpose.
+EXAMPLE_START = re.compile(r"^\W*(?:exemples?|ex\.|situation\s*\d*)\s*:|\bje dis\s*:", re.IGNORECASE)
+
+
+def example_lines(texts):
+    """The example part of each line that has one: from its marker to the end of the line."""
+    return [line[match.start():] for text in texts for line in text.split("\n") if (match := EXAMPLE_START.search(line))]
+
+
+def example_only_words(own_sources, example_sources, word_counts):
+    """The words of a routine's or a borrowed séance's EXAMPLE that this séance does not have: the
+    example belongs to another lesson, and a fiche that says « dara et radi » or « Nam o jangitkaa o
+    ñuxur ? » teaches that lesson's content instead of its own. The free check after writing
+    (judge/fiche-checks.mjs) sends a fiche back to the writer when it uses one."""
+    own = set().union(*map(words_of, own_sources))
+    example = set().union(*map(words_of, example_sources)) if example_sources else set()
+    return sorted(word for word in example - own if word_counts[word] <= RARE_IN_EDITION)
+
+
+# A row of letters or syllables in the pupil's book starts with its symbol.
+ROW_SYMBOLS = "★▲■●♥☾"
+
+
+def page_facts(pages):
+    """What a writer has been seen to get wrong about a page, read off it once: how many rows of
+    letters it prints, and whether any of them holds a capital (« p. 10 » holds none)."""
+    facts = []
+    for page in pages:
+        rows = [line for line in page["content"].split("\n") if line.strip()[:1] in ROW_SYMBOLS]
+        if rows:
+            facts.append({"page": page["page"], "rows": len(rows), "capitals": any(c.isupper() for row in rows for c in row)})
+    return facts
+
+
+def fiche_input(graph, course_id, edition, place, activity_id, number, on_page, above, in_order, decisions, word_counts):
+    """The séance's input file, and its activities whose conduct no source gives (see borrowed_demarches)."""
     week, lesson, day = place
     props = graph.props(activity_id)
     metadata = props.get("metadata") or {}
@@ -365,11 +456,21 @@ def fiche_input(graph, course_id, edition, place, activity_id, number, on_page, 
     routines = graph.routines_of_activity(activity_id)
     referenced = referenced_seances(graph, on_page, above, activity_id, props.get("content") or "")
     # A refer-back already says how to conduct the séance, and a routine how to conduct its activity.
-    borrowed = [] if referenced else borrowed_demarches(graph, in_order, activity_id, routines)
+    borrowed, unresolved = ([], []) if referenced else borrowed_demarches(graph, in_order, activity_id, routines, decisions)
     course_name = graph.props(course_id).get("description", "")
     cited = pupil_book_pages(graph, activity_id)
     book = book_pages(graph, course_id, tome)
-    return {
+    text = (props.get("content") or "") + proposals_for(unresolved)
+    pupil_pages = {
+        "pupilBook": cited,
+        "lessonPages": lesson_pages(book, week, lesson, {page["page"] for page in cited}),
+        "bookFrame": book_frame(book, ABOUT_THE_BOOK.search(f"{props.get('description', '')} {props.get('content') or ''}")),
+    }
+    own_sources = [props.get("description", ""), text, json.dumps(graph.standards_of(activity_id), ensure_ascii=False),
+                   json.dumps(referenced, ensure_ascii=False), json.dumps(pupil_pages, ensure_ascii=False),
+                   json.dumps(book_checks(metadata), ensure_ascii=False)]
+    example_sources = example_lines([step for routine in routines for step in routine["steps"]] + [entry["text"] for entry in borrowed])
+    data = {
         "number": number,
         "header": {
             "course": course_name, "edition": edition, "week": week, "lesson": lesson, "day": day,
@@ -384,15 +485,16 @@ def fiche_input(graph, course_id, edition, place, activity_id, number, on_page, 
         "activities": [{"number": a.get("number"), "title": a.get("title") or "", "minutes": a.get("minutes")} for a in activities],
         "minutes": sum(a.get("minutes") or 0 for a in activities) or None,
         "standards": graph.standards_of(activity_id),
-        "text": props.get("content") or "",
+        "text": text,
         "routines": routines,
         "referenced": referenced,
         "borrowed": borrowed,
-        "pupilBook": cited,
-        "lessonPages": lesson_pages(book, week, lesson, {page["page"] for page in cited}),
-        "bookFrame": book_frame(book, ABOUT_THE_BOOK.search(f"{props.get('description', '')} {props.get('content') or ''}")),
+        **pupil_pages,
         "bookChecks": book_checks(metadata),
+        "pageFacts": page_facts([*cited, *pupil_pages["lessonPages"], *pupil_pages["bookFrame"]]),
+        "exampleOnly": example_only_words(own_sources, example_sources, word_counts),
     }
+    return data, unresolved
 
 
 def main():
@@ -401,7 +503,12 @@ def main():
     parser.add_argument("--graph", required=True)
     parser.add_argument("--compare-graph")
     parser.add_argument("--out", required=True)
+    parser.add_argument("--decisions", default=str(DECISIONS),
+                        help="a reviewer's decisions on activities with no conduct (default: conduct-decisions.json)")
     args = parser.parse_args()
+    decisions_path = pathlib.Path(args.decisions)
+    decisions = {review_batch.comparable(kind).casefold(): decision
+                 for kind, decision in (json.loads(decisions_path.read_text()) if decisions_path.exists() else {}).items()}
 
     batch = json.load(open(args.batch))
     edition, weeks = batch["edition"], review_batch.week_range(batch["weeks"])
@@ -413,10 +520,11 @@ def main():
     above = {name: seances_above(graph, edition) for name, graph in graphs.items()}
     courses = {name: graph.course(edition) for name, graph in graphs.items()}
     in_order = {name: seances_in_order(graph, edition) for name, graph in graphs.items()}
+    word_counts = {name: edition_word_counts(graph, in_order[name]) for name, graph in graphs.items()}
 
     out = pathlib.Path(args.out)
     (out / "inputs").mkdir(parents=True, exist_ok=True)
-    fiches, rank, number = [], collections.Counter(), 0
+    fiches, no_conduct, rank, number = [], [], collections.Counter(), 0
     for seance in batch["seances"]:
         week, day = (review_batch.number_in(part) for part in seance["where"].split(" · ")[:2])
         title = review_batch.comparable(graphs["ours"].props(seance["node"]).get("description"))
@@ -433,13 +541,19 @@ def main():
                 continue
             lesson, activity_id = found
             fiche_id = f"{seance['id']}-{name}"
-            data = fiche_input(graphs[name], courses[name], edition, (week, lesson, day), activity_id, number, pages[name], above[name], in_order[name])
+            data, unresolved = fiche_input(graphs[name], courses[name], edition, (week, lesson, day), activity_id, number,
+                                           pages[name], above[name], in_order[name], decisions, word_counts[name])
+            no_conduct += [{"fiche": fiche_id, "week": week, "day": day, "title": data["title"], **entry} for entry in unresolved]
             (out / "inputs" / f"{fiche_id}.json").write_text(json.dumps(data, ensure_ascii=False, indent=1))
             fiches.append({"fiche": fiche_id, "seance": seance["id"], "graph": name, "heading": seance["heading"]})
 
     (out / "fiches.json").write_text(json.dumps(fiches, ensure_ascii=False, indent=1))
+    (out / "no-conduct.json").write_text(json.dumps(no_conduct, ensure_ascii=False, indent=1))
     by_graph = collections.Counter(f["graph"] for f in fiches)
     print(f"{len(fiches)} fiches to write: " + ", ".join(f"{n} from {g}" for g, n in by_graph.items()))
+    undecided = sorted({entry["kind"] for entry in no_conduct if not entry["decision"]})
+    if undecided:
+        print(f"{len(undecided)} kind(s) of activity with no conduct and no decision (no-conduct.json): " + "; ".join(undecided))
 
 
 if __name__ == "__main__":

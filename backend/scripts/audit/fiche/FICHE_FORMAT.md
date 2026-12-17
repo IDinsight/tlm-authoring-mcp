@@ -96,6 +96,18 @@ sans rédacteur. Le rédacteur écrit le reste, dans la forme JSON décrite à l
   laisse à l'enseignant(e). Tout ce qui ne porte ni ◊ ni une de ces marques doit se retrouver dans
   la séance ou dans sa démarche. À l'inverse, une étape que la démarche donne ne porte jamais ◊,
   même quand la fiche en complète le contenu.
+- **Les mots de l'exemple (`exampleOnly`).** Ce sont les mots que seuls les exemples des démarches
+  de la séance impriment (`routines`, `borrowed`) : « Exemple : … », « Situation 1 : … », la réponse
+  que E montre (« Je dis : dans les mots dara et radi… »). L'exemple appartient à une autre leçon :
+  la fiche n'emploie aucun de ces mots. Elle met à la place le contenu de cette séance, ou
+  `[à compléter …]` quand la séance ne le donne pas. Un contrôle automatique renvoie au rédacteur
+  une fiche qui en emploie un.
+- **Ce que porte une page (`pageFacts`).** Pour chaque page de l'outil de l'élève fournie : combien
+  de rangées de lettres elle imprime, et si l'une d'elles porte une majuscule. Une page sans
+  majuscule (`capitals: false`) n'est jamais citée pour des majuscules. Celles que la séance fait
+  chanter ou lire viennent du tableau ou d'une autre page, et la fiche dit d'où.
+- **Un procédé que la séance ne nomme pas n'est pas ajouté.** Le procédé La Martinière (PLM, sur
+  ardoise) n'apparaît que là où la séance ou sa démarche le demandent ; une étape orale reste orale.
 
 ## L'identité de la séance
 
@@ -151,7 +163,8 @@ guide. Il n'y a pas de grille de phases à remplir : les lignes viennent du guid
 - **L'ordre est celui du guide**, même quand un temps mené avec toute la classe vient après un
   travail en groupes : la fiche ne déplace aucune étape. L'objectivation est là où le guide la met.
 - **Une activité dont la séance ne donne pas la conduite suit la dernière séance du même genre qui
-  la donne.** Le guide écrit un genre de séance en entier la première fois (« Je fais / Nous faisons /
+  la donne** — la même activité, écrite en entier ; une séance plus ancienne n'est reprise en entier
+  pour une autre activité que sur décision du relecteur. Le guide écrit un genre de séance en entier la première fois (« Je fais / Nous faisons /
   Tu fais »), puis n'imprime souvent plus que les noms de ses étapes. Cette séance plus ancienne est
   fournie sous `borrowed`, une entrée par activité (`for` : l'activité de cette séance ; `activity` :
   l'activité reprise, ou rien quand c'est la séance entière). La fiche en suit la conduite, étape par

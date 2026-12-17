@@ -44,6 +44,7 @@ flowchart TD
 | `providers/` | Anthropic, Gemini, OpenAI behind one `complete({system, parts, schema})` |
 | `write-fiche.mjs` | the writer: one call, a first draft or a rewrite with flags |
 | `write-and-judge.mjs` | the loop; its output is a work directory the impartial judge can read |
+| `fiche-checks.mjs` | free checks after each draft, no model: a word of another lesson's example, a sigle or a procedure no source gives, capitals on a page that prints none. What they find goes back to the writer once before the judge reads the draft |
 | `judge-fiches.mjs` | judge a batch through an API, or through an agent (`--requests` / `--collect`) |
 | `compare-judges.mjs` | two judges (and experts) side by side |
 | `report.mjs`, `fiche-source.mjs` | the page a person reads; the fiche as labelled lines |

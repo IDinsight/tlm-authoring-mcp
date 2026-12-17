@@ -5,6 +5,8 @@
  * expert", and the chatbot serves only fiches an expert approved.
  *
  *   round 1   the writer writes the fiche from its séance            (write-fiche.mjs)
+ *             free checks read it, no model (fiche-checks.mjs); what they find goes back to the
+ *             writer once before the judge is paid to read the draft
  *             the judge reads it against the guide's pages            (judge-core.mjs)
  *   then      if the judge lays a flag on the fiche itself, the writer rewrites it with those
  *             flags in hand, and the judge reads the new draft afresh
@@ -41,6 +43,7 @@
  */
 import { copyFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { checkFiche } from "./fiche-checks.mjs";
 import { addUsage, hasErrors, inPool, judgeFiche, promptVersion, readJson, summarize, usageOf, writerFixable } from "./judge-core.mjs";
 import { providerNamed } from "./providers/index.mjs";
 import { renderReport, verdictOf } from "./report.mjs";
@@ -76,6 +79,20 @@ export async function loopOne({ fiche, provider, out, pagesDir, maxRounds, versi
       writerError = `writer, round ${round}: ${provider.describeError(error)}`;
       break;
     }
+    // What the free checks find goes back to the writer once, before the judge reads the draft.
+    const checked = checkFiche(input, content);
+    if (checked.length) {
+      writeJson(join(out, "rounds", `${fiche.fiche}.r${round}.checks.json`), checked);
+      try {
+        const fixed = await writeFiche({ provider, input, rewrite: { content, flags: checked, fromChecks: true, ...(notes ? { notes } : {}) } });
+        content = fixed.content;
+        usages.push(fixed.usage);
+      } catch (error) {
+        writerError = `writer after checks, round ${round}: ${provider.describeError(error)}`;
+        break;
+      }
+    }
+    const checksLeft = checkFiche(input, content).length;
     writeJson(join(out, "rounds", `${fiche.fiche}.r${round}.content.json`), content);
 
     const aspects = await judgeFiche({ provider, input, content, pagesDir });
@@ -84,7 +101,7 @@ export async function loopOne({ fiche, provider, out, pagesDir, maxRounds, versi
     writeJson(join(out, "rounds", `${fiche.fiche}.r${round}.verdict.json`), verdict);
 
     const fixable = writerFixable(verdict);
-    rounds.push({ round, verdict: verdictOf(verdict), fixable: fixable.length, errors: hasErrors(verdict) });
+    rounds.push({ round, checks: checked.length, checksLeft, verdict: verdictOf(verdict), fixable: fixable.length, errors: hasErrors(verdict) });
     if (hasErrors(verdict) || fixable.length === 0) break;
     rewrite = { content, flags: fixable, ...(notes ? { notes } : {}) };
   }
