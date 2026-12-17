@@ -70,8 +70,8 @@ sans rédacteur. Le rédacteur écrit le reste, dans la forme JSON décrite à l
     l'alphabet » à la fin d'une séance où l'on ne chante pas) : elle se limite à ce que la séance
     a fait ;
   - **la mauvaise langue nommée** (« en wolof » dans l'édition seereer) ;
-  - **un mot à retrouver dans un texte qui ne le contient pas** : il est écrit à part au tableau
-    (ou sur une étiquette), et les élèves l'y retrouvent.
+  - **un mot à retrouver dans un texte qui ne le contient pas** : voir « Un mot à retrouver qui
+    n'est pas dans le texte » (la fiche met la marque, elle n'invente pas où l'écrire).
 
   Une correction ne compose jamais de langue nationale : si elle demande un mot nouveau (un autre
   mot avec une syllabe répétée), l'élément est retiré ou remplacé par
@@ -144,6 +144,13 @@ sans rédacteur. Le rédacteur écrit le reste, dans la forme JSON décrite à l
   « Activités pour la maison » n'est ni lu ni travaillé en classe.
 - **Les abréviations du guide ne sont pas du contenu.** « etc. », « ekn. » et leurs pareils
   ferment une liste : on ne les dicte pas, on ne les fait ni lire ni écrire.
+- **Un mot à retrouver qui n'est pas dans le texte.** L'acquisition globale fait d'abord retrouver
+  un mot dans le texte que E vient de lire en pointant chaque mot, puis le fait lire, mémoriser,
+  « dessiner », afficher, et reconnaître par un jeu. Pour un mot de la liste que ce texte ne contient
+  pas, seule la première étape est impossible : à sa place, la fiche écrit
+  `[le guide ne précise pas : où montrer « … », absent du texte]`, sans inventer où l'écrire (ni
+  « à part au tableau », ni une étiquette qu'elle choisirait). Les étapes suivantes de la démarche
+  restent, pour ce mot comme pour les autres, avec ce mot.
 - **Les autres pages de la leçon.** `lessonPages` donne les pages de l'outil de la même leçon que la
   séance ne cite pas. Une séance s'en sert souvent sans le dire : le graphisme trace ce que montre
   l'encadré « main qui écrit », la remédiation reprend une rangée de la leçon. Quand la séance fait
@@ -174,20 +181,26 @@ guide. Il n'y a pas de grille de phases à remplir : les lignes viennent du guid
   travail en groupes : la fiche ne déplace aucune étape. L'objectivation est là où le guide la met.
 - **Une activité dont la séance ne donne pas la conduite suit la dernière séance du même genre qui
   la donne** — la même activité, écrite en entier ; une séance plus ancienne n'est reprise en entier
-  pour une autre activité que sur décision du relecteur. Le guide écrit un genre de séance en entier la première fois (« Je fais / Nous faisons /
-  Tu fais »), puis n'imprime souvent plus que les noms de ses étapes. Cette séance plus ancienne est
+  pour une autre activité que sur décision du relecteur. Le guide écrit un genre de séance en
+  entier la première fois (« Je fais / Nous faisons / Tu fais »), puis n'imprime souvent plus que les noms de ses étapes. Cette séance plus ancienne est
   fournie sous `borrowed`, une entrée par activité (`for` : l'activité de cette séance ; `activity` :
   l'activité reprise, ou rien quand c'est la séance entière). La fiche en suit la conduite, étape par
   étape, avec le contenu de **cette** séance (ses lettres, ses mots, ses pages, ses noms d'étapes) et
   jamais celui de l'ancienne. La première ligne de l'activité porte la marque
   `[démarche reprise de la Semaine 1, Jour 3 : le guide ne la redonne pas ici]` (la semaine et le
-  jour de l'entrée) ; elle vaut pour toutes les lignes de l'activité. L'entrée et la sortie de la
-  conduite reprise (sa mise en situation, son « Expérience d'apprentissage », son objectivation)
-  viennent avec elle, à la place qu'elles y ont, appliquées à cette séance. Quand l'ancienne séance a
+  jour de l'entrée) ; elle vaut pour toutes les lignes de l'activité. Quand la séance reprise fait
+  **la même activité** (`activity` nommé), l'entrée et la sortie de sa conduite (sa mise en
+  situation, son « Expérience d'apprentissage », son objectivation) viennent avec elle, à la place
+  qu'elles y ont, appliquées à cette séance. Quand c'est une **autre activité** reprise en entier
+  (`activity` vide), sa mise en situation et son « Expérience d'apprentissage » parlent de son
+  exercice à elle (« trois élèves racontent ce qu'ils ont fait depuis ce matin ») : elles ne sont
+  pas reprises ; seule l'objectivation l'est (« Qu'est-ce qu'on a appris aujourd'hui ? »). Quand l'ancienne séance a
   d'autres étapes que celle-ci, les étapes et leur ordre restent ceux de cette séance ; seule la
   **façon** de conduire est reprise (E montre, tous ensemble, puis un LV à la fois), jamais
   l'**exercice** de l'ancienne : « Aller à une page » fait chercher une page aux élèves, même si la
-  séance reprise leur faisait ouvrir et fermer le livre. Une étape que rien ne permet de conduire garde
+  séance reprise leur faisait ouvrir et fermer le livre. Une ligne reprise qui n'a de sens qu'avec
+  l'exercice de l'ancienne (« Essaie avec deux à trois LVs » sans rien à essayer) n'est pas gardée
+  vide : elle est retirée. Une étape que rien ne permet de conduire garde
   `[le guide ne précise pas : la conduite de l'étape]`, sauf quand `text` porte une décision du
   relecteur qui permet d'en proposer une : l'étape se conduit alors comme la fiche le propose, sous
   la marque `[proposition : le guide ne donne pas la conduite de cette étape]` en tête de l'étape
@@ -203,7 +216,8 @@ guide. Il n'y a pas de grille de phases à remplir : les lignes viennent du guid
   étape sans minutes imprimées a `minutes: null`.
 - Chaque ligne a ce que fait l'enseignant(e) (consignes, paroles entre « »), ce que font les élèves
   (tâches et réponses attendues) et une modalité, telle que l'étape la donne ou la laisse déduire
-  (Collectif, Petits groupes, Individuel, Binômes, PLM…).
+  (Collectif, Petits groupes, Individuel, Binômes, PLM…). Une modalité que l'étape ne donne pas et
+  ne laisse pas déduire est `[le guide ne précise pas]`.
 
 ## Écrire les puces
 
@@ -220,12 +234,14 @@ d'œil et se faire telle quelle.
 - **Une puce dit ce que fait quelqu'un.** Ni un titre (« Acquisition globale de mots »), ni une
   étiquette (« consigne de classement à formuler »), ni « aide à corriger les erreurs » sans dire
   comment : « En cas d'erreur, montre de nouveau la lettre, la nomme et la fait répéter. »
-- **Rien d'ambigu.** Pas d'alternative que la fiche ouvre d'elle-même (« sur l'ardoise ou au
-  tableau ») : la fiche choisit. Mais quand c'est **le guide** qui laisse le choix (« sur des
-  étiquettes ou dans le livre »), la fiche garde les deux, dans une seule puce, et le choix revient
-  à l'enseignant(e) : « Fait lire les mots sur les étiquettes ou dans l'outil de l'élève, p. 46. »
-  La suite de la séance reste valable pour les deux. Pas de « son camarade » quand on peut lire « le camarade de E » : « l'autre élève du
-  binôme ». Un pronom renvoie à un nom de la même puce.
+- **Rien d'ambigu.** La fiche n'ouvre pas d'alternative d'elle-même (« sur l'ardoise ou au
+  tableau »). Elle ne tranche pas non plus à la place du guide : quand le guide ne dit pas où ni
+  comment, elle écrit ce qu'il dit, suivi de `[le guide ne précise pas : …]`. Quand c'est **le
+  guide** qui laisse le choix (« sur des étiquettes ou dans le livre »), la fiche garde les deux,
+  dans une seule puce, et le choix revient à l'enseignant(e) : « Fait lire les mots sur les
+  étiquettes ou dans l'outil de l'élève, p. 46. » La suite de la séance reste valable pour les deux.
+- **Qui fait quoi se lit sans hésiter.** Pas de « son camarade » quand on peut lire « le camarade
+  de E » : « l'autre élève du binôme ». Un pronom renvoie à un nom de la même puce.
 - **Un français juste.** Accords, conjugaison, prépositions (« la réponse attendue dans le guide »,
   « la paire prononcée »). Ce que la fiche cite du guide garde ses fautes de français ; ce que la
   fiche rédige elle-même est en français juste.
