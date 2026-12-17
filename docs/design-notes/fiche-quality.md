@@ -383,7 +383,10 @@ flowchart TD
   batch, and only the ones they flag go to an expert.
 
 Each mistake goes into an **error log** (batch, edition, fiche, level, source, fix). The log is
-what produces the per-batch trend.
+what produces the per-batch trend. It lives in
+[`backend/scripts/audit/fiche/DEFECTS.md`](../../backend/scripts/audit/fiche/DEFECTS.md): one entry
+per confirmed defect, with its cause, its fix and how to find the other fiches it touches
+(`judge/recheck.mjs` reruns the free checks over fiches already written).
 
 ## Release, and correcting a fiche already sent
 
