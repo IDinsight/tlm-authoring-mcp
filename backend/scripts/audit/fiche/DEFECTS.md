@@ -204,6 +204,40 @@ redone.
 - Also: « the fiche chooses » (Rien d'ambigu) contradicted « never write a choice the guide does not
   make »; the fiche now marks instead of choosing, its modality included.
 
+### D18 · A correction note can itself add an invention — 2026-12-17
+
+- **Seen:** the D14 note told the writer to play the recognition game « avec la liste de mots du
+  guide »; the guide says only « Fait jouer à la reconnaissance du mot ». Five fiches then named a
+  word list the guide never gives (Seereer w01–02 s061, w06 s029, w07 s029; Wolof w01–02 s061,
+  w04 s028), and the judge rightly flagged it.
+- **Cause:** a note written from memory of the method, not from the page.
+- **Fix:** notes quote the guide's own words for the step they correct. Redone 2026-12-17: all 5 ready.
+
+### D19 · A séance with no subject banner loses its borrowed method — open
+
+- **Seen:** Seereer w20 s025. Guide p. 104 prints a Consolidation/Exploitation block with no subject
+  banner; it is the day's French (L2) part, but the graph tags it L1, and its input came with no
+  method and no « séance précédente » content (its sibling s026 got both). The fiche invents a
+  role-play and a substitution exercise.
+- **Fix:** to do, in `prepare-fiche-inputs.py`: resolve « séance précédente » for this block as for
+  s026. Held until then.
+
+### D20 · Langage L1 Séance 1 borrowed the Séance 2 method — decision 2026-12-17
+
+- **Seen:** Pulaar w17 and w18, Seereer w18, Wolof w18, Séance 1 (day 1): the guide prints only the
+  content (sounds, situation, dialogue, vocabulary, conjugation). The builder borrowed week 15's
+  method, which is Séance 2's Exploitation, so the fiche opened with « recall the dialogue » on the
+  day the dialogue is first taught.
+- **Fix:** `conduct-decisions.json`, `langage l1` → `none` (Karimou): one line per printed rubric,
+  marked « [le guide ne précise pas : la conduite de l'étape] ». The 4 fiches redone: all ready.
+
+### D21 · Two page decisions, 2026-12-17
+
+- **The page the guide names beats the home-work rule** when that page's only reading text sits
+  under « Activités pour la maison » (Wolof w21 s013, p. 78). In `FICHE_FORMAT.md` and the judge.
+- **Letters the guide lists but no row prints** (Seereer w04 s030: j-J k-K l-L m-M against the grid
+  of p. 33): read them as the guide prints them, with « [à vérifier : …] ». Both fiches redone: ready.
+
 ### Released by a person, 2026-12-17
 
 A held fiche can be released by hand; its record in `loop.json` then carries `released` (who,
@@ -212,7 +246,12 @@ when, why), and the next `--force` run judges it afresh. Released on Karimou's d
   titles: the fiche goes out with its marks, and the teacher builds the remediation from the week's
   gaps; and two other séances whose guide names a step without its conduct (Seereer w16 s012,
   Wolof w06 s010);
-- Seereer w01–02 s025 and s062, which follow the reviewer's notes the judge cannot see (D13).
+- Seereer w01–02 s025 and s062, and Pulaar w01–02 s025, which follow the reviewer's notes the judge
+  cannot see (D13);
+- Pulaar w07 s012, whose spelling check read the misextracted « ñedde » where the page prints
+  « ñeɗɗe » (D5); Wolof w18 s028, whose ◊ correction gesture the judge did not know was allowed
+  (judge fixed, D17);
+- 7 fiches whose every remaining flag the page check found false (record carries the verdicts).
 
 ### Earlier checks, for the record
 

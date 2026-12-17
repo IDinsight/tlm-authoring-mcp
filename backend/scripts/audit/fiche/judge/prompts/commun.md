@@ -39,7 +39,9 @@ relève d'un autre aspect.
   réponse sur l'ardoise, tous en même temps).
 - Une puce qui commence par **◊** est un ajout que le guide ne donne pas mais qui se **déduit** de
   la séance (le contenu de la séance appliqué à une étape nommée, un geste de classe, un critère
-  d'atteinte qui redit l'OS). Il est permis. Vous le signalez s'il contredit le guide ou
+  d'atteinte qui redit l'OS). Il est permis. Reprendre une erreur en montrant de nouveau, en nommant
+  et en faisant répéter (« ◊ En cas d'erreur, montre de nouveau l'étiquette, lit le mot et le fait
+  répéter. ») est un geste de classe : ne le signalez pas. Vous le signalez s'il contredit le guide ou
   l'objectif, s'il est inadapté à la classe, ou s'il **choisit** ce que le guide ne dit pas (voir
   F5).
 - **`[le guide ne précise pas : …]`** marque ce que le guide laisse à l'enseignant(e) (quelles
@@ -71,7 +73,8 @@ relève d'un autre aspect.
   au guide.
 - Une séance dont le guide ne dit pas la langue (le graphisme) se fait en L1 : `language` vaut
   `L1`. Les « Activités pour la maison » n'ont pas de fiche : leur absence n'est pas un oubli, et
-  ce que l'outil de l'élève imprime sous ce bandeau n'est ni lu ni travaillé en classe.
+  ce que l'outil de l'élève imprime sous ce bandeau n'est ni lu ni travaillé en classe, sauf quand
+  la séance fait lire cette page et que son seul texte à lire est sous ce bandeau.
 - **`[le guide ne précise pas : où montrer « … », absent du texte]`** remplace, pour un mot que la
   séance fait retrouver dans un texte qui ne le contient pas, la seule étape « retrouver le mot dans
   le texte ». C'est la forme attendue, décidée par un relecteur : ne demandez ni de l'écrire à part au

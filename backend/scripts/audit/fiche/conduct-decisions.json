@@ -89,7 +89,8 @@
  },
  "langage l1": {
   "decidedOn": "2026-12-17",
-  "borrow": true
+  "none": true,
+  "why": "Séance 1 de Langage L1 : le guide n'imprime que le contenu (phonétique, situation, dialogue, vocabulaire, conjugaison). La seule démarche écrite en entier (semaine 15, jour 1) est celle de la séance 2, Exploitation, qui suppose le dialogue déjà connu. Une ligne par rubrique imprimée, marquée [le guide ne précise pas : la conduite de l'étape] (décision de Karimou)."
  },
  "compréhension à l'audition l2": {
   "decidedOn": "2026-12-17",
