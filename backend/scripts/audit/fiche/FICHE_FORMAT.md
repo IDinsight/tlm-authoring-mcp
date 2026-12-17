@@ -32,9 +32,11 @@ sans rédacteur. Le rédacteur écrit le reste, dans la forme JSON décrite à l
 - **Le contenu d'une autre séance, quand la séance y renvoie.** « …en se référant au contenu de la
   Semaine 13 Jour 2 à la page 189 », ou « …au contenu de la séance ci-dessus » (la séance de la même
   discipline plus tôt dans la journée) : ce contenu (dialogue, situations, structures) est fourni sous
-  `referenced` et c'est lui que la démarche reprend, mot pour mot. S'il manque, les dialogues et
-  situations sont `[à compléter …]` : l'exemple de la démarche, qui appartient à une autre leçon,
-  n'est jamais utilisé à sa place.
+  `referenced` et c'est lui que la démarche reprend, mot pour mot. Le guide écrit aussi « …de la
+  séance précédente » et « …de la première séance ». Quand le guide se trompe de page ou de semaine,
+  l'entrée porte une `note` qui dit laquelle des deux a été suivie : la fiche cite la page où le
+  contenu est réellement imprimé. S'il manque, les dialogues et situations sont `[à compléter …]` :
+  l'exemple de la démarche, qui appartient à une autre leçon, n'est jamais utilisé à sa place.
 - **Aucune phrase en langue nationale n'est composée ni traduite.** Si la séance demande une parole en
   langue nationale que le guide ne donne pas, la fiche **décrit** cette parole, en français, comme
   une consigne de E, suivie de `[à compléter en <langue>]` : « Pose une question sur le lieu de la
@@ -134,6 +136,14 @@ sans rédacteur. Le rédacteur écrit le reste, dans la forme JSON décrite à l
   mouton » et que l'outil met l'alphabet sous un coq, la fiche dit « sous le coq ». Une page citée
   qui n'est ni dans `pupilBook` ni dans `lessonPages` reste `[à vérifier : …]`. L'outil ne donne ni
   comptine ni paroles de chanson : ce que le guide ne donne pas reste `[à compléter …]`.
+- **Une rangée se lit en entier.** Quand la démarche fait poser le doigt sur un symbole (★ ▲ ■ ● ♥),
+  c'est la rangée entière qui se lit : la fiche nomme le symbole et fait lire chaque lettre de cette
+  rangée. Elle reprend chaque rangée que la démarche fait lire, sans en sauter, et ne la remplace pas
+  par une lettre que E choisit et nomme lui-même.
+- **Ce qui se fait à la maison reste à la maison.** Ce que l'outil imprime sous le bandeau
+  « Activités pour la maison » n'est ni lu ni travaillé en classe.
+- **Les abréviations du guide ne sont pas du contenu.** « etc. », « ekn. » et leurs pareils
+  ferment une liste : on ne les dicte pas, on ne les fait ni lire ni écrire.
 - **Les autres pages de la leçon.** `lessonPages` donne les pages de l'outil de la même leçon que la
   séance ne cite pas. Une séance s'en sert souvent sans le dire : le graphisme trace ce que montre
   l'encadré « main qui écrit », la remédiation reprend une rangée de la leçon. Quand la séance fait
@@ -210,8 +220,11 @@ d'œil et se faire telle quelle.
 - **Une puce dit ce que fait quelqu'un.** Ni un titre (« Acquisition globale de mots »), ni une
   étiquette (« consigne de classement à formuler »), ni « aide à corriger les erreurs » sans dire
   comment : « En cas d'erreur, montre de nouveau la lettre, la nomme et la fait répéter. »
-- **Rien d'ambigu.** Pas d'alternative laissée ouverte (« sur l'ardoise ou au tableau ») : la fiche
-  choisit. Pas de « son camarade » quand on peut lire « le camarade de E » : « l'autre élève du
+- **Rien d'ambigu.** Pas d'alternative que la fiche ouvre d'elle-même (« sur l'ardoise ou au
+  tableau ») : la fiche choisit. Mais quand c'est **le guide** qui laisse le choix (« sur des
+  étiquettes ou dans le livre »), la fiche garde les deux, dans une seule puce, et le choix revient
+  à l'enseignant(e) : « Fait lire les mots sur les étiquettes ou dans l'outil de l'élève, p. 46. »
+  La suite de la séance reste valable pour les deux. Pas de « son camarade » quand on peut lire « le camarade de E » : « l'autre élève du
   binôme ». Un pronom renvoie à un nom de la même puce.
 - **Un français juste.** Accords, conjugaison, prépositions (« la réponse attendue dans le guide »,
   « la paire prononcée »). Ce que la fiche cite du guide garde ses fautes de français ; ce que la

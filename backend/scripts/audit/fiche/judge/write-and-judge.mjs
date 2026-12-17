@@ -14,7 +14,8 @@
  * Each fiche ends in one of three states:
  *   ready      nothing left for the writer to fix. Faults the guide itself prints may remain:
  *              fiches keep the guide's words, mistakes included; the report lists them.
- *   held       still flagged after the last round: a person looks before anything else happens.
+ *   held       still flagged after the last round, by the judge or a free check: a person looks
+ *              before anything else happens.
  *   incomplete a call failed (or was refused): the fiche was not fully judged.
  *
  * Writer and judge both run on Claude (Anthropic); the judge never sees the writer's notes, only
@@ -113,8 +114,11 @@ export async function loopOne({ fiche, provider, out, pagesDir, maxRounds, versi
   writeJson(join(out, "content", `${fiche.fiche}.json`), lastJudged);
   writeJson(join(out, "judge", `${fiche.fiche}.json`), verdict);
   const left = writerFixable(verdict);
-  const state = writerError || hasErrors(verdict) ? "incomplete" : left.length ? "held" : "ready";
-  return { fiche: fiche.fiche, state, rounds, flagsLeft: left.length, cost, ...(writerError ? { error: writerError } : {}) };
+  // A free check the last rewrite did not clear holds the fiche as surely as a judge's flag: an
+  // empty step means the writer had nothing to write it from, and a person has to look.
+  const checksLeft = checkFiche(input, lastJudged).length;
+  const state = writerError || hasErrors(verdict) ? "incomplete" : left.length || checksLeft ? "held" : "ready";
+  return { fiche: fiche.fiche, state, rounds, flagsLeft: left.length, checksLeft, cost, ...(writerError ? { error: writerError } : {}) };
 }
 
 function batchTotals(records) {
