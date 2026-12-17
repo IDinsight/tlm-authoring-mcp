@@ -110,6 +110,12 @@ function identityTable(input, content) {
   };
 }
 
+// The writer sometimes keeps the guide's own bullet at the start of a line (« • Tu vas bien. »,
+// « ● « Soose alaa seese. » »), and the bullet style adds another: the PDF showed « • • ». A ● is
+// also a row symbol (« ● : a b c »), so it goes only when a quotation follows it.
+const OWN_BULLET = /^\s*(?:[•·▪]\s+|●\s+(?=«))/u;
+const withoutOwnBullet = (text) => text.replace(OWN_BULLET, "");
+
 // A row is one step of the guide, named as the guide names it. An older fiche on the five fixed
 // phases still lays out with their names.
 function phaseRow(phase) {
@@ -119,7 +125,7 @@ function phaseRow(phase) {
   if (phase.activite) left.push(line(phase.activite, "phaseActivity"));
   if (phase.minutes != null) left.push(line(`(${phase.minutes} min)`, "phaseNote"));
   if (note) left.push(line(note, "phaseNote"));
-  const bullets = (items) => (items?.length ? items.map((item) => line(item, "bullet")) : [line("")]);
+  const bullets = (items) => (items?.length ? items.map((item) => line(withoutOwnBullet(item), "bullet")) : [line("")]);
   return [
     cell(left, { style: "phaseCell" }),
     cell(bullets(phase.enseignant)),

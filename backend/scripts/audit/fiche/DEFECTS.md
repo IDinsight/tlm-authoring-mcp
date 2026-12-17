@@ -1,0 +1,270 @@
+# Fiche defects — what went wrong, why, and how we fixed it
+
+This is the **error log** the fiche-quality plan asks for (`docs/design-notes/fiche-quality.md`,
+« When an expert finds a mistake »). Every confirmed defect gets one entry, so a fault fixed once is
+fixed the same way the next time it turns up, in this edition, the next grade or the next subject.
+
+A defect is **confirmed** only once a person (or an agent working from the printed page) has
+checked it against the guide. A judge's flag is not enough: on 2026-12-17, of 24 Gemini blocks
+checked against the page, 9 were real, 8 were real but minor and 7 were wrong.
+
+## How to use it
+
+When a fiche is wrong:
+
+1. **Check it against the printed page**, not against the extracted text, which can be wrong too.
+2. **Find the cause, not the fiche.** Most defects come from what the writer was given, not from
+   the writer. Ask, in this order:
+   - *The graph* (the séance's text is missing or misread): fix the graph or the converter.
+   - *The builder* (`prepare-fiche-inputs.py`: a refer-back, a borrowed method, a book page that
+     the writer never received): fix the builder.
+   - *A writing rule* (the writer did what the format allows): add or sharpen a rule in
+     `FICHE_FORMAT.md`.
+   - *A pattern a script can see*: add a free check in `judge/fiche-checks.mjs`. Free checks cost
+     nothing, run on every draft, and hold a fiche the writer cannot clear.
+   - *No pattern* (the model made it up once): leave it to the judge.
+3. **Find every other fiche it touches**, with the entry's detector (below). For a builder fix,
+   rebuild the inputs and compare; for a new check, run
+   `node scripts/audit/fiche/judge/recheck.mjs --work <batch dir> … [--inputs <rebuilt dir>]`.
+4. **Redo only those**: `write-and-judge.mjs --work <dir> --pages <pages> --fiches <list> --force`.
+5. **Add the entry here.**
+
+## Entries
+
+Each entry: what a teacher would see, the cause, the fix, how to find the others, and what was
+redone.
+
+### D1 · A refer-back sends the teacher to the wrong week — fixed 2026-12-17
+
+- **Seen:** Seereer week 21 day 2, Langage L2: the fiche used week 7's dialogue (« Bien, je
+  retourne à la maison ») instead of week 21's (« Prête-moi un stylo »).
+- **Cause:** builder. « …en se référant au contenu de la Semaine 21 Jour 2 à la page 111 » was
+  looked up by page number alone, and tome 1's page 111 (week 7) answered first. Each tome numbers
+  its pages from 1. About 12 of the 16 such links in weeks 4–23 pointed to the wrong week.
+- **Fix:** `referenced_seances` looks the page up in the séance's own tome (224d44a).
+- **Others:** rebuild the inputs and compare each fiche's `referenced`.
+- **Redone:** weeks 13–21 (part of 159 fiches); the other weeks are on the redo list.
+
+### D2 · A misprinted page leaves the fiche empty — fixed 2026-12-17
+
+- **Seen:** Seereer week 12 day 1, Langage L1 séance 2: every step was « [à compléter] ».
+- **Cause:** builder, from a guide misprint. « Semaine 12, jour 1, page 175 » names the séance's
+  own page; the content is on p. 174. No séance of the same kind was found on p. 175, so nothing
+  was passed to the writer.
+- **Fix:** when the page holds no séance of the same kind, use the week and day the guide names,
+  and say in the entry's `note` which one was overruled; the fiche cites the real page with
+  `[à vérifier : …]` (224d44a).
+- **Others:** as D1.
+
+### D3 · Refer-back phrasings the builder did not read — fixed 2026-12-17
+
+- **Seen:** fiches with « [à compléter en pulaar : situation employant la structure de la première
+  séance] ».
+- **Cause:** builder. Only « contenu de la séance ci-dessus » and « contenu de la Semaine N … page
+  N » were read. Missed: « …de la première séance » (28 séances), « …de la séance précédente »
+  (25), « contenu en langage de la Semaine… » (8), and « Semaine » left out.
+- **Fix:** `CONTENT_ABOVE`, `CONTENT_FIRST` and a wider `CONTENT_ELSEWHERE` (224d44a). A Langage L2
+  séance may take the Langage L1 séance on the page it names (Seereer week 18 day 2).
+- **Others:** list the « en se référant au … » phrasings of every séance with no `referenced` and
+  no `borrowed`; a new phrasing shows up there.
+
+### D4 · A fiche that is only placeholders counted as ready — fixed 2026-12-17
+
+- **Seen:** 93 ready fiches had most of their steps as « [à compléter : étapes …] ».
+- **Cause:** the loop. The judge does not flag a mark the format allows, so a shell passed.
+- **Fix:** free check `AUTO-etape-vide` (a step whose teacher lines are all placeholders), and a
+  free check still failing after the last rewrite now holds the fiche (224d44a). These go to a
+  person: the guide may really give nothing.
+- **Others:** `recheck.mjs --check AUTO-etape-vide`.
+
+### D5 · A national-language letter changed — fixed 2026-12-17
+
+- **Seen:** « ɓor » for « ƥor » (Seereer week 4), « ñeɗɗe » for « ñedde » (Pulaar week 7).
+- **Cause:** writer.
+- **Fix:** free check `AUTO-graphie`: a word that differs from one the séance prints only by a
+  hooked letter (ɓ ɗ ƴ ƥ ƈ ŋ ñ) goes back to the writer (224d44a). Apostrophe shapes count as the
+  same letter. Caution: the extracted text can itself be wrong (the page prints « duɗal », the
+  text « dudal »); the check only compares with what the input holds.
+- **Others:** `recheck.mjs --check AUTO-graphie` (5 fiches in weeks 4–23 on 2026-12-17).
+
+### D6 · A row of the pupil's page skipped, or one letter picked instead of the row — rule 2026-12-17
+
+- **Seen:** Seereer week 4: the ★ row « k L M N a h » was never read; elsewhere E names one letter
+  where the method has the pupil put a finger on a row symbol.
+- **Cause:** writing rule missing.
+- **Fix:** `FICHE_FORMAT.md`, « Une rangée se lit en entier » (224d44a).
+- **Others:** no script; the judge reads the page. Gemini flagged 46 fiches on this theme, not all
+  real.
+
+### D7 · Home work read in class — rule 2026-12-17
+
+- **Seen:** Wolof week 15: the text under the « Activités pour la maison » banner (outil p. 19) was
+  read in class.
+- **Fix:** `FICHE_FORMAT.md`, « Ce qui se fait à la maison reste à la maison » (224d44a).
+
+### D8 · The guide's « etc. » dictated to pupils — rule 2026-12-17
+
+- **Seen:** Pulaar week 9: pupils write « ekn » (the guide's Pulaar for « etc. ») in a dictation.
+- **Fix:** `FICHE_FORMAT.md`, « Les abréviations du guide ne sont pas du contenu » (224d44a).
+- **Note:** the judge may still ask to KEEP « ekn. » at the end of a list of explanations: that is
+  not a dictation, and is fine.
+
+### D9 · The guide offers a choice and the fiche picks one — decided 2026-12-17
+
+- **Seen:** remédiation séances: the guide says « sur des étiquettes ou dans le livre », the fiche
+  kept only the étiquettes, and the judge held it.
+- **Cause:** two rules contradicted each other (« la fiche choisit » against « ne pas trancher ce
+  que le guide laisse ouvert »).
+- **Decision (Karimou, 2026-12-17):** keep both options in one line; the teacher chooses. A choice
+  the fiche would invent (« ardoise ou tableau ») is still settled by the fiche.
+- **Fix:** `FICHE_FORMAT.md`, « Rien d'ambigu » (224d44a and after).
+- **Redone:** the 5 such fiches of weeks 13–21, all ready.
+
+### D10 · The marks are the teacher's to complete — decided 2026-12-17
+
+- **Decision (Karimou):** « [à compléter en <langue>] », « [à compléter : libellé officiel] »,
+  « [le guide ne précise pas] » and « [à vérifier] » are left to the teacher, as a little
+  preparation. No expert fills them before a fiche goes to the chatbot. Stated in the Ministry
+  deck and review grid.
+
+### D11 · The séance's text is nearly empty in the graph — open
+
+- **Seen:** Seereer week 20 day 4, Langage L2 consolidation: the graph holds only « Activité 2 :
+  Consolidation – 15 min »; the printed page also says « E suit la démarche … en se référant au
+  contenu de la séance précédente ».
+- **Cause:** the graph (the reading of the guide). 32 séances have under 60 characters of text.
+- **Fix:** not yet. Check each against the PDF and correct the graph (a live graph edit: ask
+  first). Until then the fiche ends held (D4).
+
+### D12 · A judge reports the guide's own wording as the fiche's error — not a fiche defect
+
+- **Seen:** Gemini called m, f and « ŋ - ŋŋ » « mots » an error when the guide calls them that;
+  trusted an extraction (« dudal ») over the printed page (« duɗal »).
+- **What to do:** nothing in the fiche. Count it when weighing a judge; always confirm against the
+  page before redoing.
+
+### D13 · The judge asks again for what a reviewer removed — open
+
+- **Seen:** after the 2026-12-17 redo, 5 fiches are held because the judge wants the model
+  lesson's question « à qui peut-on dire Monsieur en dehors de l'école ? » kept (Pulaar w01–02
+  s025, w06 s009; Seereer w01–02 s025, w03 s025, w06 s025). The reviewer's note of 2026-12-17
+  says to remove it: the fixation works on the séance's own content.
+- **Cause:** the judge never sees a reviewer's decision; it reads the guide alone.
+- **Fix:** not yet. Either give the judge the reviewer's decisions, or release these by hand. Until
+  then they stay held, and the fiche, not the judge, follows the decision.
+
+### D14 · Words missing from a dictation get an invented board routine — rule 2026-12-17
+
+- **Seen:** Pulaar w09 s006, Seereer w07 s029, Wolof w04 s028 and w09 s006 write the list's words
+  that the dictated text lacks « à part au tableau » and have pupils find them.
+- **Cause:** writing rule. `FICHE_FORMAT.md`'s list of guide errors to correct said the missing word
+  « est écrit à part au tableau … et les élèves l'y retrouvent »: the writer was following it. The
+  reviewer's contrary decision existed only as a note on three fiches.
+- **Fix:** `FICHE_FORMAT.md`, « Un mot à retrouver qui n'est pas dans le texte », and the guide-errors
+  line now points to it (2026-12-17).
+- **Others:** a text search of every fiche for a word written « à part au tableau » or « absent du
+  texte dicté », read by hand: 18 fiches (14 ready, 4 held), mostly the Acquisition globale séance
+  (s029) of weeks 1–9 in all three editions. Redone 2026-12-17.
+- **Correction, 2026-12-17:** the first version of the rule dropped the whole method for the missing
+  word (read, memorise, « draw », display, game), and the judge held 8 redone fiches for it. Karimou
+  decided: only « find it in the text » gets the mark; the other steps stay.
+- **Result:** the 18 fiches redone with the corrected rule: 14 ready, 4 held (the judge now asks
+  whether the recognition game's word list is the guide's or the fiche's), for $9.
+
+### D15 · The judge asks for the borrowed séance's other steps — judge fixed 2026-12-17
+
+- **Seen:** Pulaar w06 s024, w07 s010, w07 s024 and the Seereer w07 s024: the séance names its own
+  steps (« De l'oral à l'écrit », « De l'écrit à l'oral ») and borrows week 5's way of conducting.
+  The fiche keeps this séance's steps, as `FICHE_FORMAT.md` says; the judge flagged the week-5
+  steps it left out (« Lecture du texte », « Identification des connecteurs ») as missing (R1).
+- **Cause:** judge rule. Its prompt told it the borrowed séance gives the conduct, but not the
+  writing rule's second half: only the manner is borrowed, never the other séance's steps.
+- **Fix:** `judge/prompts/commun.md`, the paragraph on `[démarche reprise …]`.
+- **Others:** a fiche held on R1 with a `[démarche reprise …]` mark; the redo of 2026-12-17 reruns them.
+
+### D16 · A borrowed séance of another activity brings its old exercise — rule 2026-12-17
+
+- **Seen:** Seereer w07 s024 opens on « à quoi servent ces mots quand on raconte une histoire »,
+  week 5's lesson on time words; Pulaar w07 s010 keeps « Essaie avec deux à trois LVs » with nothing
+  to try.
+- **Cause:** writing rule. One line said a borrowed séance's opening comes with it; another said its
+  exercise never does. When the borrowed séance is another activity, its opening *is* its exercise.
+- **Fix:** `FICHE_FORMAT.md`: the opening comes only when the borrowed séance is the same activity;
+  a line that only made sense with the old exercise is dropped, not left empty.
+
+### D17 · The judge did not know four writing rules — judge fixed 2026-12-17
+
+- **Seen:** Pulaar w17 s009 flagged for leaving out « ekn. », which the writing rules require; the
+  judge asking to « correct » a word missing from a dictated text (which led to D14's board routine).
+- **Cause:** the judge reads its own prompts, not `FICHE_FORMAT.md`; rules added to one were not
+  added to the other.
+- **Fix:** `judge/prompts/commun.md` now states: the « absent du texte » mark, keeping both options
+  the guide offers, « etc./ekn. » and home work, and the modality mark. **When adding a writing
+  rule, check whether the judge needs to know it.**
+- Also: « the fiche chooses » (Rien d'ambigu) contradicted « never write a choice the guide does not
+  make »; the fiche now marks instead of choosing, its modality included.
+
+### D18 · A correction note can itself add an invention — 2026-12-17
+
+- **Seen:** the D14 note told the writer to play the recognition game « avec la liste de mots du
+  guide »; the guide says only « Fait jouer à la reconnaissance du mot ». Five fiches then named a
+  word list the guide never gives (Seereer w01–02 s061, w06 s029, w07 s029; Wolof w01–02 s061,
+  w04 s028), and the judge rightly flagged it.
+- **Cause:** a note written from memory of the method, not from the page.
+- **Fix:** notes quote the guide's own words for the step they correct. Redone 2026-12-17: all 5 ready.
+
+### D19 · A séance with no subject banner loses its borrowed method — open
+
+- **Seen:** Seereer w20 s025. Guide p. 104 prints a Consolidation/Exploitation block with no subject
+  banner; it is the day's French (L2) part, but the graph tags it L1, and its input came with no
+  method and no « séance précédente » content (its sibling s026 got both). The fiche invents a
+  role-play and a substitution exercise.
+- **Fix:** to do, in `prepare-fiche-inputs.py`: resolve « séance précédente » for this block as for
+  s026. Held until then.
+
+### D20 · Langage L1 Séance 1 borrowed the Séance 2 method — decision 2026-12-17
+
+- **Seen:** Pulaar w17 and w18, Seereer w18, Wolof w18, Séance 1 (day 1): the guide prints only the
+  content (sounds, situation, dialogue, vocabulary, conjugation). The builder borrowed week 15's
+  method, which is Séance 2's Exploitation, so the fiche opened with « recall the dialogue » on the
+  day the dialogue is first taught.
+- **Fix:** `conduct-decisions.json`, `langage l1` → `none` (Karimou): one line per printed rubric,
+  marked « [le guide ne précise pas : la conduite de l'étape] ». The 4 fiches redone: all ready.
+
+### D21 · Two page decisions, 2026-12-17
+
+- **The page the guide names beats the home-work rule** when that page's only reading text sits
+  under « Activités pour la maison » (Wolof w21 s013, p. 78). In `FICHE_FORMAT.md` and the judge.
+- **Letters the guide lists but no row prints** (Seereer w04 s030: j-J k-K l-L m-M against the grid
+  of p. 33): read them as the guide prints them, with « [à vérifier : …] ». Both fiches redone: ready.
+
+### Released by a person, 2026-12-17
+
+A held fiche can be released by hand; its record in `loop.json` then carries `released` (who,
+when, why), and the next `--force` run judges it afresh. Released on Karimou's decisions:
+- the 10 « Remédiation ciblée » séances (weeks 10–13), whose guide page prints only the five phase
+  titles: the fiche goes out with its marks, and the teacher builds the remediation from the week's
+  gaps; and two other séances whose guide names a step without its conduct (Seereer w16 s012,
+  Wolof w06 s010);
+- Seereer w01–02 s025 and s062, and Pulaar w01–02 s025, which follow the reviewer's notes the judge
+  cannot see (D13);
+- Pulaar w07 s012, whose spelling check read the misextracted « ñedde » where the page prints
+  « ñeɗɗe » (D5); Wolof w18 s028, whose ◊ correction gesture the judge did not know was allowed
+  (judge fixed, D17);
+- 7 fiches whose every remaining flag the page check found false (record carries the verdicts).
+
+### Earlier checks, for the record
+
+These were added before this log existed and work the same way:
+
+- `AUTO-exemple`: a word of a method's example that this séance does not have.
+- `AUTO-sigle`: an abbreviation no source prints.
+- `AUTO-procede`: a classroom procedure (procédé La Martinière) the séance does not ask for.
+- `AUTO-majuscules`: capitals placed on a pupil's page that prints none.
+
+### Render defect · double bullet « • • » — fixed 2026-12-17
+
+- **Cause:** the writer kept the guide's own bullet at the start of a line (« • Tu vas bien. »,
+  237 lines; « ● « … » », 24), and the layout added its own.
+- **Fix:** `render-fiches.mjs` strips a leading « • · ▪ », and a « ● » followed by a quotation (a
+  bare « ● » is a row symbol); `FICHE_FORMAT.md` tells the writer not to add one.

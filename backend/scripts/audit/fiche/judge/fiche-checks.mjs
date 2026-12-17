@@ -10,6 +10,10 @@
  *   procedure      a named classroom procedure no source asks for (« procédé La Martinière »).
  *   capitals       capitals said to be on a pupil's-book page that prints none (p. 10), from the
  *                  input's `pageFacts`.
+ *   empty step     a step whose teacher lines are all placeholders: the writer had nothing to
+ *                  write it from (a refer-back it never received), and the fiche is a shell.
+ *   spelling       a national-language word that differs from one the séance prints only by a
+ *                  hooked letter (« ɓor » for « ƥor »): the writer changed a letter.
  *
  * A problem has the shape of a judge's flag, so the writer reads both the same way.
  */
@@ -142,6 +146,60 @@ function capitalsClaims(input, lines) {
   return found;
 }
 
+// A placeholder line: « [à compléter …] » or « [le guide ne précise pas …] », with at most a few
+// words around it. « [à compléter en pulaar] » after a described line is not one: the line says what to do.
+const PLACEHOLDER_LINE = /^\W*(?:\p{L}+\W*){0,3}\[(?:à compléter|le guide ne précise pas)[^\]]*\]\W*$/iu;
+
+function emptySteps(input, content) {
+  const found = [];
+  for (const phase of labelledFiche(content).phases) {
+    const lines = phase.teacher.filter(({ text }) => text.trim());
+    if (lines.length && lines.every(({ text }) => PLACEHOLDER_LINE.test(text.trim()))) {
+      found.push(problem({
+        check: "AUTO-etape-vide",
+        label: `${phase.label}.activite`,
+        text: phase.activity,
+        resume: "Toutes les consignes de cette étape sont des marques à compléter : l'étape n'a aucun contenu.",
+        pourquoi: "Une fiche dont une étape est vide ne peut pas servir en classe. Le contenu est souvent dans la séance à laquelle elle renvoie (`referenced`).",
+        correction: "Écris l'étape à partir de la séance ou du contenu qu'elle reprend. Si aucune source ne le donne, garde les marques : une personne regardera la fiche.",
+      }));
+    }
+  }
+  return found;
+}
+
+// The letters a writer swaps for their plain twin. Apostrophes are one letter whatever their shape
+// (« j'ai » and « j’ai » are the same word), so they are made alike before anything is compared.
+const HOOKED = { "ɓ": "b", "ɗ": "d", "ƴ": "y", "ƥ": "p", "ƈ": "c", "ŋ": "n", "ñ": "n" };
+const sameApostrophe = (word) => word.toLocaleLowerCase("fr").replace(/[’ʼ]/g, "'");
+const plainForm = (word) => [...word].map((letter) => HOOKED[letter] ?? letter).join("");
+
+function changedLetters(input, lines) {
+  const printed = new Set((JSON.stringify(input).match(WORD) ?? []).map(sameApostrophe));
+  const printedByPlainForm = new Map();
+  for (const word of printed) {
+    const plain = plainForm(word);
+    if (plain !== word || printedByPlainForm.has(plain)) printedByPlainForm.set(plain, [...(printedByPlainForm.get(plain) ?? []), word]);
+  }
+  const found = [];
+  for (const { label, text } of lines) {
+    const words = new Set((withoutBrackets(text).match(WORD) ?? []).map(sameApostrophe));
+    for (const word of [...words].filter((w) => w.length >= 3 && !printed.has(w))) {
+      const guideForms = (printedByPlainForm.get(plainForm(word)) ?? []).filter((form) => form !== word);
+      if (!guideForms.length) continue;
+      found.push(problem({
+        check: "AUTO-graphie",
+        label,
+        text,
+        resume: `La fiche écrit « ${word} » ; la séance imprime « ${guideForms.join(" » / « ")} ».`,
+        pourquoi: "Une lettre à crochet ou une apostrophe a changé : c'est un autre mot pour les élèves.",
+        correction: `Écris le mot comme la séance l'imprime (« ${guideForms[0]} »).`,
+      }));
+    }
+  }
+  return found;
+}
+
 /** Every problem the free checks find in `content`, written from `input`. Empty when none. */
 export function checkFiche(input, content) {
   const lines = bulletsOf(content);
@@ -150,5 +208,7 @@ export function checkFiche(input, content) {
     ...inventedAbbreviations(input, lines),
     ...unsourcedProcedures(input, lines),
     ...capitalsClaims(input, lines),
+    ...emptySteps(input, content),
+    ...changedLetters(input, lines),
   ];
 }

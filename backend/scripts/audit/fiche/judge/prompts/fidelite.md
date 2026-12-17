@@ -35,7 +35,7 @@ page ; vous vérifiez le **sens** : ce qu'un mot à mot ne voit pas.
   une autre corrigée ; un prénom pointé qui n'est pas au tableau), compte faux un mot qu'il découpe
   lui-même, diffère de l'outil de l'élève (`pupilBook`, `bookChecks`), nomme la mauvaise langue, ou
   fait retrouver dans un texte un mot qui n'y est pas — et la fiche le recopie sans le corriger ni le
-  marquer. Signalez-le avec `"origine": "guide"` et la correction. À l'inverse, une correction déjà
+  marquer (pour ce dernier cas, la marque attendue est celle des conventions : « absent du texte »). Signalez-le avec `"origine": "guide"` et la correction. À l'inverse, une correction déjà
   marquée `[à vérifier : le guide imprime « … »]` n'est pas un écart : vérifiez seulement qu'elle est
   juste, et qu'elle ne compose aucun mot en langue nationale.
 
