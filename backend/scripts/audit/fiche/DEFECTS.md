@@ -262,7 +262,9 @@ These were added before this log existed and work the same way:
 - `AUTO-procede`: a classroom procedure (procédé La Martinière) the séance does not ask for.
 - `AUTO-majuscules`: capitals placed on a pupil's page that prints none.
 
-### Known render defect — open
+### Render defect · double bullet « • • » — fixed 2026-12-17
 
-- A double bullet « • • » in the pupils' column of the PDF. Fix in `render-fiches.mjs` before any
-  upload.
+- **Cause:** the writer kept the guide's own bullet at the start of a line (« • Tu vas bien. »,
+  237 lines; « ● « … » », 24), and the layout added its own.
+- **Fix:** `render-fiches.mjs` strips a leading « • · ▪ », and a « ● » followed by a quotation (a
+  bare « ● » is a row symbol); `FICHE_FORMAT.md` tells the writer not to add one.
