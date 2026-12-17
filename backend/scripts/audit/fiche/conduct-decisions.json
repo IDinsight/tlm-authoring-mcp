@@ -54,5 +54,49 @@
  "acquisition globale des lettres de l'alphabet": {
   "decidedOn": "2026-12-17",
   "none": true
+ },
+ "tracer *": {
+  "decidedOn": "2026-12-17",
+  "borrow": true
+ },
+ "identifier les lignes dans son cahier puis tracer des chemins en utilisant la règle": {
+  "decidedOn": "2026-12-17",
+  "borrow": true
+ },
+ "copier son nom sur son ardoise puis dans son cahier": {
+  "decidedOn": "2026-12-17",
+  "borrow": true
+ },
+ "la direction le sens de lecture d'une page": {
+  "decidedOn": "2026-12-17",
+  "borrow": true
+ },
+ "l'outil de classe pourquoi apprendre à lire": {
+  "decidedOn": "2026-12-17",
+  "borrow": true
+ },
+ "découvrir la nature de l'écrit dans l'outil de classe": {
+  "decidedOn": "2026-12-17",
+  "borrow": true
+ },
+ "découvrir le lien oral écrit": {
+  "decidedOn": "2026-12-17",
+  "borrow": true
+ },
+ "découvrir des histoires lues par l'enseignant": {
+  "decidedOn": "2026-12-17",
+  "borrow": true
+ },
+ "langage l1": {
+  "decidedOn": "2026-12-17",
+  "borrow": true
+ },
+ "compréhension à l'audition l2": {
+  "decidedOn": "2026-12-17",
+  "none": true
+ },
+ "révision 30 min": {
+  "decidedOn": "2026-12-17",
+  "none": true
  }
 }

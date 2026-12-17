@@ -252,8 +252,11 @@ def referenced_seances(graph, on_page, above, activity_id, text):
 # nothing of how to conduct them. The earlier séance is the method. Decided by a reviewer on
 # 2026-12-16: an activity with no teaching steps, no routine and no refer-back follows the latest
 # earlier séance of the same kind that is written out, and the fiche says where it took it from.
+# From week 10 the guide also writes a conduct as plain sentences (« E fait relire le texte plusieurs
+# fois… ») or in a « Rôle de l'E » column: those are steps too.
 TEACHING_STEPS = re.compile(
-    r"Je fais|Nous faisons|Tu fais|Mise en situation|Expérience d.apprentissage|\bE dit\b", re.IGNORECASE)
+    r"Je fais|Nous faisons|Tu fais|Mise en situation|Expérience d.apprentissage|Rôle de l.E|\bE (?:dit|fait|demande)\b",
+    re.IGNORECASE)
 # « E suit la démarche … comme pour la Semaine 1, jour 2 » gives the séance a method, but only by
 # pointing elsewhere: it is never itself a method to borrow (week 1 day 4's comptine says just that).
 POINTS_TO_A_METHOD = re.compile(r"E suit la démarche", re.IGNORECASE)
@@ -364,7 +367,7 @@ def borrowed_demarches(graph, in_order, activity_id, routines, decisions):
         # A « Lecture L1 » séance shares only its activities with the one before, never its whole text.
         written_out = None if kind.startswith(GENERIC) else next(
             ((week, day, node) for week, day, node in earlier if written_out_blocks(graph, node)), None)
-        decision = decisions.get(activity_kind(title))
+        decision = decision_for(decisions, activity_kind(title))
         if written_out and decision and decision.get("borrow"):
             week, day, node = written_out
             found.append(borrowed_entry(graph, week, day, node, title, None, graph.props(node).get("content") or ""))
@@ -380,8 +383,18 @@ def borrowed_demarches(graph, in_order, activity_id, routines, decisions):
 # A reviewer's decision on an activity the guide gives no conduct for, keyed by the activity's kind:
 # {"borrow": true} takes the earlier séance's method whole; {"proposal": "…"} lets the fiche propose
 # a conduct, under the « [proposition …] » mark FICHE_FORMAT.md describes; {"none": true} leaves the
-# « [le guide ne précise pas …] » line.
+# « [le guide ne précise pas …] » line. A key ending in « * » is a prefix: « tracer * » decides every
+# tracing activity, including those the guide adds in later weeks.
 DECISIONS = HERE / "conduct-decisions.json"
+
+
+def decision_for(decisions, kind):
+    """The decision for a kind of activity: its own, else that of the longest « prefix * » key that
+    starts it (« tracer * » holds for every tracing activity the guide adds later)."""
+    if kind in decisions:
+        return decisions[kind]
+    prefixes = [key for key in decisions if key.endswith("*") and kind.startswith(key[:-1].rstrip())]
+    return decisions[max(prefixes, key=len)] if prefixes else None
 
 
 def proposals_for(unresolved):
