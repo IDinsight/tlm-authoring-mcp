@@ -55,7 +55,9 @@ relève d'un autre aspect.
   fournie sous `borrowed`. C'est la forme attendue, pas un ajout : jugez ces lignes contre cette
   séance-là pour la conduite, et contre cette séance-ci pour le contenu. La marque, en tête d'une
   activité, vaut pour toutes ses lignes ; la mise en situation et l'objectivation de la conduite
-  reprise en font partie. Une conduite reprise sans la
+  reprise en font partie. Quand cette séance-ci nomme ses propres étapes, ce sont elles qui font les
+  lignes : une étape de la séance reprise que cette séance n'a pas n'est pas manquante (pas de R1).
+  Seule la **façon** de conduire est reprise, jamais l'**exercice** de l'ancienne séance. Une conduite reprise sans la
   marque, prise ailleurs que dans `borrowed`, ou qui garde le contenu de l'ancienne séance (ses
   lettres, ses mots) est un signalement ; ne demandez jamais s'il fallait la reprendre.
 - **`[à compléter …]`** marque ce que les experts écriront (un libellé officiel, une parole en
@@ -68,7 +70,21 @@ relève d'un autre aspect.
   langue). C'est attendu : vérifiez que la correction est juste, ne la signalez pas comme un écart
   au guide.
 - Une séance dont le guide ne dit pas la langue (le graphisme) se fait en L1 : `language` vaut
-  `L1`. Les « Activités pour la maison » n'ont pas de fiche : leur absence n'est pas un oubli.
+  `L1`. Les « Activités pour la maison » n'ont pas de fiche : leur absence n'est pas un oubli, et
+  ce que l'outil de l'élève imprime sous ce bandeau n'est ni lu ni travaillé en classe.
+- **`[le guide ne précise pas : où montrer « … », absent du texte]`** remplace, pour un mot que la
+  séance fait retrouver dans un texte qui ne le contient pas, la seule étape « retrouver le mot dans
+  le texte ». C'est la forme attendue, décidée par un relecteur : ne demandez ni de l'écrire à part au
+  tableau, ni de le faire retrouver ailleurs ; une fiche qui invente où l'écrire est un signalement
+  (F5). Les autres étapes de la démarche (lire, mémoriser, « dessiner », afficher, jouer) restent
+  pour ce mot : une fiche qui les retire est un signalement (R1).
+- Quand **le guide** laisse un choix (« sur des étiquettes ou dans le manuel »), la fiche garde les
+  deux options dans une puce, et le choix revient à l'enseignant(e). C'est la forme attendue ; une
+  fiche qui n'en garde qu'une est un signalement (F3).
+- « etc. », « ekn. » et leurs pareils ferment une liste du guide : ils ne sont ni dictés, ni lus, ni
+  écrits. Une fiche qui les laisse de côté est juste.
+- Une modalité que l'étape ne donne pas et ne laisse pas déduire est `[le guide ne précise pas]` :
+  c'est la forme attendue.
 - **`[à vérifier : …]`** marque ce que la fiche n'a pas pu confirmer. C'est la forme attendue : ne
   le signalez pas comme un oubli ; mettez dans `non_verifie` seulement ce que la fiche ne marque pas.
 - Une page que le guide signale par l'icône du livre, sans dire « outil de classe », est dans

@@ -153,13 +153,66 @@ redone.
 - **Fix:** not yet. Either give the judge the reviewer's decisions, or release these by hand. Until
   then they stay held, and the fiche, not the judge, follows the decision.
 
-### D14 · Words missing from a dictation get an invented board routine — open
+### D14 · Words missing from a dictation get an invented board routine — rule 2026-12-17
 
 - **Seen:** Pulaar w09 s006, Seereer w07 s029, Wolof w04 s028 and w09 s006 write the list's words
   that the dictated text lacks « à part au tableau » and have pupils find them.
-- **Cause:** writing rule. The reviewer's decision (no invented procedure, put the mark) exists as
-  a note on three fiches only, so the writer reinvents a procedure elsewhere.
-- **Fix:** to do: a `FICHE_FORMAT.md` rule from that decision, then redo the fiches it touches.
+- **Cause:** writing rule. `FICHE_FORMAT.md`'s list of guide errors to correct said the missing word
+  « est écrit à part au tableau … et les élèves l'y retrouvent »: the writer was following it. The
+  reviewer's contrary decision existed only as a note on three fiches.
+- **Fix:** `FICHE_FORMAT.md`, « Un mot à retrouver qui n'est pas dans le texte », and the guide-errors
+  line now points to it (2026-12-17).
+- **Others:** a text search of every fiche for a word written « à part au tableau » or « absent du
+  texte dicté », read by hand: 18 fiches (14 ready, 4 held), mostly the Acquisition globale séance
+  (s029) of weeks 1–9 in all three editions. Redone 2026-12-17.
+- **Correction, 2026-12-17:** the first version of the rule dropped the whole method for the missing
+  word (read, memorise, « draw », display, game), and the judge held 8 redone fiches for it. Karimou
+  decided: only « find it in the text » gets the mark; the other steps stay.
+- **Result:** the 18 fiches redone with the corrected rule: 14 ready, 4 held (the judge now asks
+  whether the recognition game's word list is the guide's or the fiche's), for $9.
+
+### D15 · The judge asks for the borrowed séance's other steps — judge fixed 2026-12-17
+
+- **Seen:** Pulaar w06 s024, w07 s010, w07 s024 and the Seereer w07 s024: the séance names its own
+  steps (« De l'oral à l'écrit », « De l'écrit à l'oral ») and borrows week 5's way of conducting.
+  The fiche keeps this séance's steps, as `FICHE_FORMAT.md` says; the judge flagged the week-5
+  steps it left out (« Lecture du texte », « Identification des connecteurs ») as missing (R1).
+- **Cause:** judge rule. Its prompt told it the borrowed séance gives the conduct, but not the
+  writing rule's second half: only the manner is borrowed, never the other séance's steps.
+- **Fix:** `judge/prompts/commun.md`, the paragraph on `[démarche reprise …]`.
+- **Others:** a fiche held on R1 with a `[démarche reprise …]` mark; the redo of 2026-12-17 reruns them.
+
+### D16 · A borrowed séance of another activity brings its old exercise — rule 2026-12-17
+
+- **Seen:** Seereer w07 s024 opens on « à quoi servent ces mots quand on raconte une histoire »,
+  week 5's lesson on time words; Pulaar w07 s010 keeps « Essaie avec deux à trois LVs » with nothing
+  to try.
+- **Cause:** writing rule. One line said a borrowed séance's opening comes with it; another said its
+  exercise never does. When the borrowed séance is another activity, its opening *is* its exercise.
+- **Fix:** `FICHE_FORMAT.md`: the opening comes only when the borrowed séance is the same activity;
+  a line that only made sense with the old exercise is dropped, not left empty.
+
+### D17 · The judge did not know four writing rules — judge fixed 2026-12-17
+
+- **Seen:** Pulaar w17 s009 flagged for leaving out « ekn. », which the writing rules require; the
+  judge asking to « correct » a word missing from a dictated text (which led to D14's board routine).
+- **Cause:** the judge reads its own prompts, not `FICHE_FORMAT.md`; rules added to one were not
+  added to the other.
+- **Fix:** `judge/prompts/commun.md` now states: the « absent du texte » mark, keeping both options
+  the guide offers, « etc./ekn. » and home work, and the modality mark. **When adding a writing
+  rule, check whether the judge needs to know it.**
+- Also: « the fiche chooses » (Rien d'ambigu) contradicted « never write a choice the guide does not
+  make »; the fiche now marks instead of choosing, its modality included.
+
+### Released by a person, 2026-12-17
+
+A held fiche can be released by hand; its record in `loop.json` then carries `released` (who,
+when, why), and the next `--force` run judges it afresh. Released on Karimou's decisions:
+- the 10 « Remédiation ciblée » séances (weeks 10–13), whose guide page prints only the five phase
+  titles: the fiche goes out with its marks, and the teacher builds the remediation from the week's
+  gaps; and two other séances whose guide names a step without its conduct (Seereer w16 s012,
+  Wolof w06 s010);
+- Seereer w01–02 s025 and s062, which follow the reviewer's notes the judge cannot see (D13).
 
 ### Earlier checks, for the record
 
