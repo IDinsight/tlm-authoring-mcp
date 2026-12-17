@@ -272,6 +272,7 @@ Un objet JSON, rien d'autre :
 }
 ```
 
+Une puce ne commence pas par un signe de liste (« • », « - ») : la mise en page ajoute le sien.
 `phases` a une entrée par étape du guide, dans son ordre. `etape` est le nom de l'étape tel que le
 guide l'imprime ; `minutes`, celles que le guide lui donne, sinon `null` ; `activite` nomme
 l'activité quand la séance en a plusieurs, sinon vide. Chaque élément de `enseignant` et de
