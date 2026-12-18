@@ -35,6 +35,7 @@ import importlib.util
 import json
 import pathlib
 import re
+import unicodedata
 
 HERE = pathlib.Path(__file__).resolve().parent
 HOMEWORK = "Activités pour la maison"
@@ -238,7 +239,9 @@ def book_checks(metadata):
 
 def referenced_entry(graph, week, day, target):
     props = graph.props(target)
-    return {"week": week, "day": day, "pages": review_batch.guide_place(props.get("metadata"))[1],
+    tome, pages = review_batch.guide_place(props.get("metadata"))
+    # The tome travels with the pages: a séance of tome 2 can point back into tome 1.
+    return {"week": week, "day": day, "tome": tome, "pages": pages,
             "title": props.get("description", ""), "text": props.get("content") or ""}
 
 
@@ -370,7 +373,8 @@ def seances_in_order(graph, edition):
 
 def borrowed_entry(graph, week, day, source_id, borrowed_for, source_activity, block):
     props = graph.props(source_id)
-    return {"for": borrowed_for, "week": week, "day": day, "pages": review_batch.guide_place(props.get("metadata"))[1],
+    tome, pages = review_batch.guide_place(props.get("metadata"))
+    return {"for": borrowed_for, "week": week, "day": day, "tome": tome, "pages": pages,
             "title": props.get("description", ""), "activity": source_activity, "text": block}
 
 
@@ -386,17 +390,26 @@ def borrowed_demarches(graph, in_order, activity_id, routines, decisions):
     text = graph.props(activity_id).get("content") or ""
     titles = seance_activity_titles(graph, activity_id)
     routine_names = [review_batch.comparable(routine["name"]).casefold() for routine in routines]
-    missing = [title for title, block in activity_blocks(text, titles)
-               if not TEACHING_STEPS.search(block) and not POINTS_TO_A_METHOD.search(block)
+    unlinked = FOLLOW_UNLINKED and not routines
+    blocks = dict(activity_blocks(text, titles))
+    missing = [title for title, block in blocks.items()
+               if not TEACHING_STEPS.search(block) and (unlinked or not POINTS_TO_A_METHOD.search(block))
                and not any(activity_kind(title) in name for name in routine_names)]
     kind = seance_kind(graph.props(activity_id).get("description"))
     position = next((i for i, (_, _, node) in enumerate(in_order) if node == activity_id), None)
-    if not missing or kind == GENERIC or position is None:
+    if not missing or position is None or (kind == GENERIC and not unlinked):
         return [], []
     earlier = [(week, day, node) for week, day, node in reversed(in_order[:position])
                if seance_kind(graph.props(node).get("description")) == kind]
     found, unresolved = [], []
     for title in missing:
+        pointed = unlinked_method(graph, in_order, activity_id, title, blocks.get(title, "")) if unlinked else None
+        if pointed:
+            (week, day, node), sentence = pointed
+            entry = borrowed_entry(graph, week, day, node, title, None, graph.props(node).get("content") or "")
+            entry["pointer"] = sentence
+            found.append(entry)
+            continue
         match = next(
             ((week, day, node, source_title, block)
              for week, day, node in earlier
@@ -439,6 +452,120 @@ def decision_for(decisions, kind):
         return decisions[kind]
     prefixes = [key for key in decisions if key.endswith("*") and kind.startswith(key[:-1].rstrip())]
     return decisions[max(prefixes, key=len)] if prefixes else None
+
+
+# Off unless --follow-unlinked-methods: the CP reading graphs leave about one séance in five saying
+# « E suit la démarche … » with no routine linked (remediation, short texts, writing before week 10),
+# so its fiche had nothing to follow. With the flag, such a séance borrows the method the way an
+# activity with no steps does, except that a pointer naming « semaine N, jour D » is followed to that
+# day first — the rule the graph builder applies to the refer-backs it does resolve.
+FOLLOW_UNLINKED = False
+METHOD_POINTER = re.compile(r"E (?:suit|applique|reprend|utilise) la démarche[^.\n]*", re.IGNORECASE)
+# « semaine 1, jour 2 », « jour 5 de la semaine 1 », and the guide's own typo « samaine ».
+WEEK = r"s[ae]maine\W*(\d+)"
+DAY = r"(?:jour|j)\W*(\d+)"
+NAMED_DAY = re.compile(rf"{WEEK}\W*{DAY}", re.IGNORECASE)
+NAMED_DAY_REVERSED = re.compile(rf"{DAY}\W+(?:de la |du )?{WEEK}", re.IGNORECASE)
+# « la démarche du jour 1 »: a day of the séance's own week.
+SAME_WEEK_DAY = re.compile(rf"\bdu {DAY}\b", re.IGNORECASE)
+# What the method is for: « … pour la remédiation systématique », « … pour la leçon d'écriture ».
+SUBJECT_END = r"(?:\s+(?:avec|en se|en utilisant|de la s[ae]maine|du jour|à la page|développée)\b|[,:;.]|$)"
+POINTER_SUBJECT = re.compile(rf"\bpour (?:la |le |les |l['’])?(.+?){SUBJECT_END}", re.IGNORECASE)
+# « E applique la démarche de la leçon de révision Semaine 10 » names its subject with « de ».
+POINTER_SUBJECT_AFTER_DE = re.compile(rf"\bdémarche (?:complète )?d[eu] (?:la |le |l['’])?(.+?){SUBJECT_END}", re.IGNORECASE)
+SUBJECT_FILLER = {"lecon", "de", "des", "du", "la", "le", "les", "d", "l", "seance", "activite", "demarche",
+                  "complete", "semaine", "samaine", "jour", "contenu", "suivant", "ci", "dessous"}
+# A séance whose own text runs this long without pointing elsewhere states its method in prose
+# (the récitation séances never use « Je fais / Nous faisons »).
+PROSE_METHOD_LENGTH = 800
+
+
+def folded_words(text):
+    """The words of a title or pointer, compared loosely: no accents, no case, no elision, no plural
+    « s », so « systèmatique », « d’écriture » and « petits textes » meet « systématique »,
+    « Écriture » and « petit texte »."""
+    plain = unicodedata.normalize("NFKD", text or "").encode("ascii", "ignore").decode().casefold()
+    words = re.findall(r"[a-z0-9]+", plain)
+    return {w[:-1] if len(w) > 3 and w.endswith("s") else w for w in words}
+
+
+def pointer_subject_words(sentence):
+    found = POINTER_SUBJECT.search(sentence) or POINTER_SUBJECT_AFTER_DE.search(sentence)
+    words = folded_words(found.group(1)) if found else set()
+    return {w for w in words if w not in SUBJECT_FILLER and not re.search(r"\d", w)}
+
+
+def names_subject(graph, node, subject):
+    """Does the séance's title, or one of its activity titles, name every word of the subject?"""
+    titles = [graph.props(node).get("description", ""), *seance_activity_titles(graph, node)]
+    return any(subject <= folded_words(t) for t in titles)
+
+
+def seance_language(graph, node):
+    """« L1 » or « L2 » as the title says, or None (« Lecture L1/L2 » says both)."""
+    found = set(re.findall(r"\bL([12])\b", graph.props(node).get("description", "")))
+    return found.pop() if len(found) == 1 else None
+
+
+def states_a_method(graph, node):
+    """Written out with teaching steps, or in prose long enough to be a method, never a pointer."""
+    content = graph.props(node).get("content") or ""
+    if METHOD_POINTER.search(content):
+        return bool(written_out_blocks(graph, node))
+    return bool(written_out_blocks(graph, node)) or len(content) >= PROSE_METHOD_LENGTH
+
+
+def same_kind(graph, a, b):
+    return folded_words(seance_kind(graph.props(a).get("description"))) == folded_words(seance_kind(graph.props(b).get("description")))
+
+
+def named_day(sentence, own_week):
+    for pattern, week_group, day_group in ((NAMED_DAY, 1, 2), (NAMED_DAY_REVERSED, 2, 1)):
+        found = pattern.search(sentence)
+        if found:
+            return int(found.group(week_group)), int(found.group(day_group))
+    found = SAME_WEEK_DAY.search(sentence)
+    return (own_week, int(found.group(1))) if found else None
+
+
+def unlinked_method(graph, in_order, activity_id, title, block):
+    """The séance an unlinked « E suit la démarche … » sends the teacher to, or None.
+
+    Named day first: the séance of that day whose title names the pointer's subject, else one of the
+    same kind. Else the latest earlier séance whose title names the subject, else the first later
+    one (writing and récitation are written out only from a later week). Among equals, one in the
+    same language (L1 or L2) wins. The fiche borrows that séance's text and says where it came from."""
+    sentence = next(iter(METHOD_POINTER.findall(block)), "")
+    if not sentence:
+        return None
+    subject = pointer_subject_words(sentence)
+    position = next((i for i, (_, _, node) in enumerate(in_order) if node == activity_id), len(in_order))
+    own_week = in_order[position][0] if position < len(in_order) else None
+    language = seance_language(graph, activity_id)
+
+    def best(candidates):
+        candidates = [c for c in candidates if c[2] != activity_id and states_a_method(graph, c[2])]
+        same_language = [c for c in candidates if seance_language(graph, c[2]) in (language, None)]
+        return (same_language or candidates or [None])[0]
+
+    day = named_day(sentence, own_week)
+    if day:
+        that_day = [c for c in in_order if (c[0], c[1]) == day]
+        own_activity = {w for w in folded_words(ACTIVITY_LABEL.sub("", title or "")) if w not in SUBJECT_FILLER}
+        pick = (best([c for c in that_day if subject and names_subject(graph, c[2], subject)])
+                or best([c for c in that_day if same_kind(graph, c[2], activity_id)])
+                or best([c for c in that_day if own_activity and names_subject(graph, c[2], own_activity)]))
+        if pick:
+            return pick, sentence
+    if subject:
+        naming = lambda c: names_subject(graph, c[2], subject)
+        pick = (best([c for c in reversed(in_order[:position]) if naming(c)])
+                or best([c for c in in_order[position + 1:] if naming(c)]))
+        if pick:
+            return pick, sentence
+    pick = (best([c for c in reversed(in_order[:position]) if same_kind(graph, c[2], activity_id)])
+            or best([c for c in in_order[position + 1:] if same_kind(graph, c[2], activity_id)]))
+    return (pick, sentence) if pick else None
 
 
 def proposals_for(unresolved):
@@ -562,7 +689,11 @@ def main():
     parser.add_argument("--out", required=True)
     parser.add_argument("--decisions", default=str(DECISIONS),
                         help="a reviewer's decisions on activities with no conduct (default: conduct-decisions.json)")
+    parser.add_argument("--follow-unlinked-methods", action="store_true",
+                        help="a séance saying « E suit la démarche … » with no routine borrows the séance it points to")
     args = parser.parse_args()
+    global FOLLOW_UNLINKED
+    FOLLOW_UNLINKED = args.follow_unlinked_methods
     decisions_path = pathlib.Path(args.decisions)
     decisions = {review_batch.comparable(kind).casefold(): decision
                  for kind, decision in (json.loads(decisions_path.read_text()) if decisions_path.exists() else {}).items()}
