@@ -94,17 +94,27 @@ const line = (text, style) => ({ kind: "line", runs: runs(text), ...(style ? { s
 const cell = (blocks, extra = {}) => ({ blocks, ...extra });
 const labelled = (label, text) => ({ kind: "line", runs: [{ text: `${label} : `, style: "label" }, ...runs(text)] });
 
+// CI and CP are the two years of the curriculum's first stage; the course name says which one
+// (« Lecture CP (Wolof) – Guide de l’enseignant(e) »).
+const GRADE_NAMES = { CI: "Cours d'Initiation", CP: "Cours Préparatoire" };
+
+function gradeOf(input) {
+  const found = /\b(CI|CP)\b/.exec(input.header.course);
+  return found ? found[1] : "CI";
+}
+
 function headerBand(input) {
   const { course, week, lesson, day, tome, pages } = input.header;
   const edition = course.split(" – ")[0];
+  const grade = gradeOf(input);
   const pageText = pages.length > 1 ? `p. ${pages[0]}-${pages.at(-1)}` : `p. ${pages[0] ?? "?"}`;
   return {
     kind: "table",
     style: "banner",
     // The fill is the CELL's: a table style carries borders, not shading.
     rows: [[cell([
-      line("FICHE PÉDAGOGIQUE — NIVEAU CI", "banner"),
-      line(`Étape 1 • Cours d'Initiation • ${edition} • Semaine ${week} – Leçon ${lesson} – Jour ${day} • Guide de l'enseignant(e), tome ${tome}, ${pageText}`, "bannerSub"),
+      line(`FICHE PÉDAGOGIQUE — NIVEAU ${grade}`, "banner"),
+      line(`Étape 1 • ${GRADE_NAMES[grade]} • ${edition} • Semaine ${week} – Leçon ${lesson} – Jour ${day} • Guide de l'enseignant(e), tome ${tome}, ${pageText}`, "bannerSub"),
     ], { style: "banner" })]],
   };
 }
@@ -123,7 +133,7 @@ function identityTable(input, content) {
     style: "identity",
     columnsCm: IDENTITY_COLUMNS_CM,
     rows: [
-      [cell([labelled("Étape / Niveau", "Étape 1 — CI")]), cell([labelled("Date", "____ / ____ / 20____")])],
+      [cell([labelled("Étape / Niveau", `Étape 1 — ${gradeOf(input)}`)]), cell([labelled("Date", "____ / ____ / 20____")])],
       [cell([labelled("Discipline", input.discipline || input.title)]),
         cell([labelled("Fiche N°", `${input.number}   |   Durée : ${input.minutes ?? "?"} min`)])],
       [cell([labelled("Activité", activityText(input))]), cell([labelled("Effectif", "____ (G : ___  |  F : ___)")])],

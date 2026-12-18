@@ -44,8 +44,13 @@ export function labelledFiche(content) {
 
 // The séance's own pages, then the pages of any séance it sends the teacher to or borrows a method from.
 export function guidePages(input) {
-  const tome = input.header.tome ?? 1;
+  const ownTome = input.header.tome ?? 1;
   const elsewhere = [...(input.referenced ?? []), ...(input.borrowed ?? [])];
-  const pages = [...input.header.pages, ...elsewhere.flatMap((r) => r.pages ?? [])];
-  return [...new Set(pages)].map((page) => ({ tome, page, file: `t${tome}-${String(page).padStart(3, "0")}.jpg` }));
+  // A séance borrowed or referred to may sit in the other tome; older inputs carry no tome of their own.
+  const places = [
+    ...input.header.pages.map((page) => ({ tome: ownTome, page })),
+    ...elsewhere.flatMap((r) => (r.pages ?? []).map((page) => ({ tome: r.tome ?? ownTome, page }))),
+  ];
+  const files = new Map(places.map(({ tome, page }) => [`t${tome}-${String(page).padStart(3, "0")}.jpg`, { tome, page }]));
+  return [...files].map(([file, { tome, page }]) => ({ tome, page, file }));
 }
