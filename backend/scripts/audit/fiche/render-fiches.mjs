@@ -40,6 +40,32 @@ const PHASES = {
 };
 const PHASE_COLUMNS_CM = [3.3, 6.2, 5.1, 3.6];
 const IDENTITY_COLUMNS_CM = [10.6, 7.6];
+const FULL_WIDTH_CM = 18.2;
+
+// Teachers print the fiche and complete it by hand, so a line the guide leaves to them gets dotted
+// lines to write on, below it in the same column: two where they write something of their own
+// (what to complete, how to conduct a step, a translation), one where they confirm or correct.
+const WRITING_LINES = [
+  [/\[à compléter/u, 2], [/\[à traduire/u, 2], [/\[le guide ne précise pas/u, 2],
+  [/\[à vérifier/u, 1], [/\(proposition à valider\)/u, 1], [/\[proposition :/u, 1],
+];
+const MAX_WRITING_LINES = 3;
+const DOT_WIDTH_CM = 0.0883; // an Arial full stop at 9 pt
+const CELL_MARGINS_CM = 0.2;
+
+function writingLinesFor(text) {
+  const wanted = WRITING_LINES.reduce((sum, [mark, lines]) => sum + (mark.test(text ?? "") ? lines : 0), 0);
+  return Math.min(wanted, MAX_WRITING_LINES);
+}
+
+// A dotted line as wide as its column, with room above it for handwriting (about 7 mm a line).
+function writingLines(count, columnCm) {
+  const dots = ".".repeat(Math.floor(((columnCm - CELL_MARGINS_CM) / DOT_WIDTH_CM) * 0.92));
+  return Array.from({ length: count }, () => [{ kind: "spacer", sizePt: 9, leadingPt: 10 }, line(dots, "writing")]).flat();
+}
+
+// The line itself, then its writing space when it leaves something to the teacher.
+const withWritingSpace = (block, text, columnCm) => [block, ...writingLines(writingLinesFor(text), columnCm)];
 
 // What the experts must complete or confirm prints in orange: the ◊ of an addition, an
 // "[à compléter …]", an "[à traduire …]" and a "(proposition à valider)". So does "[le guide ne
@@ -91,7 +117,7 @@ function activityText(input) {
 }
 
 function identityTable(input, content) {
-  const full = (label, text) => [cell([labelled(label, text)], { span: 2 })];
+  const full = (label, text) => [cell(withWritingSpace(labelled(label, text), text, FULL_WIDTH_CM), { span: 2 })];
   return {
     kind: "table",
     style: "identity",
@@ -125,12 +151,14 @@ function phaseRow(phase) {
   if (phase.activite) left.push(line(phase.activite, "phaseActivity"));
   if (phase.minutes != null) left.push(line(`(${phase.minutes} min)`, "phaseNote"));
   if (note) left.push(line(note, "phaseNote"));
-  const bullets = (items) => (items?.length ? items.map((item) => line(withoutOwnBullet(item), "bullet")) : [line("")]);
+  const bullets = (items, columnCm) => (items?.length
+    ? items.flatMap((item) => withWritingSpace(line(withoutOwnBullet(item), "bullet"), item, columnCm))
+    : [line("")]);
   return [
     cell(left, { style: "phaseCell" }),
-    cell(bullets(phase.enseignant)),
-    cell(bullets(phase.eleves)),
-    cell([line(phase.modalites ?? "")]),
+    cell(bullets(phase.enseignant, PHASE_COLUMNS_CM[1])),
+    cell(bullets(phase.eleves, PHASE_COLUMNS_CM[2])),
+    cell(withWritingSpace(line(phase.modalites ?? ""), phase.modalites, PHASE_COLUMNS_CM[3])),
   ];
 }
 
@@ -141,7 +169,7 @@ function phasesTable(content) {
   // starting a page of its own the way a separate box did in the pilot.
   const observations = [cell([
     line("Observations / Auto-évaluation de l'enseignant(e) (Réussites, difficultés, remédiations) :", "label"),
-    { kind: "spacer", sizePt: 9, leadingPt: 30 },
+    ...writingLines(4, FULL_WIDTH_CM),
   ], { span: 4, style: "observations" })];
   return {
     kind: "table",
