@@ -189,6 +189,17 @@ function phasesTable(content) {
   };
 }
 
+// In a first-language (L1) séance everything between « » is said in that language, even where the
+// guide prints it in French. The fiche says so once, above the steps, instead of tagging every line
+// « [à traduire en …] » (Karimou, 2026-12-19; FICHE_FORMAT.md). An L2 séance is in French: no line.
+function spokenLanguageLines(input) {
+  if (input.language !== "L1") {
+    return [];
+  }
+  const languageName = input.header.edition.toLowerCase();
+  return [line(`Les paroles entre guillemets se disent en ${languageName}.`)];
+}
+
 export function ficheTree(input, content) {
   return {
     blocks: [
@@ -197,6 +208,7 @@ export function ficheTree(input, content) {
       identityTable(input, content),
       { kind: "spacer", sizePt: 4, leadingPt: 8 },
       line("DÉROULEMENT DE LA SÉANCE", "section"),
+      ...spokenLanguageLines(input),
       phasesTable(content),
     ],
     media: [], // a fiche has no pictures
