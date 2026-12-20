@@ -22,8 +22,10 @@ flowchart TD
    fiche itself, at most three rounds. The fiche keeps the guide's words, French mistakes included,
    and the judge does not report those. A content error the guide itself makes visible (it
    contradicts itself, miscounts a word it splits, differs from the pupil's book) is corrected and
-   marked `[à vérifier : le guide imprime « … »]`, so experts see every place the fiche departs
-   from the printed guide. Writer and judge both read the séance's pupil's-book pages
+   marked `[à vérifier : le guide imprime « … »]` when the correction changes what the pupils say,
+   read, write or answer; a plain typo with an obvious reading is corrected without a mark. A
+   red « à vérifier » is a question for the teacher, so it is only written when there is one
+   (see `FICHE_FORMAT.md`, and D22 in `../DEFECTS.md`). Writer and judge both read the séance's pupil's-book pages
    (`pupilBook`) and the hand-checked notes on them (`bookChecks`). The judge's `non_verifie` holds
    only what a person must decide: never the wording of the national language, which speakers
    read. The judge never sees the writer's notes.

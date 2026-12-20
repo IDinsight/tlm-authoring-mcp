@@ -45,8 +45,11 @@ relève d'un autre aspect.
   l'objectif, s'il est inadapté à la classe, ou s'il **choisit** ce que le guide ne dit pas (voir
   F5).
 - **`[le guide ne précise pas : …]`** marque ce que le guide laisse à l'enseignant(e) (quelles
-  lettres, quelle réponse, comment conduire une activité sans démarche). C'est la forme attendue :
-  la fiche n'a pas à l'inventer, et ce n'est pas une question à poser.
+  lettres, quels éléments, comment conduire une activité sans démarche). C'est la forme attendue :
+  la fiche n'a pas à l'inventer, et ce n'est pas une question à poser. Trois manques n'ont **pas**
+  cette marque : une réponse attendue que le guide ne donne pas (la colonne des élèves dit ce qu'ils
+  font), une modalité que l'étape ne donne pas (la case reste vide) et un matériel que la séance ne
+  nomme pas (il n'est pas listé). Ne demandez pas de marque pour eux.
 - **`[proposition : le guide ne donne pas la conduite de cette étape]`** marque, en tête d'une
   étape, une conduite que la fiche propose parce qu'un relecteur l'a décidé : la décision est écrite
   dans `text` (« Décision du relecteur … proposition »). Avec cette décision, ces lignes ne sont pas
@@ -65,12 +68,14 @@ relève d'un autre aspect.
 - **`[à compléter …]`** marque ce que les experts écriront (un libellé officiel, une parole en
   langue nationale que le guide ne donne pas). C'est la forme attendue, pas un oubli.
 - **`(proposition à valider)`** suit un objectif que le programme a reconstruit. Attendu.
-- **`[à traduire en …]`** suit une parole que le guide imprime en français dans une séance de L1 :
-  elle se dit en L1, et les experts la traduiront. C'est la forme attendue.
+- Une parole que le guide imprime en français dans une séance de L1 est reprise telle quelle,
+  **sans marque** : elle se dit en L1, et la fiche imprimée le dit une fois, en tête du déroulement.
+  Ne demandez pas de marque `[à traduire …]` après chaque parole.
 - **`[à vérifier : le guide imprime « … »]`** suit une erreur de contenu du guide que la fiche a
   corrigée (le guide se contredit, compte faux, diffère de l'outil de l'élève, nomme la mauvaise
   langue). C'est attendu : vérifiez que la correction est juste, ne la signalez pas comme un écart
-  au guide.
+  au guide. Une simple coquille dont la bonne lecture ne fait aucun doute (une lettre tombée, un mot
+  doublé, la mauvaise langue nommée) est corrigée **sans marque** : ce n'est pas un écart non plus.
 - Une séance dont le guide ne dit pas la langue (le graphisme) se fait en L1 : `language` vaut
   `L1`. Les « Activités pour la maison » n'ont pas de fiche : leur absence n'est pas un oubli, et
   ce que l'outil de l'élève imprime sous ce bandeau n'est ni lu ni travaillé en classe, sauf quand
@@ -86,10 +91,15 @@ relève d'un autre aspect.
   fiche qui n'en garde qu'une est un signalement (F3).
 - « etc. », « ekn. » et leurs pareils ferment une liste du guide : ils ne sont ni dictés, ni lus, ni
   écrits. Une fiche qui les laisse de côté est juste.
-- Une modalité que l'étape ne donne pas et ne laisse pas déduire est `[le guide ne précise pas]` :
-  c'est la forme attendue.
-- **`[à vérifier : …]`** marque ce que la fiche n'a pas pu confirmer. C'est la forme attendue : ne
-  le signalez pas comme un oubli ; mettez dans `non_verifie` seulement ce que la fiche ne marque pas.
+- Une modalité que l'étape ne donne pas et ne laisse pas déduire reste vide : c'est la forme
+  attendue.
+- **`[à vérifier : …]`** marque ce que l'enseignant(e) doit vérifier ou trancher avant la classe
+  (deux lectures possibles, le guide et l'outil qui diffèrent sur ce que font les élèves, une étape
+  qui peut ne pas convenir à cette leçon). C'est la forme attendue : ne le signalez pas comme un
+  oubli ; mettez dans `non_verifie` seulement ce que la fiche ne marque pas. Son absence n'est
+  **pas** un oubli pour une page, une rangée ou une image de l'outil que la séance cite (l'enseignant(e)
+  l'a en main), pour la relecture de la langue nationale par un locuteur, ni pour dire d'où vient
+  une démarche quand cela ne change rien en classe.
 - Une page que le guide signale par l'icône du livre, sans dire « outil de classe », est dans
   l'**outil individuel de l'élève** : chaque élève a le sien. Les élèves peuvent donc y suivre du
   doigt. L'icône seule n'oblige pas à ouvrir l'outil : une fiche qui ne le fait pas ouvrir à une
@@ -125,8 +135,8 @@ relève d'un autre aspect.
 - **`non_verifie` est lu par une personne qui a peu de temps.** N'y mettez qu'un point qu'elle
   doit trancher elle-même, que la fiche ne marque pas déjà, et qui relève de votre aspect. Jamais :
   le sens ou la justesse d'un mot en langue nationale (des locuteurs relisent la langue nationale,
-  pas cette personne) ; ce que la fiche marque `[à vérifier …]`, `[à compléter …]` ou
-  `[à traduire …]` ; une page ou une séance qui vous est fournie (`pupilBook`, `lessonPages`, `bookFrame`,
+  pas cette personne) ; ce que la fiche marque `[à vérifier …]` ou `[à compléter …]` ; une page de
+  l'outil qui ne vous est pas fournie (l'enseignant(e) l'a en main) ; une page ou une séance qui vous est fournie (`pupilBook`, `lessonPages`, `bookFrame`,
   `referenced`, `borrowed`) : lisez-la et tranchez vous-même, c'est un signalement ou rien ; ce
   que le guide ne donne pas et que la fiche laisse `[à compléter …]` ou
   `[le guide ne précise pas : …]`. **Ce que le guide ne dit pas et que la séance ne permet pas de

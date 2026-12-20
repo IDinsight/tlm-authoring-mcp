@@ -32,7 +32,7 @@ Pour chaque signalement, lisez la page du guide et la fiche, puis répondez :
 
 Règles que la fiche DOIT suivre (ce n'est pas un défaut de les suivre) :
 - La fiche garde les mots du guide, fautes de français comprises. Personne ne corrige le texte du Ministère.
-- Les marques « [à vérifier : …] », « [le guide ne précise pas : …] », « [à traduire en …] », « [proposition : …] » et « ◊ » sont attendues là où les règles les demandent.
+- Les marques « [à vérifier : …] », « [le guide ne précise pas : …] », « [proposition : …] » et « ◊ » sont attendues là où les règles les demandent. Une réponse attendue, une modalité ou un matériel que le guide ne donne pas n'ont pas de marque ; une parole en français dans une séance de L1 non plus (« [à traduire …] » n'est plus employé).
 - Le texte en langue nationale est lu par des locuteurs, pas par vous : ne confirmez jamais un signalement qui ne porte que sur la formulation en langue nationale, sauf si la fiche s'écarte des mots imprimés sur la page.
 
 Pour chaque signalement TRUE, écrivez une note de correction comme l'écrirait un relecteur : commencez par « (Vérifié sur la page) », nommez la phase et la puce, citez la page (« p. 26 : « … » »), dites exactement quoi retirer, remplacer ou ajouter, et terminez par « Le reste de la fiche ne change pas. ». Ne demandez rien que la page ne justifie pas.

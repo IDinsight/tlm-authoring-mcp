@@ -44,6 +44,7 @@ tire quatre règles, que la fiche doit garder.
   c'était la parole à dire, ou la laisse de côté).
 
 Une parole que le guide imprime lui-même en français dans une séance de L1, et que la fiche reprend
-suivie de `[à traduire en {{langue}}]`, est la forme attendue : ne la signalez pas.
+telle quelle, sans marque, est la forme attendue : elle se dit en {{langue}}, et la fiche imprimée le
+dit une fois en tête du déroulement. Ne la signalez pas, et ne demandez pas `[à traduire …]`.
 
 Ne jugez pas ici la qualité du français, ni si le contenu est le bon (un autre aspect le fait).

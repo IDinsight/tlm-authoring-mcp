@@ -20,7 +20,8 @@ page ; vous vérifiez le **sens** : ce qu'un mot à mot ne voit pas.
   quelles lettres porter sur les étiquettes ou au tableau quand le guide ne les nomme pas, une
   situation, un dialogue ou un exercice nouveaux, une réponse que le guide ne donne pas, des gestes
   qu'aucune étape ne demande, la conduite d'une activité dont la séance ne donne pas la démarche.
-  La correction est de reprendre ce que le guide imprime, suivi de `[le guide ne précise pas : …]`.
+  La correction est de reprendre ce que le guide imprime, suivi de `[le guide ne précise pas : …]` ;
+  pour une réponse que le guide ne donne pas, de dire seulement ce que font les élèves, sans marque.
   Une lettre ou un mot que la séance n'étudie pas est aussi un ajout contraire : le guide repose
   sur la décodabilité, l'élève ne lit que des lettres déjà étudiées.
 - **F6 — Séance renvoyée ignorée.** La séance dit de se référer au contenu d'une autre séance
@@ -34,10 +35,11 @@ page ; vous vérifiez le **sens** : ce qu'un mot à mot ne voit pas.
 - **F8 — Erreur du guide recopiée.** Le guide se contredit dans la séance (une paire annoncée,
   une autre corrigée ; un prénom pointé qui n'est pas au tableau), compte faux un mot qu'il découpe
   lui-même, diffère de l'outil de l'élève (`pupilBook`, `bookChecks`), nomme la mauvaise langue, ou
-  fait retrouver dans un texte un mot qui n'y est pas — et la fiche le recopie sans le corriger ni le
-  marquer (pour ce dernier cas, la marque attendue est celle des conventions : « absent du texte »). Signalez-le avec `"origine": "guide"` et la correction. À l'inverse, une correction déjà
+  fait retrouver dans un texte un mot qui n'y est pas — et la fiche le recopie sans le corriger (pour
+  ce dernier cas, la marque attendue est celle des conventions : « absent du texte »). Signalez-le avec `"origine": "guide"` et la correction. À l'inverse, une correction déjà
   marquée `[à vérifier : le guide imprime « … »]` n'est pas un écart : vérifiez seulement qu'elle est
-  juste, et qu'elle ne compose aucun mot en langue nationale.
+  juste, et qu'elle ne compose aucun mot en langue nationale. Une simple coquille corrigée sans marque
+  (une lettre tombée, un mot doublé, la mauvaise langue nommée) n'est pas un écart non plus.
 
 Ne vérifiez pas ici l'ordre des étapes de la démarche (un autre aspect), ni la qualité du français,
 ni le choix des langues.
