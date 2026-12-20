@@ -245,6 +245,23 @@ redone.
 - **Letters the guide lists but no row prints** (Seereer w04 s030: j-J k-K l-L m-M against the grid
   of p. 33): read them as the guide prints them, with « [à vérifier : …] ». Both fiches redone: ready.
 
+### D22 · Too many marks for the teacher to read — rules changed 2026-12-20
+
+- **Seen:** Karimou, on a CI Pulaar fiche: « [à vérifier : sens des répliques en pulaar, non contrôlé
+  par un locuteur] » on lines that need no check. A survey of all 3,511 fiches found 5,906
+  « à vérifier » and thousands more « à traduire » and « le guide ne précise pas »; many asked
+  the teacher nothing.
+- **Cause:** `FICHE_FORMAT.md` asked for a mark after every French line in an L1 séance, on every
+  pupil's-book page the writer had not seen, and on every missing modality, answer or material; the
+  writer added blanket « not read by a speaker » notes on its own.
+- **Fix (Karimou, 2026-12-19, « Approve as proposed »):** the marks were taken out of the fiche
+  content (decisions per mark, with reasons: `backend/imports/senegal/marks-sort-all-2026-12-19.csv`),
+  and the rules now say: « à vérifier » only when the teacher must check or decide something; a
+  plain typo is corrected without a mark; no mark on a missing modality, answer or material; no
+  « à traduire », the printed L1 fiche says once that the quoted words are said in L1. Same in the
+  judge prompts and `judge/verify-flags.mjs`. **Still to do before the next reprint:** that line
+  in `render-fiches.mjs`.
+
 ### Released by a person, 2026-12-17
 
 A held fiche can be released by hand; its record in `loop.json` then carries `released` (who,

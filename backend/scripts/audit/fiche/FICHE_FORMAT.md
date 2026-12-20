@@ -46,18 +46,23 @@ sans rédacteur. Le rédacteur écrit le reste, dans la forme JSON décrite à l
   traduisent du français vers la L1 (« Dit en français…, puis l'amène à le dire en pulaar » est
   interdit). Les paroles que le guide lui-même imprime en français dans une démarche de L1 (« Je vais
   dire un mot. J'écoute le mot… ») sont reprises telles quelles, puisque c'est le guide qui les
-  donne, mais **suivies de `[à traduire en <langue>]`** : dans une séance de L1, tout ce qui est
-  entre guillemets se dit en L1, et les experts en écriront la traduction. Le passage d'une langue à
-  l'autre n'a lieu qu'en séance de L2, de la L1 vers le français, là où la démarche le prévoit.
+  donne, **sans marque** : dans une séance de L1, tout ce qui est entre guillemets se dit en L1, et
+  la fiche imprimée le dit une fois, en tête du déroulement (« Les paroles entre guillemets se
+  disent en pulaar. »). N'ajoutez pas `[à traduire …]` après chaque parole. Le passage d'une langue
+  à l'autre n'a lieu qu'en séance de L2, de la L1 vers le français, là où la démarche le prévoit.
   Une séance dont le guide ne dit pas la langue (le graphisme) se fait en L1 : `language` vaut
-  alors `L1`, et ses paroles en français sont elles aussi suivies de `[à traduire en <langue>]`.
+  alors `L1`, et ses paroles en français se disent elles aussi en L1.
 - **Un découpage en syllabes est du contenu en langue nationale.** Si le guide n'imprime ni le
   découpage d'un mot ni son nombre de syllabes, la fiche ne les donne pas : la réponse attendue est
   décrite (« Disent combien de syllabes a le mot. »). Ce que la fiche inventerait ici, elle le laisse
   de côté.
 - **Quand le guide se trompe.** Une erreur de contenu que la séance elle-même, ou l'outil de
-  l'élève, permet de voir est corrigée, et la correction est suivie de
-  `[à vérifier : le guide imprime « … »]`, pour que les experts la voient. Ce sont :
+  l'élève, permet de voir est corrigée. Une **simple coquille** dont la bonne lecture ne fait aucun
+  doute (une lettre tombée, un mot doublé, une espace en trop dans un mot, « p. xx », la mauvaise
+  langue ou la mauvaise édition nommée) est corrigée **sans marque** : il n'y a rien à vérifier.
+  Une correction qui change ce que les élèves disent, lisent, écrivent ou répondent est suivie de
+  `[à vérifier : le guide imprime « … »]`, pour que l'enseignant(e) et les experts la voient. Ce
+  sont :
   - **le guide qui se contredit** dans la séance : il annonce « dara et Fara » et répond pour
     « dara et radi » ; il fait pointer « Bada » alors que le tableau porte « Abda » ; il fait
     entendre « ba, ce, da » puis affiche « ba, fa, la, ɗo ». La fiche garde une seule version,
@@ -69,19 +74,37 @@ sans rédacteur. Le rédacteur écrit le reste, dans la forme JSON décrite à l
   - **une réponse attendue qui parle d'autre chose** que ce que la séance fait (« la chanson de
     l'alphabet » à la fin d'une séance où l'on ne chante pas) : elle se limite à ce que la séance
     a fait ;
-  - **la mauvaise langue nommée** (« en wolof » dans l'édition seereer) ;
   - **un mot à retrouver dans un texte qui ne le contient pas** : voir « Un mot à retrouver qui
     n'est pas dans le texte » (la fiche met la marque, elle n'invente pas où l'écrire).
 
   Une correction ne compose jamais de langue nationale : si elle demande un mot nouveau (un autre
   mot avec une syllabe répétée), l'élément est retiré ou remplacé par
   `[à compléter en <langue> : …]`. Ce qui n'est qu'un doute, pas une erreur visible, reste tel que
-  le guide l'imprime, avec `[à vérifier : …]`.
-- **Ce qui ne peut pas être vérifié est signalé, pas retenu.** Ce que la fiche reprend sans pouvoir
-  le confirmer est suivi de `[à vérifier : ce qu'il faut vérifier]`, imprimé en rouge : une page de
-  l'outil que la séance cite sans la montrer (« les lettres de la rangée ★ [à vérifier : rangée ★ de
-  la page 16] »), un mot que le texte du guide écrit de deux façons. La fiche passe ainsi aux
-  experts ; on ne la bloque pas pour autant.
+  le guide l'imprime, avec `[à vérifier : …]` si l'enseignant(e) doit trancher (règle suivante).
+- **`[à vérifier : …]` est une question pour l'enseignant(e), et seulement quand il y en a une.**
+  Elle est imprimée en rouge : qui tient la fiche doit s'arrêter et vérifier avant la classe. Le
+  test : **l'enseignant(e) qui tient cette fiche, l'outil de l'élève en main, a-t-il quelque chose à
+  vérifier ou à trancher ?** La marque est mise seulement quand :
+  - deux lectures sont possibles et la fiche a dû en choisir une (un mot que le guide écrit de deux
+    façons dans ce que disent les élèves, une page de révision qui porte aussi les lettres nouvelles) ;
+  - le guide et l'outil de l'élève, ou deux passages du guide, ne disent pas la même chose, et ce que
+    les élèves disent, lisent, écrivent ou répondent en dépend ;
+  - une étape, une liste de mots, une question ou une réponse peut ne pas convenir à cette leçon
+    (prise d'une autre semaine et peut-être fausse ici) ;
+  - seuls le livre imprimé, un locuteur ou l'inspecteur peuvent trancher.
+
+  La marque n'est **jamais** mise pour :
+  - une page, une rangée ou une image de l'outil que la séance cite et que la fiche n'a pas vue :
+    l'enseignant(e) l'a en main. La fiche la nomme telle que le guide la donne (« les lettres de la
+    rangée ★ (outil de l'élève, p. 16) »), sans marque ;
+  - dire que les paroles en langue nationale n'ont pas été relues par un locuteur : des locuteurs
+    relisent toute la langue nationale de toutes les fiches ;
+  - dire d'où vient une démarche ou une question (une autre semaine, une autre démarche) quand cela
+    ne change rien à ce qui se dit, se lit, s'écrit ou se répond en classe ;
+  - redire ce que la fiche dit déjà sans doute, ou une coquille déjà corrigée (règle précédente).
+
+  Dans le doute entre ces deux listes, la marque reste. La fiche passe ainsi aux experts ; on ne la
+  bloque pas pour autant.
 - **Ce que le guide ne dit pas, la fiche ne l'invente pas.** Une puce que le guide ne donne pas est
   permise seulement quand elle se **déduit** de la séance, sans rien choisir à sa place : elle
   applique le contenu de la séance (ses lettres, ses mots, son texte, ses réponses) à une étape que
@@ -95,8 +118,11 @@ sans rédacteur. Le rédacteur écrit le reste, dans la forme JSON décrite à l
   démarche. À la place, la fiche reprend ce que le guide imprime, suivi de
   `[le guide ne précise pas : …]` : « Écrit au tableau les lettres et formes à copier [le guide ne
   précise pas lesquelles]. » Ce n'est pas une question pour les experts : c'est ce que le guide
-  laisse à l'enseignant(e). Tout ce qui ne porte ni ◊ ni une de ces marques doit se retrouver dans
-  la séance ou dans sa démarche. À l'inverse, une étape que la démarche donne ne porte jamais ◊,
+  laisse à l'enseignant(e). Trois manques ne portent **pas** cette marque, parce que l'enseignant(e)
+  les voit sans elle : une **réponse attendue** que le guide ne donne pas (la colonne des élèves dit
+  ce qu'ils font : « Répondent à la question. »), une **modalité** que l'étape ne donne pas (la case
+  reste vide) et un **matériel** que la séance ne nomme pas (il n'est pas listé). Tout ce qui ne
+  porte ni ◊ ni une de ces marques doit se retrouver dans la séance ou dans sa démarche. À l'inverse, une étape que la démarche donne ne porte jamais ◊,
   même quand la fiche en complète le contenu.
 - **Les mots de l'exemple (`exampleOnly`).** Ce sont les mots que seuls les exemples des démarches
   de la séance impriment (`routines`, `borrowed`) : « Exemple : … », « Situation 1 : … », la réponse
@@ -125,7 +151,8 @@ sans rédacteur. Le rédacteur écrit le reste, dans la forme JSON décrite à l
 - **Contenu / Titre de la leçon.** Le contenu de la séance tel que le guide l'imprime (le dialogue, les
   lettres, le texte, la page de l'outil de classe).
 - **Matériel / Supports.** Ce que la séance utilise : tableau, ardoises, craie, livret, étiquettes,
-  images, et les pages de l'outil de classe qu'elle cite.
+  images, et les pages de l'outil de classe qu'elle cite. Ce que la séance ne nomme pas n'est ni
+  listé ni marqué.
 - **L'outil de l'élève.** Une page que le guide signale par l'icône du livre, sans dire « outil de
   classe », est dans l'**outil individuel de l'élève** : chaque élève a le sien, l'ouvre à cette page
   et peut y suivre du doigt. Seul ce que le guide appelle « outil de classe » est montré par E.
@@ -134,8 +161,9 @@ sans rédacteur. Le rédacteur écrit le reste, dans la forme JSON décrite à l
   sont, les mots et les phrases), et `bookChecks` ce qu'une personne a vérifié à la main là où le
   guide et l'outil diffèrent. Les deux font foi sur le texte du guide : si le guide dit « sous le
   mouton » et que l'outil met l'alphabet sous un coq, la fiche dit « sous le coq ». Une page citée
-  qui n'est ni dans `pupilBook` ni dans `lessonPages` reste `[à vérifier : …]`. L'outil ne donne ni
-  comptine ni paroles de chanson : ce que le guide ne donne pas reste `[à compléter …]`.
+  qui n'est ni dans `pupilBook` ni dans `lessonPages` est nommée telle que le guide la donne, sans
+  marque : l'enseignant(e) a l'outil en main. L'outil ne donne ni comptine ni paroles de chanson :
+  ce que le guide ne donne pas reste `[à compléter …]`.
 - **Une rangée se lit en entier.** Quand la démarche fait poser le doigt sur un symbole (★ ▲ ■ ● ♥),
   c'est la rangée entière qui se lit : la fiche nomme le symbole et fait lire chaque lettre de cette
   rangée. Elle reprend chaque rangée que la démarche fait lire, sans en sauter, et ne la remplace pas
@@ -219,7 +247,8 @@ guide. Il n'y a pas de grille de phases à remplir : les lignes viennent du guid
 - Chaque ligne a ce que fait l'enseignant(e) (consignes, paroles entre « »), ce que font les élèves
   (tâches et réponses attendues) et une modalité, telle que l'étape la donne ou la laisse déduire
   (Collectif, Petits groupes, Individuel, Binômes, PLM…). Une modalité que l'étape ne donne pas et
-  ne laisse pas déduire est `[le guide ne précise pas]`.
+  ne laisse pas déduire reste vide (`"modalites": ""`), sans marque. Une réponse que le guide ne
+  donne pas n'est ni inventée ni marquée : la colonne des élèves dit ce qu'ils font.
 
 ## Écrire les puces
 
