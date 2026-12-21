@@ -119,11 +119,46 @@ function headerBand(input) {
   };
 }
 
+// The guide's titles come three ways: numbered (« Activité 2 : Exploitation », also inside a bilingual
+// title « Gollal / Activité 1 | … »), with a bare « Activité : Écriture », or with no « Activité » at
+// all. The number is printed once: prefixing every title printed « Activité 1 : Activité 2 : … ».
+const NUMBERED_BY_GUIDE = /Activité\s*\d/u;
+const BARE_ACTIVITY = /^Activité(?:\s+L[12])?\s*:\s*/u;
+
+function activityLabel({ number, title }) {
+  if (number == null || NUMBERED_BY_GUIDE.test(title)) return title;
+  return `Activité ${number} : ${title.replace(BARE_ACTIVITY, "")}`;
+}
+
 function activityText(input) {
   // The guide numbers activities across the day's séances ("Activité 3"), so the number is the guide's, never a count.
-  const titled = input.activities.map((a) => (a.number != null ? `Activité ${a.number} : ${a.title}` : a.title));
+  const titled = input.activities.map(activityLabel).join(" ; ");
   const heading = input.title.includes(":") ? input.title.split(":").slice(1).join(":").trim() : "";
-  return [heading, titled.join(" ; ")].filter(Boolean).join(" — ") || input.title;
+  // « Remédiation ciblée — Activité 1 : Remédiation ciblée » said it twice.
+  const repeats = heading && titled.toLowerCase().includes(heading.toLowerCase());
+  return [repeats ? "" : heading, titled].filter(Boolean).join(" — ") || input.title;
+}
+
+// The guide's content block names its parts (« Dialogue : … Structure L2 : … Vocabulaire : … »). Run
+// together, they made one paragraph of 400 to 900 characters; each part now starts its own line.
+// Only these names start a part: a speaker's name (« Mari : ») stays inside its dialogue. A bilingual
+// guide puts the first-language name before it (« Waxtaan / Dialogue : »).
+const CONTENT_PARTS = [
+  "Phonétique préventive", "Phonétique corrective", "Situation de communication", "Situation de production",
+  "Situations de réemploi dirigé", "Intention de communication", "Présentation de la situation de communication",
+  "Présentation de l'intention de communication", "Dialogue", "Structure langagière", "Structure",
+  "Mots de vocabulaire", "Vocabulaire", "Conjugaison dialoguée", "Texte", "Image", "Consigne", "Exemple",
+  "Contexte", "Difficulté diagnostiquée", "Objectif de la remédiation", "Stratégie", "Dictée", "Questions",
+  "Phrases", "Activité \\d+", "Étape \\d+",
+];
+const PART_START = new RegExp(`(?<=[.!?»)\\]])\\s+(?=(?:[^.:/?!«»]{1,40} / )?(?:${CONTENT_PARTS.join("|")})(?: L[12])? : )`, "u");
+
+function contentLines(text) {
+  const [first, ...parts] = String(text ?? "").split(PART_START);
+  return [labelled("Contenu / Titre de la leçon", first), ...parts.map((part) => {
+    const nameEnd = part.indexOf(" : ") + 3;
+    return { kind: "line", runs: [{ text: part.slice(0, nameEnd), style: "partLabel" }, ...runs(part.slice(nameEnd))] };
+  })];
 }
 
 function identityTable(input, content) {
@@ -140,7 +175,7 @@ function identityTable(input, content) {
       full("Compétence de Base (CB) / Palier", content.cb),
       full("Objectif d'Apprentissage (OA)", content.oa),
       full("Objectif Spécifique (OS)", content.os),
-      full("Contenu / Titre de la leçon", content.contenu),
+      [cell([...contentLines(content.contenu), ...writingLines(writingLinesFor(content.contenu), FULL_WIDTH_CM)], { span: 2 })],
       full("Matériel / Supports", content.materiel),
     ],
   };
