@@ -1,0 +1,566 @@
+{
+ "cb": {
+  "CI": {
+   "langage": "Intégrer le vocabulaire adéquat, les comportements non verbaux, le schéma intonatif, des structures et des règles syntaxiques simples dans des situations de compréhension et de production d’énoncés narratifs, descriptifs, et injonctifs relatifs au contact social, à la vie scolaire en {language} et en français.",
+   "recitation": "Intégrer les comportements verbaux et non verbaux, le schéma intonatif dans des situations de restitution de textes en prose et en vers en {language} et en français.",
+   "lecture": "Intégrer les mécanismes d’identification de mots et des stratégies de compréhension dans des situations de lecture de petits textes visant le repérage d’informations de base explicitement énoncées, en {language} et en français.",
+   "production": "Intégrer le vocabulaire adéquat, des structures et des règles syntaxiques simples, des temps de l’indicatif et de l’impératif dans des situations de production d’énoncés écrits d’au moins 2 phrases relatifs à la narration, à la description et à l’injonction en {language} et en français."
+  },
+  "CP": {
+   "langage": "Intégrer le vocabulaire adéquat, les comportements non verbaux, le schéma intonatif, des structures et des règles syntaxiques simples dans des situations de compréhension et de production d’énoncés narratifs, descriptifs, et injonctifs relatifs au contact social, à la vie scolaire en {language} et en français.",
+   "recitation": "Intégrer les comportements verbaux et non verbaux, le schéma intonatif dans des situations de restitution de textes en prose et en vers en {language} et en français.",
+   "lecture": "Intégrer les mécanismes d’identification de mots et des stratégies de compréhension dans des situations de lecture de petits textes visant le repérage d’informations de base explicitement énoncées, en {language} et en français.",
+   "production": "Intégrer le vocabulaire adéquat, des structures et des règles syntaxiques simples, des temps de l’indicatif et de l’impératif dans des situations de production d’énoncés écrits d’au moins 2 phrases relatifs à la narration, à la description et à l’injonction en {language} et en français."
+  }
+ },
+ "paliers": {
+  "1": {
+   "weeks": [
+    1,
+    8
+   ],
+   "langage": "Intégrer le vocabulaire, les comportements non verbaux et le schéma intonatif adéquats, des structures et des règles syntaxiques simples dans des situations de production d’énoncés oraux relatifs à la prise de contact et à la prise de congé dans un contexte social et scolaire en {language} et en français.",
+   "recitation": "Intégrer le vocabulaire, les comportements non verbaux et le schéma intonatif adéquats, des structures et des règles syntaxiques simples dans des situations de production d’énoncés oraux relatifs à la prise de contact et à la prise de congé dans un contexte social et scolaire en {language} et en français.",
+   "lecture": "Intégrer les mécanismes et stratégies d’écoute de textes oraux, d’acquisition des lettres de l’alphabet, de développement de la conscience phonologique et de familiarisation avec le monde de l’écrit dans des situations de compréhension à l’audition et de reconnaissance des lettres de l’alphabet, des composantes sonores du langage ainsi que des écrits de l’environnement scolaire en {language}.",
+   "production": "Intégrer le vocabulaire adéquat, des structures et des règles syntaxiques simples dans des situations de production d’énoncés d’une à deux phrases relatives au contact social et à la vie scolaire en {language} et en français.",
+   "objectives": {
+    "langage": {
+     "Acquérir de bonnes habitudes": [
+      "Demander la parole",
+      "Formuler des consignes/réagir"
+     ],
+     "Saluer une personne/réagir à une salutation : varier les structures en tenant compte des contextes (personnes âgées, parents, amis…) et des comportements non verbaux": [
+      "Saluer une personne/réagir à une salutation"
+     ],
+     "Se présenter et demander à son interlocuteur(trice) de se présenter": [
+      "Se présenter et demander à son interlocuteur(trice) de se présenter"
+     ],
+     "Présenter quelqu’un(e)": [
+      "Présenter quelqu’un(e)"
+     ],
+     "Produire des énoncés sur des éléments de la vie scolaire": [
+      "Nommer différents éléments de la vie scolaire"
+     ],
+     "Saluer un groupe/réagir à une salutation": [
+      "Saluer un groupe, réagir à une salutation"
+     ],
+     "Prendre congé/réagir à la prise de congé": [
+      "Prendre congé"
+     ]
+    },
+    "recitation": {
+     "Restituer des comptines et des poèmes": [
+      "Mémoriser et restituer une comptine",
+      "Mémoriser et restituer un poème"
+     ]
+    },
+    "lecture": {
+     "Maîtriser les graphismes de base": [
+      "Tenir correctement l’outil scripteur et les supports",
+      "Tracer des ronds, des points, des lignes horizontales, des lignes verticales, des lignes obliques, des courbes, des boucles, des cannes",
+      "Tracer des combinaisons : ronds/ligne horizontale",
+      "Tracer des combinaisons : ronds/ligne verticale",
+      "Tracer des lignes brisées",
+      "Tracer des vagues"
+     ],
+     "Écouter et comprendre de petites histoires en langue nationale lues/signées par le maître/la maîtresse": [
+      "Dégager l’idée générale d’un petit texte lu par le maître/la maîtresse",
+      "Reformuler avec ses propres mots un petit texte lu par le maître/la maîtresse",
+      "Donner son avis sur un petit texte lu par le maître/la maîtresse"
+     ],
+     "Identifier les composantes sonores du langage": [
+      "Dire des comptines et des formulettes",
+      "Identifier à l’oral des mots qui riment",
+      "Distinguer des mots dans un énoncé",
+      "Scander des syllabes",
+      "Repérer des syllabes identiques",
+      "Dénombrer les syllabes d’un mot",
+      "Localiser un son dans un mot : début, milieu, fin",
+      "Remplacer, supprimer, ajouter une syllabe, un son dans un mot donné"
+     ],
+     "Se familiariser avec le monde de l’écrit": [
+      "Découvrir le monde de l’écrit",
+      "Repérer les conventions nécessaires pour lire des textes"
+     ],
+     "Acquérir globalement les lettres de l’alphabet": [
+      "Identifier toutes les lettres de l’alphabet",
+      "Associer chaque lettre au son qu’elle représente"
+     ]
+    },
+    "production": {
+     "Produire oralement un énoncé pour le dicter à l’enseignant(e)": [
+      "Produire un énoncé adapté à la situation de communication et le dicter à l’enseignant"
+     ]
+    }
+   }
+  },
+  "2": {
+   "weeks": [
+    9,
+    14
+   ],
+   "langage": "Intégrer le vocabulaire adéquat, les comportements non verbaux, le schéma intonatif et des règles syntaxiques simples dans des situations de production d’énoncés oraux relatifs à la recherche d’informations en {language} et en français.",
+   "recitation": "Intégrer le vocabulaire adéquat, les comportements non verbaux, le schéma intonatif et des règles syntaxiques simples dans des situations de production d’énoncés oraux relatifs à la recherche d’informations en {language} et en français.",
+   "lecture": "Intégrer les mécanismes d’identification des mots et des stratégies de compréhension dans des situations de lecture de petits textes en {language}.",
+   "production": "Intégrer le vocabulaire adéquat, des règles syntaxiques simples dans des situations de production d’énoncés écrits d’une à deux phrases adaptées à la situation de communication relative à la recherche d’informations en {language} et en français.",
+   "objectives": {
+    "langage": {
+     "Demander/donner un renseignement": [
+      "Demander/Donner un renseignement sur un lieu",
+      "Demander/donner un renseignement sur la manière de faire",
+      "Demander un renseignement sur le moment d’une action, d’un événement…",
+      "Donner un renseignement sur le moment d’une action, d’un événement…",
+      "Demander un renseignement sur l’auteur d’une action",
+      "Demander un renseignement sur une action",
+      "Demander un renseignement sur le prix",
+      "Demander un renseignement sur le nombre"
+     ]
+    },
+    "recitation": {
+     "Restituer des comptines et des poèmes": [
+      "Mémoriser et restituer une comptine",
+      "Mémoriser et restituer un poème"
+     ]
+    },
+    "lecture": {
+     "Comprendre de petits textes": [
+      "Dégager l’idée générale d’un petit texte lu par le maître/la maîtresse",
+      "Reformuler avec ses propres mots un petit texte lu par le maître/la maîtresse",
+      "Donner son avis sur un petit texte lu par le maître/la maîtresse"
+     ],
+     "Acquérir globalement les lettres de l’alphabet": [
+      "Identifier toutes les lettres de l’alphabet",
+      "Associer chaque lettre au son qu’elle représente"
+     ],
+     "Maîtriser des correspondances graphophonologiques": [
+      "Combiner les lettres de l’alphabet (CV, VC)",
+      "Maîtriser la graphie des lettres étudiées (graphisme/écriture)"
+     ],
+     "Expliquer le sens de mots": [
+      "S’appuyer sur la structure de mots pour en dégager le sens",
+      "Identifier le sens d’un mot à partir de relations de sens associées"
+     ],
+     "Écouter et comprendre de petites histoires en L1 et en L2 lues/signées par le maître/la maîtresse": [
+      "Dégager l’idée générale d’un petit texte lu par le maître/la maîtresse",
+      "Reformuler avec ses propres mots un petit texte lu par le maître/la maîtresse",
+      "Donner son avis sur un petit texte lu par le maître/la maîtresse"
+     ]
+    },
+    "production": {
+     "Produire oralement un énoncé pour le dicter à l’enseignant(e)": [
+      "Produire un énoncé adapté à la situation de communication et le dicter à l’enseignant"
+     ],
+     "Participer à la production d’un énoncé": [
+      "Produire collectivement un énoncé adapté à la situation de communication sous la direction de l’enseignant"
+     ]
+    }
+   }
+  },
+  "3": {
+   "weeks": [
+    15,
+    19
+   ],
+   "langage": "Intégrer le vocabulaire adéquat, les comportements non verbaux, le schéma intonatif et des règles syntaxiques simples dans des situations de production d’énoncés oraux relatifs à l’expression de besoins, de goûts et de préférences en {language} et en français.",
+   "recitation": "Intégrer le vocabulaire adéquat, les comportements non verbaux, le schéma intonatif et des règles syntaxiques simples dans des situations de production d’énoncés oraux relatifs à l’expression de besoins, de goûts et de préférences en {language} et en français.",
+   "lecture": "Intégrer les mécanismes d’identification des mots et des stratégies de compréhension dans des situations de lecture de petits textes en {language}.",
+   "production": "Intégrer le vocabulaire adéquat, des règles syntaxiques simples dans des situations de production d’énoncés écrits d’une à deux phrases adaptées à la situation de communication relative à l’expression de besoins, de goûts et de préférences en {language} et en français.",
+   "objectives": {
+    "langage": {
+     "Exprimer ses besoins, ses sentiments, ses sensations": [
+      "Exprimer ses besoins, ses sentiments",
+      "Exprimer ses sensations"
+     ],
+     "Exprimer ses préférences": [
+      "Exprimer ses préférences"
+     ],
+     "Exprimer son avis et le justifier": [
+      "Exprimer son avis et le justifier"
+     ]
+    },
+    "recitation": {
+     "Restituer des comptines et des poèmes": [
+      "Mémoriser et restituer une comptine",
+      "Mémoriser et restituer un poème"
+     ]
+    },
+    "lecture": {
+     "Lire et comprendre de petits textes": [
+      "Dégager l’idée générale d’un petit texte lu par le maître/la maîtresse",
+      "Reformuler avec ses propres mots un petit texte lu par le maître/la maîtresse",
+      "Donner son avis sur un petit texte lu par le maître/la maîtresse",
+      "Dégager l’idée générale d’un texte lu par soi-même",
+      "Reformuler avec ses propres mots un petit texte lu par soi-même",
+      "Donner son avis sur un petit texte lu par soi-même"
+     ],
+     "Maîtriser des correspondances graphophonologiques": [
+      "Former des syllabes et des mots",
+      "Maîtriser la graphie des lettres étudiées (graphisme/écriture)"
+     ],
+     "Expliquer le sens de mots": [
+      "S’appuyer sur la structure de mots pour en dégager le sens",
+      "Identifier le sens d’un mot à partir de relations de sens associées"
+     ],
+     "Développer la fluidité de la lecture": [
+      "Lire à haute voix un petit texte"
+     ],
+     "Écouter et comprendre de petites histoires en L1 et en L2 lues/signées par le maître/la maîtresse": [
+      "Dégager l’idée générale d’un petit texte lu par le maître/la maîtresse",
+      "Reformuler avec ses propres mots un petit texte lu par le maître/la maîtresse",
+      "Donner son avis sur un petit texte lu par le maître/la maîtresse"
+     ]
+    },
+    "production": {
+     "Produire oralement un énoncé pour le dicter à l’enseignant(e)": [
+      "Produire un énoncé adapté à la situation de communication et le dicter à l’enseignant"
+     ],
+     "Participer à la production d’un énoncé": [
+      "Produire collectivement un énoncé adapté à la situation de communication sous la direction de l’enseignant"
+     ]
+    }
+   }
+  },
+  "4": {
+   "weeks": [
+    20,
+    25
+   ],
+   "langage": "Intégrer le vocabulaire adéquat, les comportements non verbaux, le schéma intonatif et des règles syntaxiques simples dans des situations de production d’énoncés oraux relatifs à la demande de permission et de services en {language} et en français.",
+   "recitation": "Intégrer le vocabulaire adéquat, les comportements non verbaux, le schéma intonatif et des règles syntaxiques simples dans des situations de production d’énoncés oraux relatifs à la demande de permission et de services en {language} et en français.",
+   "lecture": "Intégrer les mécanismes d’identification des mots et des stratégies de compréhension dans des situations de lecture de petits textes en {language}.",
+   "production": "Intégrer le vocabulaire adéquat, des règles syntaxiques simples dans des situations de production d’énoncés écrits de 2 phrases adaptées à la situation de communication relative à la demande de permission, de services et d’aide en {language} et en français.",
+   "objectives": {
+    "langage": {
+     "Demander/(rendre) un service": [
+      "Demander la permission",
+      "Emprunter quelque chose",
+      "Demander de l’aide"
+     ]
+    },
+    "recitation": {
+     "Restituer des comptines et des poèmes": [
+      "Mémoriser et restituer une comptine",
+      "Mémoriser et restituer un poème"
+     ]
+    },
+    "lecture": {
+     "Lire et comprendre de petits textes": [
+      "Dégager l’idée générale d’un petit texte lu par le maître/la maîtresse",
+      "Reformuler avec ses propres mots un petit texte lu par le maître/la maîtresse",
+      "Donner son avis sur un petit texte lu par le maître/la maîtresse",
+      "Dégager l’idée générale d’un texte lu par soi-même",
+      "Reformuler avec ses propres mots un petit texte lu par soi-même",
+      "Donner son avis sur un petit texte lu par soi-même"
+     ],
+     "Maîtriser des correspondances graphophonologiques": [
+      "Former des syllabes et des mots",
+      "Maîtriser la graphie des lettres étudiées (graphisme/écriture)"
+     ],
+     "Expliquer le sens de mots": [
+      "S’appuyer sur la structure de mots pour en dégager le sens",
+      "Identifier le sens d’un mot à partir de relations de sens associées"
+     ],
+     "Développer la fluidité de la lecture": [
+      "Lire à haute voix un petit texte"
+     ],
+     "Écouter et comprendre de petites histoires en L1 et en L2 lues/signées par le maître/la maîtresse": [
+      "Dégager l’idée générale d’un petit texte lu par le maître/la maîtresse",
+      "Reformuler avec ses propres mots un petit texte lu par le maître/la maîtresse",
+      "Donner son avis sur un petit texte lu par le maître/la maîtresse"
+     ]
+    },
+    "production": {
+     "Produire oralement un énoncé pour le dicter à l’enseignant(e)": [
+      "Produire un énoncé adapté à la situation de communication et le dicter à l’enseignant"
+     ],
+     "Participer à la production d’un énoncé": [
+      "Produire collectivement un énoncé adapté à la situation de communication sous la direction de l’enseignant"
+     ],
+     "Rédiger un énoncé adapté à la situation de communication": [
+      "Rédiger un énoncé adapté à la situation de communication"
+     ]
+    }
+   }
+  },
+  "5": {
+   "weeks": [
+    1,
+    9
+   ],
+   "langage": "Intégrer le vocabulaire adéquat, les comportements non verbaux, le schéma intonatif, des structures et des règles syntaxiques simples dans des situations de production d’énoncés oraux relatifs à l’invitation et à la recommandation en {language} et en français.",
+   "recitation": "Intégrer le vocabulaire adéquat, les comportements non verbaux, le schéma intonatif, des structures et des règles syntaxiques simples dans des situations de production d’énoncés oraux relatifs à l’invitation et à la recommandation en {language} et en français.",
+   "lecture": "Intégrer les mécanismes d’identification des mots et des stratégies de compréhension dans des situations de lecture de petits textes en {language} et en français.",
+   "production": "Intégrer le vocabulaire adéquat, des règles syntaxiques simples dans des situations de production d’énoncés écrits d’au moins 2 phrases adaptées à la situation de communication relative à l’invitation et à la recommandation en {language} et en français.",
+   "objectives": {
+    "langage": {
+     "Inviter quelqu’un(e)": [
+      "Inviter quelqu’un(e)"
+     ],
+     "Formuler des recommandations, conseils/réagir": [
+      "Recommander quelque chose",
+      "Formuler des conseils"
+     ]
+    },
+    "recitation": {
+     "Restituer des comptines et des poèmes": [
+      "Mémoriser et restituer une comptine",
+      "Mémoriser et restituer un poème"
+     ]
+    },
+    "lecture": {
+     "Lire et comprendre de petits textes": [
+      "Dégager l’idée générale d’un petit texte lu par le maître/la maîtresse",
+      "Reformuler avec ses propres mots un petit texte lu par le maître/la maîtresse",
+      "Donner son avis sur un petit texte lu par le maître/la maîtresse",
+      "Dégager l’idée générale d’un texte lu par soi-même",
+      "Reformuler avec ses propres mots un petit texte lu par soi-même",
+      "Donner son avis sur un petit texte lu par soi-même"
+     ],
+     "Maîtriser des correspondances graphophonologiques": [
+      "Former des syllabes et des mots",
+      "Maîtriser la graphie des lettres étudiées (graphisme/écriture)"
+     ],
+     "Développer des stratégies de lecture": [
+      "Repérer des lettres connues dans des mots inconnus",
+      "Repérer des mots connus dans des phrases inconnues",
+      "Utiliser des techniques de décodage"
+     ],
+     "Expliquer le sens de mots": [
+      "S’appuyer sur la structure de mots pour en dégager le sens",
+      "Identifier le sens d’un mot à partir de relations de sens associées"
+     ],
+     "Développer la fluidité de la lecture": [
+      "Lire à haute voix un petit texte"
+     ]
+    },
+    "production": {
+     "Produire oralement un énoncé pour le dicter à l’enseignant(e)": [
+      "Produire un énoncé adapté à la situation de communication et le dicter à l’enseignant"
+     ],
+     "Participer à la production d’un énoncé": [
+      "Produire collectivement un énoncé adapté à la situation de communication sous la direction de l’enseignant"
+     ],
+     "Rédiger un énoncé adapté à la situation de communication": [
+      "Rédiger un énoncé adapté à la situation de communication"
+     ]
+    }
+   }
+  },
+  "6": {
+   "weeks": [
+    10,
+    14
+   ],
+   "langage": "Intégrer le vocabulaire adéquat, les comportements non verbaux, le schéma intonatif, des structures et des règles syntaxiques simples dans des situations de production d’énoncés oraux relatifs à la narration en {language} et en français.",
+   "recitation": "Intégrer le vocabulaire adéquat, les comportements non verbaux, le schéma intonatif, des structures et des règles syntaxiques simples dans des situations de production d’énoncés oraux relatifs à la narration en {language} et en français.",
+   "lecture": "Intégrer les mécanismes d’identification des mots et des stratégies de compréhension dans des situations de lecture de petits textes narratifs en {language} et en français.",
+   "production": "Intégrer le vocabulaire adéquat, des structures et des règles syntaxiques simples, le présent de l’indicatif dans des situations de production d’énoncés écrits d’au moins 2 phrases relatives à la narration en {language} et en français.",
+   "objectives": {
+    "langage": {
+     "Relater un fait": [
+      "Relater ce qu’on a fait",
+      "Relater ce qu’a fait un(e) autre"
+     ],
+     "Raconter un conte entendu ou lu": [
+      "Raconter un conte entendu",
+      "Raconter un conte lu"
+     ],
+     "Raconter une histoire": [
+      "Reconstituer une histoire à partir d’une BD muette",
+      "Terminer une histoire entendue",
+      "Raconter une petite histoire imaginée"
+     ]
+    },
+    "recitation": {
+     "Restituer des comptines et des poèmes": [
+      "Mémoriser et restituer une comptine",
+      "Mémoriser et restituer un poème"
+     ]
+    },
+    "lecture": {
+     "Lire et comprendre de petits textes narratifs": [
+      "Dégager l’idée générale d’un texte narratif lu par le maître/la maîtresse",
+      "Reformuler avec ses propres mots un texte narratif lu par le maître/la maîtresse",
+      "Donner son avis sur un texte narratif lu par le maître/la maîtresse",
+      "Dégager l’idée générale d’un petit texte narratif lu par soi-même",
+      "Reformuler avec ses propres mots un petit texte narratif lu par soi-même",
+      "Donner son avis sur un petit texte narratif lu par soi-même"
+     ],
+     "Maîtriser des correspondances graphophonologiques": [
+      "Lire/écrire des sons, des syllabes, des mots",
+      "Former des syllabes et des mots",
+      "Maîtriser la graphie des lettres étudiées (graphisme/écriture)"
+     ],
+     "Développer des stratégies de lecture": [
+      "Repérer des lettres connues dans des mots inconnus",
+      "Repérer des mots connus dans des phrases inconnues",
+      "Utiliser des techniques de décodage"
+     ],
+     "Acquérir globalement des mots fréquents": [
+      "Reconnaître instantanément et transcrire des mots"
+     ],
+     "Expliquer le sens de mots": [
+      "S’appuyer sur la structure de mots pour en dégager le sens",
+      "Identifier le sens d’un mot à partir de relations de sens associées"
+     ],
+     "Développer la fluidité de la lecture": [
+      "Lire à haute voix un petit texte narratif"
+     ]
+    },
+    "production": {
+     "Relater par écrit des actions accomplies": [
+      "Relater par écrit des actions accomplies par soi",
+      "Relater par écrit des actions accomplies par quelqu’un"
+     ],
+     "Relater par écrit un conte, un récit, une bande dessinée": [
+      "Terminer par écrit un conte",
+      "Relater par écrit l’histoire racontée par une BD muette",
+      "Terminer par écrit un récit lu",
+      "Rédiger une petite histoire imaginée"
+     ]
+    }
+   }
+  },
+  "7": {
+   "weeks": [
+    15,
+    20
+   ],
+   "langage": "Intégrer le vocabulaire adéquat, les comportements non verbaux, le schéma intonatif, des structures et des règles syntaxiques simples dans des situations de production d’énoncés oraux relatifs à la description en {language} et en français.",
+   "recitation": "Intégrer le vocabulaire adéquat, les comportements non verbaux, le schéma intonatif, des structures et des règles syntaxiques simples dans des situations de production d’énoncés oraux relatifs à la description en {language} et en français.",
+   "lecture": "Intégrer les mécanismes d’identification des mots et des stratégies de compréhension dans des situations de lecture de petits textes descriptifs en {language} et en français.",
+   "production": "Intégrer le vocabulaire adéquat, des structures et des règles syntaxiques simples, le présent de l’indicatif dans des situations de production d’énoncés écrits d’au moins 2 phrases relatifs à la description en {language} et en français.",
+   "objectives": {
+    "langage": {
+     "Décrire un objet ou un lieu": [
+      "Décrire un objet, un lieu"
+     ],
+     "Décrire un animal ou une personne": [
+      "Décrire un animal",
+      "Décrire une personne"
+     ],
+     "Comparer des objets, des personnes, des lieux, des animaux, etc.": [
+      "Comparer des objets, des lieux",
+      "Comparer des animaux, des personnes"
+     ]
+    },
+    "recitation": {
+     "Restituer des comptines et des poèmes": [
+      "Mémoriser et restituer une comptine",
+      "Mémoriser et restituer un poème"
+     ]
+    },
+    "lecture": {
+     "Lire et comprendre de petits textes descriptifs": [
+      "Dégager l’idée générale d’un texte descriptif lu par le maître/la maîtresse",
+      "Reformuler avec ses propres mots un texte descriptif lu par le maître/la maîtresse",
+      "Donner son avis sur un texte descriptif lu par le maître/la maîtresse",
+      "Dégager l’idée générale d’un petit texte descriptif lu par soi-même",
+      "Reformuler avec ses propres mots un petit texte descriptif lu par soi-même",
+      "Donner son avis sur un petit texte descriptif lu par soi-même"
+     ],
+     "Maîtriser des correspondances graphophonologiques": [
+      "Lire/écrire des sons, des syllabes, des mots",
+      "Former des syllabes et des mots",
+      "Maîtriser la graphie des lettres étudiées (graphisme/écriture)"
+     ],
+     "Développer des stratégies de lecture": [
+      "Repérer des lettres connues dans des mots inconnus",
+      "Repérer des mots connus dans des phrases inconnues",
+      "Utiliser des techniques de décodage"
+     ],
+     "Acquérir globalement des mots fréquents": [
+      "Reconnaître instantanément et transcrire des mots"
+     ],
+     "Expliquer le sens de mots": [
+      "S’appuyer sur la structure de mots pour en dégager le sens",
+      "Identifier le sens d’un mot à partir de relations de sens associées"
+     ],
+     "Développer la fluidité de la lecture": [
+      "Lire à haute voix un petit texte descriptif"
+     ]
+    },
+    "production": {
+     "Décrire par écrit à partir d’un support": [
+      "Rédiger une petite description d’un objet, d’un lieu",
+      "Rédiger une petite description d’un animal",
+      "Rédiger une petite description d’une personne"
+     ],
+     "Comparer par écrit à partir d’un support": [
+      "Rédiger une petite comparaison d’objets, de lieux",
+      "Rédiger une petite comparaison d’animaux, de personnes"
+     ]
+    }
+   }
+  },
+  "8": {
+   "weeks": [
+    21,
+    25
+   ],
+   "langage": "Intégrer le vocabulaire adéquat, les comportements non verbaux, le schéma intonatif, des structures et des règles syntaxiques simples dans des situations de production d’énoncés à caractère injonctif en {language} et en français.",
+   "recitation": "Intégrer le vocabulaire adéquat, les comportements non verbaux, le schéma intonatif, des structures et des règles syntaxiques simples dans des situations de production d’énoncés à caractère injonctif en {language} et en français.",
+   "lecture": "Intégrer les mécanismes d’identification des mots et des stratégies de compréhension dans des situations de lecture de petits textes injonctifs en {language} et en français.",
+   "production": "Intégrer le vocabulaire adéquat, des structures et des règles syntaxiques simples, le présent de l’indicatif et de l’impératif dans des situations de production d’énoncés écrits d’au moins 2 phrases relatifs à l’injonction en {language} et en français.",
+   "objectives": {
+    "langage": {
+     "Donner des ordres": [
+      "Recommander quelque chose",
+      "Interdire quelque chose"
+     ],
+     "Donner des indications": [
+      "Donner une recette d’un mets",
+      "Donner les différentes étapes de fabrication d’un objet"
+     ]
+    },
+    "recitation": {
+     "Restituer des comptines et des poèmes": [
+      "Mémoriser et restituer une comptine",
+      "Mémoriser et restituer un poème"
+     ]
+    },
+    "lecture": {
+     "Lire et comprendre de petits textes injonctifs": [
+      "Dégager l’idée générale d’un texte injonctif lu par le maître/la maîtresse",
+      "Reformuler avec ses propres mots un texte injonctif lu par le maître/la maîtresse",
+      "Donner son avis sur un texte injonctif lu par le maître/la maîtresse",
+      "Dégager l’idée générale d’un petit texte injonctif lu par soi-même",
+      "Reformuler avec ses propres mots un petit texte injonctif lu par soi-même",
+      "Donner son avis sur un petit texte injonctif lu par soi-même"
+     ],
+     "Maîtriser des correspondances graphophonologiques": [
+      "Lire/écrire des sons, des syllabes, des mots",
+      "Former des syllabes et des mots",
+      "Maîtriser la graphie des lettres étudiées (graphisme/écriture)"
+     ],
+     "Développer des stratégies de lecture": [
+      "Repérer des lettres connues dans des mots inconnus",
+      "Repérer des mots connus dans des phrases inconnues",
+      "Utiliser des techniques de décodage"
+     ],
+     "Acquérir globalement des mots fréquents": [
+      "Reconnaître instantanément et transcrire des mots"
+     ],
+     "Expliquer le sens de mots": [
+      "S’appuyer sur la structure de mots pour en dégager le sens",
+      "Identifier le sens d’un mot à partir de relations de sens associées"
+     ],
+     "Développer la fluidité de la lecture": [
+      "Lire à haute voix un petit texte injonctif"
+     ]
+    },
+    "production": {
+     "Produire des énoncés pour faire agir": [
+      "Écrire des consignes pour faire exécuter des tâches ou pour faire réaliser quelque chose"
+     ],
+     "Produire des énoncés pour interdire quelque chose": [
+      "Écrire des énoncés pour interdire quelque chose"
+     ],
+     "Produire des énoncés pour donner des indications": [
+      "Produire des énoncés pour préparer un mets ou pour fabriquer un objet"
+     ]
+    }
+   }
+  }
+ }
+}
