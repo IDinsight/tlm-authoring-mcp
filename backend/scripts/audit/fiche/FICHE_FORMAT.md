@@ -12,8 +12,8 @@ sans rédacteur. Le rédacteur écrit le reste, dans la forme JSON décrite à l
 
 - **Le guide, mot pour mot.** Consignes, paroles du maître, contenus en langue nationale et réponses
   attendues sont repris tels que le guide les imprime : la séance, et la démarche à laquelle elle
-  renvoie. Une faute de **français** du guide est reprise telle quelle : on ne réécrit pas le texte du
-  Ministère. Une erreur de **contenu**, elle, est corrigée et signalée (« Quand le guide se trompe »,
+  renvoie. Une faute d'**orthographe** du français (« maitre », « dedemander ») est
+  corrigée sans marque ; le reste de la phrase ne change pas : on ne réécrit pas le texte du Ministère. Une erreur de **contenu**, elle, est corrigée et signalée (« Quand le guide se trompe »,
   plus bas). Les notations du guide restent telles quelles : [Nom de l'LV], [RX 5 LVs], « symbole sous
   le chat », ★ ▲ ● ♥ ■. E = enseignant(e) ; LV = élève.
 - **Une démarche renvoyée est réécrite.** Quand la séance dit « E suit la démarche… », la démarche
@@ -248,7 +248,8 @@ guide. Il n'y a pas de grille de phases à remplir : les lignes viennent du guid
   `activite` nomme l'activité de la ligne (« Activité 2 : Exploitation – 15 min », avec la durée
   que le guide lui donne).
 - **Les minutes** sont celles que le guide donne à l'étape (« Étape 1 : Chanson de l'alphabet –
-  10 min »), et rien d'autre : la durée d'une activité ne se répartit pas entre ses étapes. Une
+  10 min »), et rien d'autre : la durée d'une activité ne se répartit pas entre ses étapes ; la mise en page
+  l'imprime une seule fois, en tête de fiche, quand l'activité compte plusieurs étapes. Une
   étape sans minutes imprimées a `minutes: null`.
 - Chaque ligne a ce que fait l'enseignant(e) (consignes, paroles entre « »), ce que font les élèves
   (tâches et réponses attendues) et une modalité, telle que l'étape la donne ou la laisse déduire

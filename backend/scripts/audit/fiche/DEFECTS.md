@@ -262,6 +262,34 @@ redone.
   judge prompts and `judge/verify-flags.mjs`. **Still to do before the next reprint:** that line
   in `render-fiches.mjs`.
 
+### D23 · Blanks the guide fills on another page — fixed 2026-12-22
+
+- **Seen:** the reviewer, on CI Pulaar s032 (week 11, day 5): structures left blank although the guide
+  teaches them, « maitre » without its accent, « dedemander ».
+- **Cause:** the guide prints a step's conduct once, on the first lesson that uses it, and later
+  lessons name the step without sending the teacher back. The writer saw only the séance's own page,
+  so it wrote « le guide ne précise pas ». On review days it did not see the week's dialogues either.
+- **Fix:** 834 fiches (399 CI, 435 CP) corrected by rule, with no model: the conduct of the same edition's
+  earlier lesson, the week's own dialogues and structures, and French spelling. Marks fell from
+  11,989 to 10,571. A borrowed conduct names its week and day, and is used only when that page
+  prints it. Scripts, log and the replaced files:
+  `backend/imports/senegal/ci/inspecteur-2026-12-22/{corrections-guides,avant-corrections-guides}/`.
+- **Still blank on purpose:** questions in Pulaar, Wolof or Seereer that no guide words, and real choices
+  left to the teacher.
+- **To do before a new run:** give the writer those pages in `prepare-fiche-inputs.py`; until then a new
+  run brings the blanks back.
+
+### D24 · The activity's minutes printed on every step — fixed 2026-12-22
+
+- **Seen:** the reviewer, on CI Pulaar s025 (week 13, day 4): « 120 min au total » for a 30-minute
+  séance. Each of its 8 steps printed its activity with the activity's 15 minutes.
+- **Cause:** `render-fiches.mjs` printed the activity's title, minutes included, under every step.
+- **Fix (Karimou, « Fix the minutes »):** when an activity spans several steps, its minutes print once,
+  beside its name in « Activités d'apprentissage ». Layout only: 1,058 fiches reprinted. In 1,053 the
+  minutes shown now add up to the séance's length.
+- **Left as the guide has them:** five CP « Production d'écrits » séances (S16, S17, S19 Pulaar, S21 Seereer, S18
+  Wolof; all J3, s020), whose activity times do not match the séance's. They print on the first step.
+
 ### Released by a person, 2026-12-17
 
 A held fiche can be released by hand; its record in `loop.json` then carries `released` (who,
