@@ -52,12 +52,14 @@ The guide's PDF was read by pydelity, then turned into this graph by a script
 (`backend/scripts/pydelity-graph/build-graph.py`) and checked by an audit
 (`audit-graph.py`). Each edition was built and audited on its own, then the editions were
 merged into this graph (`merge-reading-editions.mjs`), which changes nothing but the ids of
-the standards they share. **No model wrote any of its text.** Every node is one of three
+the standards they share. **No model wrote any of its text.** Every node is one of four
 things, said by `metadata.provenance`:
 
 - `quoted-from-guide` — the guide's words, word for word, with
   `metadata.source` saying where: `tome`, `printedPages`, and the pointer into pydelity's
   reading (`tomePointer`). A guide typo stays a typo.
+- `quoted-from-official-guide` — the official standards, from the MOHEBS *Guide
+  pédagogique*.
 - `inferred-from-guide` — implied by the guide but never printed as such (the Course,
   the CBEB framework, the strands); `metadata.inferredFrom` says how.
 - `document` — the fiche document, its sections and its layout.
@@ -88,7 +90,8 @@ Seereer tome 1 p.139, 141 (two page tabs misprinted) and tome 2 p.67, 108, 130, 
   language: « Tabitingol » and « Ɓeto tolno » (Pulaar), « Boole mooñ » and « Nattum
   tolluwaay » (Wolof), « A tokrand » and « A liiɓ o podel » (Seereer).
 - **Routines (how a recurring activity is run).** See *Routines* below.
-- **The standards** the guide's planning boxes print. See *Standards* below.
+- **The standards**: the official ones, and the wordings the guide's planning boxes
+  print. See *Standards* below.
 - **The fiche document**, one section per séance. See *The fiche document* below.
 - **The pupil's book**, one `Material` per printed page. See *The pupil's book* below.
 
@@ -179,16 +182,26 @@ activities are printed in full again at the start of a period.
 
 ## Standards
 
-A `StandardsFramework` (CBEB, étape 1, niveau 1; inferred) —`hasChild`→ its strands
-(Communication orale, Communication écrite – Production d'écrits and, in Pulaar and
-Seereer, Communication écrite – Lecture-écriture; inferred) —`hasChild`→ `Palier`s
-(`substage`) —`hasChild`→ objectifs d'apprentissage (`expectation`) —`hasChild`→
-`Objectif spécifique`s. The Paliers and objectives are quoted from the planning boxes.
-One objective can sit under several Paliers, when the guide prints it under each.
+Two layers, told apart by `metadata.provenance`:
 
-**The editions share a standard only when they word it the same, under the same
-Paliers.** Most Paliers name the edition's own letters and texts, so most standards
-belong to one edition; about one in five is shared. On every standard:
+- `quoted-from-official-guide` — **the official tree**, word for word from the MOHEBS
+  *Guide pédagogique* CI, held once for every edition;
+- `quoted-from-guide` — **the page wordings**, what a planning box of the lesson guide
+  prints: the sentence structures to use and the first-language text.
+
+**The official tree.** The `StandardsFramework` —`hasChild`→ its strands (`strand`:
+Communication orale, Production d'écrits, Lecture-écriture) —`hasChild`→ `Compétence de
+base` (one per discipline: langage, récitation, lecture, production d'écrits)
+—`hasChild`→ Paliers 1 to 4 (`substage`) —`hasChild`→ objectifs d'apprentissage
+(`expectation`) —`hasChild`→ `Objectif spécifique`s. `metadata.discipline`,
+`metadata.palierNumber` and, on a Palier, `metadata.weeks` say where a standard sits;
+`metadata.order` is its rank in the guide. The official text says « langue nationale »
+where a fiche names the edition's language. Never reword an official standard.
+
+**The page wordings** are filed under the official tree: a page's Palier under the
+official Palier, a page's OA under the official OA it words, its OS below it.
+An objective printed on a page by mistake
+is filed only under its own Palier. On every page wording:
 
 - `metadata.editions` lists the editions that hold it (`pulaar`, `wolof`, `sereer`);
 - `metadata.sources` says where each edition's guide prints it (one entry per edition,
@@ -197,13 +210,17 @@ belong to one edition; about one in five is shared. On every standard:
   its code: `{ "fuc": { "label": …, "text": … }, "wo": { … } }`. Use the entry of the
   edition you are working in, never another's.
 
-Making two editions share a standard by rewording one of them is the experts' choice.
+**What a séance is linked to** (`hasEducationalAlignment`):
 
-A séance `hasEducationalAlignment` → only the objectives **its own planning box
-prints**. The guide prints that box on the first leçon of a period only, so most séances
-are aligned to nothing. That is deliberate (decided 2026-12-15): nothing is carried
-forward to the séances that print no box. Do not align a séance to an objective its
-page does not print unless an expert says so.
+- every official OS it works on, chosen by the rules of
+  `backend/scripts/audit/fiche/choose-objectives.mjs` (its lesson's theme for langage,
+  its activities for lecture);
+- the page wordings its own planning box prints, on the leçons that print one.
+
+This replaces the choice of 2026-12-15 to link a séance only to what its page prints. A
+séance with no official link is one the experts still have to settle: the closest
+objective is only a proposal, or it is a « remédiation ciblée », whose objective depends
+on the difficulty found. Do not fill that gap yourself.
 
 ## The fiche document
 
