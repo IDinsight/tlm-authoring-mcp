@@ -156,9 +156,43 @@ function activityLabel({ number, title }) {
   return `Activité ${number} : ${title.replace(BARE_ACTIVITY, "")}`;
 }
 
-function activityText(input) {
+// The writer names a step's activity with the activity's own minutes (« Activité 2 : Consolidation –
+// 15 min »). Printed on each of five steps, they read as 75 minutes. So when an activity spans several
+// steps, the fiche prints every activity's minutes once, beside its name in the identity table.
+const NOT_IN_A_MARK = "(?![^\\[]*\\])";
+const ACTIVITY_MINUTES = new RegExp(`\\s*[–—-]\\s*(\\d+)\\s*(?:min|mn)\\b${NOT_IN_A_MARK}`, "u");
+
+function minutesOf(stepActivity) {
+  const found = ACTIVITY_MINUTES.exec(stepActivity ?? "");
+  return found ? Number(found[1]) : null;
+}
+
+function repeatsActivityMinutes(phases) {
+  const timed = phases.map(({ activite }) => activite).filter((name) => minutesOf(name) != null);
+  return new Set(timed).size < timed.length;
+}
+
+// Each step's activity as it is printed. Minutes the identity table cannot show, because the graph
+// gives that activity none, stay on the activity's first step.
+function printedStepActivities(input, phases) {
+  const names = phases.map(({ activite }) => activite);
+  if (!repeatsActivityMinutes(phases)) return names;
+  const shownAbove = new Set(input.activities.map(({ minutes }) => minutes));
+  return names.map((name, index) => {
+    const isFirstStep = names.indexOf(name) === index;
+    const mustStay = isFirstStep && !shownAbove.has(minutesOf(name));
+    return name && !mustStay ? name.replace(ACTIVITY_MINUTES, "") : name;
+  });
+}
+
+function activityText(input, phases) {
+  const showsMinutes = repeatsActivityMinutes(phases);
+  const named = (activity) => {
+    const label = activityLabel(activity);
+    return showsMinutes && activity.minutes != null ? `${label} (${activity.minutes} min)` : label;
+  };
   // The guide numbers activities across the day's séances ("Activité 3"), so the number is the guide's, never a count.
-  const titled = input.activities.map(activityLabel).join(" ; ");
+  const titled = input.activities.map(named).join(" ; ");
   const heading = input.title.includes(":") ? input.title.split(":").slice(1).join(":").trim() : "";
   // « Remédiation ciblée — Activité 1 : Remédiation ciblée » said it twice.
   const repeats = heading && titled.toLowerCase().includes(heading.toLowerCase());
@@ -205,7 +239,7 @@ function identityTable(input, content) {
       [cell([labelled("Étape / Niveau", `Étape 1 — ${gradeOf(input)}`)]), cell([labelled("Date", "____ / ____ / 20____")])],
       [cell([labelled("Activité (discipline)", input.discipline || input.title)]),
         cell([labelled("Fiche N°", `${input.number}   |   Durée : ${input.minutes ?? "?"} min`)])],
-      [cell([labelled("Activités d'apprentissage", activityText(input))]), cell([labelled("Effectif", "____ (G : ___  |  F : ___)")])],
+      [cell([labelled("Activités d'apprentissage", activityText(input, content.phases))]), cell([labelled("Effectif", "____ (G : ___  |  F : ___)")])],
       // Once the official wording is known the palier has its own row; until then both blanks share one.
       ...(content.palier
         ? [full("Compétence de Base (CB)", content.cb), full(`Palier ${content.palier.number}`, content.palier.text)]
@@ -226,11 +260,11 @@ const withoutOwnBullet = (text) => text.replace(OWN_BULLET, "");
 
 // A row is one step of the guide, named as the guide names it. An older fiche on the five fixed
 // phases still lays out with their names.
-function phaseRow(phase, isFirstLanguage) {
+function phaseRow(phase, activityName, isFirstLanguage) {
   // The guide's own name, unnumbered: it often carries its number already (« Étape 1 : … »).
   const [name, note] = phase.etape != null ? [phase.etape, ""] : (PHASES[phase.phase] ?? [`${phase.phase}.`, ""]);
   const left = [line(name, "phaseName")];
-  if (phase.activite) left.push(line(phase.activite, "phaseActivity"));
+  if (activityName) left.push(line(activityName, "phaseActivity"));
   if (phase.minutes != null) left.push(line(`(${phase.minutes} min)`, "phaseNote"));
   if (note) left.push(line(note, "phaseNote"));
   const bullet = (text) => (isFirstLanguage ? { kind: "line", style: "bullet", runs: spokenRuns(text) } : line(text, "bullet"));
@@ -254,11 +288,13 @@ function phasesTable(input, content) {
     line("Observations / Auto-évaluation de l'enseignant(e) (Réussites, difficultés, remédiations) :", "label"),
     ...writingLines(4, FULL_WIDTH_CM),
   ], { span: 4, style: "observations" })];
+  const activityNames = printedStepActivities(input, content.phases);
+  const steps = content.phases.map((phase, index) => phaseRow(phase, activityNames[index], input.language === "L1"));
   return {
     kind: "table",
     style: "phases",
     columnsCm: PHASE_COLUMNS_CM,
-    rows: [head.map((text) => cell([line(text)], { style: "phaseHead" })), ...content.phases.map((phase) => phaseRow(phase, input.language === "L1")), observations],
+    rows: [head.map((text) => cell([line(text)], { style: "phaseHead" })), ...steps, observations],
   };
 }
 
