@@ -139,17 +139,23 @@ sans rédacteur. Le rédacteur écrit le reste, dans la forme JSON décrite à l
 
 ## L'identité de la séance
 
-- **CB / Palier.** Le guide ne cite jamais le libellé officiel de la compétence de base : écrire
-  `[à compléter : libellé officiel de la CB] / ` puis le palier et son domaine tels que le graphe les
-  donne (« Palier 1 (Communication orale) : … »).
-- **OA.** Le libellé de l'objectif d'apprentissage du graphe ; s'il n'y en a pas,
-  `[à compléter : libellé officiel]`.
-- **OS.** « Au terme de la séance, l'élève devra être capable de : » puis l'objectif spécifique du
-  graphe.
+- **CB, palier, OA, OS : le libellé officiel, mot pour mot.** Il vient des guides pédagogiques du
+  MOHEBS, relevés dans `official-wording.json`. `cb` porte la compétence de base seule ;
+  `palier: {"number": 1, "text": "Intégrer …"}` donne le palier, imprimé sur sa propre ligne. Le
+  numéro du palier suit la semaine de la séance.
+- **OA et OS.** Choisir dans le tableau du palier et de la discipline l'objectif que la séance
+  travaille réellement, jamais tous ceux du palier. Plusieurs objectifs vont un par ligne (`\n`) ;
+  les OS suivent « Au terme de la séance, l'élève devra être capable de : ».
+- Un objectif emprunté à un autre palier, ou seulement proche de la séance, est suivi de
+  `(proposition à valider)`.
+- Une remédiation ciblée garde l'OA et l'OS `[à compléter …]` : ils dépendent de la difficulté relevée.
 - Un objectif que le graphe a reconstruit (provenance `inferred-from-guide`) est suivi de
   `(proposition à valider)` : ce n'est pas le libellé officiel du CBEB.
 - **Contenu / Titre de la leçon.** Le contenu de la séance tel que le guide l'imprime (le dialogue, les
   lettres, le texte, la page de l'outil de classe).
+  Chaque partie commence par son nom suivi de « : » (« Vocabulaire : … », « Dialogue : … »,
+  « 1ère portion : … ») : la mise en page lui donne sa propre ligne. Les répliques et les vers sont
+  séparés par « / ».
 - **Matériel / Supports.** Ce que la séance utilise : tableau, ardoises, craie, livret, étiquettes,
   images, et les pages de l'outil de classe qu'elle cite. Ce que la séance ne nomme pas n'est ni
   listé ni marqué.
@@ -250,6 +256,22 @@ guide. Il n'y a pas de grille de phases à remplir : les lignes viennent du guid
   ne laisse pas déduire reste vide (`"modalites": ""`), sans marque. Une réponse que le guide ne
   donne pas n'est ni inventée ni marquée : la colonne des élèves dit ce qu'ils font.
 
+## Mise en page
+
+Retour de l'inspecteur du 21 décembre 2026. La mise en page applique ces règles seule : le rédacteur
+n'ajoute ni couleur, ni italique, ni balise.
+
+- **Le vocabulaire du curriculum.** « Activité (discipline) » (Lecture, Langage…), puis les
+  « Activités d'apprentissage » (activité 1, activité 2…). Le palier est numéroté.
+- **La langue nationale est en couleur**, partout dans la fiche, dans la couleur du guide de
+  l'enseignant(e) de la même langue et du même niveau. Le français reste en noir.
+- **Les paroles sont en italique.** Dans une séance de L1, ce qui est entre « » dans le déroulement se
+  dit en langue nationale ; une ligne au-dessus du tableau le rappelle.
+- **Le contenu est un tableau** : le nom de chaque partie à gauche, son texte à droite, une ligne par
+  réplique, par vers, par question et par rangée de lettres.
+- **Les marques** pour les experts sont en violet, « [à vérifier …] » en rouge.
+- **L'observation / auto-évaluation de l'enseignant(e)** termine chaque fiche.
+
 ## Écrire les puces
 
 L'enseignant(e) lit la fiche sur un téléphone, pendant la leçon : chaque puce doit se lire d'un coup
@@ -283,7 +305,8 @@ Un objet JSON, rien d'autre :
 
 ```json
 {
-  "cb": "[à compléter : libellé officiel de la CB] / Palier 1 (Communication orale) : …",
+  "cb": "Intégrer …",
+  "palier": {"number": 1, "text": "Intégrer …"},
   "oa": "…",
   "os": "Au terme de la séance, l'élève devra être capable de : …",
   "contenu": "…",

@@ -14,7 +14,10 @@
  * and the other pages it borrows from (a séance the guide refers to by page).
  *
  * Usage (from backend/, after `npm run build`):
- *   node scripts/audit/fiche/render-fiches.mjs --work <dir> --batch-dir <review-tool/batches/<id>> [--no-layout]
+ *   node scripts/audit/fiche/render-fiches.mjs --work <dir> --batch-dir <review-tool/batches/<id>> [--guide-colours <dir>] [--no-layout]
+ * --guide-colours prints the national language in its guide's colour. <dir> holds one file per guide,
+ * <GRADE>_<Edition>.json (CI_Pulaar.json), written by read-guide-colours.py.
+ * The layout is the graph's: `fiche-formatter.mjs pull` first if experts changed it there.
  * --no-layout stamps the batch from the PDFs already in <dir>/pdf without laying them out again: a
  * new layout is a new file (LibreOffice dates every PDF), so it would void approvals of the old one.
  * <dir> holds fiches.json, inputs/<fiche>.json and content/<fiche>.json (prepare-fiche-inputs.py and
@@ -27,9 +30,12 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFi
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { documentSchema, renderDocx } from "../../../dist/render/index.js";
+import { contentParts } from "./fiche-content.mjs";
+import { colourTree, firstLanguageStyles, vocabularyOf } from "./first-language.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const spec = JSON.parse(readFileSync(join(here, "fiche-render.json"), "utf8"));
+const COLOURS = JSON.parse(readFileSync(join(here, "fiche-colours.json"), "utf8")); // by grade, then edition
 
 const PHASES = {
   1: ["1. Mise en train / Révision", "[Prérequis / Routines]"],
@@ -67,7 +73,8 @@ function writingLines(count, columnCm) {
 // The line itself, then its writing space when it leaves something to the teacher.
 const withWritingSpace = (block, text, columnCm) => [block, ...writingLines(writingLinesFor(text), columnCm)];
 
-// What the experts must complete or confirm prints in orange: the ◊ of an addition, an
+// What the experts must complete or confirm prints in purple (the guides use
+// orange, green and amber for the national language): the ◊ of an addition, an
 // "[à compléter …]", an "[à traduire …]" and a "(proposition à valider)". So does "[le guide ne
 // précise pas …]": nothing to complete, but the reader should see where the guide leaves the
 // choice to the teacher. What the fiche could not confirm, "[à vérifier …]", prints in red: the
@@ -83,11 +90,30 @@ function option(args, name) {
   return at >= 0 ? args[at + 1] : undefined;
 }
 
+// French sets a space inside « » and before ? ! : ;, which must not let the sign start a line alone.
+const withFixedSpaces = (text) => text.replace(/« /gu, "«\u00a0").replace(/ (?=[»?!:;])/gu, "\u00a0");
+
 function runs(text, style) {
   return String(text ?? "")
     .split(FOR_EXPERTS)
     .filter((piece) => piece !== "")
+    .map(withFixedSpaces)
     .map((piece) => (FOR_EXPERTS.test(piece) ? { text: piece, style: markStyle(piece) } : style ? { text: piece, style } : { text: piece }));
+}
+
+// A bullet of an L1 séance: what is said, between « », in italic. Quotations nest (« … « a » … »).
+function spokenRuns(text) {
+  let depth = 0;
+  return runs(text).flatMap((run) => {
+    if (run.style) return [run];
+    return run.text.split(/(?=«)|(?<=»)/u).map((piece) => {
+      const opens = piece.startsWith("«");
+      if (opens) depth += 1;
+      const isSpoken = depth > 0;
+      if (piece.endsWith("»") && depth > 0) depth -= 1;
+      return isSpoken ? { text: piece, style: "spoken" } : { text: piece };
+    });
+  });
 }
 
 const line = (text, style) => ({ kind: "line", runs: runs(text), ...(style ? { style } : {}) });
@@ -139,43 +165,54 @@ function activityText(input) {
   return [repeats ? "" : heading, titled].filter(Boolean).join(" — ") || input.title;
 }
 
-// The guide's content block names its parts (« Dialogue : … Structure L2 : … Vocabulaire : … »). Run
-// together, they made one paragraph of 400 to 900 characters; each part now starts its own line.
-// Only these names start a part: a speaker's name (« Mari : ») stays inside its dialogue. A bilingual
-// guide puts the first-language name before it (« Waxtaan / Dialogue : »).
-const CONTENT_PARTS = [
-  "Phonétique préventive", "Phonétique corrective", "Situation de communication", "Situation de production",
-  "Situations de réemploi dirigé", "Intention de communication", "Présentation de la situation de communication",
-  "Présentation de l'intention de communication", "Dialogue", "Structure langagière", "Structure",
-  "Mots de vocabulaire", "Vocabulaire", "Conjugaison dialoguée", "Texte", "Image", "Consigne", "Exemple",
-  "Contexte", "Difficulté diagnostiquée", "Objectif de la remédiation", "Stratégie", "Dictée", "Questions",
-  "Phrases", "Activité \\d+", "Étape \\d+",
-];
-const PART_START = new RegExp(`(?<=[.!?»)\\]])\\s+(?=(?:[^.:/?!«»]{1,40} / )?(?:${CONTENT_PARTS.join("|")})(?: L[12])? : )`, "u");
+const CONTENT_COLUMNS_CM = [4.1, 13.7];
 
-function contentLines(text) {
-  const [first, ...parts] = String(text ?? "").split(PART_START);
-  return [labelled("Contenu / Titre de la leçon", first), ...parts.map((part) => {
-    const nameEnd = part.indexOf(" : ") + 3;
-    return { kind: "line", runs: [{ text: part.slice(0, nameEnd), style: "partLabel" }, ...runs(part.slice(nameEnd))] };
-  })];
+// « Contenu »: a single line when it has one part, else a two-column table, one row per part.
+function contentBlocks(input, content) {
+  const label = "Contenu / Titre de la leçon";
+  const isPoem = /Poésie|Récitation/u.test(input.discipline);
+  const [first, ...others] = contentParts(content.contenu, { isPoem });
+  const isOneLine = !others.length && (first?.lines.length ?? 0) <= 1;
+  if (isOneLine) return [labelled(label, content.contenu)];
+
+  const heading = first.name ? { kind: "line", runs: [{ text: `${label} :`, style: "label" }] } : labelled(label, first.lines[0]);
+  const rows = first.name ? [first, ...others] : [{ name: "", lines: first.lines.slice(1) }, ...others];
+  const partRow = ({ name, lines }) => [
+    cell([{ kind: "line", runs: [{ text: name, style: "partLabel" }] }]),
+    cell([...lines.map((text) => line(text)), { kind: "spacer", sizePt: 2, leadingPt: 4 }]),
+  ];
+  return [
+    heading,
+    { kind: "spacer", sizePt: 2, leadingPt: 4 },
+    { kind: "table", style: "contentParts", columnsCm: CONTENT_COLUMNS_CM, rows: rows.filter(({ name, lines }) => name || lines.length).map(partRow) },
+    { kind: "spacer", sizePt: 1, leadingPt: 1 }, // Word wants a paragraph after a table that ends a cell
+  ];
 }
 
 function identityTable(input, content) {
   const full = (label, text) => [cell(withWritingSpace(labelled(label, text), text, FULL_WIDTH_CM), { span: 2 })];
+  // Several objectives come one to a line; the first line is « … capable de : », or empty for the OA.
+  const objectiveRow = (label, text) => {
+    const [first, ...objectives] = String(text ?? "").split("\n");
+    if (!objectives.length) return full(label, text);
+    return [cell([labelled(label, first), ...objectives.map((objective) => line(objective, "bullet"))], { span: 2 })];
+  };
   return {
     kind: "table",
     style: "identity",
     columnsCm: IDENTITY_COLUMNS_CM,
     rows: [
       [cell([labelled("Étape / Niveau", `Étape 1 — ${gradeOf(input)}`)]), cell([labelled("Date", "____ / ____ / 20____")])],
-      [cell([labelled("Discipline", input.discipline || input.title)]),
+      [cell([labelled("Activité (discipline)", input.discipline || input.title)]),
         cell([labelled("Fiche N°", `${input.number}   |   Durée : ${input.minutes ?? "?"} min`)])],
-      [cell([labelled("Activité", activityText(input))]), cell([labelled("Effectif", "____ (G : ___  |  F : ___)")])],
-      full("Compétence de Base (CB) / Palier", content.cb),
-      full("Objectif d'Apprentissage (OA)", content.oa),
-      full("Objectif Spécifique (OS)", content.os),
-      [cell([...contentLines(content.contenu), ...writingLines(writingLinesFor(content.contenu), FULL_WIDTH_CM)], { span: 2 })],
+      [cell([labelled("Activités d'apprentissage", activityText(input))]), cell([labelled("Effectif", "____ (G : ___  |  F : ___)")])],
+      // Once the official wording is known the palier has its own row; until then both blanks share one.
+      ...(content.palier
+        ? [full("Compétence de Base (CB)", content.cb), full(`Palier ${content.palier.number}`, content.palier.text)]
+        : [full("Compétence de Base (CB) / Palier", content.cb)]),
+      objectiveRow("Objectif d'Apprentissage (OA)", content.oa),
+      objectiveRow("Objectif Spécifique (OS)", content.os),
+      [cell([...contentBlocks(input, content), ...writingLines(writingLinesFor(content.contenu), FULL_WIDTH_CM)], { span: 2 })],
       full("Matériel / Supports", content.materiel),
     ],
   };
@@ -189,15 +226,16 @@ const withoutOwnBullet = (text) => text.replace(OWN_BULLET, "");
 
 // A row is one step of the guide, named as the guide names it. An older fiche on the five fixed
 // phases still lays out with their names.
-function phaseRow(phase) {
+function phaseRow(phase, isFirstLanguage) {
   // The guide's own name, unnumbered: it often carries its number already (« Étape 1 : … »).
   const [name, note] = phase.etape != null ? [phase.etape, ""] : (PHASES[phase.phase] ?? [`${phase.phase}.`, ""]);
   const left = [line(name, "phaseName")];
   if (phase.activite) left.push(line(phase.activite, "phaseActivity"));
   if (phase.minutes != null) left.push(line(`(${phase.minutes} min)`, "phaseNote"));
   if (note) left.push(line(note, "phaseNote"));
+  const bullet = (text) => (isFirstLanguage ? { kind: "line", style: "bullet", runs: spokenRuns(text) } : line(text, "bullet"));
   const bullets = (items, columnCm) => (items?.length
-    ? items.flatMap((item) => withWritingSpace(line(withoutOwnBullet(item), "bullet"), item, columnCm))
+    ? items.flatMap((item) => withWritingSpace(bullet(withoutOwnBullet(item)), item, columnCm))
     : [line("")]);
   return [
     cell(left, { style: "phaseCell" }),
@@ -207,7 +245,7 @@ function phaseRow(phase) {
   ];
 }
 
-function phasesTable(content) {
+function phasesTable(input, content) {
   const head = ["Étapes / Phases (Durée)", "Activités de l'enseignant(e) (Consignes & Stratégies)",
     "Activités des élèves (Tâches & Réponses attendues)", "Modalités / Évaluation"];
   // The observations box is the table's last row, so it follows the last phase instead of
@@ -220,7 +258,7 @@ function phasesTable(content) {
     kind: "table",
     style: "phases",
     columnsCm: PHASE_COLUMNS_CM,
-    rows: [head.map((text) => cell([line(text)], { style: "phaseHead" })), ...content.phases.map(phaseRow), observations],
+    rows: [head.map((text) => cell([line(text)], { style: "phaseHead" })), ...content.phases.map((phase) => phaseRow(phase, input.language === "L1")), observations],
   };
 }
 
@@ -232,7 +270,7 @@ function spokenLanguageLines(input) {
     return [];
   }
   const languageName = input.header.edition.toLowerCase();
-  return [line(`Les paroles entre guillemets se disent en ${languageName}.`)];
+  return [line(`Les paroles entre guillemets, en italique, se disent en ${languageName}.`)];
 }
 
 export function ficheTree(input, content) {
@@ -244,9 +282,22 @@ export function ficheTree(input, content) {
       { kind: "spacer", sizePt: 4, leadingPt: 8 },
       line("DÉROULEMENT DE LA SÉANCE", "section"),
       ...spokenLanguageLines(input),
-      phasesTable(content),
+      phasesTable(input, content),
     ],
     media: [], // a fiche has no pictures
+  };
+}
+
+// The fiche with its national language in its guide's colour.
+export function colouredFiche(input, tree, guideColoursDir) {
+  const grade = gradeOf(input);
+  const { edition } = input.header;
+  const guide = (name) => JSON.parse(readFileSync(join(guideColoursDir, `${grade}_${name}.json`), "utf8"));
+  const otherEditions = Object.keys(COLOURS[grade]).filter((name) => name !== edition);
+  const vocabulary = vocabularyOf(guide(edition), input.language === "L2" ? otherEditions.map(guide) : []);
+  return {
+    tree: colourTree(tree, vocabulary),
+    spec: { ...spec, blocks: { ...spec.blocks, ...firstLanguageStyles(spec.blocks, COLOURS[grade][edition]) } },
   };
 }
 
@@ -274,6 +325,7 @@ function main() {
   const args = process.argv.slice(2);
   const layOut = !args.includes("--no-layout");
   const work = resolve(option(args, "--work"));
+  const guideColoursDir = option(args, "--guide-colours");
   const batchDir = resolve(option(args, "--batch-dir"));
   for (const folder of ["docx", "pdf"]) mkdirSync(join(work, folder), { recursive: true });
   mkdirSync(join(batchDir, "fiches"), { recursive: true });
@@ -283,8 +335,10 @@ function main() {
   const readJson = (folder, fiche) => JSON.parse(readFileSync(join(work, folder, `${fiche.fiche}.json`), "utf8"));
   if (layOut) {
     for (const fiche of written) {
-      const tree = documentSchema.parse(ficheTree(readJson("inputs", fiche), readJson("content", fiche)));
-      writeFileSync(join(work, "docx", `${fiche.fiche}.docx`), renderDocx(tree, spec));
+      const input = readJson("inputs", fiche);
+      const plain = { tree: ficheTree(input, readJson("content", fiche)), spec };
+      const printed = guideColoursDir ? colouredFiche(input, plain.tree, resolve(guideColoursDir)) : plain;
+      writeFileSync(join(work, "docx", `${fiche.fiche}.docx`), renderDocx(documentSchema.parse(printed.tree), printed.spec));
     }
     // One LibreOffice start for every file: it takes seconds to start and milliseconds per page.
     const docxFiles = written.map((f) => join(work, "docx", `${f.fiche}.docx`));
