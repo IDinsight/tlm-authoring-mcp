@@ -290,6 +290,22 @@ redone.
 - **Left as the guide has them:** five CP « Production d'écrits » séances (S16, S17, S19 Pulaar, S21 Seereer, S18
   Wolof; all J3, s020), whose activity times do not match the séance's. They print on the first step.
 
+### D25 · A fluency séance that does not say which text it rereads — fixed 2026-12-23
+
+- **Seen:** the inspector, on CI Pulaar s031 (week 17, day 5): « Le texte à relire » with no text. The
+  text is the one read in that week's « Lecture et compréhension de petits textes » (« Caali maama am »,
+  day 4).
+- **Cause:** the guide's fluency séance says « E fait relire le texte » without naming it, and the
+  writer saw only the séance's own page.
+- **Fix (Karimou, « fix fluency »):** `fill-fluency-text.py`, no model. Of 184 fiches with a fluency
+  step, 29 named no text (2 CI, 27 CP). They now print the earlier lesson's title and text in
+  « Contenu » and « Matériel », taken from the guide. The « which text? » marks went with it. All 29 are
+  still one page. Replaced files: `backend/imports/senegal/ci/inspecteur-2026-12-22/avant-fluidite/`.
+- **Left alone on purpose:** fiches that already print or name a text, or cite a page (155). From
+  week 17, the CI day 5 pupil pages carry their own fluency text, e.g. « Gaynaako oo », p. 111.
+- **To do before a new run:** give the writer the week's reading lesson in `prepare-fiche-inputs.py`,
+  like D23; until then a new run brings the blank back.
+
 ### Released by a person, 2026-12-17
 
 A held fiche can be released by hand; its record in `loop.json` then carries `released` (who,
