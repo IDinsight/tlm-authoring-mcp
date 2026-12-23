@@ -172,19 +172,6 @@ function repeatsActivityMinutes(phases) {
   return new Set(timed).size < timed.length;
 }
 
-// Each step's activity as it is printed. Minutes the identity table cannot show, because the graph
-// gives that activity none, stay on the activity's first step.
-function printedStepActivities(input, phases) {
-  const names = phases.map(({ activite }) => activite);
-  if (!repeatsActivityMinutes(phases)) return names;
-  const shownAbove = new Set(input.activities.map(({ minutes }) => minutes));
-  return names.map((name, index) => {
-    const isFirstStep = names.indexOf(name) === index;
-    const mustStay = isFirstStep && !shownAbove.has(minutesOf(name));
-    return name && !mustStay ? name.replace(ACTIVITY_MINUTES, "") : name;
-  });
-}
-
 function activityText(input, phases) {
   const showsMinutes = repeatsActivityMinutes(phases);
   const named = (activity) => {
@@ -240,6 +227,9 @@ function identityTable(input, content) {
       [cell([labelled("Activité (discipline)", input.discipline || input.title)]),
         cell([labelled("Fiche N°", `${input.number}   |   Durée : ${input.minutes ?? "?"} min`)])],
       [cell([labelled("Activités d'apprentissage", activityText(input, content.phases))]), cell([labelled("Effectif", "____ (G : ___  |  F : ___)")])],
+      // A langage lesson spread over several séances says which one this is and where the others are
+      // (apply-review-rules.py), so a teacher handed one day's fiches knows what came before.
+      ...(content.place ? [full("Place dans la leçon", content.place)] : []),
       // Once the official wording is known the palier has its own row; until then both blanks share one.
       ...(content.palier
         ? [full("Compétence de Base (CB)", content.cb), full(`Palier ${content.palier.number}`, content.palier.text)]
@@ -258,18 +248,67 @@ function identityTable(input, content) {
 const OWN_BULLET = /^\s*(?:[•·▪]\s+|●\s+(?=«))/u;
 const withoutOwnBullet = (text) => text.replace(OWN_BULLET, "");
 
+// The three moments of the explicit approach. Inside a step the guide writes them at the head of a
+// line (« Je fais : pointe et dit … », and in some CP fiches « (Je fais) Dit … »); the inspector
+// asked to see each one stand out (review n°14 and n°17, 2026-12-23), so such a line prints as the
+// moment's name in capitals, then the rest of the line as an ordinary bullet.
+const MOMENT_AT_START = /^\s*(?:[•·]\s*)?(?:\((Je fais|Nous faisons|Tu fais)\)\s*:?|(Je fais|Nous faisons|Tu fais)\s*:)\s*/iu;
+
+// Other fiches make each moment a step of its own: « Étape 2 : Construire … — Tu fais (en groupes) ».
+const MOMENT_STEP = /^(.*?)\s+—\s+((?:Je fais|Nous faisons|Tu fais)\b.*)$/iu;
+
+// « ◊ dit … » → « ◊ Dit … »: the first letter, past the mark of a line the guide does not print.
+function capitalised(text) {
+  return text.replace(/^([◊\s]*)(\p{L})/u, (_, mark, letter) => mark + letter.toUpperCase());
+}
+
+function momentLines(item, bullet, columnCm) {
+  const found = MOMENT_AT_START.exec(item);
+  if (!found) {
+    return withWritingSpace(bullet(withoutOwnBullet(item)), item, columnCm);
+  }
+  const moment = found[1] ?? found[2];
+  const heading = line(moment.toUpperCase(), "moment");
+  const rest = item.slice(found[0].length).trim();
+  if (!rest) {
+    return [heading];
+  }
+  return [heading, ...withWritingSpace(bullet(capitalised(rest)), rest, columnCm)];
+}
+
+// The left cell of a step. A step that is one moment of a longer step (« … — Nous faisons ») shows
+// the moment in capitals, under the step's name only where that name is not already printed above.
+function stepLabel(name, { nameShownAbove, previousStepName }) {
+  if (nameShownAbove) {
+    return [];
+  }
+  if (/^(?:Je fais|Nous faisons|Tu fais)\b/iu.test(name)) {
+    return [line(name.replace(/^(Je fais|Nous faisons|Tu fais)/iu, (words) => words.toUpperCase()), "moment")];
+  }
+  const moment = MOMENT_STEP.exec(name);
+  if (!moment) {
+    return [line(name, "phaseName")];
+  }
+  const [, stepName, momentName] = moment;
+  const heading = line(capitalised(momentName).replace(/^(Je fais|Nous faisons|Tu fais)/iu, (words) => words.toUpperCase()), "moment");
+  return stepName === previousStepName ? [heading] : [line(stepName, "phaseName"), heading];
+}
+
+const stepNameOf = (phase) => (MOMENT_STEP.exec(phase.etape ?? "")?.[1] ?? phase.etape ?? "");
+
 // A row is one step of the guide, named as the guide names it. An older fiche on the five fixed
-// phases still lays out with their names.
-function phaseRow(phase, activityName, isFirstLanguage) {
+// phases still lays out with their names. A step whose name a band above it already prints
+// (« Expérience d'apprentissage ») gets an empty name.
+function phaseRow(phase, isFirstLanguage, { nameShownAbove = false, previousStepName = null } = {}) {
   // The guide's own name, unnumbered: it often carries its number already (« Étape 1 : … »).
   const [name, note] = phase.etape != null ? [phase.etape, ""] : (PHASES[phase.phase] ?? [`${phase.phase}.`, ""]);
-  const left = [line(name, "phaseName")];
-  if (activityName) left.push(line(activityName, "phaseActivity"));
+  const left = stepLabel(name, { nameShownAbove, previousStepName });
   if (phase.minutes != null) left.push(line(`(${phase.minutes} min)`, "phaseNote"));
   if (note) left.push(line(note, "phaseNote"));
+  if (!left.length) left.push(line(""));
   const bullet = (text) => (isFirstLanguage ? { kind: "line", style: "bullet", runs: spokenRuns(text) } : line(text, "bullet"));
   const bullets = (items, columnCm) => (items?.length
-    ? items.flatMap((item) => withWritingSpace(bullet(withoutOwnBullet(item)), item, columnCm))
+    ? items.flatMap((item) => momentLines(item, bullet, columnCm))
     : [line("")]);
   return [
     cell(left, { style: "phaseCell" }),
@@ -277,6 +316,44 @@ function phaseRow(phase, activityName, isFirstLanguage) {
     cell(bullets(phase.eleves, PHASE_COLUMNS_CM[2])),
     cell(withWritingSpace(line(phase.modalites ?? ""), phase.modalites, PHASE_COLUMNS_CM[3])),
   ];
+}
+
+// A full-width row that heads the rows below it: an activity, or the « Expérience d'apprentissage »
+// that holds Je fais, Nous faisons and Tu fais.
+const bandRow = (text, style) => [cell([line(text, style)], { span: 4, style })];
+
+const EXPERIENCE = /^Expérience d'apprentissage/iu;
+const hasBullets = (phase) => Boolean(phase.enseignant?.length || phase.eleves?.length || phase.modalites);
+
+// The rows of the steps. Each activity opens with its own band, so a séance of three activities
+// reads as three blocks (review n°11) rather than one list whose steps carry the activity's name in
+// small grey type. The band names the activity as the step does: the guide's title, with its
+// minutes, printed once.
+function stepRows(input, phases) {
+  const isFirstLanguage = input.language === "L1";
+  const rows = [];
+  let currentActivity = null;
+  let previousStepName = null;
+  for (const phase of phases) {
+    const activity = (phase.activite ?? "").trim();
+    if (activity && activity !== currentActivity) {
+      rows.push(bandRow(activity, "activityBand"));
+      currentActivity = activity;
+      previousStepName = null;
+    }
+
+    const isExperience = EXPERIENCE.test(phase.etape ?? "");
+    if (isExperience) {
+      rows.push(bandRow(phase.etape, "experienceBand"));
+      if (hasBullets(phase)) {
+        rows.push(phaseRow(phase, isFirstLanguage, { nameShownAbove: true }));
+      }
+      continue;
+    }
+    rows.push(phaseRow(phase, isFirstLanguage, { previousStepName }));
+    previousStepName = stepNameOf(phase);
+  }
+  return rows;
 }
 
 function phasesTable(input, content) {
@@ -288,13 +365,11 @@ function phasesTable(input, content) {
     line("Observations / Auto-évaluation de l'enseignant(e) (Réussites, difficultés, remédiations) :", "label"),
     ...writingLines(4, FULL_WIDTH_CM),
   ], { span: 4, style: "observations" })];
-  const activityNames = printedStepActivities(input, content.phases);
-  const steps = content.phases.map((phase, index) => phaseRow(phase, activityNames[index], input.language === "L1"));
   return {
     kind: "table",
     style: "phases",
     columnsCm: PHASE_COLUMNS_CM,
-    rows: [head.map((text) => cell([line(text)], { style: "phaseHead" })), ...steps, observations],
+    rows: [head.map((text) => cell([line(text)], { style: "phaseHead" })), ...stepRows(input, content.phases), observations],
   };
 }
 
