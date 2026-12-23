@@ -306,6 +306,40 @@ redone.
 - **To do before a new run:** give the writer the week's reading lesson in `prepare-fiche-inputs.py`,
   like D23; until then a new run brings the blank back.
 
+### D26 · The inspector's second round: layout, silent reading, the text, the method, the lesson — fixed 2026-12-23
+
+- **Seen:** the inspector's reviews n°11–17 (all CI Seereer). The moments Je fais / Nous faisons /
+  Tu fais ran together inside a step (n°14, n°17); a séance of three activities read as one list
+  (n°11, n°13); « Expérience d'apprentissage » did not head its three moments (n°12); « Familiarisation
+  avec le monde de l'écrit » named no text (n°15); « [démarche reprise de la Semaine 2, Jour 1 : le
+  guide ne la redonne pas ici] » read as a gap (n°12); a langage fiche did not say it was the second
+  half of a lesson (n°8, n°16); toucher-combiner jumped straight to reading (n°17).
+- **Cause:** the layout printed a step per row with the activity in small grey type and the moments
+  as ordinary bullets. The CI guide has no silent-reading step; the CP guide does (CP Pulaar, week 1,
+  day 1: « Je vais dire les sons dans ma tête et après, je vais lire la syllabe »). The other three are
+  how the fiche reported what the guide leaves out.
+- **Fix (Karimou, « go ahead with the layout and rule fixes »):**
+  - `render-fiches.mjs`: each activity opens with a full-width band, « Expérience d'apprentissage » is
+    a band over its moments, and a line starting « Je fais : » or « (Je fais) », or a step named
+    « … — Tu fais », prints the moment in bold capitals. Every fiche.
+  - `apply-review-rules.py`, no model: the silent-reading step in the CP guide's words, marked ◊, after
+    each syllable or word built aloud in a CI fiche (126 fiches); « L'enseignant(e) choisit un texte
+    (outil de l'élève ou autre support de la classe) » in the 42 familiarisation fiches; each borrowed
+    method's mark becomes « (démarche : voir le guide, semaine 2, jour 1, p. 36) » (1,378 fiches); and
+    a « Place dans la leçon » row on 856 langage fiches (« Séance 2 sur 2 de la leçon (consolidation et
+    exploitation). Séance 1 (acquisition) : semaine 12, jour 2 (fiche s008). »).
+  - Replaced files: `backend/imports/senegal/ci/inspecteur-2026-12-22/avant-relecture-2/`.
+- **Waiting on the inspector:** the inspector asked to merge the séances of a langage lesson (n°8, n°16) and to
+  split a séance of three activities (n°13). Not done yet: a teacher asks for a week and a day and
+  gets that day's fiches in timetable order, so a merged fiche could sit on a day the teacher does not
+  ask for. The sheet puts that constraint to the inspector and offers to do it their way; until they answer, the
+  « Place dans la leçon » row links the séances. For n°12 the reference is provisionally week 2, day 1,
+  p. 36 (« Tracer des ronds », the first tracing lesson); the inspector cited p. 12 (« Familiarisation avec les
+  outils pour écrire »), and the sheet asks which to keep.
+- **To do before a new run:** the writer should never print the borrowed-method mark again
+  (`FICHE_FORMAT.md`), and the silent-reading step belongs in the CI writer's inputs; until then rerun
+  `apply-review-rules.py` after any new writing.
+
 ### Released by a person, 2026-12-17
 
 A held fiche can be released by hand; its record in `loop.json` then carries `released` (who,
