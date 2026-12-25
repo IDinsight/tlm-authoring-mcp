@@ -6,7 +6,11 @@ du guide, pas les cinq phases du modèle. Les « Activités pour la maison » n'
 
 Ce texte est ce que lit le rédacteur de la fiche. L'en-tête (édition, semaine, leçon, jour, tome,
 pages), la discipline, le numéro, la durée et la liste des activités sont remplis à partir du graphe,
-sans rédacteur. Le rédacteur écrit le reste, dans la forme JSON décrite à la fin.
+sans rédacteur. La ligne « Place dans la leçon » d'une séance de langage est ajoutée après la
+rédaction, elle aussi sans rédacteur : elle dit quelle séance de la leçon c'est et où sont les autres,
+et une séance ne rejoint que la leçon que le guide lui désigne (« contenu de la Semaine X Jour Y »,
+« ci-dessus »). Le rédacteur écrit le reste, dans la forme
+JSON décrite à la fin.
 
 ## D'où vient le texte
 
@@ -16,6 +20,11 @@ sans rédacteur. Le rédacteur écrit le reste, dans la forme JSON décrite à l
   corrigée sans marque ; le reste de la phrase ne change pas : on ne réécrit pas le texte du Ministère. Une erreur de **contenu**, elle, est corrigée et signalée (« Quand le guide se trompe »,
   plus bas). Les notations du guide restent telles quelles : [Nom de l'LV], [RX 5 LVs], « symbole sous
   le chat », ★ ▲ ● ♥ ■. E = enseignant(e) ; LV = élève.
+- **Ce que l'inspecteur a fixé est repris tel quel.** Les formulations que l'inspecteur a validées
+  lors de ses relectures, et celles de la boîte à outils de remédiation de la DEE, sont données plus
+  bas (le déroulement, « Les choix laissés à l'enseignant(e) », « Les séances de remédiation ») :
+  elles sont reprises mot pour mot, sans ◊ (sauf « lire dans sa tête », marquée ◊), comme le texte du guide, même quand une puce y porte
+  plusieurs actions.
 - **Une démarche renvoyée est réécrite.** Quand la séance dit « E suit la démarche… », la démarche
   complète est réécrite dans la fiche avec le contenu du jour (les lettres, les mots, le texte de la
   séance), jamais avec l'exemple de la première fois que le guide l'a racontée. Cela vaut aussi pour
@@ -118,11 +127,14 @@ sans rédacteur. Le rédacteur écrit le reste, dans la forme JSON décrite à l
   démarche. À la place, la fiche reprend ce que le guide imprime, suivi de
   `[le guide ne précise pas : …]` : « Écrit au tableau les lettres et formes à copier [le guide ne
   précise pas lesquelles]. » Ce n'est pas une question pour les experts : c'est ce que le guide
-  laisse à l'enseignant(e). Trois manques ne portent **pas** cette marque, parce que l'enseignant(e)
+  laisse à l'enseignant(e). Quand ce qui manque est un **choix de l'enseignant(e)** (des mots, des
+  images, des objets, une situation, des questions), la marque est celle de « Les choix laissés à
+  l'enseignant(e) », plus bas. Trois manques ne portent **pas** cette marque, parce que l'enseignant(e)
   les voit sans elle : une **réponse attendue** que le guide ne donne pas (la colonne des élèves dit
   ce qu'ils font : « Répondent à la question. »), une **modalité** que l'étape ne donne pas (la case
   reste vide) et un **matériel** que la séance ne nomme pas (il n'est pas listé). Tout ce qui ne
-  porte ni ◊ ni une de ces marques doit se retrouver dans la séance ou dans sa démarche. À l'inverse, une étape que la démarche donne ne porte jamais ◊,
+  porte ni ◊ ni une de ces marques doit se retrouver dans la séance ou dans sa démarche, ou dans ce que
+  l'inspecteur a fixé (plus haut). À l'inverse, une étape que la démarche donne ne porte jamais ◊,
   même quand la fiche en complète le contenu.
 - **Les mots de l'exemple (`exampleOnly`).** Ce sont les mots que seuls les exemples des démarches
   de la séance impriment (`routines`, `borrowed`) : « Exemple : … », « Situation 1 : … », la réponse
@@ -148,7 +160,8 @@ sans rédacteur. Le rédacteur écrit le reste, dans la forme JSON décrite à l
   les OS suivent « Au terme de la séance, l'élève devra être capable de : ».
 - Un objectif emprunté à un autre palier, ou seulement proche de la séance, est suivi de
   `(proposition à valider)`.
-- Une remédiation ciblée garde l'OA et l'OS `[à compléter …]` : ils dépendent de la difficulté relevée.
+- Une remédiation ciblée a son OA et son OS propres ; une systématique garde les siens : voir « Les
+  séances de remédiation ».
 - Un objectif que le graphe a reconstruit (provenance `inferred-from-guide`) est suivi de
   `(proposition à valider)` : ce n'est pas le libellé officiel du CBEB.
 - **Contenu / Titre de la leçon.** Le contenu de la séance tel que le guide l'imprime (le dialogue, les
@@ -211,8 +224,10 @@ guide. Il n'y a pas de grille de phases à remplir : les lignes viennent du guid
   étapes donnent les lignes, la séance donne le contenu. Quand la séance imprime elle-même ses
   étapes, ce sont les siennes.
 - **Rien n'est ajouté pour remplir.** Pas de mise en train, de travail autonome, d'évaluation ni de
-  critère d'atteinte que le guide ne donne pas. Ce qui se déduit d'une étape (◊) va dans la ligne de
-  cette étape, jamais dans une ligne à part.
+  critère d'atteinte que le guide ne donne pas, sauf ce que fixent les règles plus bas (les trois
+  moments, lire dans sa tête, acquérir globalement des mots, le concours chronométré, « Les séances de
+  remédiation »). Ce qui se déduit d'une étape (◊) va dans la ligne de
+  cette étape, jamais dans une ligne à part (sauf « lire dans sa tête », plus bas).
 - **L'ordre est celui du guide**, même quand un temps mené avec toute la classe vient après un
   travail en groupes : la fiche ne déplace aucune étape. L'objectivation est là où le guide la met.
 - **Une activité dont la séance ne donne pas la conduite suit la dernière séance du même genre qui
@@ -222,9 +237,11 @@ guide. Il n'y a pas de grille de phases à remplir : les lignes viennent du guid
   fournie sous `borrowed`, une entrée par activité (`for` : l'activité de cette séance ; `activity` :
   l'activité reprise, ou rien quand c'est la séance entière). La fiche en suit la conduite, étape par
   étape, avec le contenu de **cette** séance (ses lettres, ses mots, ses pages, ses noms d'étapes) et
-  jamais celui de l'ancienne. La première ligne de l'activité porte la marque
-  `[démarche reprise de la Semaine 1, Jour 3 : le guide ne la redonne pas ici]` (la semaine et le
-  jour de l'entrée) ; elle vaut pour toutes les lignes de l'activité. Quand la séance reprise fait
+  jamais celui de l'ancienne. La première ligne de l'activité se termine par le renvoi
+  « (démarche : voir le guide, semaine 1, jour 3, p. 36) » (la semaine, le jour et la page du guide de
+  l'entrée) : c'est un renvoi, pas un manque, et il vaut pour toutes les lignes de l'activité. Une
+  démarche que le guide imprime un autre jour ne porte jamais « le guide ne précise pas : la
+  conduite… » : la fiche y renvoie de la même façon. Quand la séance reprise fait
   **la même activité** (`activity` nommé), l'entrée et la sortie de sa conduite (sa mise en
   situation, son « Expérience d'apprentissage », son objectivation) viennent avec elle, à la place
   qu'elles y ont, appliquées à cette séance. Quand c'est une **autre activité** reprise en entier
@@ -256,11 +273,152 @@ guide. Il n'y a pas de grille de phases à remplir : les lignes viennent du guid
   (Collectif, Petits groupes, Individuel, Binômes, PLM…). Une modalité que l'étape ne donne pas et
   ne laisse pas déduire reste vide (`"modalites": ""`), sans marque. Une réponse que le guide ne
   donne pas n'est ni inventée ni marquée : la colonne des élèves dit ce qu'ils font.
+- **Les trois moments, une ligne chacun.** Une étape que le guide conduit en trois temps — E montre,
+  puis « Tous ensemble », puis « [Nom de l'LV] » ou « Mettez-vous en groupes » — a une ligne par
+  moment : `etape` reprend le nom de l'étape suivi de « — Je fais », « — Nous faisons » ou « — Tu
+  fais ». Les lignes des élèves vont avec leur moment, les minutes de l'étape sur la première ligne
+  seulement, et la modalité de chaque moment vient de celle de l'étape (« Collectif » pour Nous
+  faisons, « Individuel (un LV à la fois) » ou « Petits groupes (2 ou 3) » pour Tu fais). Une étape
+  que les élèves font seuls (« Individuel (Tu fais) ») s'appelle « … — Tu fais ». Seuls ces repères
+  du guide découpent une étape : une étape de compréhension ou de vocabulaire où E « demande aux LVs
+  de … » reste une ligne.
+- **Lire dans sa tête, après avoir construit à voix haute (CI).** Quand E construit une syllabe
+  lettre à lettre (« d » – « o », puis « do ») ou un mot syllabe par syllabe, le guide du CP fait
+  ensuite lire sans dire les sons ; celui du CI ne l'imprime pas. La fiche du CI ajoute cette suite,
+  marquée ◊, après le dernier Tu fais de la construction, dans les mots du guide du CP (CP Pulaar,
+  semaine 1, jour 1) : Je fais : « Maintenant, nous allons lire les syllabes. Je vais dire les sons
+  dans ma tête et après, je vais lire la syllabe. » (pointe chaque lettre en silence, puis glisse le
+  doigt sous la syllabe et la dit) ; Nous faisons : « Tous ensemble. … Nous allons dire les sons dans
+  notre tête… » ; Tu fais : « [Nom de l'LV], dis les sons dans ta tête puis glisse ton doigt et lis
+  directement les syllabes. » [RX3 LVs]. Pour un mot : « je vais dire les syllabes dans ma tête puis,
+  je vais lire le mot ». Les élèves : « ◊ Disent avec E les sons dans leur tête, puis lisent chaque
+  syllabe. », puis « Un LV à la fois pointe chaque lettre en silence, puis glisse son doigt sous la
+  syllabe et la lit. » (pour un mot : les syllabes dans leur tête, puis chaque mot d'un trait). Le ◊
+  est sur la première ligne de E et la première ligne des élèves ; il vaut pour la suite. Dans une
+  séance de L1, comme les autres paroles d'une démarche, ces paroles se disent en L1. Quand les moments de l'étape sont des
+  lignes à part (« … — Tu fais »), la suite est une ligne à part elle aussi, juste après le dernier
+  Tu fais de l'étape : `etape` « <nom de l'étape> — lire dans sa tête », modalité « Collectif, puis
+  individuel » ; c'est la seule ligne qu'une étape déduite reçoit à part. Une seule suite par étape,
+  pour toutes les syllabes ou tous les mots construits. Une séance qui le fait déjà (« dans ma tête »)
+  ne la reçoit pas deux fois.
+- **Acquérir globalement des mots (CI).** Quand le guide ne redonne pas la conduite :
+  « Pour chaque mot : fait montrer le mot dans le texte en s'aidant de l'ordre séquentiel des mots,
+  le fait lire, demande aux élèves de bien le regarder et de le garder en mémoire, le fait
+  « dessiner », puis l'affiche dans la classe. », puis « Fait jouer à la reconnaissance des mots
+  [à compléter par l'enseignant(e) : jeu au choix] et les fait lire régulièrement, pour
+  renforcement. », avec le renvoi « (démarche : voir le guide, semaine 1, jour 5, p. 32) » (p. 33 en
+  seereer et en wolof). Les élèves : « Pour chaque mot : le montrent dans le texte, le lisent, le
+  regardent bien et essaient de le garder en mémoire, puis le « dessinent ». » et « Jouent à
+  reconnaître les mots. »
+- **Le concours de lecture chronométré (CP)** se conduit ainsi, comme l'inspecteur l'a décrit : « Organise un
+  concours de lecture à haute voix chronométré entre 3 LVs : montre à chaque LV un texte court avec
+  des mots familiers (par exemple le texte du jour). » ; « Pendant 60 secondes, chaque LV lit le texte
+  à haute voix ; compte les mots correctement lus. » ; « Niveau de réussite : % de mots correctement
+  lus dans les 60 secondes. » ; « Seuil de performance au CP : 25 mots correctement lus par minute. »
+  Le jour 5, qui relit les textes de la semaine, la parenthèse « (par exemple le texte du jour) »
+  n'est pas mise. Les élèves : « Trois LVs, l'un après l'autre, lisent le texte à haute voix pendant
+  60 secondes. » Au matériel, ce qui sert à chronométrer est suivi de « (la plupart des enseignants
+  utilisent leur téléphone) », à la place de `[le guide ne précise pas : lequel]`.
+- **Un mot à pointer que le guide ne situe pas (CP)** : c'est le mot cité dans les contenus de la
+  séance ; la marque `[le guide ne précise pas : où le mot est montré …]` devient « (mot cité dans les
+  contenus de la séance ; outil de l'élève, p. 28) », la page quand elle est connue.
+
+## Les choix laissés à l'enseignant(e)
+
+Relectures de l'inspecteur, décembre 2026 : là où le guide ne nomme pas ce qu'il faut prendre, c'est
+l'enseignant(e) qui choisit, selon sa classe. La fiche le dit, et garde des lignes pour l'écrire : ce
+n'est ni un manque de la fiche ni une question pour les experts.
+
+- **Des mots, des images, des objets, une démonstration, une chanson ou une comptine, une situation,
+  des questions** que le guide laisse au choix (il ne les nomme pas, et ce n'est pas le contenu d'une
+  autre séance à laquelle il renvoie, qui suit « Le contenu d'une autre séance ») : `[à compléter par l'enseignant(e) : au choix, selon le niveau de la classe et les
+  réalités locales]`, à la place de `[le guide ne précise pas : lesquels]`. Ce qui appartient à la
+  leçon n'est pas un choix : les lettres à copier, les mots décodables, une page ou un support que la
+  séance nomme.
+- **Le sens de certains mots** d'un texte, quand le guide ne dit pas lesquels : `[à compléter par
+  l'enseignant(e) : les mots qui peuvent gêner la compréhension du texte]`.
+- **Dans une récitation, les questions de compréhension** que le guide n'imprime pas :
+  `[à compléter par l'enseignant(e), en <langue de la séance> : au choix, selon le niveau de la classe
+  et les réalités locales]` (« en français » dans une récitation de L2). Ailleurs, une parole en
+  langue nationale que le guide ne donne pas suit « Aucune phrase en langue nationale n'est composée
+  ni traduite ». Les questions et réponses que le guide imprime restent ; une ligne qui ne pose
+  pas de question (« dire ce qu'ils voient dans l'image ») garde sa marque.
+- **Une récitation : les mots connus et inconnus.** « Demande aux élèves de dire les mots du poème
+  qu'ils connaissent. », puis « Demande aux élèves de dire les mots qu'ils ne connaissent pas, puis
+  explique ceux qu'il/elle juge utiles, selon le niveau des élèves et le contexte local. » ; les
+  élèves : « Disent les mots du poème qu'ils connaissent. », « Disent les mots qu'ils ne connaissent
+  pas et écoutent l'explication de E. » Le nom du poète n'est pas un vers : au contenu,
+  « (auteur : X) » après le poème ; dans le déroulement, « Auteur : X. » sur sa propre ligne.
+- **Une récitation de L1 dont le guide donne un poème en français** (une erreur du guide) : le
+  contenu est « Récitation L1 : [à compléter par l'enseignant(e) : poème en <langue> de son choix]
+  (le guide donne ici un poème en français). », le matériel « Texte du poème en <langue> choisi par
+  l'enseignant(e). », et les vers français ne sont pas imprimés.
+- **Un texte à lire que le guide ne nomme pas** (familiarisation avec le monde de l'écrit) : au
+  matériel, « L'enseignant(e) choisit un texte (outil de l'élève ou autre support de la classe). »
+  Jamais à côté d'un texte que le guide nomme.
+- **Décrire une lettre (écriture)** : « Décrit la lettre décomposée en montrant ses parties, au
+  besoin à l'aide du ductus du cahier d'écriture. » La description n'est pas à compléter.
+
+## Les séances de remédiation
+
+Relectures de l'inspecteur, et la boîte à outils qu'il a transmise : « Boîte à outils pour la
+remédiation en lecture et en mathématiques » (Direction de l'Enseignement Élémentaire,
+version révisée de juillet 2019). Elle est en français : aucun de ses exercices n'est recopié dans une
+fiche en langue nationale ; la fiche renvoie à ses pages.
+
+- **Elles se reconnaissent à leur activité** (« Remédiation systématique », « Remédiation
+  ciblée »), pas au titre de la séance : une séance « Lecture L1 » dont l'activité est une remédiation
+  en est une. Il y en a deux sortes : la remédiation systématique et la remédiation ciblée.
+- **OA et OS.** Une remédiation ciblée, dont la difficulté se décide en classe, a pour OA
+  « L'enseignant(e) situe les difficultés des élèves parmi les OA du palier N : « … » ; « … ». » (les
+  OA officiels de lecture du palier, sans « Écouter et comprendre ») et pour OS « Au terme de la
+  séance, l'élève devra être capable de : [à compléter par l'enseignant(e), selon les difficultés
+  repérées chez les élèves] ». Une remédiation systématique garde les objectifs de ce qu'elle
+  travaille, choisis comme pour toute séance.
+- **Ce qu'on travaille** (les lettres, les mots, les phrases, la page, la difficulté, les exercices)
+  est choisi par l'enseignant(e) : `[à compléter par l'enseignant(e), selon les difficultés repérées
+  chez les élèves]`, une fois par phrase. Les exemples du guide restent comme exemples (« ; par
+  exemple : … »). Une marque sur la **façon** de faire (la conduite, le temps, les modalités) reste.
+- **Le contenu se termine par la façon de choisir.** Systématique : « L'enseignant(e) choisit les
+  lettres, les mots et les phrases à travailler, selon les difficultés de lecture repérées dans la
+  classe, et prépare les étiquettes avec ces mots. » Ciblée : « L'enseignant(e) identifie les
+  difficultés, constitue les groupes de besoin et le groupe de renforcement, et s'appuie sur la boîte
+  à outils de remédiation de la DEE (juillet 2019) pour les types d'exercices et leur mise en œuvre
+  dans la classe : organisation de la séance en groupe de besoin et groupe de renforcement, p. 7-14 ;
+  <les pages de la composante>. », les pages écrites « composantes sonores du langage : fiches
+  illustratives p. 20-23, exercices p. 108-109 », une composante après l'autre, séparées par « ; ».
+- **Les pages de la boîte à outils** par composante de la lecture (fiches illustratives, puis
+  exercices) : familiarisation avec le monde de l'écrit p. 17-19, exercices p. 107 ; composantes
+  sonores du langage p. 20-23, p. 108-109 ; correspondances graphophonologiques p. 24-28,
+  p. 110-113 ; vocabulaire p. 29-30, p. 115-122 ; identification de mots p. 31-34, p. 113-114 ;
+  graphisme et écriture p. 35-38, p. 123-124 ; compréhension p. 39-45, p. 125-128 ; fluidité
+  p. 46-58, p. 129. Quand c'est l'enseignant(e) qui choisit la difficulté : « fiches illustratives
+  par composante de la lecture, p. 17-58 ; banque d'exercices de lecture-écriture, p. 107-129 ». Une
+  marque sur les exercices dit la page : `[à compléter par l'enseignant(e), à l'aide de la boîte à
+  outils de remédiation de la DEE, exemples d'exercices p. 110-113]` ; sur le temps et les
+  modalités, p. 7-14.
+- **Au matériel**, le titre entier de la boîte à outils, une fois.
+- **Les deux groupes (remédiation ciblée en cinq étapes : Partage de l'objectif → Mise en situation →
+  Correction → Entraînement/Renforcement → Évaluation).** E travaille avec le groupe de besoin ;
+  le groupe de renforcement travaille en autonomie. Partage de l'objectif : « Forme le groupe de
+  besoin et le groupe de renforcement (boîte à outils de remédiation de la DEE, p. 7-14). L'objectif
+  est partagé avec toute la classe ; ensuite, sauf mention « groupe de renforcement », les lignes de
+  cette fiche concernent le groupe de besoin. », puis « Auprès du groupe de renforcement : donne les
+  consignes d'un travail en autonomie (exercices au tableau, dans l'outil de l'élève ou sur des
+  fiches). » ; élèves : « Élèves du groupe de renforcement : écoutent les consignes du travail en
+  autonomie. » Mise en situation : « Auprès du groupe de renforcement : contrôle le travail en
+  autonomie et aide au besoin. » ; « Élèves du groupe de renforcement : travaillent en autonomie. »
+  Entraînement : après « Propose un exercice… », « Auprès du groupe de renforcement : propose un
+  autre exercice. » ; « Élèves du groupe de renforcement : font l'exercice proposé. » Évaluation :
+  « Auprès du groupe de renforcement : contrôle le travail, puis fait l'évaluation finale du travail
+  en autonomie. », avant le retour avec toute la classe : « Évalue globalement la séance avec le
+  groupe classe : fait dire les tâches exécutées, les difficultés et les stratégies utilisées ;
+  valorise le travail et les progrès ; négocie les activités à venir. »
 
 ## Mise en page
 
-Retour de l'inspecteur du 21 décembre 2026. La mise en page applique ces règles seule : le rédacteur
-n'ajoute ni couleur, ni italique, ni balise.
+Retours de l'inspecteur des 21 et 23 décembre 2026. La mise en page applique ces règles seule : le
+rédacteur n'ajoute ni couleur, ni italique, ni balise.
 
 - **Le vocabulaire du curriculum.** « Activité (discipline) » (Lecture, Langage…), puis les
   « Activités d'apprentissage » (activité 1, activité 2…). Le palier est numéroté.
@@ -270,6 +428,11 @@ n'ajoute ni couleur, ni italique, ni balise.
   dit en langue nationale ; une ligne au-dessus du tableau le rappelle.
 - **Le contenu est un tableau** : le nom de chaque partie à gauche, son texte à droite, une ligne par
   réplique, par vers, par question et par rangée de lettres.
+- **Chaque activité s'ouvre sur un bandeau** de la largeur du tableau ; « Expérience
+  d'apprentissage » est un bandeau au-dessus de ses moments.
+- **Le nom d'un moment** (JE FAIS, NOUS FAISONS, TU FAIS) s'imprime en capitales grasses, une fois par
+  suite de lignes du même moment, que la ligne l'écrive « Je fais : », « (Je fais) », « Je fais — »
+  ou « ◊ Je fais — ».
 - **Les marques** pour les experts sont en violet, « [à vérifier …] » en rouge.
 - **L'observation / auto-évaluation de l'enseignant(e)** termine chaque fiche.
 

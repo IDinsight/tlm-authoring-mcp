@@ -414,6 +414,23 @@ redone.
 - **To do before a new run:** the three scripts run after `apply-review-rules-4.py`, in order, each on the
   previous one's output.
 
+### D31 · The inspector's rounds were applied to the fiches but not to the format — fixed 2026-12-26
+
+- **Seen:** rounds 2 to 6 (D26–D30) changed the 3,511 fiches by script, but `FICHE_FORMAT.md` and the
+  graph's fiche formatters still said the old way (« [démarche reprise … : le guide ne la redonne pas
+  ici] », a remediation OA « [à compléter …] », no moments, no toolbox). A fresh writing run, or the
+  judge, which reads the same file, would have brought the old notes back.
+- **Fix (Karimou, « Stage the rules »):** `FICHE_FORMAT.md` now carries every general rule of those
+  rounds: the three moments as rows, lire dans sa tête, the word-learning method and the timed contest
+  as the inspector described them, the borrowed method as a reference, a new section « Les choix laissés
+  à l'enseignant(e) » and a new section « Les séances de remédiation » (OA/OS of a ciblée, the toolbox's
+  pages, the two groups). One-off corrections to a single fiche are not in it. Round 2's layout styles
+  (`fiche-render.json`), never pushed, went with it. Two independent reviews (no-go, then go). Staged
+  on the drafts of senegal/ci/reading and senegal/cp/reading with `fiche-formatter.mjs push`; not
+  published.
+- **Left in the data:** 4 ciblée fiches (CI Pulaar, Seereer and Wolof S01-J4-s026; CP Pulaar
+  S11-J4-s029) still carry the session's own OA rather than the remediation one.
+
 ### Released by a person, 2026-12-17
 
 A held fiche can be released by hand; its record in `loop.json` then carries `released` (who,
