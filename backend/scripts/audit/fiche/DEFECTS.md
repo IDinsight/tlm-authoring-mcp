@@ -340,6 +340,45 @@ redone.
   (`FICHE_FORMAT.md`), and the silent-reading step belongs in the CI writer's inputs; until then rerun
   `apply-review-rules.py` after any new writing.
 
+### D27 · The inspector's third round: the teacher's choice, remediation, an L1 poem, writing — fixed 2026-12-24
+
+- **Seen:** the inspector's reviews n°19–30 (CI Seereer and Wolof). Notes such as « Explique les mots
+  inconnus [le guide ne précise pas lesquels] » asked a question the inspector answers the same way each
+  time: the teacher chooses, by the class's level and local realities (n°21, n°24, n°28). A remediation
+  fiche left the difficulty, the OS and the supports open (n°25). An L1 recitation printed a French poem,
+  the guide's own mistake (n°26). A writing fiche asked for a description of the letter the guide does not
+  give (n°27).
+- **Cause:** the fiche marked as a gap what the guide deliberately leaves to the teacher.
+- **Fix (Karimou, « Yes, apply all »):** `apply-review-rules-3.py`, no model, 738 fiches:
+  - the teacher-choice note in place of the question (645 fiches);
+  - remediation: the OA lists the palier's reading OAs, among which the teacher places the difficulties;
+    the OS is the teacher's to write; the support is the DEE toolbox (116 fiches);
+  - an L1 recitation asks for an L1 poem the teacher chooses and drops the French verses (15 fiches);
+  - writing: « show the parts of the letter » is enough, pointing at the writing book's ductus (17 fiches);
+  - one-off corrections on n°20, 22, 24 and 29.
+  - Replaced files: `backend/imports/senegal/ci/inspecteur-2026-12-22/avant-relecture-3/`.
+
+### D28 · The inspector's fourth round: the three moments, remediation toolbox, situations — fixed 2026-12-25
+
+- **Seen:** the inspector's reviews n°31–40 (CP Pulaar). A step ran Je fais → Nous faisons → Tu fais in one
+  row without naming them (n°33, major); revision steps the pupils do alone did not say TU FAIS (n°34);
+  remediation exercises and supports were left open (n°31); situations and questions the guide does not
+  give were asked as questions (n°38, n°39); « certains mots » to explain had no rule (n°37).
+- **Cause:** the guide marks the moments only by its own cues (« Tous ensemble », « [Nom de l'LV] »,
+  « Mettez-vous en groupes ») and the writer kept them in one step.
+- **Fix (Karimou, « Yes, apply all »):** `apply-review-rules-4.py`, no model, 824 fiches:
+  - a step with both « Tous ensemble » and « [Nom de l'LV] » or « Mettez-vous en groupes » is split into
+    one row per moment, the pupils' lines placed with their moment and the modalités kept from the step
+    (112 fiches); an individual step gets « — Tu fais » (118). The split is gated on those cues on purpose:
+    looser signals also split comprehension and vocabulary steps (558 fiches), which nobody asked for;
+  - remediation exercises, supports and modalities point at the DEE remediation toolbox (70 fiches);
+  - situations and questions the guide does not give are the teacher's choice, with lines to write them
+    (519 fiches); the words to explain are « les mots qui peuvent gêner la compréhension du texte » (6);
+  - one-off corrections on n°32, 35, 36, 37 and 38; 13 fiches gained a page.
+  - Replaced files: `backend/imports/senegal/ci/inspecteur-2026-12-22/avant-relecture-4/`.
+- **To do before a new run:** both scripts run after `apply-review-rules.py`, in order, on its output;
+  each round's rules belong in `FICHE_FORMAT.md` so a fresh writing run does not bring the old notes back.
+
 ### Released by a person, 2026-12-17
 
 A held fiche can be released by hand; its record in `loop.json` then carries `released` (who,
