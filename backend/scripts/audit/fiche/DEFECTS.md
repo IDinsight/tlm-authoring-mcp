@@ -379,6 +379,41 @@ redone.
 - **To do before a new run:** both scripts run after `apply-review-rules.py`, in order, on its output;
   each round's rules belong in `FICHE_FORMAT.md` so a fresh writing run does not bring the old notes back.
 
+### D29 · The inspector's fifth round, and an audit of rounds 1–4 — fixed 2026-12-25
+
+- **Seen:** the inspector's reviews n°41–60 (CP Seereer, CP Wolof), the last of the 60. Remediation left
+  its content (letters, words, labels) as a question the inspector answers « the teacher's choice, by the
+  difficulties found » (n°46, n°53, n°55); 134 more « le guide ne précise pas » notes asked the same kind of
+  question (n°45); a poem's known and unknown words had no wording (n°47); a timed reading contest did not
+  follow his steps (n°41). An audit of rounds 1–4 found: the silent-reading block placed after group work or
+  twice in one step (n°17); 13 CI langage séances that taught week 16's lesson because the guide's « Semaine 16
+  Jour 1 à la page 33 » points at week 17's own page (n°8); place-in-lesson lines chaining unrelated séances.
+- **Cause:** remediation séances not titled « remédiation » (« Lecture L1/L2 ») escaped round 3's rule; the
+  guide's page pointers use a second page numbering; earlier rules matched the moment markers too loosely.
+- **Fix (Karimou, « Yes, all of it »):** `apply-review-rules-5.py` then `apply-langage-5b.py` (with
+  `n8_lessons.py`, `place-lines.py`), no model, 1,318 fiches; `render-fiches.mjs` prints a moment's heading
+  once per run and after a « ◊ ». Two independent reviews (no-go, then go) before shipping. The 7 fiches the
+  inspector approved as they were are left byte-identical. The French-poem restore is written but not run:
+  the inspector's n°26 keeps « un poème en pulaar/seereer de son choix » (Karimou, 2026-12-25).
+  - Replaced files: `backend/imports/senegal/ci/inspecteur-2026-12-22/avant-relecture-5/`.
+- **On the review sheet:** the inspector writes « Correction validée » in column O; a fiche changed after his
+  validation gets one dated line in our reply, never a rewrite, and column O is never written.
+
+### D30 · Remediation fiches point at the DEE toolbox's pages — fixed 2026-12-25
+
+- **Seen:** the inspector shared the toolbox the remediation fiches cited (« Boîte à outils pour la
+  remédiation en lecture et en mathématiques », DEE, version révisée de juillet 2019). The fiches named it
+  without a page, and the guide's five-step remediation frame says nothing of the groupe de renforcement the
+  toolbox runs alongside the groupe de besoin.
+- **Fix (Karimou, option A):** `apply-toolbox-6.py`, no model, 120 fiches: the toolbox's title and the pages
+  for the fiche's reading skill (organisation p. 7-14, lessons p. 17-58, exercises p. 107-129, or one skill's
+  pages); on the 98 framed fiches, what the teacher does with the groupe de renforcement at each step and the
+  whole-class review, from the toolbox's timetable (p. 8-12). The toolbox is in French: no exercise is copied
+  into a Pulaar, Wolof or Seereer fiche. Two independent reviews (no-go, then go).
+  - Replaced files: `backend/imports/senegal/ci/inspecteur-2026-12-22/avant-boite-a-outils/`.
+- **To do before a new run:** the three scripts run after `apply-review-rules-4.py`, in order, each on the
+  previous one's output.
+
 ### Released by a person, 2026-12-17
 
 A held fiche can be released by hand; its record in `loop.json` then carries `released` (who,

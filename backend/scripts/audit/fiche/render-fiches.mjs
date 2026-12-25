@@ -251,29 +251,36 @@ const withoutOwnBullet = (text) => text.replace(OWN_BULLET, "");
 // The three moments of the explicit approach. Inside a step the guide writes them at the head of a
 // line (« Je fais : pointe et dit … », and in some CP fiches « (Je fais) Dit … »); the inspector
 // asked to see each one stand out (review n°14 and n°17, 2026-12-23), so such a line prints as the
-// moment's name in capitals, then the rest of the line as an ordinary bullet.
-const MOMENT_AT_START = /^\s*(?:[•·]\s*)?(?:\((Je fais|Nous faisons|Tu fais)\)\s*:?|(Je fais|Nous faisons|Tu fais)\s*:)\s*/iu;
+// moment's name in capitals, then the rest of the line as an ordinary bullet. 71 fiches write the
+// moment « Je fais — Pointe … » or « Nous faisons – … » (CI Pulaar S12 J3 s017): a dash counts too.
+// « ◊ Je fais — Regardent E pointer … » (a pupil line the guide does not print) is a moment too; the ◊ is kept.
+const MOMENT_AT_START = /^\s*(?:[•·]\s*)?(◊\s*)?(?:\((Je fais|Nous faisons|Tu fais)\)\s*:?|(Je fais|Nous faisons|Tu fais)\s*(?::|[—–]|\s-\s))\s*/iu;
 
 // Other fiches make each moment a step of its own: « Étape 2 : Construire … — Tu fais (en groupes) ».
-const MOMENT_STEP = /^(.*?)\s+—\s+((?:Je fais|Nous faisons|Tu fais)\b.*)$/iu;
+// 151 write the dash « – » or « - » (« Étape 1 : Construire et lire des mots avec « nj ». – Je fais »).
+const MOMENT_STEP = /^(.*?)\s+[—–-]\s+((?:Je fais|Nous faisons|Tu fais)\b.*)$/iu;
 
 // « ◊ dit … » → « ◊ Dit … »: the first letter, past the mark of a line the guide does not print.
 function capitalised(text) {
   return text.replace(/^([◊\s]*)(\p{L})/u, (_, mark, letter) => mark + letter.toUpperCase());
 }
 
-function momentLines(item, bullet, columnCm) {
+// « shown » remembers the moment printed last in this cell: some fiches prefix every line
+// (« Tu fais — Dit … », « Tu fais — Circule … »), and the heading prints once for the run.
+function momentLines(item, bullet, columnCm, shown) {
   const found = MOMENT_AT_START.exec(item);
   if (!found) {
     return withWritingSpace(bullet(withoutOwnBullet(item)), item, columnCm);
   }
-  const moment = found[1] ?? found[2];
-  const heading = line(moment.toUpperCase(), "moment");
-  const rest = item.slice(found[0].length).trim();
-  if (!rest) {
-    return [heading];
+  const moment = (found[2] ?? found[3]).toUpperCase();
+  const headings = moment === shown.moment ? [] : [line(moment, "moment")];
+  shown.moment = moment;
+  const body = item.slice(found[0].length).trim();
+  if (!body) {
+    return headings;
   }
-  return [heading, ...withWritingSpace(bullet(capitalised(rest)), rest, columnCm)];
+  const rest = (found[1] ? "◊ " : "") + body;
+  return [...headings, ...withWritingSpace(bullet(capitalised(rest)), rest, columnCm)];
 }
 
 // The left cell of a step. A step that is one moment of a longer step (« … — Nous faisons ») shows
@@ -291,8 +298,12 @@ function stepLabel(name, { nameShownAbove, previousStepName }) {
   }
   const [, stepName, momentName] = moment;
   const heading = line(capitalised(momentName).replace(/^(Je fais|Nous faisons|Tu fais)/iu, (words) => words.toUpperCase()), "moment");
-  return stepName === previousStepName ? [heading] : [line(stepName, "phaseName"), heading];
+  return sameStepName(stepName, previousStepName) ? [heading] : [line(stepName, "phaseName"), heading];
 }
+
+// « Étape 2: Lire … » and « Étape 2 : Lire … » are one step written twice (CI Pulaar S22 J4 s019).
+const spacedColons = (name) => (name ?? "").replace(/\s*:\s*/gu, " : ").replace(/\s+/gu, " ").trim();
+const sameStepName = (name, other) => other != null && spacedColons(name) === spacedColons(other);
 
 const stepNameOf = (phase) => (MOMENT_STEP.exec(phase.etape ?? "")?.[1] ?? phase.etape ?? "");
 
@@ -307,9 +318,13 @@ function phaseRow(phase, isFirstLanguage, { nameShownAbove = false, previousStep
   if (note) left.push(line(note, "phaseNote"));
   if (!left.length) left.push(line(""));
   const bullet = (text) => (isFirstLanguage ? { kind: "line", style: "bullet", runs: spokenRuns(text) } : line(text, "bullet"));
-  const bullets = (items, columnCm) => (items?.length
-    ? items.flatMap((item) => momentLines(item, bullet, columnCm))
-    : [line("")]);
+  const bullets = (items, columnCm) => {
+    if (!items?.length) {
+      return [line("")];
+    }
+    const shown = { moment: null };
+    return items.flatMap((item) => momentLines(item, bullet, columnCm, shown));
+  };
   return [
     cell(left, { style: "phaseCell" }),
     cell(bullets(phase.enseignant, PHASE_COLUMNS_CM[1])),
