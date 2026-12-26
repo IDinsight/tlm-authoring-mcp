@@ -428,8 +428,13 @@ redone.
   (`fiche-render.json`), never pushed, went with it. Two independent reviews (no-go, then go). Staged
   on the drafts of senegal/ci/reading and senegal/cp/reading with `fiche-formatter.mjs push`; not
   published.
-- **Left in the data:** 4 ciblée fiches (CI Pulaar, Seereer and Wolof S01-J4-s026; CP Pulaar
-  S11-J4-s029) still carry the session's own OA rather than the remediation one.
+- **Left in the data, then fixed (2026-12-26, Karimou, « Fix the 4 remediation fiches too »):** 4
+  ciblée fiches (CI Pulaar, Seereer and Wolof S01-J4-s026; CP Pulaar S11-J4-s029) carried the
+  séance's own OA, so round 3, which found remediations by their OA's « objectif de la remédiation »
+  note, passed them by. `apply-cible-oa-7.py` gives them the remediation OA and OS; only the
+  objectives block changes (their materials already cite the toolbox's full title, from rounds 4–6). Reviewed (go); bucket replaced and audited, Drive copies md5-checked;
+  none is in the 60-fiche sample. The three CI bodies keep the letters and words the guide prints
+  (Karimou's decision), so they name what is worked on while the OS leaves it to the teacher.
 
 ### Released by a person, 2026-12-17
 
